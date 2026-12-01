@@ -1,0 +1,101 @@
+# jpackage org.allbinary
+# jclass AndroidUtil extends Object
+var AndroidUtil__sinit = 0L;
+var AndroidUtil__sv_NULL_ACTIVITY = 0L;
+func AndroidUtil__sget_NULL_ACTIVITY() -> long {
+    AndroidUtil__clinit();
+    AndroidUtil__sv_NULL_ACTIVITY
+};
+func AndroidUtil__sset_NULL_ACTIVITY(v: long) -> long {
+    AndroidUtil__clinit();
+    AndroidUtil__sv_NULL_ACTIVITY = v;
+    v
+};
+var AndroidUtil__sv_version = 0L;
+func AndroidUtil__sget_version() -> long {
+    AndroidUtil__clinit();
+    AndroidUtil__sv_version
+};
+func AndroidUtil__sset_version(v: long) -> long {
+    AndroidUtil__clinit();
+    AndroidUtil__sv_version = v;
+    v
+};
+func AndroidUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AndroidUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidUtil__sinit = 1L;
+        Object__clinit();
+        AndroidUtil__sv_NULL_ACTIVITY = Activity__new_0();
+        AndroidUtil__sv_version = Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidUtil__initFields(this: long) -> long {
+    0L
+};
+func AndroidUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AndroidUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AndroidUtil__clinit();
+    this = jnew(jcid_AndroidUtil, jsize_AndroidUtil);
+    AndroidUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidUtil__s_isMemoryRestrictive_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidUtil__clinit();
+    if ((AndroidUtil__sget_version() < 30L)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidUtil__s_isAndroid_0() -> long {
+    AndroidUtil__clinit();
+    1L
+};
+

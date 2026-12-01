@@ -1,0 +1,104 @@
+# jpackage org.allbinary.input.automation.module.generic
+# jclass GenericModuleFactory extends AbstractInputAutomationFactory
+var GenericModuleFactory__sinit = 0L;
+var GenericModuleFactory__sv_NAME = 0L;
+func GenericModuleFactory__sget_NAME() -> long {
+    GenericModuleFactory__clinit();
+    GenericModuleFactory__sv_NAME
+};
+func GenericModuleFactory__sset_NAME(v: long) -> long {
+    GenericModuleFactory__clinit();
+    GenericModuleFactory__sv_NAME = v;
+    v
+};
+func GenericModuleFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((GenericModuleFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GenericModuleFactory__sinit = 1L;
+        AbstractInputAutomationFactory__clinit();
+        GenericModuleFactory__sv_NAME = { jn_t0 = jr_str((jls_cb747633342921bb != 0L ? jls_cb747633342921bb : (jls_cb747633342921bb = jr_lit("Generic")))); jn_t1 = InputAutomationModuleData__sget_MODULE_NAME_END(); jr_concat(jn_t0, jn_t1) };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GenericModuleFactory__initFields(this: long) -> long {
+    0L
+};
+func GenericModuleFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = GenericModuleFactory__uget_NAME(this); jn_t1 = GenericModuleConfigurationJPanel__new_0(); AbstractInputAutomationFactory__init_2(this, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GenericModuleFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GenericModuleFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GenericModuleFactory__clinit();
+    this = jnew(jcid_GenericModuleFactory, jsize_GenericModuleFactory);
+    GenericModuleFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GenericModuleFactory__m_getInstance_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_genericProfile = 0L;
+    var l_inputAutomationActionInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_genericProfile = jm_getSelectedGenericProfile_0(jm_getConfigurationJPanel_0(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputAutomationActionInterface = GenericInputAutomationAction__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = { jn_t0 = NoMotionRectangleConstraints__new_0(); jn_t1 = NoImageComparatorConstraints__new_0(); GenericInputAutomationWorker__new_4(l_inputAutomationActionInterface, l_genericProfile, jn_t0, jn_t1) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,399 @@
+# jpackage org.allbinary.image.opengles
+# jclass OpenGLESImage extends Image implements OpenGLSurfaceChangedInterface
+# jfield OpenGLESImage logUtil commonStrings textureFactory openGLBitmap imageProcessor openGLESImageTranslate openGLESImageProperties
+var OpenGLESImage__sinit = 0L;
+var OpenGLESImage__sv_NULL_OPENGL_IMAGE = 0L;
+func OpenGLESImage__sget_NULL_OPENGL_IMAGE() -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE
+};
+func OpenGLESImage__sset_NULL_OPENGL_IMAGE(v: long) -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = v;
+    v
+};
+var OpenGLESImage__sv_texture2dList = 0L;
+func OpenGLESImage__sget_texture2dList() -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_texture2dList
+};
+func OpenGLESImage__sset_texture2dList(v: long) -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_texture2dList = v;
+    v
+};
+var OpenGLESImage__sv_TYPE = 0L;
+func OpenGLESImage__sget_TYPE() -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_TYPE
+};
+func OpenGLESImage__sset_TYPE(v: long) -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_TYPE = v;
+    v
+};
+func OpenGLESImage__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    if ((OpenGLESImage__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__sinit = 1L;
+        Image__clinit();
+        OpenGLESImage__sv_NULL_OPENGL_IMAGE = { jn_t0 = NullImage__sget_NULL_IMAGE(); jn_t1 = PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(); jn_t2 = PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY(); OpenGLESImage__new_3(jn_t0, jn_t1, jn_t2) };
+        OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0();
+        OpenGLESImage__sv_TYPE = 4L;
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OpenGLESImage__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_imageProcessor(this, OpenGLESImageProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_openGLESImageTranslate(this, OpenGLESImageTranslate__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_openGLESImageProperties(this, OpenGLESImageProperties__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__init_3(this: long, p_image: long, p_bitmapFactory: long, p_textureFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_image = 0L;
+    var l_bitmapFactory = 0L;
+    var l_textureFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_image = p_image;
+    l_bitmapFactory = p_bitmapFactory;
+    l_textureFactory = p_textureFactory;
+    { jn_t0 = jm_getName_0(l_image); jn_t1 = PostLoadImageProcessor__sget_NULL_POST_LOAD_IMAGE_PROCESSOR(); Image__init_2(this, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__initFields(this);
+        OpenGLESImage__uset_openGLBitmap(this, jm_createBitmap_1__hO(l_bitmapFactory, l_image));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_textureFactory(this, l_textureFactory);
+        jm_init_1__hO(OpenGLImageCacheFactory__s_getInstance_0(), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_platformImage(this, OpenGLESPostLoadPlatformImage__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__new_3(p_image: long, p_bitmapFactory: long, p_textureFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OpenGLESImage__clinit();
+    this = jnew(jcid_OpenGLESImage, jsize_OpenGLESImage);
+    OpenGLESImage__init_3(this, p_image, p_bitmapFactory, p_textureFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__m_getHeight_0(this: long) -> long {
+    (((jd2f(jd((jf(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this)))))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func OpenGLESImage__m_getWidth_0(this: long) -> long {
+    (((jd2f(jd((jf(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this)))))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func OpenGLESImage__m_set_1__pO(this: long, p_gl: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gl = 0L;
+    l_gl = p_gl;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__m_initTexture_1__pO(this: long, p_gl: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gl = 0L;
+    var l_textures = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    l_gl = p_gl;
+    if ((jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this)) != 0L)) {
+        jm_add_1__hO(OpenGLESImage__sget_texture2dList(), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_textures = jr_newArray(1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)) != (-1L))) {
+                jr_aset(l_textures, 0L, jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_glDeleteTextures_3__hIAI(l_gl, 1L, l_textures, 0L);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_glGenTextures_3__hIAI(l_gl, 1L, l_textures, 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = OpenGLESImage__uget_openGLESImageProperties(this); jn_t1 = jr_aget(l_textures, 0L); jsetf_textureID(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = GL10__sget_GL_TEXTURE_2D(); jn_t3 = jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this)); jm_glBindTexture_2__hII(l_gl, jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t4 = GL10__sget_GL_TEXTURE_2D(); jn_t5 = GL10__sget_GL_TEXTURE_MIN_FILTER(); jn_t6 = GL10__sget_GL_NEAREST(); jm_glTexParameterf_3__hIII(l_gl, jn_t4, jn_t5, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t7 = GL10__sget_GL_TEXTURE_2D(); jn_t8 = GL10__sget_GL_TEXTURE_WRAP_S(); jn_t9 = GL10__sget_GL_CLAMP_TO_EDGE(); jm_glTexParameterf_3__hIII(l_gl, jn_t7, jn_t8, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t10 = GL10__sget_GL_TEXTURE_2D(); jn_t11 = GL10__sget_GL_TEXTURE_WRAP_T(); jn_t12 = GL10__sget_GL_CLAMP_TO_EDGE(); jm_glTexParameterf_3__hIII(l_gl, jn_t10, jn_t11, jn_t12) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__m_drawRegion_9__pOIDDDDIII(this: long, p_gl: long, p_viewHeight: long, p_x_src: long, p_y_src: long, p_width: long, p_height: long, p_x: long, p_y: long, p_z: long) -> long {
+    var l_gl = 0L;
+    var l_viewHeight = 0L;
+    var l_x_src = 0L;
+    var l_y_src = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    l_gl = p_gl;
+    l_viewHeight = p_viewHeight;
+    l_x_src = p_x_src;
+    l_y_src = p_y_src;
+    l_width = p_width;
+    l_height = p_height;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    0L
+};
+func OpenGLESImage__m_draw_4__pOIII(this: long, p_gl: long, p_x: long, p_y: long, p_z: long) -> long {
+    var l_gl = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    l_gl = p_gl;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    0L
+};
+func OpenGLESImage__m_getType_0(this: long) -> long {
+    OpenGLESImage__sget_TYPE()
+};
+func OpenGLESImage__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphicsStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_graphicsStrings = GraphicsStrings__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0({ jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jm_getName_0(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = Image__m_toString_0(this); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = jgetf_OPACITY(l_graphicsStrings); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = jgetf_alphaf(OpenGLESImage__uget_openGLESImageProperties(this)); jm_appendfloat_1__hD(jn_t6, jn_t7) });
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

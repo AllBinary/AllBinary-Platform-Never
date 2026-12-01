@@ -1,0 +1,223 @@
+# jpackage org.allbinary.data.tree.dom
+# jclass DirectoryDataModel extends Object implements DomNodeInterface TransformInterface
+# jfield DirectoryDataModel fileBasicArrayList transformDocumentInterface NO_TYPE
+var DirectoryDataModel__sinit = 0L;
+func DirectoryDataModel__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DirectoryDataModel__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DirectoryDataModel__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryDataModel__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    DirectoryDataModel__uset_NO_TYPE(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryDataModel__init_1(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    l_file = p_file;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DirectoryDataModel__initFields(this);
+        DirectoryDataModel__uset_fileBasicArrayList(this, jm_search_1__hO(Directory__s_getInstance_0(), l_file));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        DirectoryDataModel__uset_transformDocumentInterface(this, TransformDocumentFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryDataModel__new_1(p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DirectoryDataModel__clinit();
+    this = jnew(jcid_DirectoryDataModel, jsize_DirectoryDataModel);
+    DirectoryDataModel__init_1(this, p_file);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryDataModel__m_getTypeId_0(this: long) -> long {
+    DirectoryDataModel__uget_NO_TYPE(this)
+};
+func DirectoryDataModel__m_getTransformInfoInterface_0(this: long) -> long {
+    0L
+};
+func DirectoryDataModel__m_setTransformDocumentInterface_1__pO(this: long, p_transformDocumentInterface: long) -> long {
+    var l_transformDocumentInterface = 0L;
+    l_transformDocumentInterface = p_transformDocumentInterface;
+    DirectoryDataModel__uset_transformDocumentInterface(this, l_transformDocumentInterface);
+    0L
+};
+func DirectoryDataModel__m_getTransformDocumentInterface_0(this: long) -> long {
+    DirectoryDataModel__uget_transformDocumentInterface(this)
+};
+func DirectoryDataModel__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_dirNode = 0L;
+    var l_size = 0L;
+    var l_nextFile = 0L;
+    var l_fileNode = 0L;
+    var l_index = 0L;
+    var jfirst_N69687 = false;
+    l_document = p_document;
+    l_dirNode = jm_createElement_1__hS(l_document, jr_str((jls_337654d7286e9c4b != 0L ? jls_337654d7286e9c4b : (jls_337654d7286e9c4b = jr_lit("dir")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(DirectoryDataModel__uget_fileBasicArrayList(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nextFile = 0L;
+        l_fileNode = 0L;
+        l_index = 0L;
+        jfirst_N69687 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69687)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69687 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextFile = jm_get_1__hI(DirectoryDataModel__uget_fileBasicArrayList(this), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_fileNode = jm_toXmlNode_1__hO(FileDomDataModel__new_1(l_nextFile), l_document);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendChild_1__hO(l_dirNode, l_fileNode);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_dirNode;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryDataModel__m_toXmlDoc_0(this: long) -> long {
+    jm_getDoc_0(jm_getTransformDocumentInterface_0(this))
+};
+func DirectoryDataModel__m_view_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_node = 0L;
+    l_node = jm_toXmlNode_1__hU(this, jm_getDoc_0(jm_getTransformDocumentInterface_0(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendChild_1__hO(jm_getBaseNode_0(jm_getTransformDocumentInterface_0(this)), l_node);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(jm_getTransformDocumentInterface_0(this)));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

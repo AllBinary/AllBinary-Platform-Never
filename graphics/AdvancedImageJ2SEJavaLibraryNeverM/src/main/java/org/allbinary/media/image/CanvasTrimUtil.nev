@@ -1,0 +1,196 @@
+# jpackage org.allbinary.media.image
+# jclass CanvasTrimUtil extends Object
+# jfield CanvasTrimUtil logUtil stringUtil
+var CanvasTrimUtil__sinit = 0L;
+var CanvasTrimUtil__sv_instance = 0L;
+func CanvasTrimUtil__sget_instance() -> long {
+    CanvasTrimUtil__clinit();
+    CanvasTrimUtil__sv_instance
+};
+func CanvasTrimUtil__sset_instance(v: long) -> long {
+    CanvasTrimUtil__clinit();
+    CanvasTrimUtil__sv_instance = v;
+    v
+};
+func CanvasTrimUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CanvasTrimUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CanvasTrimUtil__sinit = 1L;
+        Object__clinit();
+        CanvasTrimUtil__sv_instance = CanvasTrimUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasTrimUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CanvasTrimUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CanvasTrimUtil__uset_stringUtil(this, StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasTrimUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = CanvasTrimUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasTrimUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CanvasTrimUtil__clinit();
+    this = jnew(jcid_CanvasTrimUtil, jsize_CanvasTrimUtil);
+    CanvasTrimUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasTrimUtil__s_getInstance_0() -> long {
+    CanvasTrimUtil__clinit();
+    CanvasTrimUtil__sget_instance()
+};
+func CanvasTrimUtil__m_process_6__pOIIIIO(this: long, p_imageProcessorInput: long, p_cutCanvasFromLeftReduction: long, p_cutCanvasFromTopReduction: long, p_cutCanvasFromRightReduction: long, p_cutCanvasFromBottomReduction: long, p_visitor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_cutCanvasFromLeftReduction = 0L;
+    var l_cutCanvasFromTopReduction = 0L;
+    var l_cutCanvasFromRightReduction = 0L;
+    var l_cutCanvasFromBottomReduction = 0L;
+    var l_visitor = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_subBufferedImageArray = 0L;
+    var l_size = 0L;
+    var l_bufferedImage = 0L;
+    var l_index = 0L;
+    var jfirst_N67711 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_imageProcessorInput = p_imageProcessorInput;
+    l_cutCanvasFromLeftReduction = p_cutCanvasFromLeftReduction;
+    l_cutCanvasFromTopReduction = p_cutCanvasFromTopReduction;
+    l_cutCanvasFromRightReduction = p_cutCanvasFromRightReduction;
+    l_cutCanvasFromBottomReduction = p_cutCanvasFromBottomReduction;
+    l_visitor = p_visitor;
+    l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_subBufferedImageArray = jr_newArray(jr_alen(l_bufferedImageArray));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_bufferedImageArray);
+        l_bufferedImage = 0L;
+        l_index = 0L;
+        jfirst_N67711 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67711)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67711 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImage = jr_aget(l_bufferedImageArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_subBufferedImageArray, l_index, { jn_t0 = ((((((((jm_getWidth_0(l_bufferedImage) - l_cutCanvasFromLeftReduction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - l_cutCanvasFromRightReduction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = ((((((((jm_getHeight_0(l_bufferedImage) - l_cutCanvasFromTopReduction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - l_cutCanvasFromBottomReduction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_getSubimage_4__hIIUU(l_bufferedImage, l_cutCanvasFromLeftReduction, l_cutCanvasFromTopReduction, jn_t0, jn_t1) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = jr_aget(l_subBufferedImageArray, l_index); jn_t3 = jgetf_EMPTY_STRING(CanvasTrimUtil__uget_stringUtil(this)); jm_visit_3__hOSI(l_visitor, jn_t2, jn_t3, l_index) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

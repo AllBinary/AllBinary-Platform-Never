@@ -1,0 +1,180 @@
+# jpackage org.allbinary.game.displayable.canvas
+# jclass EndGameProcessor extends Processor
+# jfield EndGameProcessor gameStateFactory gameCanvas WAIT
+var EndGameProcessor__sinit = 0L;
+func EndGameProcessor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EndGameProcessor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EndGameProcessor__sinit = 1L;
+        Processor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EndGameProcessor__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    EndGameProcessor__uset_gameStateFactory(this, GameStateFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EndGameProcessor__uset_WAIT(this, 5000L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EndGameProcessor__init_1(this: long, p_gameCanvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameCanvas = 0L;
+    l_gameCanvas = p_gameCanvas;
+    Processor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EndGameProcessor__initFields(this);
+        EndGameProcessor__uset_gameCanvas(this, l_gameCanvas);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EndGameProcessor__new_1(p_gameCanvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EndGameProcessor__clinit();
+    this = jnew(jcid_EndGameProcessor, jsize_EndGameProcessor);
+    EndGameProcessor__init_1(this, p_gameCanvas);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EndGameProcessor__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_highScoresBase = 0L;
+    var l_highScores = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    if ((jm_isHighScoreSubmitted_0(EndGameProcessor__uget_gameCanvas(this)) != 0L)) {
+        if (({ jn_t0 = jm_getGameStateTimeHelper_0(EndGameProcessor__uget_gameCanvas(this)); jn_t1 = EndGameProcessor__uget_WAIT(this); jm_isElapsedTNT_1__hL(jn_t0, jn_t1) } != 0L)) {
+            if ((jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this)) == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)))) {
+                l_highScoresBase = jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(this));
+                l_highScores = jm_getSelectedHighScores_0(l_highScoresBase);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((l_highScores != NullHighScoresSingletonFactory__s_getInstance_0())) {
+                        jm_selectHighScores_0(l_highScoresBase);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_setHighScores_1__hO(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)), l_highScores);
+                            if ((jexc != 0L)) {
+                                jn_ret = 0L;
+                                jn_flow = 1;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            { jn_t2 = EndGameProcessor__uget_gameCanvas(this); jn_t3 = jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)); jm_setGameState_1__hU(jn_t2, jn_t3) };
+                            if ((jexc != 0L)) {
+                                jn_ret = 0L;
+                                jn_flow = 1;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            { jn_t4 = EndGameProcessor__uget_gameCanvas(this); jn_t5 = jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)); jm_setHighScoresPaintable_1__hU(jn_t4, jn_t5) };
+                            if ((jexc != 0L)) {
+                                jn_ret = 0L;
+                                jn_flow = 1;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            } else if ((jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this)) == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)))) {
+                { jn_t6 = EndGameProcessor__uget_gameCanvas(this); jn_t7 = jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)); jm_setGameState_1__hU(jn_t6, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t8 = EndGameProcessor__uget_gameCanvas(this); jn_t9 = NullPaintable__s_getInstance_0(); jm_setHighScoresPaintable_1__hU(jn_t8, jn_t9) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

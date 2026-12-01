@@ -1,0 +1,144 @@
+# jpackage org.allbinary.canvas
+# jclass FullScreenUtil extends Object
+var FullScreenUtil__sinit = 0L;
+var FullScreenUtil__sv_instance = 0L;
+func FullScreenUtil__sget_instance() -> long {
+    FullScreenUtil__clinit();
+    FullScreenUtil__sv_instance
+};
+func FullScreenUtil__sset_instance(v: long) -> long {
+    FullScreenUtil__clinit();
+    FullScreenUtil__sv_instance = v;
+    v
+};
+func FullScreenUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FullScreenUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenUtil__sinit = 1L;
+        Object__clinit();
+        FullScreenUtil__sv_instance = FullScreenUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenUtil__initFields(this: long) -> long {
+    0L
+};
+func FullScreenUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FullScreenUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FullScreenUtil__clinit();
+    this = jnew(jcid_FullScreenUtil, jsize_FullScreenUtil);
+    FullScreenUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenUtil__s_getInstance_0() -> long {
+    FullScreenUtil__clinit();
+    FullScreenUtil__sget_instance()
+};
+func FullScreenUtil__m_initOnRun_2__pOO(this: long, p_fullScreenInterface: long, p_commandListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fullScreenInterface = 0L;
+    var l_commandListener = 0L;
+    l_fullScreenInterface = p_fullScreenInterface;
+    l_commandListener = p_commandListener;
+    if ((l_commandListener != 0L)) {
+        jm_init_1__hO(this, l_fullScreenInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenUtil__m_init_1__pO(this: long, p_fullScreenInterface: long) -> long {
+    var l_fullScreenInterface = 0L;
+    l_fullScreenInterface = p_fullScreenInterface;
+    0L
+};
+func FullScreenUtil__m_isScreenChange_1__pZ(this: long, p_isFullScreen: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_isFullScreen = 0L;
+    var l_mainFeatureFactory = 0L;
+    var l_features = 0L;
+    l_isFullScreen = p_isFullScreen;
+    l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_features = Features__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isFeature_1__hU(l_features, jgetf_FULL_SCREEN(l_mainFeatureFactory)) != l_isFullScreen)) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenUtil__m_isScreenChangeCanvas_1__pO(this: long, p_fullScreenInterface: long) -> long {
+    var l_fullScreenInterface = 0L;
+    l_fullScreenInterface = p_fullScreenInterface;
+    jm_isScreenChange_1__hZ(this, 0L)
+};
+

@@ -1,0 +1,188 @@
+# jpackage org.allbinary.logic.system.security.licensing.registration
+# jclass LicenseRegistrationUtil extends Object
+var LicenseRegistrationUtil__sinit = 0L;
+func LicenseRegistrationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LicenseRegistrationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LicenseRegistrationUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LicenseRegistrationUtil__initFields(this: long) -> long {
+    0L
+};
+func LicenseRegistrationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LicenseRegistrationUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LicenseRegistrationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LicenseRegistrationUtil__clinit();
+    this = jnew(jcid_LicenseRegistrationUtil, jsize_LicenseRegistrationUtil);
+    LicenseRegistrationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LicenseRegistrationUtil__s_process_2__pOS(p_abeClientInformation: long, p_registrationId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_registrationId = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_registrationConfiguration = 0L;
+    var l_hashtable = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_e = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    LicenseRegistrationUtil__clinit();
+    l_abeClientInformation = p_abeClientInformation;
+    l_registrationId = p_registrationId;
+    while (jn_flow == 0) {
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = { jn_t0 = jgetf_START_LABEL(CommonLabels__s_getInstance_0()); jn_t1 = jr_str((jls_64de470f0ba33013 != 0L ? jls_64de470f0ba33013 : (jls_64de470f0ba33013 = jr_lit("License Registration")))); jr_concat(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_fb88eb341d97f7de != 0L ? jls_fb88eb341d97f7de : (jls_fb88eb341d97f7de = jr_lit("LicenseRegistrationUtil")))); jn_t4 = jgetf_PROCESS(l_commonStrings); PreLogUtil__s_put_3__hSSS(jn_t2, jn_t3, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_registrationConfiguration = RegistrationConfiguration__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setRegistrationCode_1__hS(l_registrationConfiguration, l_registrationId);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_write_0(l_registrationConfiguration);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_hashtable = jm_toHashtable_0(l_abeClientInformation);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_put_2__hSS(l_hashtable, jgetf_NAME(RegistrationConfiguration__s_getInstance_0()), l_registrationId);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t5 = jr_str((jls_39f24057bd27b460 != 0L ? jls_39f24057bd27b460 : (jls_39f24057bd27b460 = jr_lit("message")))); jn_t6 = jm_get_0(SpecialMessageUtil__s_getInstance_0()); jm_put_2__hSS(l_hashtable, jn_t5, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_get_1__hO(XmlRpcRemoteLicenseRegistrationClient__new_1(l_abeClientInformation), l_hashtable);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t7 = jr_str((jls_ef398e64681c24ff != 0L ? jls_ef398e64681c24ff : (jls_ef398e64681c24ff = jr_lit("License Registration Exception")))); jn_t8 = jr_str((jls_fb88eb341d97f7de != 0L ? jls_fb88eb341d97f7de : (jls_fb88eb341d97f7de = jr_lit("LicenseRegistrationUtil")))); jn_t9 = jr_str((jls_64de470f0ba33013 != 0L ? jls_64de470f0ba33013 : (jls_64de470f0ba33013 = jr_lit("License Registration")))); PreLogUtil__s_putOE_4__hSSSU(jn_t7, jn_t8, jn_t9, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

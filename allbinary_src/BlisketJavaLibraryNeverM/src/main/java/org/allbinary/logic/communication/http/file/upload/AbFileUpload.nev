@@ -1,0 +1,67 @@
+# jpackage org.allbinary.logic.communication.http.file.upload
+# jclass AbFileUpload extends FileUpload
+var AbFileUpload__sinit = 0L;
+func AbFileUpload__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFileUpload__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileUpload__sinit = 1L;
+        FileUpload__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUpload__initFields(this: long) -> long {
+    0L
+};
+func AbFileUpload__init_1(this: long, p_fileItemFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileItemFactory = 0L;
+    l_fileItemFactory = p_fileItemFactory;
+    FileUpload__init_1(this, l_fileItemFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileUpload__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUpload__new_1(p_fileItemFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFileUpload__clinit();
+    this = jnew(jcid_AbFileUpload, jsize_AbFileUpload);
+    AbFileUpload__init_1(this, p_fileItemFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUpload__m_getItemIterator_1__pO(this: long, p_request: long) -> long {
+    var l_request = 0L;
+    l_request = p_request;
+    FileUpload__m_getItemIterator_1__hO(this, ServletRequestContext__new_1(l_request))
+};
+

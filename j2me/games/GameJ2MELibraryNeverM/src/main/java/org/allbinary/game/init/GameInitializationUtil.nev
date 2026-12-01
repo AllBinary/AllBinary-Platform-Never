@@ -1,0 +1,280 @@
+# jpackage org.allbinary.game.init
+# jclass GameInitializationUtil extends Object
+# jfield GameInitializationUtil EVENT
+var GameInitializationUtil__sinit = 0L;
+var GameInitializationUtil__sv_instance = 0L;
+func GameInitializationUtil__sget_instance() -> long {
+    GameInitializationUtil__clinit();
+    GameInitializationUtil__sv_instance
+};
+func GameInitializationUtil__sset_instance(v: long) -> long {
+    GameInitializationUtil__clinit();
+    GameInitializationUtil__sv_instance = v;
+    v
+};
+func GameInitializationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GameInitializationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameInitializationUtil__sinit = 1L;
+        Object__clinit();
+        GameInitializationUtil__sv_instance = GameInitializationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInitializationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GameInitializationUtil__uset_EVENT(this, GameInitializedEvent__new_1(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInitializationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = GameInitializationUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInitializationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameInitializationUtil__clinit();
+    this = jnew(jcid_GameInitializationUtil, jsize_GameInitializationUtil);
+    GameInitializationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInitializationUtil__m_initDemo_3__pOOO(this: long, p_abeClientInformation: long, p_canvas: long, p_gameInitializationInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_canvas = 0L;
+    var l_gameInitializationInterfaceFactoryInterface = 0L;
+    var l_mainFeatureFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_gameInitializationInterface = 0L;
+    var l_features = 0L;
+    var l_resourceLoadingLevelFactory = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_canvas = p_canvas;
+    l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface;
+    l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = ChangedGameFeatureListener__s_getInstance_0(); jn_t1 = jgetf_STATIC(l_mainFeatureFactory); jm_isChangedFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
+            l_gameInitializationInterface = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_features = Features__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory)) != 0L)) {
+                    jm_initGame_3__hOOO(this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                } else if ((jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory)) != 0L)) {
+                    l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0();
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = jm_getCustomCommandListener_0(l_canvas); jn_t3 = jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)); jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jn_t2, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t4 = GameInitializationUtil__uget_EVENT(this); jn_t5 = jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory); jm_setResourceLoadingLevel_1__hU(jn_t4, jn_t5) };
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    jthrow(Exception__new_1(jr_str((jls_c8707a9e04cf7380 != 0L ? jls_c8707a9e04cf7380 : (jls_c8707a9e04cf7380 = jr_lit("No Loading Feature Available"))))));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t6 = GameInitializedEventHandler__s_getInstance_0(); jn_t7 = GameInitializationUtil__uget_EVENT(this); jm_fireEvent_1__hO(jn_t6, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInitializationUtil__m_initGame_3__pOOO(this: long, p_abeClientInformation: long, p_canvas: long, p_gameInitializationInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_canvas = 0L;
+    var l_gameInitializationInterfaceFactoryInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_gameInitializationInterface = 0L;
+    var l_resourceLoadingLevelFactory = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_canvas = p_canvas;
+    l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface;
+    if (({ jn_t0 = ChangedGameFeatureListener__s_getInstance_0(); jn_t1 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()); jm_isChangedFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
+        l_gameInitializationInterface = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = jm_getCustomCommandListener_0(l_canvas); jn_t3 = jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)); jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t4 = GameInitializationUtil__uget_EVENT(this); jn_t5 = jgetf_LOAD_ALL(l_resourceLoadingLevelFactory); jm_setResourceLoadingLevel_1__hU(jn_t4, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t6 = GameInitializedEventHandler__s_getInstance_0(); jn_t7 = GameInitializationUtil__uget_EVENT(this); jm_fireEvent_1__hO(jn_t6, jn_t7) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t8 = ChangedGameFeatureListener__s_getInstance_0(); jn_t9 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()); jm_remove_1__hU(jn_t8, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInitializationUtil__s_getInstance_0() -> long {
+    GameInitializationUtil__clinit();
+    GameInitializationUtil__sget_instance()
+};
+

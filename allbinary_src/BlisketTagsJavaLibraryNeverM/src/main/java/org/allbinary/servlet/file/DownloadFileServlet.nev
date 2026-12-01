@@ -1,0 +1,478 @@
+# jpackage org.allbinary.servlet.file
+# jclass DownloadFileServlet extends HttpServlet
+# jfield DownloadFileServlet logUtil commonStrings DOWNLOAD DEFAULT_BUFFER_SIZE
+var DownloadFileServlet__sinit = 0L;
+func DownloadFileServlet__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DownloadFileServlet__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadFileServlet__sinit = 1L;
+        HttpServlet__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    DownloadFileServlet__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadFileServlet__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadFileServlet__uset_DOWNLOAD(this, jr_str((jls_fb9f6dafc8ef2c28 != 0L ? jls_fb9f6dafc8ef2c28 : (jls_fb9f6dafc8ef2c28 = jr_lit("download")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadFileServlet__uset_DEFAULT_BUFFER_SIZE(this, 16384L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HttpServlet__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = DownloadFileServlet__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DownloadFileServlet__clinit();
+    this = jnew(jcid_DownloadFileServlet, jsize_DownloadFileServlet);
+    DownloadFileServlet__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__m_processRequest_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    var l_inputStream = 0L;
+    var l_requestPath = 0L;
+    var l_beginIndex = 0L;
+    var l_filePath = 0L;
+    var l_file = 0L;
+    var l_hashMap = 0L;
+    var l_authenticationHelper = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_contentType = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_e = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jsave_N72801 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    l_inputStream = 0L;
+    while (jn_flow == 0) {
+        jm_init_1__hO(BlisketServletUtil__s_getInstance_0(), l_request);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_requestPath = jm_getRequestURI_0(l_request);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_requestPath == 0L)) {
+                jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_beginIndex = jm_indexOf_1__hS(l_requestPath, DownloadFileServlet__uget_DOWNLOAD(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_filePath = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_beginIndex >= 0L)) {
+                l_filePath = jm_substring_1__hI(l_requestPath, ((((l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else {
+                jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_filePath));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(jm_exists_0(l_file)) != 0L)) {
+                jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_authenticationHelper = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0(), l_hashMap, l_request);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_isAuthenticated_0(l_authenticationHelper) != 0L)) {
+                if ((jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath) != 0L)) {
+                    l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0(), l_file);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_contentType = { jn_t0 = DownloadFileServlet__u_getServletContext_0(this); jn_t1 = jm_getName_0(l_file); jm_getMimeType_1__hS(jn_t0, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_contentType == 0L)) {
+                            l_contentType = jr_str((jls_99ae654b0a1e8d19 != 0L ? jls_99ae654b0a1e8d19 : (jls_99ae654b0a1e8d19 = jr_lit("application/octet-stream"))));
+                            0
+                        };
+                        jm_reset_0(l_response);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_setBufferSize_1__hI(l_response, DownloadFileServlet__uget_DEFAULT_BUFFER_SIZE(this));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_setContentType_1__hS(l_response, l_contentType);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = jr_str((jls_29834a2a1ef873ca != 0L ? jls_29834a2a1ef873ca : (jls_29834a2a1ef873ca = jr_lit("Content-Length")))); jn_t3 = jr_strOfLong(jm_length_0(l_file)); jm_setHeader_2__hSS(l_response, jn_t2, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_stringBuffer = StringMaker__new_0();
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hS(l_stringBuffer, jr_str((jls_f29e944672d88282 != 0L ? jls_f29e944672d88282 : (jls_f29e944672d88282 = jr_lit("attachment; filename=~0022")))));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hS(l_stringBuffer, jm_getName_0(l_file));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hS(l_stringBuffer, jgetf_QUOTE(CommonSeps__s_getInstance_0()));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t4 = jr_str((jls_b620bb5f414428f0 != 0L ? jls_b620bb5f414428f0 : (jls_b620bb5f414428f0 = jr_lit("Content-Disposition")))); jn_t5 = jm_toString_0(l_stringBuffer); jm_setHeader_2__hSS(l_response, jn_t4, jn_t5) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t6 = StreamUtil__s_getInstance_0(); jn_t7 = jm_getOutputStream_0(l_response); jn_t8 = jr_newArray(16348L); jm_get_3__hOUA(jn_t6, l_inputStream, jn_t7, jn_t8) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    { jn_t9 = HttpServletResponse__sget_SC_UNAUTHORIZED(); jn_t10 = jr_str((jls_eade0866bf4e4ed4 != 0L ? jls_eade0866bf4e4ed4 : (jls_eade0866bf4e4ed4 = jr_lit("You are not Authorized")))); jm_sendError_2__hUS(l_response, jn_t9, jn_t10) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                { jn_t11 = HttpServletResponse__sget_SC_UNAUTHORIZED(); jn_t12 = jr_str((jls_47f9761495a3af98 != 0L ? jls_47f9761495a3af98 : (jls_47f9761495a3af98 = jr_lit("Please Login")))); jm_sendError_2__hUS(l_response, jn_t11, jn_t12) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t13 = LogConfigTypes__sget_LOGGING(); jn_t14 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t13, jn_t14) } != 0L)) {
+                { jn_t15 = DownloadFileServlet__uget_logUtil(this); jn_t16 = jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings(this)); jn_t17 = jr_str((jls_7f80d7c42f3b7047 != 0L ? jls_7f80d7c42f3b7047 : (jls_7f80d7c42f3b7047 = jr_lit("processRequest()")))); jm_put_4__hSOSU(jn_t15, jn_t16, this, jn_t17, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N72801 = jexc;
+        jexc = 0L;
+        { jn_t18 = StreamUtil__s_getInstance_0(); jn_t19 = jm_getOutputStream_0(l_response); jm_close_1__hU(jn_t18, jn_t19) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0L)) {
+                0
+            };
+            if ((jexc == 0L)) {
+                jexc = jsave_N72801;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__m_doGet_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    jm_processRequest_2__hOO(this, l_request, l_response);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__m_doPost_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    jm_processRequest_2__hOO(this, l_request, l_response);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadFileServlet__m_getServletInfo_0(this: long) -> long {
+    jr_str((jls_5f686b87c74e7071 != 0L ? jls_5f686b87c74e7071 : (jls_5f686b87c74e7071 = jr_lit("Serves Up Cloud Files"))))
+};
+

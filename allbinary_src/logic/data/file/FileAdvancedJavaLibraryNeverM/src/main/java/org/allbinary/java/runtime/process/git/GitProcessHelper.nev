@@ -1,0 +1,343 @@
+# jpackage org.allbinary.java.runtime.process.git
+# jclass GitProcessHelper extends Object
+# jfield GitProcessHelper trackedStrings
+var GitProcessHelper__sinit = 0L;
+var GitProcessHelper__sv_instance = 0L;
+func GitProcessHelper__sget_instance() -> long {
+    GitProcessHelper__clinit();
+    GitProcessHelper__sv_instance
+};
+func GitProcessHelper__sset_instance(v: long) -> long {
+    GitProcessHelper__clinit();
+    GitProcessHelper__sv_instance = v;
+    v
+};
+func GitProcessHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GitProcessHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GitProcessHelper__sinit = 1L;
+        Object__clinit();
+        GitProcessHelper__sv_instance = GitProcessHelper__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GitProcessHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GitProcessHelper__uset_trackedStrings(this, TrackedStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GitProcessHelper__s_getInstance_0() -> long {
+    GitProcessHelper__clinit();
+    GitProcessHelper__sget_instance()
+};
+func GitProcessHelper__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var l_commonStrings = 0L;
+    var l_THIS_IS_SLOW = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GitProcessHelper__initFields(this);
+        l_logUtil = LogUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_THIS_IS_SLOW = jr_str((jls_e8ba49641e97d5e3 != 0L ? jls_e8ba49641e97d5e3 : (jls_e8ba49641e97d5e3 = jr_lit("This is slow consider path exclusion instead"))));
+        jm_putF_3__hSOS(l_logUtil, l_THIS_IS_SLOW, this, jgetf_CONSTRUCTOR(l_commonStrings));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GitProcessHelper__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GitProcessHelper__clinit();
+    this = jnew(jcid_GitProcessHelper, jsize_GitProcessHelper);
+    GitProcessHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GitProcessHelper__m_trackedFiles_2__pSS(this: long, p_rootAsString: long, p_pathspec: long) -> long {
+    var l_rootAsString = 0L;
+    var l_pathspec = 0L;
+    l_rootAsString = p_rootAsString;
+    l_pathspec = p_pathspec;
+    jm_trackedFiles_3__hSSS(this, l_rootAsString, l_pathspec, jr_str((jls_c73540ff191fdd75 != 0L ? jls_c73540ff191fdd75 : (jls_c73540ff191fdd75 = jr_lit(".java")))))
+};
+func GitProcessHelper__m_trackedFiles_3__pSSS(this: long, p_rootAsString: long, p_pathspec: long, p_suffix: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rootAsString = 0L;
+    var l_pathspec = 0L;
+    var l_suffix = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_process = 0L;
+    var l_output = 0L;
+    var l_exitCode = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var l_files = 0L;
+    var l_start = 0L;
+    var l_relativePath = 0L;
+    var l_index = 0L;
+    var jfirst_N78428 = false;
+    l_rootAsString = p_rootAsString;
+    l_pathspec = p_pathspec;
+    l_suffix = p_suffix;
+    l_process = jm_start_0({ jn_t5 = { jn_t0 = jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this)); jn_t1 = jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this)); jn_t2 = jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this)); jn_t3 = jgetf_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(GitProcessHelper__uget_trackedStrings(this)); jn_t4 = jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this)); ProcessBuilder__new_7(jn_t0, jn_t1, l_rootAsString, jn_t2, jn_t3, jn_t4, l_pathspec) }; jn_t6 = jgetf_INHERIT(ProcessBuilder__sget_Redirect()); jm_redirectError_1__hU(jn_t5, jn_t6) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_output = jm_readAllBytes_0(jm_getInputStream_0(l_process));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_exitCode = jm_waitFor_0(l_process);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_exitCode != 0L)) {
+            jthrow(IllegalStateException__new_1(jm_toString_0(jm_appendint_1__hI({ jn_t9 = jm_append_1__hS({ jn_t7 = StringMaker__new_0(); jn_t8 = jr_str((jls_b46d36b3468099ea != 0L ? jls_b46d36b3468099ea : (jls_b46d36b3468099ea = jr_lit("git ls-files failed for ")))); jm_append_1__hS(jn_t7, jn_t8) }, l_rootAsString); jn_t10 = jr_str((jls_80ec47689624002c != 0L ? jls_80ec47689624002c : (jls_80ec47689624002c = jr_lit(" with exit code ")))); jm_append_1__hS(jn_t9, jn_t10) }, l_exitCode))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_files = ArrayList__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_start = 0L;
+        l_relativePath = 0L;
+        l_index = 0L;
+        jfirst_N78428 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N78428)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N78428 = false;
+            if ((!(l_index < jr_alen(l_output)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jr_aget(l_output, l_index) == 0L)) {
+                    l_relativePath = jr_newString1(l_output);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_endsWith_1__hS(l_relativePath, l_suffix) != 0L)) {
+                            jm_add_1__hS(l_files, l_relativePath);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_start = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_files;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GitProcessHelper__m_isTracked_1__pO(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var l_nativeFile = 0L;
+    var l_parentFile = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_process = 0L;
+    var l_e = 0L;
+    l_file = p_file;
+    while (jn_flow == 0) {
+        l_nativeFile = AbFileNativeUtil__s_get_1__hO(l_file);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_parentFile = jm_getParentFile_0(l_nativeFile);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_process = jm_start_0(jm_redirectErrorStream_1__hZ({ jn_t0 = jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this)); jn_t1 = jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this)); jn_t2 = jm_getPath_0(l_parentFile); jn_t3 = jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this)); jn_t4 = jgetf_ERROR_UNMATCH_OPTION(GitProcessHelper__uget_trackedStrings(this)); jn_t5 = jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this)); jn_t6 = jm_getName_0(l_nativeFile); ProcessBuilder__new_7(jn_t0, jn_t1, jn_t2, jn_t3, jn_t4, jn_t5, jn_t6) }, 1L));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_readAllBytes_0(jm_getInputStream_0(l_process));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = ((jm_waitFor_0(l_process) == 0L) ? 1L : 0L);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

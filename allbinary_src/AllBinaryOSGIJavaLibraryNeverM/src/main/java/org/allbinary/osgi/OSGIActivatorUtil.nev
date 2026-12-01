@@ -1,0 +1,140 @@
+# jpackage org.allbinary.osgi
+# jclass OSGIActivatorUtil extends Object
+var OSGIActivatorUtil__sinit = 0L;
+func OSGIActivatorUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OSGIActivatorUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OSGIActivatorUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIActivatorUtil__initFields(this: long) -> long {
+    0L
+};
+func OSGIActivatorUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OSGIActivatorUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIActivatorUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OSGIActivatorUtil__clinit();
+    this = jnew(jcid_OSGIActivatorUtil, jsize_OSGIActivatorUtil);
+    OSGIActivatorUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIActivatorUtil__s_registerAsService_3__pOOS(p_bundleContext: long, p_anyType: long, p_serviceName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bundleContext = 0L;
+    var l_anyType = 0L;
+    var l_serviceName = 0L;
+    OSGIActivatorUtil__clinit();
+    l_bundleContext = p_bundleContext;
+    l_anyType = p_anyType;
+    l_serviceName = p_serviceName;
+    OSGIActivatorUtil__s_registerAsService_4__hOOSU(l_bundleContext, l_anyType, l_serviceName, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIActivatorUtil__s_registerAsService_4__pOOSO(p_bundleContext: long, p_anyType: long, p_serviceName: long, p_properties: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bundleContext = 0L;
+    var l_anyType = 0L;
+    var l_serviceName = 0L;
+    var l_properties = 0L;
+    var l_serviceRegistration = 0L;
+    var l_serviceReference = 0L;
+    OSGIActivatorUtil__clinit();
+    l_bundleContext = p_bundleContext;
+    l_anyType = p_anyType;
+    l_serviceName = p_serviceName;
+    l_properties = p_properties;
+    l_serviceRegistration = jm_registerService_3__hSOO(l_bundleContext, l_serviceName, l_anyType, l_properties);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_serviceReference = jm_getReference_0(l_serviceRegistration);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_serviceReference = jm_getServiceReference_1__hS(l_bundleContext, l_serviceName);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_serviceReference == jgetf_NULL_SERVICE_REFERENCE(NullServiceReferenceFactory__s_getInstance_0()))) {
+            jthrow(Exception__new_1(jr_str((jls_8cba30d02b94cf80 != 0L ? jls_8cba30d02b94cf80 : (jls_8cba30d02b94cf80 = jr_lit("No Such Service Reference"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,228 @@
+# jpackage org.allbinary.media.image
+# jclass ImageJ2MEScaleUtil extends Object
+# jfield ImageJ2MEScaleUtil logUtil
+var ImageJ2MEScaleUtil__sinit = 0L;
+var ImageJ2MEScaleUtil__sv_instance = 0L;
+func ImageJ2MEScaleUtil__sget_instance() -> long {
+    ImageJ2MEScaleUtil__clinit();
+    ImageJ2MEScaleUtil__sv_instance
+};
+func ImageJ2MEScaleUtil__sset_instance(v: long) -> long {
+    ImageJ2MEScaleUtil__clinit();
+    ImageJ2MEScaleUtil__sv_instance = v;
+    v
+};
+func ImageJ2MEScaleUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageJ2MEScaleUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageJ2MEScaleUtil__sinit = 1L;
+        Object__clinit();
+        ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2MEScaleUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImageJ2MEScaleUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2MEScaleUtil__s_getInstance_0() -> long {
+    ImageJ2MEScaleUtil__clinit();
+    ImageJ2MEScaleUtil__sget_instance()
+};
+func ImageJ2MEScaleUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageJ2MEScaleUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2MEScaleUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageJ2MEScaleUtil__clinit();
+    this = jnew(jcid_ImageJ2MEScaleUtil, jsize_ImageJ2MEScaleUtil);
+    ImageJ2MEScaleUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2MEScaleUtil__m_scaleArray_3__pAII(this: long, p_images: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_images = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_scaledImages = 0L;
+    var l_index = 0L;
+    var jfirst_N71999 = false;
+    l_images = p_images;
+    l_width = p_width;
+    l_height = p_height;
+    l_scaledImages = jr_newArray(jr_alen(l_images));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = jr_alen(l_images);
+        jfirst_N71999 = true;
+        while (jn_flow == 0) {
+            jfirst_N71999 = false;
+            if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_scaledImages;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2MEScaleUtil__m_scale_3__pOII(this: long, p_image: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_image = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_originalPlayNImage = 0L;
+    var l_originalHTMLImage = 0L;
+    var l_originalHTMLImage_d1 = 0L;
+    var l_scaledImage = 0L;
+    var l_htmlImage = 0L;
+    var l_canvasImage = 0L;
+    var l_canvasSurface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_image = p_image;
+    l_width = p_width;
+    l_height = p_height;
+    l_originalPlayNImage = 0L;
+    if ((jm_isMutable_0(l_image) != 0L)) {
+        l_originalHTMLImage = l_image;
+        l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        l_originalHTMLImage_d1 = l_image;
+        l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage_d1);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_scaledImage = Image__s_createImageWH_2(l_width, l_height);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_htmlImage = l_scaledImage;
+        l_canvasImage = jm_getImage_0(l_htmlImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_canvasSurface = jm_getCanvasSurface_1__hO(l_htmlImage, l_canvasImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jm_getWidth_0(l_scaledImage); jn_t1 = jm_getHeight_0(l_scaledImage); jn_t2 = jm_getWidth_0(l_image); jn_t3 = jm_getHeight_0(l_image); jm_drawImage_9__hOIIIIIIII(l_canvasSurface, l_originalPlayNImage, 0L, 0L, jn_t0, jn_t1, 0L, 0L, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_scaledImage;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,383 @@
+# jpackage org.allbinary.logic.communication.log
+# jclass GuiLog extends Object
+# jfield GuiLog logFormatUtil commonStrings
+var GuiLog__sinit = 0L;
+var GuiLog__sv_instance = 0L;
+func GuiLog__sget_instance() -> long {
+    GuiLog__clinit();
+    GuiLog__sv_instance
+};
+func GuiLog__sset_instance(v: long) -> long {
+    GuiLog__clinit();
+    GuiLog__sv_instance = v;
+    v
+};
+func GuiLog__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GuiLog__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GuiLog__sinit = 1L;
+        Object__clinit();
+        GuiLog__sv_instance = GuiLog__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GuiLog__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GuiLog__uset_logFormatUtil(this, LogFormatUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GuiLog__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GuiLog__s_getInstance_0() -> long {
+    GuiLog__clinit();
+    GuiLog__sget_instance()
+};
+func GuiLog__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GuiLog__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GuiLog__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GuiLog__clinit();
+    this = jnew(jcid_GuiLog, jsize_GuiLog);
+    GuiLog__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GuiLog__m_showDialog_1__pS(this: long, p_msg: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_msg = 0L;
+    var l_error = 0L;
+    var l_size = 0L;
+    var l_x = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_y = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_y_d1 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_msg = p_msg;
+    l_error = JDialog__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = ((((jm_length_0(l_msg) * 9L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_x = l_size;
+        if ((l_x > 550L)) {
+            l_x = 550L;
+            0
+        };
+        { jn_t0 = jm_getContentPane_0(l_error); jn_t1 = GridLayout__new_2(1L, 1L); jm_setLayout_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_size > 255L)) {
+            l_y = 550L;
+            jm_setSize_2__hII(l_error, l_x, l_y);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = jm_getContentPane_0(l_error); jn_t3 = JScrollPane__new_1(JTextArea__new_1(l_msg)); jm_add_1__hO(jn_t2, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else if ((l_size > 0L)) {
+            l_y_d1 = 50L;
+            jm_setSize_2__hII(l_error, l_x, l_y_d1);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = jm_getContentPane_0(l_error); jn_t5 = JScrollPane__new_1(JLabel__new_1(l_msg)); jm_add_1__hO(jn_t4, jn_t5) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_show_0(l_error);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GuiLog__m_put_3__pSOS(this: long, p_specialMessage: long, p_anyType: long, p_functionName: long) -> long {
+    var l_specialMessage = 0L;
+    var l_anyType = 0L;
+    var l_functionName = 0L;
+    l_specialMessage = p_specialMessage;
+    l_anyType = p_anyType;
+    l_functionName = p_functionName;
+    jm_put_4__hSOSN(this, l_specialMessage, l_anyType, l_functionName, 0L)
+};
+func GuiLog__m_put_4__pSOSO(this: long, p_specialMessage: long, p_anyType: long, p_functionName: long, p_exception: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_specialMessage = 0L;
+    var l_anyType = 0L;
+    var l_functionName = 0L;
+    var l_exception = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_data = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_specialMessage = p_specialMessage;
+    l_anyType = p_anyType;
+    l_functionName = p_functionName;
+    l_exception = p_exception;
+    while (jn_flow == 0) {
+        l_data = { jn_t0 = GuiLog__uget_logFormatUtil(this); jn_t1 = jr_classNameOf(l_anyType); jm_get_4__hSSSO(jn_t0, l_specialMessage, jn_t1, l_functionName, l_exception) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_showDialog_1__hS(this, l_data);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jr_println(l_data);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_data;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t2 = jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)); jn_t3 = jr_str((jls_b3abad6aa3b0e808 != 0L ? jls_b3abad6aa3b0e808 : (jls_b3abad6aa3b0e808 = jr_lit("put")))); PreLogUtil__s_putOE_4__hSOSU(jn_t2, this, jn_t3, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jr_str((jls_2a111295c7b04997 != 0L ? jls_2a111295c7b04997 : (jls_2a111295c7b04997 = jr_lit("Logging Error"))));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GuiLog__m_put_3__pSSS(this: long, p_specialMessage: long, p_className: long, p_functionName: long) -> long {
+    var l_specialMessage = 0L;
+    var l_className = 0L;
+    var l_functionName = 0L;
+    l_specialMessage = p_specialMessage;
+    l_className = p_className;
+    l_functionName = p_functionName;
+    jm_put_4__hSSSN(this, l_specialMessage, l_className, l_functionName, 0L)
+};
+func GuiLog__m_put_4__pSSSO(this: long, p_specialMessage: long, p_className: long, p_functionName: long, p_exception: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_specialMessage = 0L;
+    var l_className = 0L;
+    var l_functionName = 0L;
+    var l_exception = 0L;
+    var l_data = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_specialMessage = p_specialMessage;
+    l_className = p_className;
+    l_functionName = p_functionName;
+    l_exception = p_exception;
+    while (jn_flow == 0) {
+        l_data = jm_get_4__hSSSO(GuiLog__uget_logFormatUtil(this), l_specialMessage, l_className, l_functionName, l_exception);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_showDialog_1__hS(this, l_data);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jr_println(l_data);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_data;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)); jn_t1 = jr_str((jls_b3abad6aa3b0e808 != 0L ? jls_b3abad6aa3b0e808 : (jls_b3abad6aa3b0e808 = jr_lit("put")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jr_str((jls_2a111295c7b04997 != 0L ? jls_2a111295c7b04997 : (jls_2a111295c7b04997 = jr_lit("Logging Error"))));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

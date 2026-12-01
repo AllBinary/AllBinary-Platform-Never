@@ -1,0 +1,305 @@
+# jpackage org.allbinary.vector
+# jclass PointsUtil extends Object
+var PointsUtil__sinit = 0L;
+var PointsUtil__sv_instance = 0L;
+func PointsUtil__sget_instance() -> long {
+    PointsUtil__clinit();
+    PointsUtil__sv_instance
+};
+func PointsUtil__sset_instance(v: long) -> long {
+    PointsUtil__clinit();
+    PointsUtil__sv_instance = v;
+    v
+};
+func PointsUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PointsUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PointsUtil__sinit = 1L;
+        Object__clinit();
+        PointsUtil__sv_instance = PointsUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PointsUtil__initFields(this: long) -> long {
+    0L
+};
+func PointsUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = PointsUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PointsUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PointsUtil__clinit();
+    this = jnew(jcid_PointsUtil, jsize_PointsUtil);
+    PointsUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PointsUtil__s_getInstance_0() -> long {
+    PointsUtil__clinit();
+    PointsUtil__sget_instance()
+};
+func PointsUtil__m_adjustXY_3__pAII(this: long, p_points: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_size = 0L;
+    var l_newPoints = 0L;
+    var l_index = 0L;
+    var jfirst_N66026 = false;
+    var l_size2 = 0L;
+    var l_index2 = 0L;
+    var jfirst_N66152 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_points = p_points;
+    l_x = p_x;
+    l_y = p_y;
+    l_size = jr_alen(l_points);
+    l_newPoints = jr_newArray3(l_size, 0L, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N66026 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N66026)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N66026 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_size2 = jr_alen(jr_aget(l_points, l_index));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_newPoints, l_index, jr_newArray2(l_size2, 2L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index2 = 0L;
+                jfirst_N66152 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N66152)) {
+                        l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N66152 = false;
+                    if ((!(l_index2 < l_size2))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0L) != 1000L)) {
+                            { jn_t0 = jr_aget(jr_aget(l_newPoints, l_index), l_index2); jn_t1 = ((((jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 0L) + l_x) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t0, 0L, jn_t1) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                { jn_t2 = jr_aget(jr_aget(l_newPoints, l_index), l_index2); jn_t3 = ((((jr_aget(jr_aget(jr_aget(l_points, l_index), l_index2), 1L) + l_y) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t2, 1L, jn_t3) };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        } else {
+                            jr_aset(jr_aget(jr_aget(l_newPoints, l_index), l_index2), 0L, 1000L);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jr_aset(jr_aget(jr_aget(l_newPoints, l_index), l_index2), 1L, 1000L);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_newPoints;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PointsUtil__m_adjust_2__pAI(this: long, p_points: long, p_both: long) -> long {
+    var l_points = 0L;
+    var l_both = 0L;
+    l_points = p_points;
+    l_both = p_both;
+    jm_adjust_3__hAII(this, l_points, l_both, l_both)
+};
+func PointsUtil__m_adjust_3__pAII(this: long, p_points: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_newPoints = 0L;
+    var l_index2 = 0L;
+    var jfirst_N67001 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_points = p_points;
+    l_x = p_x;
+    l_y = p_y;
+    l_newPoints = jr_newArray2(jr_alen(l_points), 2L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index2 = 0L;
+        jfirst_N67001 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67001)) {
+                l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67001 = false;
+            if ((!(l_index2 < jr_alen(l_points)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jr_aget(jr_aget(l_points, l_index2), 0L) != 1000L)) {
+                    { jn_t0 = jr_aget(l_newPoints, l_index2); jn_t1 = ((((jr_aget(jr_aget(l_points, l_index2), 0L) + l_x) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t0, 0L, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = jr_aget(l_newPoints, l_index2); jn_t3 = ((((jr_aget(jr_aget(l_points, l_index2), 1L) + l_y) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t2, 1L, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    jr_aset(jr_aget(l_newPoints, l_index2), 0L, 1000L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jr_aset(jr_aget(l_newPoints, l_index2), 1L, 1000L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_newPoints;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

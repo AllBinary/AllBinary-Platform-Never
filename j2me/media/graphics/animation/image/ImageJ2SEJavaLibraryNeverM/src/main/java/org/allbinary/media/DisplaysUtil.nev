@@ -1,0 +1,202 @@
+# jpackage org.allbinary.media
+# jclass DisplaysUtil extends Object
+var DisplaysUtil__sinit = 0L;
+var DisplaysUtil__sv_instance = 0L;
+func DisplaysUtil__sget_instance() -> long {
+    DisplaysUtil__clinit();
+    DisplaysUtil__sv_instance
+};
+func DisplaysUtil__sset_instance(v: long) -> long {
+    DisplaysUtil__clinit();
+    DisplaysUtil__sv_instance = v;
+    v
+};
+func DisplaysUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DisplaysUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DisplaysUtil__sinit = 1L;
+        Object__clinit();
+        DisplaysUtil__sv_instance = DisplaysUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DisplaysUtil__initFields(this: long) -> long {
+    0L
+};
+func DisplaysUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = DisplaysUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DisplaysUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DisplaysUtil__clinit();
+    this = jnew(jcid_DisplaysUtil, jsize_DisplaysUtil);
+    DisplaysUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DisplaysUtil__s_getInstance_0() -> long {
+    DisplaysUtil__clinit();
+    DisplaysUtil__sget_instance()
+};
+func DisplaysUtil__m_getPrimaryScreenSize_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_dimension = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_dimension = jm_getScreenSize_0(Toolkit__s_getDefaultToolkit_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = { jn_t0 = jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()); jn_t1 = jgetf_width(l_dimension); jn_t2 = jgetf_height(l_dimension); Rectangle__new_3(jn_t0, jn_t1, jn_t2) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DisplaysUtil__m_getScreenSizesAsRectangleArray_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphicsEnvironment = 0L;
+    var l_graphicsDeviceArray = 0L;
+    var l_graphicsDevice = 0L;
+    var l_displayMode = 0L;
+    var l_rectangle = 0L;
+    var l_size = 0L;
+    var l_rectangleArray = 0L;
+    var l_index = 0L;
+    var jfirst_N67116 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_graphicsEnvironment = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_graphicsDeviceArray = jm_getScreenDevices_0(l_graphicsEnvironment);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_graphicsDevice = 0L;
+        l_displayMode = 0L;
+        l_rectangle = 0L;
+        l_size = jr_alen(l_graphicsDeviceArray);
+        l_rectangleArray = jr_newArray(l_size);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N67116 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67116)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67116 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_graphicsDevice = jr_aget(l_graphicsDeviceArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_displayMode = jm_getDisplayMode_0(l_graphicsDevice);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_rectangle = { jn_t0 = jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()); jn_t1 = jm_getWidth_0(l_displayMode); jn_t2 = jm_getHeight_0(l_displayMode); Rectangle__new_3(jn_t0, jn_t1, jn_t2) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_rectangleArray, l_index, l_rectangle);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_rectangleArray;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

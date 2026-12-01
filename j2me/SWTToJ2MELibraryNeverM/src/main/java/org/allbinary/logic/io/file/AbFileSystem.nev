@@ -1,0 +1,335 @@
+# jpackage org.allbinary.logic.io.file
+# jclass AbFileSystem extends Object
+# jfield AbFileSystem logUtil commonStrings
+var AbFileSystem__sinit = 0L;
+var AbFileSystem__sv_instance = 0L;
+func AbFileSystem__sget_instance() -> long {
+    AbFileSystem__clinit();
+    AbFileSystem__sv_instance
+};
+func AbFileSystem__sset_instance(v: long) -> long {
+    AbFileSystem__clinit();
+    AbFileSystem__sv_instance = v;
+    v
+};
+func AbFileSystem__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFileSystem__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileSystem__sinit = 1L;
+        Object__clinit();
+        AbFileSystem__sv_instance = AbFileSystem__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbFileSystem__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileSystem__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AbFileSystem__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFileSystem__clinit();
+    this = jnew(jcid_AbFileSystem, jsize_AbFileSystem);
+    AbFileSystem__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__s_getInstance_0() -> long {
+    AbFileSystem__clinit();
+    AbFileSystem__sget_instance()
+};
+func AbFileSystem__m_isDirectoryOrFile_1__pS(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_file = 0L;
+    l_path = p_path;
+    l_file = File__new_1(l_path);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = (((jm_isDirectory_0(l_file) != 0L) || (jm_isFile_0(l_file) != 0L)) ? 1L : 0L);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__m_isDirectory_1__pS(this: long, p_path: long) -> long {
+    var l_path = 0L;
+    l_path = p_path;
+    jm_isDirectory_0(File__new_1(l_path))
+};
+func AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(this: long, p_currentDirPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentDirPath = 0L;
+    var l_file = 0L;
+    l_currentDirPath = p_currentDirPath;
+    l_file = File__new_1(l_currentDirPath);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_exists_0(l_file) != 0L)) {
+            jn_ret = jm_list_0(l_file);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jm_getArrayInstance_0(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__m_readAsString_1__pS(this: long, p_fileName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileName = 0L;
+    var l_bytes = 0L;
+    l_fileName = p_fileName;
+    l_bytes = jr_newArray(1000000L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_readAsString_2__hSA(this, l_fileName, l_bytes);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileName = 0L;
+    var l_bytes = 0L;
+    var l_closeable = 0L;
+    var l_idFile = 0L;
+    var l_size = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jsave_N70261 = 0L;
+    l_fileName = p_fileName;
+    l_bytes = p_bytes;
+    l_closeable = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_idFile = FileInputStream__new_1(l_fileName);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_closeable = l_idFile;
+                l_size = jm_read_1__hA(l_idFile, l_bytes);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_size > 0L)) {
+                    jn_ret = jr_newString3(l_bytes, 0L, l_size);
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = AbFileSystem__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)); jn_t2 = jr_str((jls_678eb8299a776e9c != 0L ? jls_678eb8299a776e9c : (jls_678eb8299a776e9c = jr_lit("readAsString")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N70261 = jexc;
+        jexc = 0L;
+        jm_close_1__hO(this, l_closeable);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N70261;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileSystem__m_close_1__pO(this: long, p_closeable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_closeable = 0L;
+    var l_inputStream = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_closeable = p_closeable;
+    while (jn_flow == 0) {
+        if ((l_closeable != 0L)) {
+            l_inputStream = l_closeable;
+            jm_close_0(l_inputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = AbFileSystem__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)); jn_t2 = jgetf_CLOSE(AbFileSystem__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

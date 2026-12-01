@@ -1,0 +1,178 @@
+# jpackage org.allbinary.game.displayable.canvas
+# jclass CommandRunnable extends Object implements Runnable
+# jfield CommandRunnable logUtil commonStrings commandFormInputProcessor command
+var CommandRunnable__sinit = 0L;
+func CommandRunnable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CommandRunnable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommandRunnable__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandRunnable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CommandRunnable__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommandRunnable__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandRunnable__init_2(this: long, p_commandFormInputProcessor: long, p_command: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_commandFormInputProcessor = 0L;
+    var l_command = 0L;
+    l_commandFormInputProcessor = p_commandFormInputProcessor;
+    l_command = p_command;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommandRunnable__initFields(this);
+        CommandRunnable__uset_commandFormInputProcessor(this, l_commandFormInputProcessor);
+        CommandRunnable__uset_command(this, l_command);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandRunnable__new_2(p_commandFormInputProcessor: long, p_command: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CommandRunnable__clinit();
+    this = jnew(jcid_CommandRunnable, jsize_CommandRunnable);
+    CommandRunnable__init_2(this, p_commandFormInputProcessor, p_command);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandRunnable__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_canvas = 0L;
+    var l_commandListener = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    while (jn_flow == 0) {
+        { jn_t0 = CommandRunnable__uget_logUtil(this); jn_t1 = jgetf_START_RUNNABLE(CommandRunnable__uget_commonStrings(this)); jn_t2 = jgetf_RUN(CommandRunnable__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_canvas = jm_getCanvas_0(CommandRunnable__uget_commandFormInputProcessor(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_commandListener = jm_getCustomCommandListener_0(l_canvas);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_commandAction_2__hOO(l_commandListener, CommandRunnable__uget_command(this), l_canvas);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t3 = CommandRunnable__uget_logUtil(this); jn_t4 = jgetf_END_RUNNABLE(CommandRunnable__uget_commonStrings(this)); jn_t5 = jgetf_RUN(CommandRunnable__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t3, jn_t4, this, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t6 = CommandRunnable__uget_logUtil(this); jn_t7 = jgetf_EXCEPTION(CommandRunnable__uget_commonStrings(this)); jn_t8 = jgetf_RUN(CommandRunnable__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t6, jn_t7, this, jn_t8, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

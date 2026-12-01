@@ -1,0 +1,131 @@
+# jpackage org.allbinary.logic.io.file.visitor
+# jclass ExcludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor
+var ExcludeFileExtensionsBooleanFileVisitor__sinit = 0L;
+func ExcludeFileExtensionsBooleanFileVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ExcludeFileExtensionsBooleanFileVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ExcludeFileExtensionsBooleanFileVisitor__sinit = 1L;
+        BooleanFileVisitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ExcludeFileExtensionsBooleanFileVisitor__initFields(this: long) -> long {
+    0L
+};
+func ExcludeFileExtensionsBooleanFileVisitor__init_1(this: long, p_filterStringBasicArrayList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filterStringBasicArrayList = 0L;
+    l_filterStringBasicArrayList = p_filterStringBasicArrayList;
+    BooleanFileVisitor__init_1(this, l_filterStringBasicArrayList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ExcludeFileExtensionsBooleanFileVisitor__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ExcludeFileExtensionsBooleanFileVisitor__new_1(p_filterStringBasicArrayList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ExcludeFileExtensionsBooleanFileVisitor__clinit();
+    this = jnew(jcid_ExcludeFileExtensionsBooleanFileVisitor, jsize_ExcludeFileExtensionsBooleanFileVisitor);
+    ExcludeFileExtensionsBooleanFileVisitor__init_1(this, p_filterStringBasicArrayList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    l_file = p_file;
+    if ((jm_size_0(jm_getFilterStringBasicArrayList_0(this)) == 0L)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BooleanFileVisitor__m_visit_1__hO(this, l_file);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS(this: long, p_file: long, p_fileNameString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var l_fileNameString = 0L;
+    var l_fileNameAndExtension = 0L;
+    var l_startIndex = 0L;
+    var l_fileName = 0L;
+    l_file = p_file;
+    l_fileNameString = p_fileNameString;
+    l_fileNameAndExtension = jm_getPath_0(l_file);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_length_0(l_fileNameAndExtension) > jm_length_0(l_fileNameString))) {
+            l_startIndex = ((((jm_length_0(l_fileNameAndExtension) - jm_length_0(l_fileNameString)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_fileName = jm_substring_1__hI(l_fileNameAndExtension, l_startIndex);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_compareTo_1__hS(l_fileName, l_fileNameString) == 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

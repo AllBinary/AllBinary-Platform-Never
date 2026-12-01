@@ -1,0 +1,87 @@
+# jpackage admin.taghelpers
+# jclass PaymentProcessHelper extends TagHelper
+# jfield PaymentProcessHelper paymentProcessorComponent
+var PaymentProcessHelper__sinit = 0L;
+func PaymentProcessHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PaymentProcessHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PaymentProcessHelper__sinit = 1L;
+        TagHelper__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentProcessHelper__initFields(this: long) -> long {
+    0L
+};
+func PaymentProcessHelper__init_2(this: long, p_propertiesHashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_propertiesHashMap = 0L;
+    var l_pageContext = 0L;
+    var l_transformInfoInterface = 0L;
+    l_propertiesHashMap = p_propertiesHashMap;
+    l_pageContext = p_pageContext;
+    TagHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PaymentProcessHelper__initFields(this);
+        l_transformInfoInterface = TransformInfoHttpFactory__s_getInstance_2__hOO(l_propertiesHashMap, l_pageContext);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PaymentProcessHelper__uset_paymentProcessorComponent(this, PaymentProcessorComponent__new_1(l_transformInfoInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentProcessHelper__new_2(p_propertiesHashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PaymentProcessHelper__clinit();
+    this = jnew(jcid_PaymentProcessHelper, jsize_PaymentProcessHelper);
+    PaymentProcessHelper__init_2(this, p_propertiesHashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentProcessHelper__m_process_0(this: long) -> long {
+    jm_view_0(PaymentProcessHelper__uget_paymentProcessorComponent(this))
+};
+

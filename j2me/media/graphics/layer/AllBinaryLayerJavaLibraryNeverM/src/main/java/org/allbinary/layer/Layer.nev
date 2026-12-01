@@ -1,0 +1,275 @@
+# jpackage org.allbinary.layer
+# jclass Layer extends Object
+# jfield Layer logUtil x y z width height visible
+var Layer__sinit = 0L;
+var Layer__sv_ID = 0L;
+func Layer__sget_ID() -> long {
+    Layer__clinit();
+    Layer__sv_ID
+};
+func Layer__sset_ID(v: long) -> long {
+    Layer__clinit();
+    Layer__sv_ID = v;
+    v
+};
+func Layer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Layer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__sinit = 1L;
+        Object__clinit();
+        Layer__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Layer__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__uset_z(this, 3L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__uset_visible(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__init_2(this: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    l_width = p_width;
+    l_height = p_height;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__initFields(this);
+        jm_setLayerWidth_1__hI(this, l_width);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setLayerHeight_1__hI(this, l_height);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__new_2(p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Layer__clinit();
+    this = jnew(jcid_Layer, jsize_Layer);
+    Layer__init_2(this, p_width, p_height);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__m_setPosition_3__pIII(this: long, p_x: long, p_y: long, p_z: long) -> long {
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    Layer__uset_x(this, l_x);
+    Layer__uset_y(this, l_y);
+    Layer__uset_z(this, l_z);
+    0L
+};
+func Layer__m_moveDXY_2__pII(this: long, p_dx: long, p_dy: long) -> long {
+    var l_dx = 0L;
+    var l_dy = 0L;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    Layer__uset_x(this, ((((Layer__uget_x(this) + l_dx) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    Layer__uset_y(this, ((((Layer__uget_y(this) + l_dy) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    0L
+};
+func Layer__m_moveDXYZ_3__pIII(this: long, p_dx: long, p_dy: long, p_dz: long) -> long {
+    var l_dx = 0L;
+    var l_dy = 0L;
+    var l_dz = 0L;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    l_dz = p_dz;
+    Layer__uset_x(this, ((((Layer__uget_x(this) + l_dx) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    Layer__uset_y(this, ((((Layer__uget_y(this) + l_dy) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    Layer__uset_z(this, ((((Layer__uget_z(this) + l_dz) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    0L
+};
+func Layer__m_getXP_0(this: long) -> long {
+    Layer__uget_x(this)
+};
+func Layer__m_getYP_0(this: long) -> long {
+    Layer__uget_y(this)
+};
+func Layer__m_getZP_0(this: long) -> long {
+    Layer__uget_z(this)
+};
+func Layer__m_getWidth_0(this: long) -> long {
+    Layer__uget_width(this)
+};
+func Layer__m_getHeight_0(this: long) -> long {
+    Layer__uget_height(this)
+};
+func Layer__m_getDepth_0(this: long) -> long {
+    0L
+};
+func Layer__m_setVisible_1__pZ(this: long, p_visible: long) -> long {
+    var l_visible = 0L;
+    l_visible = p_visible;
+    Layer__uset_visible(this, l_visible);
+    0L
+};
+func Layer__m_isVisible_0(this: long) -> long {
+    Layer__uget_visible(this)
+};
+func Layer__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_commonStrings = 0L;
+    var l_canvasStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_graphics = p_graphics;
+    l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_canvasStrings = CanvasStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = Layer__uget_logUtil(this); jn_t1 = jgetf_NOT_IMPLEMENTED(l_commonStrings); jn_t2 = jgetf_PAINT(l_canvasStrings); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__m_setLayerWidth_1__pI(this: long, p_width: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_width = 0L;
+    l_width = p_width;
+    if ((l_width < 0L)) {
+        jthrow(IllegalArgumentException__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__uset_width(this, l_width);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__m_setLayerHeight_1__pI(this: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_height = 0L;
+    l_height = p_height;
+    if ((l_height < 0L)) {
+        jthrow(IllegalArgumentException__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__uset_height(this, l_height);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Layer__m_toStringAppend_1__pO(this: long, p_stringBuffer: long) -> long {
+    var l_stringBuffer = 0L;
+    l_stringBuffer = p_stringBuffer;
+    0L
+};
+

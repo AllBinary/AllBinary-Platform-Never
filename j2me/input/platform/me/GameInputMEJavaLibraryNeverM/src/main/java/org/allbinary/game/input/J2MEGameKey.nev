@@ -1,0 +1,130 @@
+# jpackage org.allbinary.game.input
+# jclass J2MEGameKey extends Input
+var J2MEGameKey__sinit = 0L;
+func J2MEGameKey__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((J2MEGameKey__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        J2MEGameKey__sinit = 1L;
+        Input__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func J2MEGameKey__initFields(this: long) -> long {
+    0L
+};
+func J2MEGameKey__init_2(this: long, p_key: long, p_keyName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_key = 0L;
+    var l_keyName = 0L;
+    var l_id = 0L;
+    var l_inputFactory = 0L;
+    l_key = p_key;
+    l_keyName = p_keyName;
+    Input__init_2(this, l_key, l_keyName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        J2MEGameKey__initFields(this);
+        l_id = jm_getId_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_id >= 0L)) {
+            l_inputFactory = InputFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_2__hIO(l_inputFactory, l_id, this);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func J2MEGameKey__new_2(p_key: long, p_keyName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    J2MEGameKey__clinit();
+    this = jnew(jcid_J2MEGameKey, jsize_J2MEGameKey);
+    J2MEGameKey__init_2(this, p_key, p_keyName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func J2MEGameKey__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_944d24338e37c5c5 != 0L ? jls_944d24338e37c5c5 : (jls_944d24338e37c5c5 = jr_lit("J2MEGameKey: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = Input__m_toString_0(this); jm_append_1__hS(jn_t2, jn_t3) })
+};
+func J2MEGameKey__s_getString_1__pI(p_keyCode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_input = 0L;
+    J2MEGameKey__clinit();
+    l_keyCode = p_keyCode;
+    l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_input != 0L)) {
+            jn_ret = jm_getName_0(l_input);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

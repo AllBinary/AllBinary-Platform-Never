@@ -1,0 +1,192 @@
+# jpackage org.allbinary.game.input.motion.action
+# jclass GameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEventListener
+# jfield GameKeyFromMotionGestureEventListener logUtil previousGameKeyEvent
+var GameKeyFromMotionGestureEventListener__sinit = 0L;
+func GameKeyFromMotionGestureEventListener__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GameKeyFromMotionGestureEventListener__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameKeyFromMotionGestureEventListener__sinit = 1L;
+        CompleteMotionGestureInputEventListener__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameKeyFromMotionGestureEventListener__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GameKeyFromMotionGestureEventListener__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(this, GameKeyEvent__sget_NONE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameKeyFromMotionGestureEventListener__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CompleteMotionGestureInputEventListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = GameKeyFromMotionGestureEventListener__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameKeyFromMotionGestureEventListener__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameKeyFromMotionGestureEventListener__clinit();
+    this = jnew(jcid_GameKeyFromMotionGestureEventListener, jsize_GameKeyFromMotionGestureEventListener);
+    GameKeyFromMotionGestureEventListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameKeyFromMotionGestureEventListener__m_onEvent_1__pO(this: long, p_eventObject: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_eventObject = 0L;
+    l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO(this: long, p_completeMotionGestureInputEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_completeMotionGestureInputEvent = 0L;
+    var l_gameKeyCompleteMotionGestureInputEvent = 0L;
+    var l_gameKeyEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent;
+    while (jn_flow == 0) {
+        l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent;
+        l_gameKeyEvent = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_gameKeyEvent != GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this))) {
+                if ((GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this) != GameKeyEvent__sget_NONE())) {
+                    { jn_t0 = UpGameKeyEventHandler__s_getInstance_0(); jn_t1 = GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this); jm_fireEvent_1__hO(jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(this, l_gameKeyEvent);
+                    if (((l_gameKeyEvent != 0L) && (l_gameKeyEvent != GameKeyEvent__sget_NONE()))) {
+                        jm_fireEvent_1__hO(DownGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = GameKeyFromMotionGestureEventListener__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jr_str((jls_215516f92405f035 != 0L ? jls_215516f92405f035 : (jls_215516f92405f035 = jr_lit("onCompleteMotionGestureInputEvent")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

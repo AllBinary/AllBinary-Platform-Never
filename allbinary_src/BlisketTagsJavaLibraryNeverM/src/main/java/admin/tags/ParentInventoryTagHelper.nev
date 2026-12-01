@@ -1,0 +1,162 @@
+# jpackage admin.tags
+# jclass ParentInventoryTagHelper extends Object
+var ParentInventoryTagHelper__sinit = 0L;
+var ParentInventoryTagHelper__sv_instance = 0L;
+func ParentInventoryTagHelper__sget_instance() -> long {
+    ParentInventoryTagHelper__clinit();
+    ParentInventoryTagHelper__sv_instance
+};
+func ParentInventoryTagHelper__sset_instance(v: long) -> long {
+    ParentInventoryTagHelper__clinit();
+    ParentInventoryTagHelper__sv_instance = v;
+    v
+};
+func ParentInventoryTagHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ParentInventoryTagHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ParentInventoryTagHelper__sinit = 1L;
+        Object__clinit();
+        ParentInventoryTagHelper__sv_instance = ParentInventoryTagHelper__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ParentInventoryTagHelper__initFields(this: long) -> long {
+    0L
+};
+func ParentInventoryTagHelper__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ParentInventoryTagHelper__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ParentInventoryTagHelper__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ParentInventoryTagHelper__clinit();
+    this = jnew(jcid_ParentInventoryTagHelper, jsize_ParentInventoryTagHelper);
+    ParentInventoryTagHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ParentInventoryTagHelper__s_getInstance_0() -> long {
+    ParentInventoryTagHelper__clinit();
+    ParentInventoryTagHelper__sget_instance()
+};
+func ParentInventoryTagHelper__m_isValid_2__pOO(this: long, p_tagClass: long, p_parentTag: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_tagClass = 0L;
+    var l_parentTag = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_stringBuffer = 0L;
+    l_tagClass = p_tagClass;
+    l_parentTag = p_parentTag;
+    if ((l_parentTag == 0L)) {
+        jthrow(Exception__new_1(jr_str((jls_db499bce20a9cc04 != 0L ? jls_db499bce20a9cc04 : (jls_db499bce20a9cc04 = jr_lit("Must have parent tag."))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else if ((jnot(({ jn_t0 = jclass(l_parentTag); jn_t1 = jcid_HelperTag; jisa(jn_t0, jn_t1) } ? 1L : 0L)) != 0L)) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_8d740ec119f3358d != 0L ? jls_8d740ec119f3358d : (jls_8d740ec119f3358d = jr_lit("Must have at least a ")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_35524663475e5c74 != 0L ? jls_35524663475e5c74 : (jls_35524663475e5c74 = jr_lit("tags.HelperTag")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_56c73e2464be898a != 0L ? jls_56c73e2464be898a : (jls_56c73e2464be898a = jr_lit(" as parent")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_227188d9acc9bce2 != 0L ? jls_227188d9acc9bce2 : (jls_227188d9acc9bce2 = jr_lit("and not: ")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_parentTag));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

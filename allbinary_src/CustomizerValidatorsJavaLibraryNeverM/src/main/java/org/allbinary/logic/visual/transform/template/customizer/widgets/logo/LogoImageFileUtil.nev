@@ -1,0 +1,147 @@
+# jpackage org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+# jclass LogoImageFileUtil extends Object
+# jfield LogoImageFileUtil directory fileName imageFileAbPath
+var LogoImageFileUtil__sinit = 0L;
+func LogoImageFileUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LogoImageFileUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LogoImageFileUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogoImageFileUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LogoImageFileUtil__uset_directory(this, Directory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogoImageFileUtil__init_2(this: long, p_imageAbPath: long, p_imageFile: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageAbPath = 0L;
+    var l_imageFile = 0L;
+    l_imageAbPath = p_imageAbPath;
+    l_imageFile = p_imageFile;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LogoImageFileUtil__initFields(this);
+        LogoImageFileUtil__uset_fileName(this, l_imageFile);
+        LogoImageFileUtil__uset_imageFileAbPath(this, l_imageAbPath);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogoImageFileUtil__new_2(p_imageAbPath: long, p_imageFile: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LogoImageFileUtil__clinit();
+    this = jnew(jcid_LogoImageFileUtil, jsize_LogoImageFileUtil);
+    LogoImageFileUtil__init_2(this, p_imageAbPath, p_imageFile);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogoImageFileUtil__m_saveFiles_1__pO(this: long, p_fileItem: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileItem = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_originalImageFile = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_fileItem = p_fileItem;
+    if ((LogoImageFileUtil__uget_fileName(this) == 0L)) {
+        jthrow(Exception__new_1(jr_str((jls_6f3f7d55c757829a != 0L ? jls_6f3f7d55c757829a : (jls_6f3f7d55c757829a = jr_lit("Image File Name Was Null"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot({ jn_t0 = LogoImageFileUtil__uget_directory(this); jn_t1 = LogoImageFileUtil__uget_imageFileAbPath(this); jm_create_1__hO(jn_t0, jn_t1) }) != 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_74d6800c5c34a2af != 0L ? jls_74d6800c5c34a2af : (jls_74d6800c5c34a2af = jr_lit("Unable to save file to non creatable directory"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_originalImageFile = AbFile__s_createAbFile_1__hS({ jn_t2 = jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath(this)); jn_t3 = LogoImageFileUtil__uget_fileName(this); jr_concat(jn_t2, jn_t3) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_createNewFile_0(l_originalImageFile);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = FileUtil__s_getInstance_0(); jn_t5 = ByteArrayInputStream__new_1(jm_get_0(l_fileItem)); jm_write_2__hOO(jn_t4, jn_t5, l_originalImageFile) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

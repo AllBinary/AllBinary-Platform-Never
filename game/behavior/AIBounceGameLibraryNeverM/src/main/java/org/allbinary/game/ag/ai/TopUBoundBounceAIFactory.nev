@@ -1,0 +1,150 @@
+# jpackage org.allbinary.game.ag.ai
+# jclass TopUBoundBounceAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+var TopUBoundBounceAIFactory__sinit = 0L;
+func TopUBoundBounceAIFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TopUBoundBounceAIFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TopUBoundBounceAIFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopUBoundBounceAIFactory__initFields(this: long) -> long {
+    0L
+};
+func TopUBoundBounceAIFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = TopUBoundBounceAIFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopUBoundBounceAIFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TopUBoundBounceAIFactory__clinit();
+    this = jnew(jcid_TopUBoundBounceAIFactory, jsize_TopUBoundBounceAIFactory);
+    TopUBoundBounceAIFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopUBoundBounceAIFactory__m_getInstance_3__pOOO(this: long, p_hashtable: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashtable = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    var l_velocityInterfaceCompositeInterface = 0L;
+    var l_velocityInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_maxDistancePerTick = 0L;
+    var l_halfWidth = 0L;
+    var l_halfHeight = 0L;
+    var l_point = 0L;
+    var l_displayInfo = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_rectangle = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_hashtable = p_hashtable;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    l_velocityInterfaceCompositeInterface = l_ownerLayerInterface;
+    l_velocityInterface = jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_maxDistancePerTick = { jn_t0 = jm_getMaxForwardVelocity_0(l_velocityInterface); jn_t1 = jm_getScaledFactor_0(jm_getVelocityXBasicDecimalP_0(l_velocityInterface)); jishr(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_halfWidth = ((((((((((((jm_getWidth_0(l_ownerLayerInterface) * 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + l_maxDistancePerTick) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_halfHeight = ((((((((((((jm_getHeight_0(l_ownerLayerInterface) * 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + l_maxDistancePerTick) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_halfWidth, ((((l_halfHeight + 60L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_rectangle = { jn_t2 = ((((((((jm_getLastWidth_0(l_displayInfo) - l_halfWidth) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - jm_getX_0(l_point)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = ((((((((jm_getLastHeight_0(l_displayInfo) - l_halfHeight) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - jm_getY_0(l_point)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); Rectangle__new_3(l_point, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = { jn_t4 = TopULayerBounds__new_1(l_rectangle); jn_t5 = ReverseVelocityBoundsVisitor__new_1(l_ownerLayerInterface); BoundBounceAI__new_4(l_ownerLayerInterface, l_gameInput, jn_t4, jn_t5) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

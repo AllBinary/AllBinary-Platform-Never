@@ -1,0 +1,312 @@
+# jpackage views.admin.workflow
+# jclass DeleteValidationView extends WorkFlowView implements ValidationComponentInterface
+# jfield DeleteValidationView logUtil workFlowName
+var DeleteValidationView__sinit = 0L;
+func DeleteValidationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DeleteValidationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DeleteValidationView__sinit = 1L;
+        WorkFlowView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    DeleteValidationView__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    WorkFlowView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DeleteValidationView__initFields(this);
+        DeleteValidationView__uset_workFlowName(this, { jn_t0 = jm_getRequest_0(jm_getPageContext_0(this)); jn_t1 = jgetf_NAME(WorkFlowData__s_getInstance_0()); jm_getParameter_1__hS(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+            { jn_t6 = DeleteValidationView__uget_logUtil(this); jn_t7 = { jn_t4 = jr_str((jls_78bf48bc9d34a4f7 != 0L ? jls_78bf48bc9d34a4f7 : (jls_78bf48bc9d34a4f7 = jr_lit("Name: ")))); jn_t5 = DeleteValidationView__uget_workFlowName(this); jr_concat(jn_t4, jn_t5) }; jn_t8 = jgetf_CONSTRUCTOR(DeleteValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DeleteValidationView__clinit();
+    this = jnew(jcid_DeleteValidationView, jsize_DeleteValidationView);
+    DeleteValidationView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_e = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    while (jn_flow == 0) {
+        if ((DeleteValidationView__uget_workFlowName(this) == 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()); jn_t1 = DeleteValidationView__uget_workFlowName(this); jn_t2 = jm_getStoreName_0(jm_getWeblisketSession_0(this)); jm_get_2__hSS(jn_t0, jn_t1, jn_t2) } == 0L)) {
+                if (({ jn_t3 = LogConfigTypes__sget_LOGGING(); jn_t4 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t3, jn_t4) } != 0L)) {
+                    { jn_t5 = DeleteValidationView__uget_logUtil(this); jn_t6 = jr_str((jls_89ac45e6a32f60c2 != 0L ? jls_89ac45e6a32f60c2 : (jls_89ac45e6a32f60c2 = jr_lit("WorkFlow does not exist.")))); jn_t7 = jgetf_IS_VALID(DeleteValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t5, jn_t6, this, jn_t7) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t8 = LogConfigTypes__sget_LOGGING(); jn_t9 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t8, jn_t9) } != 0L)) {
+                { jn_t10 = DeleteValidationView__uget_logUtil(this); jn_t11 = jr_str((jls_b3a54eb2924813c6 != 0L ? jls_b3a54eb2924813c6 : (jls_b3a54eb2924813c6 = jr_lit("Failed to validate form")))); jn_t12 = jgetf_IS_VALID(DeleteValidationView__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t10, jn_t11, this, jn_t12, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__m_validationInfo_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_e = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    while (jn_flow == 0) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((DeleteValidationView__uget_workFlowName(this) == 0L)) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_43509ad44e1a7c7c != 0L ? jls_43509ad44e1a7c7c : (jls_43509ad44e1a7c7c = jr_lit("WorkFlow name is invalid<br />")))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()); jn_t1 = DeleteValidationView__uget_workFlowName(this); jn_t2 = jm_getStoreName_0(jm_getWeblisketSession_0(this)); jm_get_2__hSS(jn_t0, jn_t1, jn_t2) } == 0L)) {
+                if (({ jn_t3 = LogConfigTypes__sget_LOGGING(); jn_t4 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t3, jn_t4) } != 0L)) {
+                    { jn_t5 = DeleteValidationView__uget_logUtil(this); jn_t6 = jr_str((jls_89ac45e6a32f60c2 != 0L ? jls_89ac45e6a32f60c2 : (jls_89ac45e6a32f60c2 = jr_lit("WorkFlow does not exist.")))); jn_t7 = jr_str((jls_b8603d7783315ce3 != 0L ? jls_b8603d7783315ce3 : (jls_b8603d7783315ce3 = jr_lit("validationInfo()")))); jm_putF_3__hSOS(jn_t5, jn_t6, this, jn_t7) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jr_str((jls_27838c55a8602014 != 0L ? jls_27838c55a8602014 : (jls_27838c55a8602014 = jr_lit("WorkFlow does not exist<br />")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_toString_0(l_stringBuffer);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t8 = LogConfigTypes__sget_LOGGING(); jn_t9 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t8, jn_t9) } != 0L)) {
+                { jn_t10 = DeleteValidationView__uget_logUtil(this); jn_t11 = jr_str((jls_8f7920efc8ad6b01 != 0L ? jls_8f7920efc8ad6b01 : (jls_8f7920efc8ad6b01 = jr_lit("Failed to generate validation error info")))); jn_t12 = jr_str((jls_b8603d7783315ce3 != 0L ? jls_b8603d7783315ce3 : (jls_b8603d7783315ce3 = jr_lit("validationInfo()")))); jm_put_4__hSOSU(jn_t10, jn_t11, this, jn_t12, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jr_str((jls_dd97935a3ab88c23 != 0L ? jls_dd97935a3ab88c23 : (jls_dd97935a3ab88c23 = jr_lit("Error Validating Form"))));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__m_toValidationInfoDoc_0(this: long) -> long {
+    0L
+};
+func DeleteValidationView__m_toValidationInfoNode_1__pO(this: long, p_document: long) -> long {
+    var l_document = 0L;
+    l_document = p_document;
+    0L
+};
+func DeleteValidationView__m_getTransformInfoInterface_0(this: long) -> long {
+    WorkFlowView__m_getTransformInfoInterface_0(this)
+};
+

@@ -1,0 +1,147 @@
+# jpackage org.allbinary.business.context.modules.storefront
+# jclass StoreFrontFactory extends Object
+var StoreFrontFactory__sinit = 0L;
+func StoreFrontFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreFrontFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontFactory__initFields(this: long) -> long {
+    0L
+};
+func StoreFrontFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreFrontFactory__clinit();
+    this = jnew(jcid_StoreFrontFactory, jsize_StoreFrontFactory);
+    StoreFrontFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontFactory__s_getInstance_1__pS(p_storeName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_storeName = 0L;
+    var l_logUtil = 0L;
+    var l_storeFronts = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    StoreFrontFactory__clinit();
+    l_storeName = p_storeName;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_storeFronts = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName);
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                    { jn_t2 = jgetf_EXCEPTION(l_commonStrings); jn_t3 = jr_str((jls_87f1dd5df2c2c3ae != 0L ? jls_87f1dd5df2c2c3ae : (jls_87f1dd5df2c2c3ae = jr_lit("StoreFrontFactory")))); jn_t4 = jgetf_GET_INSTANCE(l_commonStrings); jm_put_4__hSSSU(l_logUtil, jn_t2, jn_t3, jn_t4, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

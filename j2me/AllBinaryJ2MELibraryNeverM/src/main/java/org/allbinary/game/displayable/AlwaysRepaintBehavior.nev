@@ -1,0 +1,154 @@
+# jpackage org.allbinary.game.displayable
+# jclass AlwaysRepaintBehavior extends RepaintBehavior
+# jfield AlwaysRepaintBehavior NAME
+var AlwaysRepaintBehavior__sinit = 0L;
+var AlwaysRepaintBehavior__sv_instanceC = 0L;
+func AlwaysRepaintBehavior__sget_instanceC() -> long {
+    AlwaysRepaintBehavior__clinit();
+    AlwaysRepaintBehavior__sv_instanceC
+};
+func AlwaysRepaintBehavior__sset_instanceC(v: long) -> long {
+    AlwaysRepaintBehavior__clinit();
+    AlwaysRepaintBehavior__sv_instanceC = v;
+    v
+};
+func AlwaysRepaintBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AlwaysRepaintBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AlwaysRepaintBehavior__sinit = 1L;
+        RepaintBehavior__clinit();
+        AlwaysRepaintBehavior__sv_instanceC = AlwaysRepaintBehavior__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AlwaysRepaintBehavior__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AlwaysRepaintBehavior__uset_NAME(this, jr_str((jls_9bf6d645f90265a7 != 0L ? jls_9bf6d645f90265a7 : (jls_9bf6d645f90265a7 = jr_lit("AlwaysRepaintBehavior")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AlwaysRepaintBehavior__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RepaintBehavior__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AlwaysRepaintBehavior__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AlwaysRepaintBehavior__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AlwaysRepaintBehavior__clinit();
+    this = jnew(jcid_AlwaysRepaintBehavior, jsize_AlwaysRepaintBehavior);
+    AlwaysRepaintBehavior__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AlwaysRepaintBehavior__s_getInstance_0() -> long {
+    AlwaysRepaintBehavior__clinit();
+    AlwaysRepaintBehavior__sget_instanceC()
+};
+func AlwaysRepaintBehavior__m_repaint_1__pO(this: long, p_canvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_canvas = 0L;
+    var l_features = 0L;
+    var l_openGLFeatureFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_thread = 0L;
+    l_canvas = p_canvas;
+    l_features = Features__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0L)) {
+            jm_process_0(DisplayInfoSingleton__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            l_thread = { jn_t0 = RepaintRunnable__new_1(l_canvas); jn_t1 = AlwaysRepaintBehavior__uget_NAME(this); Thread__new_2(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_start_0(l_thread);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AlwaysRepaintBehavior__m_onChangeRepaint_1__pO(this: long, p_canvas: long) -> long {
+    var l_canvas = 0L;
+    l_canvas = p_canvas;
+    0L
+};
+

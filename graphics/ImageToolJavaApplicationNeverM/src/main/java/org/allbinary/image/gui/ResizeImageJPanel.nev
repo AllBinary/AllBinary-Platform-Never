@@ -1,0 +1,1747 @@
+# jpackage org.allbinary.image.gui
+# jclass ResizeImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface
+# jfield ResizeImageJPanel logUtil commonStrings imageProcessorInput aboveJButton adjustFor16AboveJButton adjustFor16BelowJButton floatPercentJTextField jComboBox1 jLabel1 jLabel2 jLabel3 jTextField1 jTextField2 updateJButton
+var ResizeImageJPanel__sinit = 0L;
+func ResizeImageJPanel__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ResizeImageJPanel__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__sinit = 1L;
+        JPanel__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ResizeImageJPanel__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__init_1(this: long, p_imageProcessorInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_numberStringArray = 0L;
+    var l_index = 0L;
+    var jfirst_N72797 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_araster = 0L;
+    l_imageProcessorInput = p_imageProcessorInput;
+    JPanel__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__initFields(this);
+        ResizeImageJPanel__u_initComponents_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_imageProcessorInput(this, l_imageProcessorInput);
+        l_numberStringArray = jr_newArray(101L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(l_numberStringArray, 0L, jr_strOfLong((-1L)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 1L;
+        jfirst_N72797 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N72797)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N72797 = false;
+            if ((!(l_index < 100L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_numberStringArray, l_index, jr_strOfLong(l_index));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = ResizeImageJPanel__uget_jComboBox1(this); jn_t1 = DefaultComboBoxModel__new_1(l_numberStringArray); jm_setModel_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_araster = jm_getAlphaRaster_0(jr_aget(jm_getBufferedImageArray_0(ResizeImageJPanel__uget_imageProcessorInput(this)), 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_araster == 0L)) {
+            jr_println(jr_str((jls_bc9d84ebe6ab988e != 0L ? jls_bc9d84ebe6ab988e : (jls_bc9d84ebe6ab988e = jr_lit("there is no Alpha channel!!!!!!!!!")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jr_println(jr_str((jls_dfb03a8d86889a2e != 0L ? jls_dfb03a8d86889a2e : (jls_dfb03a8d86889a2e = jr_lit("Alpha channel found !")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__new_1(p_imageProcessorInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ResizeImageJPanel__clinit();
+    this = jnew(jcid_ResizeImageJPanel, jsize_ResizeImageJPanel);
+    ResizeImageJPanel__init_1(this, p_imageProcessorInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_start_0(ResizeImageJPanel_1__new_1(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_start_0(ResizeImageJPanel_2__new_1(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_updateFor16Above_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_start_0(ResizeImageJPanel_3__new_1(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_updateFor16Below_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_start_0(ResizeImageJPanel_4__new_1(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_getImageProcessorInput_0(this: long) -> long {
+    ResizeImageJPanel__uget_imageProcessorInput(this)
+};
+func ResizeImageJPanel__m_setImageProcessorInput_1__pO(this: long, p_imageProcessorInput: long) -> long {
+    var l_imageProcessorInput = 0L;
+    l_imageProcessorInput = p_imageProcessorInput;
+    ResizeImageJPanel__uset_imageProcessorInput(this, l_imageProcessorInput);
+    0L
+};
+func ResizeImageJPanel__m_initComponents_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    var jn_t25 = 0L;
+    var jn_t26 = 0L;
+    var jn_t27 = 0L;
+    var jn_t28 = 0L;
+    var l_layout = 0L;
+    var jn_t29 = 0L;
+    var jn_t30 = 0L;
+    var jn_t31 = 0L;
+    var jn_t32 = 0L;
+    var jn_t33 = 0L;
+    var jn_t34 = 0L;
+    var jn_t35 = 0L;
+    var jn_t36 = 0L;
+    var jn_t37 = 0L;
+    var jn_t38 = 0L;
+    var jn_t39 = 0L;
+    var jn_t40 = 0L;
+    var jn_t41 = 0L;
+    var jn_t42 = 0L;
+    var jn_t43 = 0L;
+    var jn_t44 = 0L;
+    var jn_t45 = 0L;
+    var jn_t46 = 0L;
+    var jn_t47 = 0L;
+    var jn_t48 = 0L;
+    var jn_t49 = 0L;
+    var jn_t50 = 0L;
+    var jn_t51 = 0L;
+    var jn_t52 = 0L;
+    var jn_t53 = 0L;
+    var jn_t54 = 0L;
+    var jn_t55 = 0L;
+    var jn_t56 = 0L;
+    var jn_t57 = 0L;
+    var jn_t58 = 0L;
+    var jn_t59 = 0L;
+    var jn_t60 = 0L;
+    var jn_t61 = 0L;
+    var jn_t62 = 0L;
+    var jn_t63 = 0L;
+    var jn_t64 = 0L;
+    var jn_t65 = 0L;
+    var jn_t66 = 0L;
+    var jn_t67 = 0L;
+    var jn_t68 = 0L;
+    var jn_t69 = 0L;
+    var jn_t70 = 0L;
+    var jn_t71 = 0L;
+    var jn_t72 = 0L;
+    var jn_t73 = 0L;
+    var jn_t74 = 0L;
+    var jn_t75 = 0L;
+    var jn_t76 = 0L;
+    var jn_t77 = 0L;
+    var jn_t78 = 0L;
+    var jn_t79 = 0L;
+    var jn_t80 = 0L;
+    var jn_t81 = 0L;
+    var jn_t82 = 0L;
+    var jn_t83 = 0L;
+    var jn_t84 = 0L;
+    var jn_t85 = 0L;
+    var jn_t86 = 0L;
+    var jn_t87 = 0L;
+    var jn_t88 = 0L;
+    var jn_t89 = 0L;
+    var jn_t90 = 0L;
+    var jn_t91 = 0L;
+    var jn_t92 = 0L;
+    var jn_t93 = 0L;
+    var jn_t94 = 0L;
+    var jn_t95 = 0L;
+    var jn_t96 = 0L;
+    var jn_t97 = 0L;
+    var jn_t98 = 0L;
+    var jn_t99 = 0L;
+    var jn_t100 = 0L;
+    var jn_t101 = 0L;
+    var jn_t102 = 0L;
+    var jn_t103 = 0L;
+    var jn_t104 = 0L;
+    var jn_t105 = 0L;
+    var jn_t106 = 0L;
+    var jn_t107 = 0L;
+    var jn_t108 = 0L;
+    var jn_t109 = 0L;
+    var jn_t110 = 0L;
+    var jn_t111 = 0L;
+    var jn_t112 = 0L;
+    var jn_t113 = 0L;
+    var jn_t114 = 0L;
+    var jn_t115 = 0L;
+    var jn_t116 = 0L;
+    var jn_t117 = 0L;
+    var jn_t118 = 0L;
+    var jn_t119 = 0L;
+    var jn_t120 = 0L;
+    var jn_t121 = 0L;
+    var jn_t122 = 0L;
+    var jn_t123 = 0L;
+    var jn_t124 = 0L;
+    var jn_t125 = 0L;
+    var jn_t126 = 0L;
+    ResizeImageJPanel__uset_jLabel1(this, JLabel__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_jComboBox1(this, JComboBox__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_aboveJButton(this, JButton__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_jTextField1(this, JTextField__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_jLabel2(this, JLabel__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_jLabel3(this, JLabel__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_jTextField2(this, JTextField__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_updateJButton(this, JButton__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_floatPercentJTextField(this, JTextField__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_adjustFor16AboveJButton(this, JButton__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel__uset_adjustFor16BelowJButton(this, JButton__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = ResizeImageJPanel__uget_jLabel1(this); jn_t1 = jr_str((jls_496d1664d971f114 != 0L ? jls_496d1664d971f114 : (jls_496d1664d971f114 = jr_lit("Percent:")))); jm_setText_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = ResizeImageJPanel__uget_jComboBox1(this); jn_t4 = DefaultComboBoxModel__new_1({ jn_t2 = jr_newArray(4L); jr_aset(jn_t2, 0L, jr_str((jls_2925b657965a5cd9 != 0L ? jls_2925b657965a5cd9 : (jls_2925b657965a5cd9 = jr_lit("Item 1"))))); jr_aset(jn_t2, 1L, jr_str((jls_0d5cdf91440e1d1f != 0L ? jls_0d5cdf91440e1d1f : (jls_0d5cdf91440e1d1f = jr_lit("Item 2"))))); jr_aset(jn_t2, 2L, jr_str((jls_728605b6d82dd962 != 0L ? jls_728605b6d82dd962 : (jls_728605b6d82dd962 = jr_lit("Item 3"))))); jr_aset(jn_t2, 3L, jr_str((jls_9c36d4979a06e9d0 != 0L ? jls_9c36d4979a06e9d0 : (jls_9c36d4979a06e9d0 = jr_lit("Item 4"))))); jn_t2 }); jm_setModel_1__hO(jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t5 = ResizeImageJPanel__uget_aboveJButton(this); jn_t6 = jr_str((jls_067473933fee7c82 != 0L ? jls_067473933fee7c82 : (jls_067473933fee7c82 = jr_lit("Process")))); jm_setText_1__hS(jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t7 = ResizeImageJPanel__uget_aboveJButton(this); jn_t8 = ResizeImageJPanel_5__new_1(this); jm_addActionListener_1__hO(jn_t7, jn_t8) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t9 = ResizeImageJPanel__uget_jLabel2(this); jn_t10 = jr_str((jls_5e5b3d60773da17a != 0L ? jls_5e5b3d60773da17a : (jls_5e5b3d60773da17a = jr_lit("Width:")))); jm_setText_1__hS(jn_t9, jn_t10) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t11 = ResizeImageJPanel__uget_jLabel3(this); jn_t12 = jr_str((jls_5a08592eb6d333d8 != 0L ? jls_5a08592eb6d333d8 : (jls_5a08592eb6d333d8 = jr_lit("Height:")))); jm_setText_1__hS(jn_t11, jn_t12) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t13 = ResizeImageJPanel__uget_updateJButton(this); jn_t14 = jr_str((jls_2d970d6965bdcff5 != 0L ? jls_2d970d6965bdcff5 : (jls_2d970d6965bdcff5 = jr_lit("Update")))); jm_setText_1__hS(jn_t13, jn_t14) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t15 = ResizeImageJPanel__uget_updateJButton(this); jn_t16 = ResizeImageJPanel_6__new_1(this); jm_addActionListener_1__hO(jn_t15, jn_t16) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t17 = ResizeImageJPanel__uget_floatPercentJTextField(this); jn_t18 = jr_str((jls_8df7565620b134bb != 0L ? jls_8df7565620b134bb : (jls_8df7565620b134bb = jr_lit("-1.000000")))); jm_setText_1__hS(jn_t17, jn_t18) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t19 = ResizeImageJPanel__uget_floatPercentJTextField(this); jn_t20 = Dimension__new_2(120L, 22L); jm_setMinimumSize_1__hO(jn_t19, jn_t20) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t21 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this); jn_t22 = jr_str((jls_220f4aa8b738df93 != 0L ? jls_220f4aa8b738df93 : (jls_220f4aa8b738df93 = jr_lit("Adjust for 16 Above")))); jm_setText_1__hS(jn_t21, jn_t22) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t23 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this); jn_t24 = ResizeImageJPanel_7__new_1(this); jm_addActionListener_1__hO(jn_t23, jn_t24) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t25 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this); jn_t26 = jr_str((jls_21d89ffd7265cb5f != 0L ? jls_21d89ffd7265cb5f : (jls_21d89ffd7265cb5f = jr_lit("Adjust for 16 Below")))); jm_setText_1__hS(jn_t25, jn_t26) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t27 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this); jn_t28 = ResizeImageJPanel_8__new_1(this); jm_addActionListener_1__hO(jn_t27, jn_t28) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_layout = GroupLayout__new_1(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setLayout_1__hO(this, l_layout);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setHorizontalGroup_1__hU(l_layout, { jn_t75 = { jn_t65 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())); jn_t66 = { jn_t62 = { jn_t60 = { jn_t49 = { jn_t47 = { jn_t37 = { jn_t35 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)); jn_t36 = { jn_t33 = { jn_t31 = { jn_t29 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())); jn_t30 = ResizeImageJPanel__uget_jLabel1(this); jm_addComponent_1__hO(jn_t29, jn_t30) }; jn_t32 = ResizeImageJPanel__uget_jLabel2(this); jm_addComponent_1__hO(jn_t31, jn_t32) }; jn_t34 = ResizeImageJPanel__uget_jLabel3(this); jm_addComponent_1__hO(jn_t33, jn_t34) }; jm_addGroup_1__hU(jn_t35, jn_t36) }; jn_t38 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()); jm_addPreferredGap_1__hU(jn_t37, jn_t38) }; jn_t48 = { jn_t45 = { jn_t43 = { jn_t39 = jm_createParallelGroup_2__hUZ(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0L); jn_t40 = ResizeImageJPanel__uget_jComboBox1(this); jn_t41 = GroupLayout__sget_DEFAULT_SIZE(); jn_t42 = Short__sget_MAX_VALUE(); jm_addComponent_4__hOIUI(jn_t39, jn_t40, 0L, jn_t41, jn_t42) }; jn_t44 = ResizeImageJPanel__uget_jTextField1(this); jm_addComponent_1__hO(jn_t43, jn_t44) }; jn_t46 = ResizeImageJPanel__uget_jTextField2(this); jm_addComponent_1__hO(jn_t45, jn_t46) }; jm_addGroup_1__hU(jn_t47, jn_t48) }; jn_t50 = jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement()); jm_addPreferredGap_1__hU(jn_t49, jn_t50) }; jn_t61 = { jn_t58 = { jn_t56 = { jn_t51 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())); jn_t52 = ResizeImageJPanel__uget_floatPercentJTextField(this); jn_t53 = GroupLayout__sget_PREFERRED_SIZE(); jn_t54 = GroupLayout__sget_DEFAULT_SIZE(); jn_t55 = GroupLayout__sget_PREFERRED_SIZE(); jm_addComponent_4__hOUUU(jn_t51, jn_t52, jn_t53, jn_t54, jn_t55) }; jn_t57 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this); jm_addComponent_1__hO(jn_t56, jn_t57) }; jn_t59 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this); jm_addComponent_1__hO(jn_t58, jn_t59) }; jm_addGroup_1__hU(jn_t60, jn_t61) }; jn_t63 = GroupLayout__sget_DEFAULT_SIZE(); jn_t64 = Short__sget_MAX_VALUE(); jm_addContainerGap_2__hUI(jn_t62, jn_t63, jn_t64) }; jm_addGroup_1__hU(jn_t65, jn_t66) }; jn_t76 = { jn_t73 = { jn_t71 = { jn_t69 = { jn_t67 = jm_createSequentialGroup_0(l_layout); jn_t68 = ResizeImageJPanel__uget_updateJButton(this); jm_addComponent_1__hO(jn_t67, jn_t68) }; jn_t70 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()); jm_addPreferredGap_1__hU(jn_t69, jn_t70) }; jn_t72 = ResizeImageJPanel__uget_aboveJButton(this); jm_addComponent_1__hO(jn_t71, jn_t72) }; jn_t74 = Short__sget_MAX_VALUE(); jm_addGap_3__hIII(jn_t73, 0L, 250L, jn_t74) }; jm_addGroup_1__hU(jn_t75, jn_t76) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setVerticalGroup_1__hU(l_layout, { jn_t125 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())); jn_t126 = { jn_t123 = { jn_t121 = jm_addGap_3__hIII({ jn_t115 = { jn_t104 = { jn_t102 = { jn_t91 = { jn_t89 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)); jn_t90 = { jn_t84 = { jn_t79 = { jn_t77 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())); jn_t78 = ResizeImageJPanel__uget_jLabel1(this); jm_addComponent_1__hO(jn_t77, jn_t78) }; jn_t80 = ResizeImageJPanel__uget_jComboBox1(this); jn_t81 = GroupLayout__sget_PREFERRED_SIZE(); jn_t82 = GroupLayout__sget_DEFAULT_SIZE(); jn_t83 = GroupLayout__sget_PREFERRED_SIZE(); jm_addComponent_4__hOUUU(jn_t79, jn_t80, jn_t81, jn_t82, jn_t83) }; jn_t85 = ResizeImageJPanel__uget_floatPercentJTextField(this); jn_t86 = GroupLayout__sget_PREFERRED_SIZE(); jn_t87 = GroupLayout__sget_DEFAULT_SIZE(); jn_t88 = GroupLayout__sget_PREFERRED_SIZE(); jm_addComponent_4__hOUUU(jn_t84, jn_t85, jn_t86, jn_t87, jn_t88) }; jm_addGroup_1__hU(jn_t89, jn_t90) }; jn_t92 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()); jm_addPreferredGap_1__hU(jn_t91, jn_t92) }; jn_t103 = { jn_t100 = { jn_t98 = { jn_t93 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())); jn_t94 = ResizeImageJPanel__uget_jTextField1(this); jn_t95 = GroupLayout__sget_PREFERRED_SIZE(); jn_t96 = GroupLayout__sget_DEFAULT_SIZE(); jn_t97 = GroupLayout__sget_PREFERRED_SIZE(); jm_addComponent_4__hOUUU(jn_t93, jn_t94, jn_t95, jn_t96, jn_t97) }; jn_t99 = ResizeImageJPanel__uget_jLabel2(this); jm_addComponent_1__hO(jn_t98, jn_t99) }; jn_t101 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this); jm_addComponent_1__hO(jn_t100, jn_t101) }; jm_addGroup_1__hU(jn_t102, jn_t103) }; jn_t105 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()); jm_addPreferredGap_1__hU(jn_t104, jn_t105) }; jn_t116 = { jn_t113 = { jn_t108 = { jn_t106 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())); jn_t107 = ResizeImageJPanel__uget_jLabel3(this); jm_addComponent_1__hO(jn_t106, jn_t107) }; jn_t109 = ResizeImageJPanel__uget_jTextField2(this); jn_t110 = GroupLayout__sget_PREFERRED_SIZE(); jn_t111 = GroupLayout__sget_DEFAULT_SIZE(); jn_t112 = GroupLayout__sget_PREFERRED_SIZE(); jm_addComponent_4__hOUUU(jn_t108, jn_t109, jn_t110, jn_t111, jn_t112) }; jn_t114 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this); jm_addComponent_1__hO(jn_t113, jn_t114) }; jm_addGroup_1__hU(jn_t115, jn_t116) }, 18L, 18L, 18L); jn_t122 = { jn_t119 = { jn_t117 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())); jn_t118 = ResizeImageJPanel__uget_aboveJButton(this); jm_addComponent_1__hO(jn_t117, jn_t118) }; jn_t120 = ResizeImageJPanel__uget_updateJButton(this); jm_addComponent_1__hO(jn_t119, jn_t120) }; jm_addGroup_1__hU(jn_t121, jn_t122) }; jn_t124 = Short__sget_MAX_VALUE(); jm_addContainerGap_2__hII(jn_t123, 175L, jn_t124) }; jm_addGroup_1__hU(jn_t125, jn_t126) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    jm_process_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    jm_update_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    jm_updateFor16Above_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    jm_updateFor16Below_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_1 extends Thread
+# jfield ResizeImageJPanel_1 jouter
+# jouter ResizeImageJPanel_1 ResizeImageJPanel
+func ResizeImageJPanel_1__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_1__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_1__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_1, jsize_ResizeImageJPanel_1);
+    ResizeImageJPanel_1__uset_jouter(this, p_jouter);
+    Thread__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_1__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_1__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var l_imageUtil = 0L;
+    var l_percent = 0L;
+    var l_percentAsFloat = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_files = 0L;
+    var l_generatedBufferedImageArray = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_araster = 0L;
+    var l_imagePersistanceUtil = 0L;
+    var l_index = 0L;
+    var jfirst_N74331 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_imageUtil = ImageUtil__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_percent = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(ResizeImageJPanel_1__uget_jComboBox1(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_percentAsFloat = Float__s_parseFloat_1__hU(jm_getText_0(ResizeImageJPanel_1__uget_floatPercentJTextField(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_imageProcessorInput = jm_getImageProcessorInput_0(ResizeImageJPanel_1__uget_jouter(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_files = jm_getFiles_0(l_imageProcessorInput);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_generatedBufferedImageArray = 0L;
+                if ((jm_intValue_0(l_percentAsFloat) != (-1L))) {
+                    l_generatedBufferedImageArray = jm_createBufferedImage2_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percentAsFloat, 1L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else if ((jm_intValue_0(l_percent) != (-1L))) {
+                    l_generatedBufferedImageArray = jm_createBufferedImageForResize_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percent, 1L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else {
+                    l_width = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_height = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField2(this)));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUOOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_width, l_height, 1L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_araster = jm_getAlphaRaster_0(jr_aget(l_generatedBufferedImageArray, 0L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_araster == 0L)) {
+                    jr_println(jr_str((jls_bb4dea3723c5d861 != 0L ? jls_bb4dea3723c5d861 : (jls_bb4dea3723c5d861 = jr_lit("No Alpha Channel In Result")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else {
+                    jr_println(jr_str((jls_8bf62cae2f595fea != 0L ? jls_8bf62cae2f595fea : (jls_8bf62cae2f595fea = jr_lit("Found Alpha Channel In Result")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_imagePersistanceUtil = ImagePersistanceUtil__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = 0L;
+                jfirst_N74331 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N74331)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N74331 = false;
+                    if ((!(l_index < jr_alen(l_generatedBufferedImageArray)))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t0 = FileWrapperUtil__s_wrapFile_1__hO(jr_aget(l_files, l_index)); jn_t1 = jr_aget(l_generatedBufferedImageArray, l_index); jm_saveWithBatik_2__hUO(l_imagePersistanceUtil, jn_t0, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_repaint_0(jm_getParent_0(ResizeImageJPanel_1__uget_jouter(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t2 = jgetf_EXCEPTION(ResizeImageJPanel_1__uget_commonStrings(this)); jn_t3 = jgetf_RUN(ResizeImageJPanel_1__uget_commonStrings(this)); jm_put_4__hSOSU(l_logUtil, jn_t2, this, jn_t3, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_2 extends Thread
+# jfield ResizeImageJPanel_2 jouter
+# jouter ResizeImageJPanel_2 ResizeImageJPanel
+func ResizeImageJPanel_2__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_2__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_2__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_2, jsize_ResizeImageJPanel_2);
+    ResizeImageJPanel_2__uset_jouter(this, p_jouter);
+    Thread__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_2__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_2__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_size = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_bufferedImage = 0L;
+    var l_index = 0L;
+    var jfirst_N74955 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_imageProcessorInput = jm_getImageProcessorInput_0(ResizeImageJPanel_2__uget_jouter(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImage = 0L;
+                l_index = 0L;
+                jfirst_N74955 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N74955)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N74955 = false;
+                    if ((!(l_index < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_bufferedImage = jr_aget(l_bufferedImageArray, 0L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t0 = ResizeImageJPanel_2__uget_jTextField1(this); jn_t1 = jr_strOfLong(jm_getWidth_0(l_bufferedImage)); jm_setText_1__hS(jn_t0, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = ResizeImageJPanel_2__uget_jTextField2(this); jn_t3 = jr_strOfLong(jm_getHeight_0(l_bufferedImage)); jm_setText_1__hS(jn_t2, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_repaint_0(jm_getParent_0(ResizeImageJPanel_2__uget_jouter(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t4 = jgetf_EXCEPTION(ResizeImageJPanel_2__uget_commonStrings(this)); jn_t5 = jgetf_RUN(ResizeImageJPanel_2__uget_commonStrings(this)); jm_put_4__hSOSU(l_logUtil, jn_t4, this, jn_t5, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_3 extends Thread
+# jfield ResizeImageJPanel_3 jouter
+# jouter ResizeImageJPanel_3 ResizeImageJPanel
+func ResizeImageJPanel_3__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_3__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_3__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_3, jsize_ResizeImageJPanel_3);
+    ResizeImageJPanel_3__uset_jouter(this, p_jouter);
+    Thread__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_3__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_3__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_size = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_bufferedImage = 0L;
+    var l_index = 0L;
+    var jfirst_N75654 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_imageProcessorInput = jm_getImageProcessorInput_0(ResizeImageJPanel_3__uget_jouter(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImage = 0L;
+                l_index = 0L;
+                jfirst_N75654 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N75654)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N75654 = false;
+                    if ((!(l_index < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_bufferedImage = jr_aget(l_bufferedImageArray, 0L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t0 = ResizeImageJPanel_3__uget_jTextField1(this); jn_t1 = jr_strOfLong(((((jidiv(jm_getWidth_0(l_bufferedImage), 16L) * 16L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)); jm_setText_1__hS(jn_t0, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = ResizeImageJPanel_3__uget_jTextField2(this); jn_t3 = jr_strOfLong(((((jidiv(jm_getHeight_0(l_bufferedImage), 16L) * 16L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)); jm_setText_1__hS(jn_t2, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_repaint_0(jm_getParent_0(ResizeImageJPanel_3__uget_jouter(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t4 = jgetf_EXCEPTION(ResizeImageJPanel_3__uget_commonStrings(this)); jn_t5 = jgetf_RUN(ResizeImageJPanel_3__uget_commonStrings(this)); jm_put_4__hSOSU(l_logUtil, jn_t4, this, jn_t5, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_4 extends Thread
+# jfield ResizeImageJPanel_4 jouter
+# jouter ResizeImageJPanel_4 ResizeImageJPanel
+func ResizeImageJPanel_4__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_4__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_4__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_4, jsize_ResizeImageJPanel_4);
+    ResizeImageJPanel_4__uset_jouter(this, p_jouter);
+    Thread__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_4__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_4__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_size = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_bufferedImage = 0L;
+    var l_index = 0L;
+    var jfirst_N76389 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_imageProcessorInput = jm_getImageProcessorInput_0(ResizeImageJPanel_4__uget_jouter(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImage = 0L;
+                l_index = 0L;
+                jfirst_N76389 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N76389)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N76389 = false;
+                    if ((!(l_index < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_bufferedImage = jr_aget(l_bufferedImageArray, 0L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t0 = ResizeImageJPanel_4__uget_jTextField1(this); jn_t1 = jr_strOfLong(((((((((jidiv(jm_getWidth_0(l_bufferedImage), 16L) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) * 16L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)); jm_setText_1__hS(jn_t0, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = ResizeImageJPanel_4__uget_jTextField2(this); jn_t3 = jr_strOfLong(((((((((jidiv(jm_getHeight_0(l_bufferedImage), 16L) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) * 16L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)); jm_setText_1__hS(jn_t2, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_repaint_0(jm_getParent_0(ResizeImageJPanel_4__uget_jouter(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t4 = jgetf_EXCEPTION(ResizeImageJPanel_4__uget_commonStrings(this)); jn_t5 = jgetf_RUN(ResizeImageJPanel_4__uget_commonStrings(this)); jm_put_4__hSOSU(l_logUtil, jn_t4, this, jn_t5, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_5 extends ActionListener
+# jfield ResizeImageJPanel_5 jouter
+# jouter ResizeImageJPanel_5 ResizeImageJPanel
+func ResizeImageJPanel_5__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_5__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_5__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_5, jsize_ResizeImageJPanel_5);
+    ResizeImageJPanel_5__uset_jouter(this, p_jouter);
+    ActionListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_5__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_5__m_actionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    ResizeImageJPanel_5__u_aboveJButtonActionPerformed_1__hU(this, l_evt);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_6 extends ActionListener
+# jfield ResizeImageJPanel_6 jouter
+# jouter ResizeImageJPanel_6 ResizeImageJPanel
+func ResizeImageJPanel_6__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_6__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_6__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_6, jsize_ResizeImageJPanel_6);
+    ResizeImageJPanel_6__uset_jouter(this, p_jouter);
+    ActionListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_6__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_6__m_actionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    ResizeImageJPanel_6__u_updateJButtonActionPerformed_1__hU(this, l_evt);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_7 extends ActionListener
+# jfield ResizeImageJPanel_7 jouter
+# jouter ResizeImageJPanel_7 ResizeImageJPanel
+func ResizeImageJPanel_7__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_7__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_7__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_7, jsize_ResizeImageJPanel_7);
+    ResizeImageJPanel_7__uset_jouter(this, p_jouter);
+    ActionListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_7__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_7__m_actionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    ResizeImageJPanel_7__u_adjustFor16AboveJButtonActionPerformed_1__hU(this, l_evt);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass ResizeImageJPanel_8 extends ActionListener
+# jfield ResizeImageJPanel_8 jouter
+# jouter ResizeImageJPanel_8 ResizeImageJPanel
+func ResizeImageJPanel_8__clinit() -> long {
+    0L
+};
+func ResizeImageJPanel_8__initFields(this: long) -> long {
+    0L
+};
+func ResizeImageJPanel_8__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_ResizeImageJPanel_8, jsize_ResizeImageJPanel_8);
+    ResizeImageJPanel_8__uset_jouter(this, p_jouter);
+    ActionListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResizeImageJPanel_8__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResizeImageJPanel_8__m_actionPerformed_1__pO(this: long, p_evt: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_evt = 0L;
+    l_evt = p_evt;
+    ResizeImageJPanel_8__u_adjustFor16BelowJButtonActionPerformed_1__hU(this, l_evt);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

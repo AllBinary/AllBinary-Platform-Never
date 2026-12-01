@@ -1,0 +1,257 @@
+# jpackage org.allbinary.game.ag.layer.hud.basic.time
+# jclass TimeHudWidget extends BasicHud
+# jfield TimeHudWidget TIME_STRING TIME_CHAR_ARRAY offset string totalDigits timer
+var TimeHudWidget__sinit = 0L;
+func TimeHudWidget__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TimeHudWidget__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__sinit = 1L;
+        BasicHud__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    TimeHudWidget__uset_TIME_STRING(this, jr_str((jls_3789c0ffd468d565 != 0L ? jls_3789c0ffd468d565 : (jls_3789c0ffd468d565 = jr_lit("Time ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_TIME_CHAR_ARRAY(this, { jn_t0 = jr_newArray(5L); jr_aset(jn_t0, 0L, 84L); jr_aset(jn_t0, 1L, 105L); jr_aset(jn_t0, 2L, 109L); jr_aset(jn_t0, 3L, 101L); jr_aset(jn_t0, 4L, 32L); jn_t0 });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_string(this, jgetf_ZERO(PrimitiveLongSingleton__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_totalDigits(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__s_getInstance_4__pIIOO(p_location: long, p_direction: long, p_basicColor: long, p_timer: long) -> long {
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_basicColor = 0L;
+    var l_timer = 0L;
+    TimeHudWidget__clinit();
+    l_location = p_location;
+    l_direction = p_direction;
+    l_basicColor = p_basicColor;
+    l_timer = p_timer;
+    TimeHudWidget__new_5(l_location, l_direction, 2L, l_basicColor, l_timer)
+};
+func TimeHudWidget__init_5(this: long, p_location: long, p_direction: long, p_bufferZone: long, p_basicColor: long, p_timer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_bufferZone = 0L;
+    var l_basicColor = 0L;
+    var l_timer = 0L;
+    l_location = p_location;
+    l_direction = p_direction;
+    l_bufferZone = p_bufferZone;
+    l_basicColor = p_basicColor;
+    l_timer = p_timer;
+    BasicHud__init_4(this, l_location, l_direction, l_bufferZone, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__initFields(this);
+        TimeHudWidget__uset_timer(this, l_timer);
+        jm_set_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_updateMaxHeight(this, 14L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__new_5(p_location: long, p_direction: long, p_bufferZone: long, p_basicColor: long, p_timer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TimeHudWidget__clinit();
+    this = jnew(jcid_TimeHudWidget, jsize_TimeHudWidget);
+    TimeHudWidget__init_5(this, p_location, p_direction, p_bufferZone, p_basicColor, p_timer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_updateMaxWidth(this, ((((jm_getSize_0(l_font) * 5L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_offset(this, ((((jm_stringWidth_1__hS(l_font, TimeHudWidget__uget_TIME_STRING(this)) + MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 3L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicHud__m_updateMeasurement_1__hO(this, l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_update_0(TimeHudWidget__uget_timer(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_set_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__m_set_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TimeHudWidget__uset_string(this, jm_getTimeChars_0(TimeHudWidget__uget_timer(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeHudWidget__uset_totalDigits(this, jm_getCurrentTotalDigits_0(TimeHudWidget__uget_timer(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeHudWidget__m_getTimer_0(this: long) -> long {
+    TimeHudWidget__uget_timer(this)
+};
+func TimeHudWidget__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_graphics = p_graphics;
+    { jn_t0 = TimeHudWidget__uget_TIME_CHAR_ARRAY(this); jn_t1 = jr_alen(TimeHudWidget__uget_TIME_CHAR_ARRAY(this)); jn_t2 = TimeHudWidget__uget_string(this); jn_t3 = TimeHudWidget__uget_totalDigits(this); jn_t4 = TimeHudWidget__uget_offset(this); BasicHud__m_paintDX_8__hOAIIAIII(this, l_graphics, jn_t0, 0L, jn_t1, jn_t2, 0L, jn_t3, jn_t4) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,146 @@
+# jpackage org.allbinary.logic.io
+# jclass BufferedIOUtil extends Object
+var BufferedIOUtil__sinit = 0L;
+func BufferedIOUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BufferedIOUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BufferedIOUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedIOUtil__initFields(this: long) -> long {
+    0L
+};
+func BufferedIOUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BufferedIOUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedIOUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BufferedIOUtil__clinit();
+    this = jnew(jcid_BufferedIOUtil, jsize_BufferedIOUtil);
+    BufferedIOUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedIOUtil__s_copy_2__pOO(p_backupFile: long, p_backupFileBak: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_backupFile = 0L;
+    var l_backupFileBak = 0L;
+    var l_line = 0L;
+    var l_tmpOut = 0L;
+    var l_tmpIn = 0L;
+    BufferedIOUtil__clinit();
+    l_backupFile = p_backupFile;
+    l_backupFileBak = p_backupFileBak;
+    l_line = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_tmpOut = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO(l_backupFileBak)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_tmpIn = BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO(l_backupFile)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0 && (jm_ready_0(l_tmpIn) != 0L)) {
+            l_line = jm_readLine_0(l_tmpIn);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_write_3__hSII(l_tmpOut, l_line, 0L, jm_length_0(l_line));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_newLine_0(l_tmpOut);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_flush_0(l_tmpOut);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

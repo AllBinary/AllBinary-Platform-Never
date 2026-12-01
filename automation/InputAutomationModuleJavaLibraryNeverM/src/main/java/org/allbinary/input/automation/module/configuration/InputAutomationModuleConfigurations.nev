@@ -1,0 +1,544 @@
+# jpackage org.allbinary.input.automation.module.configuration
+# jclass InputAutomationModuleConfigurations extends Object
+# jfield InputAutomationModuleConfigurations logUtil hashMap
+var InputAutomationModuleConfigurations__sinit = 0L;
+func InputAutomationModuleConfigurations__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InputAutomationModuleConfigurations__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputAutomationModuleConfigurations__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    InputAutomationModuleConfigurations__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__init_2(this: long, p_abeClientInformation: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_file = 0L;
+    var l_bytes = 0L;
+    var l_idFile = 0L;
+    var l_length = 0L;
+    var l_data = 0L;
+    var l_endIndex = 0L;
+    var l_document = 0L;
+    var l_nodeList = 0L;
+    var l_nameNodeList = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_index = 0L;
+    var jfirst_N78286 = false;
+    var l_node = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_file = p_file;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputAutomationModuleConfigurations__initFields(this);
+        jm_setHashMap_1__hO(this, HashMap__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_bytes = jr_newArray(100000L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_idFile = FileInputStream__new_1(l_file);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_length = jm_read_1__hA(l_idFile, l_bytes);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_data = jr_newString1(l_bytes);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_endIndex = String__m_lastIndexOfChar_1(l_data, 62L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0L, ((((l_endIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nodeList = jm_getElementsByTagName_1__hS(l_document, NewInputAutomationModulesData__sget_NAME());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getLength_0(l_nodeList) > 0L)) {
+            l_nameNodeList = jm_getElementsByTagName_1__hS(l_document, InputAutomationModuleData__sget_NAME());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = InputAutomationModuleConfigurations__uget_logUtil(this); jn_t3 = { jn_t0 = jr_str((jls_de7ae420bb597714 != 0L ? jls_de7ae420bb597714 : (jls_de7ae420bb597714 = jr_lit("Number Of Module(s) Specified: ")))); jn_t1 = jr_strOf(jm_getLength_0(l_nameNodeList)); jr_concat(jn_t0, jn_t1) }; jn_t4 = jr_str((jls_7f619b65537e493a != 0L ? jls_7f619b65537e493a : (jls_7f619b65537e493a = jr_lit("Contructor")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = 0L;
+                jfirst_N78286 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N78286)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N78286 = false;
+                    if ((!(l_index < jm_getLength_0(l_nameNodeList)))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_node = jm_item_1__hI(l_nameNodeList, l_index);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_add_1__hO(this, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__new_2(p_abeClientInformation: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InputAutomationModuleConfigurations__clinit();
+    this = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations);
+    InputAutomationModuleConfigurations__init_2(this, p_abeClientInformation, p_file);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__init_b_2(this: long, p_abeClientInformation: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_document = 0L;
+    var l_nameNodeList = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_index = 0L;
+    var jfirst_N78722 = false;
+    var l_node = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_document = p_document;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputAutomationModuleConfigurations__initFields(this);
+        jm_setHashMap_1__hO(this, HashMap__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nameNodeList = jm_getElementsByTagName_1__hS(l_document, InputAutomationModuleData__sget_NAME());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = InputAutomationModuleConfigurations__uget_logUtil(this); jn_t3 = { jn_t0 = jr_str((jls_de7ae420bb597714 != 0L ? jls_de7ae420bb597714 : (jls_de7ae420bb597714 = jr_lit("Number Of Module(s) Specified: ")))); jn_t1 = jr_strOf(jm_getLength_0(l_nameNodeList)); jr_concat(jn_t0, jn_t1) }; jn_t4 = jr_str((jls_7f619b65537e493a != 0L ? jls_7f619b65537e493a : (jls_7f619b65537e493a = jr_lit("Contructor")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N78722 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N78722)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N78722 = false;
+            if ((!(l_index < jm_getLength_0(l_nameNodeList)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_node = jm_item_1__hI(l_nameNodeList, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hO(this, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__new_b_2(p_abeClientInformation: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InputAutomationModuleConfigurations__clinit();
+    this = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations);
+    InputAutomationModuleConfigurations__init_b_2(this, p_abeClientInformation, p_document);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__init_1(this: long, p_inputAutomationModuleConfigurationList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputAutomationModuleConfigurationList = 0L;
+    var l_size = 0L;
+    var l_inputAutomationModuleConfiguration = 0L;
+    var l_index = 0L;
+    var jfirst_N79094 = false;
+    l_inputAutomationModuleConfigurationList = p_inputAutomationModuleConfigurationList;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputAutomationModuleConfigurations__initFields(this);
+        jm_setHashMap_1__hO(this, HashMap__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_inputAutomationModuleConfigurationList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputAutomationModuleConfiguration = 0L;
+        l_index = 0L;
+        jfirst_N79094 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N79094)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N79094 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_inputAutomationModuleConfiguration = jm_get_1__hI(l_inputAutomationModuleConfigurationList, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hO(this, l_inputAutomationModuleConfiguration);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__new_1(p_inputAutomationModuleConfigurationList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InputAutomationModuleConfigurations__clinit();
+    this = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations);
+    InputAutomationModuleConfigurations__init_1(this, p_inputAutomationModuleConfigurationList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputAutomationModuleConfigurations__initFields(this);
+        jm_setHashMap_1__hO(this, HashMap__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InputAutomationModuleConfigurations__clinit();
+    this = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations);
+    InputAutomationModuleConfigurations__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__m_add_1__pO(this: long, p_inputAutomationModuleConfiguration: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputAutomationModuleConfiguration = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration;
+    { jn_t0 = jm_getHashMap_0(this); jn_t1 = jm_getClassName_0(l_inputAutomationModuleConfiguration); jm_put_2__hSO(jn_t0, jn_t1, l_inputAutomationModuleConfiguration) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__m_remove_1__pO(this: long, p_inputAutomationModuleConfiguration: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputAutomationModuleConfiguration = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration;
+    { jn_t0 = jm_getHashMap_0(this); jn_t1 = jm_getClassName_0(l_inputAutomationModuleConfiguration); jm_remove_1__hS(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputAutomationModuleConfigurations__m_getHashMap_0(this: long) -> long {
+    InputAutomationModuleConfigurations__uget_hashMap(this)
+};
+func InputAutomationModuleConfigurations__m_setHashMap_1__pO(this: long, p_hashMap: long) -> long {
+    var l_hashMap = 0L;
+    l_hashMap = p_hashMap;
+    InputAutomationModuleConfigurations__uset_hashMap(this, l_hashMap);
+    0L
+};
+

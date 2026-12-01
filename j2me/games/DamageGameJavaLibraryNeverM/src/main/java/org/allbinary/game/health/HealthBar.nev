@@ -1,0 +1,146 @@
+# jpackage org.allbinary.game.health
+# jclass HealthBar extends Paintable implements HealthListenerInterface
+# jfield HealthBar animationInterface healthInterface allbinaryLayer
+var HealthBar__sinit = 0L;
+func HealthBar__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HealthBar__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBar__sinit = 1L;
+        Paintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBar__initFields(this: long) -> long {
+    0L
+};
+func HealthBar__init_4(this: long, p_layerInterface: long, p_healthInterface: long, p_animationInterface: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    var l_healthInterface = 0L;
+    var l_animationInterface = 0L;
+    var l_direction = 0L;
+    l_layerInterface = p_layerInterface;
+    l_healthInterface = p_healthInterface;
+    l_animationInterface = p_animationInterface;
+    l_direction = p_direction;
+    Paintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBar__initFields(this);
+        HealthBar__uset_allbinaryLayer(this, l_layerInterface);
+        HealthBar__uset_animationInterface(this, l_animationInterface);
+        HealthBar__uset_healthInterface(this, l_healthInterface);
+        jm_addListener_1__hO(HealthBar__uget_healthInterface(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_onHealthChange_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBar__new_4(p_layerInterface: long, p_healthInterface: long, p_animationInterface: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HealthBar__clinit();
+    this = jnew(jcid_HealthBar, jsize_HealthBar);
+    HealthBar__init_4(this, p_layerInterface, p_healthInterface, p_animationInterface, p_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBar__m_onHealthChange_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    { jn_t2 = HealthBar__uget_animationInterface(this); jn_t3 = { jn_t0 = ((((jm_getHealth_0(HealthBar__uget_healthInterface(this)) * jm_getWidth_0(HealthBar__uget_allbinaryLayer(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = jm_getMaxHealth_0(HealthBar__uget_healthInterface(this)); jidiv(jn_t0, jn_t1) }; jm_onHealthChange_1__hI(jn_t2, jn_t3) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBar__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    jm_paintXY_3__hOII(HealthBar__uget_animationInterface(this), l_graphics, 0L, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBar__m_paintThreed_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    jm_paintThreedXYZ_4__hOIII(HealthBar__uget_animationInterface(this), l_graphics, 0L, 0L, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

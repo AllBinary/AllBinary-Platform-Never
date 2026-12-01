@@ -1,0 +1,202 @@
+# jpackage org.allbinary.logic.system.security.licensing
+# jclass MobileClientInformation extends AbeClientInformation
+var MobileClientInformation__sinit = 0L;
+var MobileClientInformation__sv_DESC = 0L;
+func MobileClientInformation__sget_DESC() -> long {
+    MobileClientInformation__clinit();
+    MobileClientInformation__sv_DESC
+};
+func MobileClientInformation__sset_DESC(v: long) -> long {
+    MobileClientInformation__clinit();
+    MobileClientInformation__sv_DESC = v;
+    v
+};
+var MobileClientInformation__sv_ANDROID_DESC = 0L;
+func MobileClientInformation__sget_ANDROID_DESC() -> long {
+    MobileClientInformation__clinit();
+    MobileClientInformation__sv_ANDROID_DESC
+};
+func MobileClientInformation__sset_ANDROID_DESC(v: long) -> long {
+    MobileClientInformation__clinit();
+    MobileClientInformation__sv_ANDROID_DESC = v;
+    v
+};
+func MobileClientInformation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((MobileClientInformation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MobileClientInformation__sinit = 1L;
+        AbeClientInformation__clinit();
+        MobileClientInformation__sv_DESC = jr_str((jls_729aa89e9d3a5a2a != 0L ? jls_729aa89e9d3a5a2a : (jls_729aa89e9d3a5a2a = jr_lit("Mobile"))));
+        MobileClientInformation__sv_ANDROID_DESC = { jn_t0 = jr_str((jls_db2c81a33589e090 != 0L ? jls_db2c81a33589e090 : (jls_db2c81a33589e090 = jr_lit("Android")))); jn_t1 = MobileClientInformation__sget_DESC(); jr_concat(jn_t0, jn_t1) };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MobileClientInformation__initFields(this: long) -> long {
+    0L
+};
+func MobileClientInformation__init_4(this: long, p_name: long, p_version: long, p_specialName: long, p_shortName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_version = 0L;
+    var l_specialName = 0L;
+    var l_shortName = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_string = 0L;
+    var l_number = 0L;
+    var l_commonStrings = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_name = p_name;
+    l_version = p_version;
+    l_specialName = p_specialName;
+    l_shortName = p_shortName;
+    AbeClientInformation__init_4(this, l_name, l_version, jm_toString_0({ jn_t2 = { jn_t0 = jm_append_1__hS(StringMaker__new_0(), l_specialName); jn_t1 = jgetf_SPACE(CommonSeps__s_getInstance_0()); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_get_0(PartnerIdentifierFileUtil__s_getInstance_0()); jm_append_1__hS(jn_t2, jn_t3) }), l_shortName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MobileClientInformation__initFields(this);
+        l_string = jm_getSpecialName_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_number = jm_substring_1__hI(l_string, ((((jm_length_0(l_string) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((Integer__s_getInteger_1__hS(l_number) == 0L)) {
+            jm_setHardSale_1__hZ(this, 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isHardSale_0(this) != 0L)) {
+            { jn_t4 = MobileClientInformation__uget_logUtil(this); jn_t5 = jr_str((jls_c246340a6e9dab3d != 0L ? jls_c246340a6e9dab3d : (jls_c246340a6e9dab3d = jr_lit("Use Hard Coded Selling")))); jn_t6 = jgetf_CONSTRUCTOR(l_commonStrings); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            { jn_t7 = MobileClientInformation__uget_logUtil(this); jn_t8 = jr_str((jls_336da32972361c39 != 0L ? jls_336da32972361c39 : (jls_336da32972361c39 = jr_lit("Don't Use Hard Coded Selling")))); jn_t9 = jgetf_CONSTRUCTOR(l_commonStrings); jm_putF_3__hSOS(jn_t7, jn_t8, this, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MobileClientInformation__new_4(p_name: long, p_version: long, p_specialName: long, p_shortName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MobileClientInformation__clinit();
+    this = jnew(jcid_MobileClientInformation, jsize_MobileClientInformation);
+    MobileClientInformation__init_4(this, p_name, p_version, p_specialName, p_shortName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MobileClientInformation__m_toHashtable_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashtable = 0L;
+    var l_registrationConfiguration = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_hashtable = AbeClientInformation__m_toHashtable_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_registrationConfiguration = RegistrationConfiguration__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jgetf_NAME(l_registrationConfiguration); jn_t1 = jm_getRegistrationCode_0(l_registrationConfiguration); jm_put_2__hSS(l_hashtable, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashtable;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

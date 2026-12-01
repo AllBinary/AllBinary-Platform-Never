@@ -1,0 +1,96 @@
+# jpackage org.allbinary.android.input.motion
+# jclass SingleAnalogControllerVisitor extends AnalogControllerVisitor
+# jfield SingleAnalogControllerVisitor playerInputId
+var SingleAnalogControllerVisitor__sinit = 0L;
+func SingleAnalogControllerVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SingleAnalogControllerVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SingleAnalogControllerVisitor__sinit = 1L;
+        AnalogControllerVisitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SingleAnalogControllerVisitor__initFields(this: long) -> long {
+    0L
+};
+func SingleAnalogControllerVisitor__init_1(this: long, p_playerInputId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerInputId = 0L;
+    l_playerInputId = p_playerInputId;
+    AnalogControllerVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SingleAnalogControllerVisitor__initFields(this);
+        SingleAnalogControllerVisitor__uset_playerInputId(this, l_playerInputId);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SingleAnalogControllerVisitor__new_1(p_playerInputId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SingleAnalogControllerVisitor__clinit();
+    this = jnew(jcid_SingleAnalogControllerVisitor, jsize_SingleAnalogControllerVisitor);
+    SingleAnalogControllerVisitor__init_1(this, p_playerInputId);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SingleAnalogControllerVisitor__m_process_2__pOO(this: long, p_allbinaryLayerManager: long, p_analogLocationInputProcessor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allbinaryLayerManager = 0L;
+    var l_analogLocationInputProcessor = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_analogLocationInput = 0L;
+    l_allbinaryLayerManager = p_allbinaryLayerManager;
+    l_analogLocationInputProcessor = p_analogLocationInputProcessor;
+    l_analogLocationInput = { jn_t0 = AnalogLocationInputFactory__s_getInstance_0(); jn_t1 = SingleAnalogControllerVisitor__uget_playerInputId(this); jm_getInstanceForPlayer_1__hI(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

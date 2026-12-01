@@ -1,0 +1,362 @@
+# jpackage org.allbinary.logic.system.security.licensing.registration
+# jclass RegistrationConfiguration extends Object
+# jfield RegistrationConfiguration logUtil registrationCode NAME FILE
+var RegistrationConfiguration__sinit = 0L;
+var RegistrationConfiguration__sv_SINGLETON = 0L;
+func RegistrationConfiguration__sget_SINGLETON() -> long {
+    RegistrationConfiguration__clinit();
+    RegistrationConfiguration__sv_SINGLETON
+};
+func RegistrationConfiguration__sset_SINGLETON(v: long) -> long {
+    RegistrationConfiguration__clinit();
+    RegistrationConfiguration__sv_SINGLETON = v;
+    v
+};
+func RegistrationConfiguration__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RegistrationConfiguration__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RegistrationConfiguration__sinit = 1L;
+        Object__clinit();
+        RegistrationConfiguration__sv_SINGLETON = RegistrationConfiguration__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RegistrationConfiguration__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RegistrationConfiguration__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RegistrationConfiguration__uset_registrationCode(this, jr_str((jls_5d21759c51f934a4 != 0L ? jls_5d21759c51f934a4 : (jls_5d21759c51f934a4 = jr_lit("No Registration Code")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        RegistrationConfiguration__uset_NAME(this, jr_str((jls_eb3ef80756dbb226 != 0L ? jls_eb3ef80756dbb226 : (jls_eb3ef80756dbb226 = jr_lit("registrationid")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        RegistrationConfiguration__uset_FILE(this, jr_str((jls_f0ae41b138723419 != 0L ? jls_f0ae41b138723419 : (jls_f0ae41b138723419 = jr_lit("Registration.dat")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RegistrationConfiguration__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RegistrationConfiguration__initFields(this);
+        while (jn_flow == 0) {
+            if (({ jn_t0 = FileFactory__s_getInstance_0(); jn_t1 = RegistrationConfiguration__uget_FILE(this); jm_isFile_1__hS(jn_t0, jn_t1) } != 0L)) {
+                jm_read_0(this);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else {
+                jm_write_0(this);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = RegistrationConfiguration__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jgetf_CONSTRUCTOR(l_commonStrings); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RegistrationConfiguration__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RegistrationConfiguration__clinit();
+    this = jnew(jcid_RegistrationConfiguration, jsize_RegistrationConfiguration);
+    RegistrationConfiguration__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RegistrationConfiguration__s_getInstance_0() -> long {
+    RegistrationConfiguration__clinit();
+    RegistrationConfiguration__sget_SINGLETON()
+};
+func RegistrationConfiguration__m_read_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileInputStreamFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_fileInputStream = 0L;
+    var l_dataInputStream = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_fileInputStreamFactory = FileStreamFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_fileInputStream = { jn_t0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t1 = RegistrationConfiguration__uget_FILE(this); jm_getFileInputStreamInstance_2__hSS(l_fileInputStreamFactory, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_dataInputStream = DataInputStream__new_1(l_fileInputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setRegistrationCode_1__hS(this, jm_readUTF_0(l_dataInputStream));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t6 = jm_toString_0({ jn_t4 = { jn_t2 = StringMaker__new_0(); jn_t3 = jr_str((jls_47a6a67369399436 != 0L ? jls_47a6a67369399436 : (jls_47a6a67369399436 = jr_lit("Read Configuration: ")))); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = jm_toString_0(this); jm_append_1__hS(jn_t4, jn_t5) }); jn_t7 = jr_str((jls_6d607f5dbad8a2a8 != 0L ? jls_6d607f5dbad8a2a8 : (jls_6d607f5dbad8a2a8 = jr_lit("read")))); PreLogUtil__s_put_3__hSOS(jn_t6, this, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RegistrationConfiguration__m_write_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_dataOutputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_fileInputStreamFactory = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_fileOutputStream = 0L;
+    var jsave_N71475 = 0L;
+    l_dataOutputStream = 0L;
+    while (jn_flow == 0) {
+        { jn_t4 = RegistrationConfiguration__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_31fcaa38a715df98 != 0L ? jls_31fcaa38a715df98 : (jls_31fcaa38a715df98 = jr_lit("Write Configuration: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_0(this); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_47eaea81a104956b != 0L ? jls_47eaea81a104956b : (jls_47eaea81a104956b = jr_lit("write")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_fileInputStreamFactory = FileStreamFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_fileOutputStream = { jn_t7 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t8 = RegistrationConfiguration__uget_FILE(this); jm_getFileOutputStreamInstance_2__hSS(l_fileInputStreamFactory, jn_t7, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_writeUTF_1__hO(l_dataOutputStream, jm_getRegistrationCode_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_flush_0(l_dataOutputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    jsave_N71475 = jexc;
+    jexc = 0L;
+    jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc == 0L)) {
+            jexc = jsave_N71475;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RegistrationConfiguration__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_7260d5389c270523 != 0L ? jls_7260d5389c270523 : (jls_7260d5389c270523 = jr_lit("Registration Code: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jr_strOf(jm_getRegistrationCode_0(this)); jm_append_1(jn_t2, jn_t3) })
+};
+func RegistrationConfiguration__m_setRegistrationCode_1__pS(this: long, p_registrationCode: long) -> long {
+    var l_registrationCode = 0L;
+    l_registrationCode = p_registrationCode;
+    RegistrationConfiguration__uset_registrationCode(this, l_registrationCode);
+    0L
+};
+func RegistrationConfiguration__m_getRegistrationCode_0(this: long) -> long {
+    RegistrationConfiguration__uget_registrationCode(this)
+};
+

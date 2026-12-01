@@ -1,0 +1,151 @@
+# jpackage org.allbinary.graphics.color
+# jclass BasicColorCacheFactory extends Object
+# jfield BasicColorCacheFactory hashtable
+var BasicColorCacheFactory__sinit = 0L;
+var BasicColorCacheFactory__sv_instance = 0L;
+func BasicColorCacheFactory__sget_instance() -> long {
+    BasicColorCacheFactory__clinit();
+    BasicColorCacheFactory__sv_instance
+};
+func BasicColorCacheFactory__sset_instance(v: long) -> long {
+    BasicColorCacheFactory__clinit();
+    BasicColorCacheFactory__sv_instance = v;
+    v
+};
+func BasicColorCacheFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicColorCacheFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicColorCacheFactory__sinit = 1L;
+        Object__clinit();
+        BasicColorCacheFactory__sv_instance = BasicColorCacheFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorCacheFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicColorCacheFactory__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorCacheFactory__s_getInstance_0() -> long {
+    BasicColorCacheFactory__clinit();
+    BasicColorCacheFactory__sget_instance()
+};
+func BasicColorCacheFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicColorCacheFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorCacheFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicColorCacheFactory__clinit();
+    this = jnew(jcid_BasicColorCacheFactory, jsize_BasicColorCacheFactory);
+    BasicColorCacheFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorCacheFactory__m_add_1__pO(this: long, p_basicDefaultColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicDefaultColor = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_basicDefaultColor = p_basicDefaultColor;
+    { jn_t0 = BasicColorCacheFactory__uget_hashtable(this); jn_t1 = Integer__new_1(jm_intValue_0(l_basicDefaultColor)); jm_put_2__hOO(jn_t0, jn_t1, l_basicDefaultColor) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorCacheFactory__m_getAndOrCreate_1__pO(this: long, p_integer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_integer = 0L;
+    var l_basicColor = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_integer = p_integer;
+    l_basicColor = jm_get_1__hO(BasicColorCacheFactory__uget_hashtable(this), l_integer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_basicColor == 0L)) {
+            l_basicColor = { jn_t0 = BasicColorFactory__s_getInstance_0(); jn_t1 = jm_intValue_0(l_integer); jm_createInstance_1__hI(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable(this), l_integer, l_basicColor);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_basicColor;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

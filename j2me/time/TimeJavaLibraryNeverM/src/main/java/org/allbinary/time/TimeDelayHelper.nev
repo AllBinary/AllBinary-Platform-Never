@@ -1,0 +1,442 @@
+# jpackage org.allbinary.time
+# jclass TimeDelayHelper extends Object
+# jfield TimeDelayHelper startTime elapsedTimeAtPause delay
+var TimeDelayHelper__sinit = 0L;
+func TimeDelayHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TimeDelayHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeDelayHelper__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TimeDelayHelper__uset_startTime(this, (-1L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeDelayHelper__uset_elapsedTimeAtPause(this, Long__sget_MIN_VALUE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__init_1(this: long, p_delay: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_delay = 0L;
+    l_delay = p_delay;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeDelayHelper__initFields(this);
+        TimeDelayHelper__uset_delay(this, l_delay);
+        jm_setStartTimeTNT_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__new_1(p_delay: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TimeDelayHelper__clinit();
+    this = jnew(jcid_TimeDelayHelper, jsize_TimeDelayHelper);
+    TimeDelayHelper__init_1(this, p_delay);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_isTimeTNT_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentTime = 0L;
+    l_currentTime = System__s_currentTimeMillis_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+            TimeDelayHelper__uset_startTime(this, l_currentTime);
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_isTimeSinceTNT_1__pI(this: long, p_delay: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_delay = 0L;
+    var l_currentTime = 0L;
+    l_delay = p_delay;
+    l_currentTime = System__s_currentTimeMillis_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > l_delay)) {
+            TimeDelayHelper__uset_startTime(this, l_currentTime);
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_isTime_1__pL(this: long, p_currentTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentTime = 0L;
+    l_currentTime = p_currentTime;
+    if ((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        TimeDelayHelper__uset_startTime(this, l_currentTime);
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_isTimeWithoutReset_1__pL(this: long, p_currentTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentTime = 0L;
+    l_currentTime = p_currentTime;
+    if ((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_isTimeSince_2__pIL(this: long, p_delay: long, p_currentTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_delay = 0L;
+    var l_currentTime = 0L;
+    l_delay = p_delay;
+    l_currentTime = p_currentTime;
+    if ((jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this)) > TimeDelayHelper__uget_delay(this))) {
+        TimeDelayHelper__uset_startTime(this, l_currentTime);
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_getElapsedTNT_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = System__s_currentTimeMillis_0(); jn_t1 = TimeDelayHelper__uget_startTime(this); jlsub(jn_t0, jn_t1) }
+};
+func TimeDelayHelper__m_getElapsed_1__pL(this: long, p_currentTime: long) -> long {
+    var l_currentTime = 0L;
+    l_currentTime = p_currentTime;
+    jlsub(l_currentTime, TimeDelayHelper__uget_startTime(this))
+};
+func TimeDelayHelper__m_isElapsed_2__pLL(this: long, p_currentTime: long, p_time: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentTime = 0L;
+    var l_time = 0L;
+    l_currentTime = p_currentTime;
+    l_time = p_time;
+    if ((jm_getElapsed_1__hL(this, l_currentTime) > l_time)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_isElapsedTNT_1__pL(this: long, p_time: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_time = 0L;
+    l_time = p_time;
+    if ((jm_getElapsedTNT_0(this) > l_time)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_setStartTime_1__pL(this: long, p_startTime: long) -> long {
+    var l_startTime = 0L;
+    l_startTime = p_startTime;
+    TimeDelayHelper__uset_startTime(this, l_startTime);
+    0L
+};
+func TimeDelayHelper__m_getStartTime_0(this: long) -> long {
+    TimeDelayHelper__uget_startTime(this)
+};
+func TimeDelayHelper__m_setStartTimeTNT_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TimeDelayHelper__uset_startTime(this, System__s_currentTimeMillis_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_pause_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TimeDelayHelper__uset_elapsedTimeAtPause(this, jm_getElapsedTNT_0(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeDelayHelper__uset_startTime(this, Long__sget_MAX_VALUE());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_resume_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((TimeDelayHelper__uget_elapsedTimeAtPause(this) != Long__sget_MIN_VALUE())) {
+        TimeDelayHelper__uset_startTime(this, { jn_t0 = System__s_currentTimeMillis_0(); jn_t1 = TimeDelayHelper__uget_elapsedTimeAtPause(this); jladd(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            TimeDelayHelper__uset_elapsedTimeAtPause(this, Long__sget_MIN_VALUE());
+            jm_setStartTimeTNT_0(this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_toStringAt_1__pL(this: long, p_currentTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentTime = 0L;
+    var l_elapsed = 0L;
+    var l_commonLabels = 0L;
+    var l_elapsedAsString = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_currentTime = p_currentTime;
+    l_elapsed = jm_getElapsed_1__hL(this, l_currentTime);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_elapsed > 0L)) {
+            l_commonLabels = CommonLabels__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_elapsedAsString = jr_strOfLong(l_elapsed);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_toString_0(jm_append_1__hS({ jn_t6 = jm_appendlong_1__hL({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_START(l_commonLabels); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = TimeDelayHelper__uget_startTime(this); jm_appendlong_1__hL(jn_t2, jn_t3) }; jn_t5 = jgetf_CURRENT(l_commonLabels); jm_append_1__hS(jn_t4, jn_t5) }, l_currentTime); jn_t7 = jgetf_ELAPSED(l_commonLabels); jm_append_1__hS(jn_t6, jn_t7) }, l_elapsedAsString));
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func TimeDelayHelper__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentTime = 0L;
+    var l_elapsed = 0L;
+    var l_commonLabels = 0L;
+    var l_elapsedAsString = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_currentTime = System__s_currentTimeMillis_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_elapsed = jm_getElapsed_1__hL(this, l_currentTime);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_elapsed > 0L)) {
+            l_commonLabels = CommonLabels__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_elapsedAsString = jr_strOfLong(l_elapsed);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_toString_0(jm_append_1__hS({ jn_t6 = jm_appendlong_1__hL({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_START(l_commonLabels); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = TimeDelayHelper__uget_startTime(this); jm_appendlong_1__hL(jn_t2, jn_t3) }; jn_t5 = jgetf_CURRENT(l_commonLabels); jm_append_1__hS(jn_t4, jn_t5) }, l_currentTime); jn_t7 = jgetf_ELAPSED(l_commonLabels); jm_append_1__hS(jn_t6, jn_t7) }, l_elapsedAsString));
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

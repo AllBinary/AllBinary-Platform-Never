@@ -1,0 +1,500 @@
+# jpackage org.allbinary.media.audio
+# jclass PlayerComposite extends Object implements Controllable Player
+# jfield PlayerComposite logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
+var PlayerComposite__sinit = 0L;
+func PlayerComposite__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PlayerComposite__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PlayerComposite__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PlayerComposite__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PlayerComposite__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PlayerComposite__uset_timeElapsedHelper(this, TimeDelayHelper__new_1(0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PlayerComposite__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__init_2(this: long, p_player: long, p_repeatTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_player = 0L;
+    var l_repeatTime = 0L;
+    l_player = p_player;
+    l_repeatTime = p_repeatTime;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PlayerComposite__initFields(this);
+        PlayerComposite__uset_player(this, l_player);
+        jsetf_delay(PlayerComposite__uget_timeElapsedHelper(this), l_repeatTime);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__new_2(p_player: long, p_repeatTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PlayerComposite__clinit();
+    this = jnew(jcid_PlayerComposite, jsize_PlayerComposite);
+    PlayerComposite__init_2(this, p_player, p_repeatTime);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_addPlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerListener = 0L;
+    l_playerListener = p_playerListener;
+    jm_addPlayerListener_1__hO(PlayerComposite__uget_player(this), l_playerListener);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_removePlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerListener = 0L;
+    l_playerListener = p_playerListener;
+    jm_removePlayerListener_1__hO(PlayerComposite__uget_player(this), l_playerListener);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_close_0(PlayerComposite__uget_player(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_deallocate_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_deallocate_0(PlayerComposite__uget_player(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_getContentType_0(this: long) -> long {
+    jm_getContentType_0(PlayerComposite__uget_player(this))
+};
+func PlayerComposite__m_getDuration_0(this: long) -> long {
+    jm_getDuration_0(PlayerComposite__uget_player(this))
+};
+func PlayerComposite__m_getMediaTime_0(this: long) -> long {
+    jm_getMediaTime_0(PlayerComposite__uget_player(this))
+};
+func PlayerComposite__m_prefetch_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_prefetch_0(PlayerComposite__uget_player(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = PlayerComposite__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)); jn_t2 = jr_str((jls_ab36b23d7db74fab != 0L ? jls_ab36b23d7db74fab : (jls_ab36b23d7db74fab = jr_lit("prefetch")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_realize_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_realize_0(PlayerComposite__uget_player(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = PlayerComposite__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)); jn_t2 = jr_str((jls_18f0d8a217016806 != 0L ? jls_18f0d8a217016806 : (jls_18f0d8a217016806 = jr_lit("realize")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_getState_0(this: long) -> long {
+    jm_getState_0(PlayerComposite__uget_player(this))
+};
+func PlayerComposite__m_setLoopCount_1__pI(this: long, p_count: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_count = 0L;
+    l_count = p_count;
+    jm_setLoopCount_1__hI(PlayerComposite__uget_player(this), l_count);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_setMediaTime_1__pL(this: long, p_now: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_now = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_now = p_now;
+    while (jn_flow == 0) {
+        jn_ret = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = PlayerComposite__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)); jn_t2 = jr_str((jls_82bf86339b830649 != 0L ? jls_82bf86339b830649 : (jls_82bf86339b830649 = jr_lit("setMediaTime")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = (-1L);
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = PlayerComposite__uget_timeElapsedHelper(this); jn_t1 = jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this)); jm_isTime_1__hL(jn_t0, jn_t1) } != 0L)) {
+            jm_start_0(PlayerComposite__uget_player(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t2 = PlayerComposite__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)); jn_t4 = jgetf_START_METHOD_NAME(PlayerComposite__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_stop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_stop_0(PlayerComposite__uget_player(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = PlayerComposite__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)); jn_t2 = jr_str((jls_acf2527e1d2145bb != 0L ? jls_acf2527e1d2145bb : (jls_acf2527e1d2145bb = jr_lit("stop")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_getControl_1__pS(this: long, p_controlType: long) -> long {
+    var l_controlType = 0L;
+    l_controlType = p_controlType;
+    jm_getControl_1__hS(PlayerComposite__uget_player(this), l_controlType)
+};
+func PlayerComposite__m_getControls_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jthrow(RuntimeException__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_setVolume_2__pII(this: long, p_leftVolume: long, p_rightVolume: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_leftVolume = 0L;
+    var l_rightVolume = 0L;
+    var l_controllable2 = 0L;
+    l_leftVolume = p_leftVolume;
+    l_rightVolume = p_rightVolume;
+    l_controllable2 = PlayerComposite__uget_player(this);
+    jm_setVolume_2__hII(l_controllable2, l_leftVolume, l_rightVolume);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PlayerComposite__m_getPlayerP_0(this: long) -> long {
+    PlayerComposite__uget_player(this)
+};
+

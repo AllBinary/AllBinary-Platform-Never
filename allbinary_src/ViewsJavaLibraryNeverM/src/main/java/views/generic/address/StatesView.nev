@@ -1,0 +1,199 @@
+# jpackage views.generic.address
+# jclass StatesView extends Object implements DomNodeInterface
+# jfield StatesView logUtil commonStrings
+var StatesView__sinit = 0L;
+func StatesView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StatesView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StatesView__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StatesView__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StatesView__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StatesView__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StatesView__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StatesView__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StatesView__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StatesView__clinit();
+    this = jnew(jcid_StatesView, jsize_StatesView);
+    StatesView__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StatesView__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_node = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_statesFile = 0L;
+    var l_lineReader = 0L;
+    var l_option = 0L;
+    var l_e = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_document = p_document;
+    while (jn_flow == 0) {
+        l_node = jm_createElement_1__hS(l_document, StreetAddressData__sget_STATES());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_statesFile = { jn_t2 = { jn_t0 = URLGLOBALS__s_getMainPath_0(); jn_t1 = jgetf_LINEDATAPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()); jr_concat(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_42f82a1e227bcb2e != 0L ? jls_42f82a1e227bcb2e : (jls_42f82a1e227bcb2e = jr_lit("states.txt")))); jr_concat(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_lineReader = LineReader__new_1(l_statesFile);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            while (jn_flow == 0 && (jm_hasNext_0(l_lineReader) != 0L)) {
+                l_option = jm_next_0(l_lineReader);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, StreetAddressData__sget_STATE(), l_option));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_node;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t4 = LogConfigTypes__sget_LOGGING(); jn_t5 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t4, jn_t5) } != 0L)) {
+                { jn_t6 = StatesView__uget_logUtil(this); jn_t7 = jgetf_FAILURE(StatesView__uget_commonStrings(this)); jn_t8 = jr_str((jls_ce2ade6018d6bed9 != 0L ? jls_ce2ade6018d6bed9 : (jls_ce2ade6018d6bed9 = jr_lit("toXmlNode")))); jm_put_4__hSOSU(jn_t6, jn_t7, this, jn_t8, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,96 @@
+# jpackage org.allbinary.input.media.image
+# jclass InputImageIOInterfaceFactory extends Object
+var InputImageIOInterfaceFactory__sinit = 0L;
+func InputImageIOInterfaceFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InputImageIOInterfaceFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputImageIOInterfaceFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputImageIOInterfaceFactory__initFields(this: long) -> long {
+    0L
+};
+func InputImageIOInterfaceFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputImageIOInterfaceFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputImageIOInterfaceFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InputImageIOInterfaceFactory__clinit();
+    this = jnew(jcid_InputImageIOInterfaceFactory, jsize_InputImageIOInterfaceFactory);
+    InputImageIOInterfaceFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputImageIOInterfaceFactory__s_getInstance_1__pO(p_imageType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageType = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    InputImageIOInterfaceFactory__clinit();
+    l_imageType = p_imageType;
+    if ((l_imageType == InputImageType__sget_CAPTURE())) {
+        jn_ret = CapturedImageInputOutput__new_0();
+        jn_flow = 1;
+        0
+    } else if ((l_imageType == InputImageType__sget_COMPARISON())) {
+        jn_ret = ComparisonImageInputOutput__new_0();
+        jn_flow = 1;
+        0
+    } else if ((l_imageType == InputImageType__sget_MOTION())) {
+        jn_ret = MotionRectanglesImageInputOutput__new_0();
+        jn_flow = 1;
+        0
+    } else {
+        jthrow(Exception__new_1({ jn_t0 = jr_str((jls_2cce8921f601d316 != 0L ? jls_2cce8921f601d316 : (jls_2cce8921f601d316 = jr_lit("No ImageIOInterface for: ")))); jn_t1 = jm_toString_0(l_imageType); jr_concat(jn_t0, jn_t1) }));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

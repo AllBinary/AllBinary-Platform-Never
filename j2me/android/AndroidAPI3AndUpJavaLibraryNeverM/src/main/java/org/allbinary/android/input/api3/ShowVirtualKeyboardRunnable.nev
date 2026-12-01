@@ -1,0 +1,171 @@
+# jpackage org.allbinary.android.input.api3
+# jclass ShowVirtualKeyboardRunnable extends Object implements Runnable
+# jfield ShowVirtualKeyboardRunnable logUtil activity
+var ShowVirtualKeyboardRunnable__sinit = 0L;
+func ShowVirtualKeyboardRunnable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ShowVirtualKeyboardRunnable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ShowVirtualKeyboardRunnable__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShowVirtualKeyboardRunnable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ShowVirtualKeyboardRunnable__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShowVirtualKeyboardRunnable__init_1(this: long, p_activity: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_activity = 0L;
+    l_activity = p_activity;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ShowVirtualKeyboardRunnable__initFields(this);
+        ShowVirtualKeyboardRunnable__uset_activity(this, l_activity);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShowVirtualKeyboardRunnable__new_1(p_activity: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ShowVirtualKeyboardRunnable__clinit();
+    this = jnew(jcid_ShowVirtualKeyboardRunnable, jsize_ShowVirtualKeyboardRunnable);
+    ShowVirtualKeyboardRunnable__init_1(this, p_activity);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShowVirtualKeyboardRunnable__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_inputMethodManager = 0L;
+    var l_viewCompositeInterface = 0L;
+    var l_view = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    while (jn_flow == 0) {
+        l_inputMethodManager = { jn_t0 = ShowVirtualKeyboardRunnable__uget_activity(this); jn_t1 = Context__sget_INPUT_METHOD_SERVICE(); jm_getSystemService_1__hU(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_viewCompositeInterface = ShowVirtualKeyboardRunnable__uget_activity(this);
+            if ((l_viewCompositeInterface == 0L)) {
+                ForcedLogUtil__s_log_2__hSO(jr_str((jls_a70764908a50906c != 0L ? jls_a70764908a50906c : (jls_a70764908a50906c = jr_lit("Activity Null")))), this);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_view = jm_getView_0(l_viewCompositeInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = jm_getWindowToken_0(l_view); jn_t3 = InputMethodManager__sget_SHOW_FORCED(); jm_toggleSoftInputFromWindow_3__hUUI(l_inputMethodManager, jn_t2, jn_t3, 0L) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t4 = ShowVirtualKeyboardRunnable__uget_logUtil(this); jn_t5 = jgetf_EXCEPTION(l_commonStrings); jn_t6 = jgetf_RUN(l_commonStrings); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

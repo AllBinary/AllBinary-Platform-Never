@@ -1,0 +1,155 @@
+# jpackage org.allbinary.logic.visual.transform.info.objectConfig.generator
+# jclass TransformInfoObjectConfigGeneratorFactory extends Object implements TransformInfoObjectConfigGeneratorFactoryInterface
+# jfield TransformInfoObjectConfigGeneratorFactory logUtil
+var TransformInfoObjectConfigGeneratorFactory__sinit = 0L;
+var TransformInfoObjectConfigGeneratorFactory__sv_instance = 0L;
+func TransformInfoObjectConfigGeneratorFactory__sget_instance() -> long {
+    TransformInfoObjectConfigGeneratorFactory__clinit();
+    TransformInfoObjectConfigGeneratorFactory__sv_instance
+};
+func TransformInfoObjectConfigGeneratorFactory__sset_instance(v: long) -> long {
+    TransformInfoObjectConfigGeneratorFactory__clinit();
+    TransformInfoObjectConfigGeneratorFactory__sv_instance = v;
+    v
+};
+func TransformInfoObjectConfigGeneratorFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TransformInfoObjectConfigGeneratorFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TransformInfoObjectConfigGeneratorFactory__sinit = 1L;
+        Object__clinit();
+        TransformInfoObjectConfigGeneratorFactory__sv_instance = TransformInfoObjectConfigGeneratorFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoObjectConfigGeneratorFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TransformInfoObjectConfigGeneratorFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoObjectConfigGeneratorFactory__s_getInstance_0() -> long {
+    TransformInfoObjectConfigGeneratorFactory__clinit();
+    TransformInfoObjectConfigGeneratorFactory__sget_instance()
+};
+func TransformInfoObjectConfigGeneratorFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TransformInfoObjectConfigGeneratorFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoObjectConfigGeneratorFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TransformInfoObjectConfigGeneratorFactory__clinit();
+    this = jnew(jcid_TransformInfoObjectConfigGeneratorFactory, jsize_TransformInfoObjectConfigGeneratorFactory);
+    TransformInfoObjectConfigGeneratorFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    var l_type = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    l_type = jm_getOutputTypeName_0(jm_getObjectConfigInterface_0(l_transformInfoInterface));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = TransformInfoObjectConfigGeneratorFactory__uget_logUtil(this); jn_t3 = jr_concat(jr_str((jls_a4ea9cbe72fca03d != 0L ? jls_a4ea9cbe72fca03d : (jls_a4ea9cbe72fca03d = jr_lit("Generating Instance for type: ")))), l_type); jn_t4 = jgetf_GET_INSTANCE(l_commonStrings); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((((l_type == 0L) || (jm_compareTo_1__hS(l_type, jgetf_RESPONSE(InputOutputTypeData__s_getInstance_0())) == 0L)) || (jm_isChild_0(l_transformInfoInterface) != 0L))) {
+            jn_ret = BasicGenerator__new_0();
+            jn_flow = 1;
+            0
+        } else if ((jm_compareTo_1__hU(l_type, jgetf_FILE(InputOutputTypeData__s_getInstance_0())) == 0L)) {
+            jn_ret = StoreFileGenerator__new_1(l_transformInfoInterface);
+            jn_flow = 1;
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_21e9c297af8a8ec6 != 0L ? jls_21e9c297af8a8ec6 : (jls_21e9c297af8a8ec6 = jr_lit("No Such TransformInfoObjectConfigGenerator Type"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

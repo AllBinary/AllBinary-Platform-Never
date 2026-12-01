@@ -1,0 +1,150 @@
+# jpackage org.allbinary.graphics.form
+# jclass FormTypeFactory extends Object
+# jfield FormTypeFactory UNK NULL_FORM_TYPE TEMP_HORIZONTAL_FORM HORIZONTAL_FORM VERTICAL_CENTER_FORM
+var FormTypeFactory__sinit = 0L;
+var FormTypeFactory__sv_instance = 0L;
+func FormTypeFactory__sget_instance() -> long {
+    FormTypeFactory__clinit();
+    FormTypeFactory__sv_instance
+};
+func FormTypeFactory__sset_instance(v: long) -> long {
+    FormTypeFactory__clinit();
+    FormTypeFactory__sv_instance = v;
+    v
+};
+func FormTypeFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FormTypeFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FormTypeFactory__sinit = 1L;
+        Object__clinit();
+        FormTypeFactory__sv_instance = FormTypeFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FormTypeFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FormTypeFactory__uset_UNK(this, jr_str((jls_6f504d2a1343afd5 != 0L ? jls_6f504d2a1343afd5 : (jls_6f504d2a1343afd5 = jr_lit("Unknown FormType")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FormTypeFactory__uset_NULL_FORM_TYPE(this, FormType__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FormTypeFactory__uset_TEMP_HORIZONTAL_FORM(this, FormType__new_1(jr_str((jls_7a4339cc8813a9ad != 0L ? jls_7a4339cc8813a9ad : (jls_7a4339cc8813a9ad = jr_lit("TempHorizontal"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FormTypeFactory__uset_HORIZONTAL_FORM(this, FormType__new_1(jr_str((jls_297a940d25f32daa != 0L ? jls_297a940d25f32daa : (jls_297a940d25f32daa = jr_lit("Horizontal"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FormTypeFactory__uset_VERTICAL_CENTER_FORM(this, FormType__new_1(jr_str((jls_dc7f3a5409e16666 != 0L ? jls_dc7f3a5409e16666 : (jls_dc7f3a5409e16666 = jr_lit("Vertical"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FormTypeFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FormTypeFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FormTypeFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FormTypeFactory__clinit();
+    this = jnew(jcid_FormTypeFactory, jsize_FormTypeFactory);
+    FormTypeFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FormTypeFactory__s_getInstance_0() -> long {
+    FormTypeFactory__clinit();
+    FormTypeFactory__sget_instance()
+};
+func FormTypeFactory__m_getFormType_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayInfo = 0L;
+    var l_formType = 0L;
+    l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_formType = 0L;
+        if ((jm_isPortrait_0(l_displayInfo) != 0L)) {
+            l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM(this);
+            0
+        } else {
+            l_formType = FormTypeFactory__uget_HORIZONTAL_FORM(this);
+            0
+        };
+        jn_ret = l_formType;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

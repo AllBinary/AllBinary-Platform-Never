@@ -1,0 +1,363 @@
+# jpackage org.allbinary.data.tree.dom.document
+# jclass XmlDocumentHelper extends Object
+# jfield XmlDocumentHelper logUtil INDENT_NUMBER indent ignoreDeclaration
+var XmlDocumentHelper__sinit = 0L;
+var XmlDocumentHelper__sv_instance = 0L;
+func XmlDocumentHelper__sget_instance() -> long {
+    XmlDocumentHelper__clinit();
+    XmlDocumentHelper__sv_instance
+};
+func XmlDocumentHelper__sset_instance(v: long) -> long {
+    XmlDocumentHelper__clinit();
+    XmlDocumentHelper__sv_instance = v;
+    v
+};
+func XmlDocumentHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((XmlDocumentHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XmlDocumentHelper__sinit = 1L;
+        Object__clinit();
+        XmlDocumentHelper__sv_instance = XmlDocumentHelper__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlDocumentHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    XmlDocumentHelper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XmlDocumentHelper__uset_INDENT_NUMBER(this, jr_str((jls_7e65bb8464979892 != 0L ? jls_7e65bb8464979892 : (jls_7e65bb8464979892 = jr_lit("indent-number")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlDocumentHelper__s_getInstance_0() -> long {
+    XmlDocumentHelper__clinit();
+    XmlDocumentHelper__sget_instance()
+};
+func XmlDocumentHelper__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XmlDocumentHelper__initFields(this);
+        jm_init_2__hIZ(this, 4L, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlDocumentHelper__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    XmlDocumentHelper__clinit();
+    this = jnew(jcid_XmlDocumentHelper, jsize_XmlDocumentHelper);
+    XmlDocumentHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlDocumentHelper__m_init_2__pIZ(this: long, p_indent: long, p_ignoreDeclaration: long) -> long {
+    var l_indent = 0L;
+    var l_ignoreDeclaration = 0L;
+    l_indent = p_indent;
+    l_ignoreDeclaration = p_ignoreDeclaration;
+    XmlDocumentHelper__uset_indent(this, l_indent);
+    XmlDocumentHelper__uset_ignoreDeclaration(this, l_ignoreDeclaration);
+    0L
+};
+func XmlDocumentHelper__m_createTransformer_2__pIZ(this: long, p_indent: long, p_ignoreDeclaration: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_indent = 0L;
+    var l_ignoreDeclaration = 0L;
+    var l_booleanFactory = 0L;
+    var l_transformerFactory = 0L;
+    var l_transformer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_indent = p_indent;
+    l_ignoreDeclaration = p_ignoreDeclaration;
+    l_booleanFactory = BooleanFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_transformerFactory = TransformerFactory__s_newInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setAttribute_2__hSI(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this), l_indent);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_transformer = jm_newTransformer_0(l_transformerFactory);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = OutputKeys__sget_ENCODING(); jn_t1 = jgetf_UTF_8(CharacterSetData__s_getInstance_0()); jm_setOutputProperty_2__hUS(l_transformer, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = OutputKeys__sget_OMIT_XML_DECLARATION(); jn_t3 = ((l_ignoreDeclaration != 0L) ? jgetf_YES(l_booleanFactory) : jgetf_NO(l_booleanFactory)); jm_setOutputProperty_2__hUU(l_transformer, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = OutputKeys__sget_INDENT(); jn_t5 = jgetf_YES(l_booleanFactory); jm_setOutputProperty_2__hSS(l_transformer, jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_transformer;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlDocumentHelper__m_createTransformer_0(this: long) -> long {
+    var l_currentIndent = 0L;
+    var l_currentIgnoreDeclaration = 0L;
+    l_currentIndent = 0L;
+    l_currentIgnoreDeclaration = 0L;
+    l_currentIndent = XmlDocumentHelper__uget_indent(this);
+    l_currentIgnoreDeclaration = XmlDocumentHelper__uget_ignoreDeclaration(this);
+    jm_createTransformer_2__hIZ(this, l_currentIndent, l_currentIgnoreDeclaration)
+};
+func XmlDocumentHelper__m_format_1__pS(this: long, p_xmlString: long) -> long {
+    var l_xmlString = 0L;
+    l_xmlString = p_xmlString;
+    jm_formatWithTransformer_2__hSO(this, l_xmlString, jm_createTransformer_0(this))
+};
+func XmlDocumentHelper__m_formatWithTransformer_2__pSO(this: long, p_xmlString: long, p_transformer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_xmlString = 0L;
+    var l_transformer = 0L;
+    var l_src = 0L;
+    var l_document = 0L;
+    var l_out = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_xmlString = p_xmlString;
+    l_transformer = p_transformer;
+    l_src = InputSource__new_1(StringReader__new_1(l_xmlString));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_document = jm_parse_1__hO(jm_newDocumentBuilder_0(DocumentBuilderFactory__s_newInstance_0()), l_src);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_out = StringWriter__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = DOMSource__new_1(l_document); jn_t1 = StreamResult__new_1(l_out); jm_transform_2__hOO(l_transformer, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_out);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlDocumentHelper__s_toString_1__pO(p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_domSource = 0L;
+    var l_byteArrayOutputStream = 0L;
+    var l_streamResult = 0L;
+    var l_copyTransformerFactory = 0L;
+    var l_copyTransformer = 0L;
+    var l_e = 0L;
+    XmlDocumentHelper__clinit();
+    l_document = p_document;
+    while (jn_flow == 0) {
+        l_domSource = DOMSource__new_1(l_document);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_byteArrayOutputStream = ByteArrayOutputStream__new_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_streamResult = StreamResult__new_1(l_byteArrayOutputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_copyTransformerFactory = TransformerFactory__s_newInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_copyTransformer = jm_newTransformer_0(l_copyTransformerFactory);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_transform_2__hOO(l_copyTransformer, l_domSource, l_streamResult);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_toString_0(l_byteArrayOutputStream);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

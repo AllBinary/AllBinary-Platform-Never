@@ -1,0 +1,203 @@
+# jpackage org.allbinary.logic.communication.sql
+# jclass AbSqlTableUtil extends Object
+# jfield AbSqlTableUtil TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
+var AbSqlTableUtil__sinit = 0L;
+var AbSqlTableUtil__sv_instance = 0L;
+func AbSqlTableUtil__sget_instance() -> long {
+    AbSqlTableUtil__clinit();
+    AbSqlTableUtil__sv_instance
+};
+func AbSqlTableUtil__sset_instance(v: long) -> long {
+    AbSqlTableUtil__clinit();
+    AbSqlTableUtil__sv_instance = v;
+    v
+};
+func AbSqlTableUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbSqlTableUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbSqlTableUtil__sinit = 1L;
+        Object__clinit();
+        AbSqlTableUtil__sv_instance = AbSqlTableUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbSqlTableUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbSqlTableUtil__uset_TABLE_LABEL(this, jr_str((jls_06f16888a22c9dbb != 0L ? jls_06f16888a22c9dbb : (jls_06f16888a22c9dbb = jr_lit("Table: ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbSqlTableUtil__uset_stringUtil(this, StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AbSqlTableUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AbSqlTableUtil__uset_commonSeps(this, CommonSeps__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AbSqlTableUtil__uset_sqlStrings(this, SqlStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbSqlTableUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AbSqlTableUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbSqlTableUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbSqlTableUtil__clinit();
+    this = jnew(jcid_AbSqlTableUtil, jsize_AbSqlTableUtil);
+    AbSqlTableUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbSqlTableUtil__s_getInstance_0() -> long {
+    AbSqlTableUtil__clinit();
+    AbSqlTableUtil__sget_instance()
+};
+func AbSqlTableUtil__m_backupTable_1__pO(this: long, p_abSqlTable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abSqlTable = 0L;
+    var l_tableName = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_abSqlTable = p_abSqlTable;
+    l_tableName = jm_getTableName_0(l_abSqlTable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = { jn_t0 = jr_concat(AbSqlTableUtil__uget_TABLE_LABEL(this), l_tableName); jn_t1 = jr_str((jls_459aa7ed071384ed != 0L ? jls_459aa7ed071384ed : (jls_459aa7ed071384ed = jr_lit(" Backup Failed")))); jr_concat(jn_t0, jn_t1) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbSqlTableUtil__m_restoreTable_2__pOO(this: long, p_abSqlTable: long, p_portion: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abSqlTable = 0L;
+    var l_portion = 0L;
+    var l_tableName = 0L;
+    var l_stringBuffer = 0L;
+    l_abSqlTable = p_abSqlTable;
+    l_portion = p_portion;
+    l_tableName = jm_getTableName_0(l_abSqlTable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, AbSqlTableUtil__uget_TABLE_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, l_tableName);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_b896f60a05ac60ab != 0L ? jls_b896f60a05ac60ab : (jls_b896f60a05ac60ab = jr_lit(" Restoration Failed")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

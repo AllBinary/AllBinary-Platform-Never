@@ -1,0 +1,254 @@
+# jpackage org.allbinary.game.input
+# jclass InputFactory extends Object
+# jfield InputFactory logUtil commonStrings KEY_CODE_LABEL DEVICE_ID_LABEL MAX inputIntegerArray NO_INPUT
+var InputFactory__sinit = 0L;
+var InputFactory__sv_instance = 0L;
+func InputFactory__sget_instance() -> long {
+    InputFactory__clinit();
+    InputFactory__sv_instance
+};
+func InputFactory__sset_instance(v: long) -> long {
+    InputFactory__clinit();
+    InputFactory__sv_instance = v;
+    v
+};
+func InputFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InputFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__sinit = 1L;
+        Object__clinit();
+        InputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    InputFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__uset_KEY_CODE_LABEL(this, jr_str((jls_1fee3884e55c7a4f != 0L ? jls_1fee3884e55c7a4f : (jls_1fee3884e55c7a4f = jr_lit("KeyCode: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__uset_DEVICE_ID_LABEL(this, jr_str((jls_1f5cf4fb7c2f662f != 0L ? jls_1f5cf4fb7c2f662f : (jls_1f5cf4fb7c2f662f = jr_lit("DeviceId: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__uset_MAX(this, jm_getMin_0(SmallIntegerSingletonFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__uset_inputIntegerArray(this, jr_newArray(InputFactory__uget_MAX(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__uset_NO_INPUT(this, Input__new_2(0L, jgetf_UNKNOWN(InputFactory__uget_commonStrings(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputFactory__s_getInstance_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    InputFactory__clinit();
+    if ((InputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        InputFactory__sset_instance(InputFactory__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = InputFactory__sget_instance();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N68488 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InputFactory__initFields(this);
+        l_size = jr_alen(InputFactory__uget_inputIntegerArray(this));
+        l_index = 0L;
+        jfirst_N68488 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68488)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68488 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = InputFactory__uget_inputIntegerArray(this); jn_t1 = InputFactory__uget_NO_INPUT(this); jr_aset(jn_t0, l_index, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InputFactory__clinit();
+    this = jnew(jcid_InputFactory, jsize_InputFactory);
+    InputFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputFactory__m_add_2__pIO(this: long, p_id: long, p_input: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_id = 0L;
+    var l_input = 0L;
+    l_id = p_id;
+    l_input = p_input;
+    jr_aset(InputFactory__uget_inputIntegerArray(this), l_id, l_input);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InputFactory__m_getInstanceById_1__pI(this: long, p_id: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_id = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_id = p_id;
+    if ((l_id < 0L)) {
+        l_id = ((((0L - l_id) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        0
+    };
+    if ((l_id > jr_alen(InputFactory__uget_inputIntegerArray(this)))) {
+        { jn_t2 = InputFactory__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_d434460f47cd7528 != 0L ? jls_d434460f47cd7528 : (jls_d434460f47cd7528 = jr_lit("Warning id: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_id)); jn_t4 = jgetf_GET_INSTANCE(InputFactory__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = InputFactory__uget_NO_INPUT(this);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jr_aget(InputFactory__uget_inputIntegerArray(this), l_id);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

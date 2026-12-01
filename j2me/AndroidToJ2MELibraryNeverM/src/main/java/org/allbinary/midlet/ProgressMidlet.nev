@@ -1,0 +1,217 @@
+# jpackage org.allbinary.midlet
+# jclass ProgressMidlet extends AllBinaryMidlet
+# jfield ProgressMidlet abeClientInformation
+var ProgressMidlet__sinit = 0L;
+func ProgressMidlet__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ProgressMidlet__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ProgressMidlet__sinit = 1L;
+        AllBinaryMidlet__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProgressMidlet__initFields(this: long) -> long {
+    0L
+};
+func ProgressMidlet__init_1(this: long, p_clientInformationFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_clientInformationFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_clientInformationFactory = p_clientInformationFactory;
+    AllBinaryMidlet__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ProgressMidlet__initFields(this);
+        { jn_t0 = Globals__s_getInstance_0(); jn_t1 = jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0(), this); jn_t2 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jm_init_2__hUS(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_preInit_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ProgressMidlet__uset_abeClientInformation(this, jm_getInstance_0(l_clientInformationFactory));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProgressMidlet__new_1(p_clientInformationFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ProgressMidlet__clinit();
+    this = jnew(jcid_ProgressMidlet, jsize_ProgressMidlet);
+    ProgressMidlet__init_1(this, p_clientInformationFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProgressMidlet__m_preInit_0(this: long) -> long {
+    0L
+};
+func ProgressMidlet__m_exitProgress_1__pZ(this: long, p_isProgress: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_isProgress = 0L;
+    var l_processor = 0L;
+    var l_primaryThreadPool = 0L;
+    var l_runnable = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_e2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_isProgress = p_isProgress;
+    l_processor = jm_getExitInstance_1__hO(MidletExitProcessorFactory__s_getInstance_0(), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_runnable = ExitRunnable__new_3(this, l_processor, l_isProgress);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_runTask_1__hO(l_primaryThreadPool, l_runnable);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = ProgressMidlet__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(ProgressMidlet__uget_commonStrings(this)); jn_t2 = jr_str((jls_c5e2447d17f7138a != 0L ? jls_c5e2447d17f7138a : (jls_c5e2447d17f7138a = jr_lit("exit")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                while (jn_flow == 0) {
+                    jm_process_0(l_processor);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                    l_e2 = jexc;
+                    jexc = 0L;
+                    { jn_t3 = ProgressMidlet__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(ProgressMidlet__uget_commonStrings(this)); jn_t5 = jr_str((jls_c5e2447d17f7138a != 0L ? jls_c5e2447d17f7138a : (jls_c5e2447d17f7138a = jr_lit("exit")))); jm_put_4__hSOSU(jn_t3, jn_t4, this, jn_t5, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

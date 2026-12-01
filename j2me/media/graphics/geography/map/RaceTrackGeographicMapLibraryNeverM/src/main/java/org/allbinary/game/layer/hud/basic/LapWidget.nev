@@ -1,0 +1,191 @@
+# jpackage org.allbinary.game.layer.hud.basic
+# jclass LapWidget extends BasicHud
+# jfield LapWidget LAP_STR OF_STR string
+var LapWidget__sinit = 0L;
+func LapWidget__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LapWidget__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LapWidget__sinit = 1L;
+        BasicHud__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapWidget__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LapWidget__uset_LAP_STR(this, jr_str((jls_8181f232f17278b3 != 0L ? jls_8181f232f17278b3 : (jls_8181f232f17278b3 = jr_lit("Lap ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LapWidget__uset_OF_STR(this, jr_str((jls_f6c97129a6970df5 != 0L ? jls_f6c97129a6970df5 : (jls_f6c97129a6970df5 = jr_lit(" of ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LapWidget__uset_string(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapWidget__init_3(this: long, p_location: long, p_direction: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_basicColor = 0L;
+    l_location = p_location;
+    l_direction = p_direction;
+    l_basicColor = p_basicColor;
+    BasicHud__init_4(this, l_location, l_direction, 2L, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LapWidget__initFields(this);
+        LapWidget__uset_updateMaxHeight(this, 15L);
+        LapWidget__uset_updateMaxWidth(this, 40L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapWidget__new_3(p_location: long, p_direction: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LapWidget__clinit();
+    this = jnew(jcid_LapWidget, jsize_LapWidget);
+    LapWidget__init_3(this, p_location, p_direction, p_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapWidget__m_update_1__pO(this: long, p_lapInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lapInfo = 0L;
+    var l_stringBuffer = 0L;
+    l_lapInfo = p_lapInfo;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_delete_2__hII(l_stringBuffer, 0L, jm_length_0(l_stringBuffer));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, LapWidget__uget_LAP_STR(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getCurrentLap_0(l_lapInfo));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, LapWidget__uget_OF_STR(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getTotalLaps_0(l_lapInfo));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LapWidget__uset_string(this, jm_toString_0(l_stringBuffer));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapWidget__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    BasicHud__m_paintString_2__hOS(this, l_graphics, LapWidget__uget_string(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

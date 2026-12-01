@@ -1,0 +1,104 @@
+# jpackage org.allbinary.logic.math.vector
+# jclass YAxisMathVector extends MathVector
+var YAxisMathVector__sinit = 0L;
+func YAxisMathVector__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((YAxisMathVector__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        YAxisMathVector__sinit = 1L;
+        MathVector__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func YAxisMathVector__initFields(this: long) -> long {
+    0L
+};
+func YAxisMathVector__init_2(this: long, p_magnitudeBasicDecimal: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_magnitudeBasicDecimal = 0L;
+    var l_direction = 0L;
+    l_magnitudeBasicDecimal = p_magnitudeBasicDecimal;
+    l_direction = p_direction;
+    MathVector__init_2(this, l_magnitudeBasicDecimal, l_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        YAxisMathVector__initFields(this);
+        jm_calculate_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func YAxisMathVector__new_2(p_magnitudeBasicDecimal: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    YAxisMathVector__clinit();
+    this = jnew(jcid_YAxisMathVector, jsize_YAxisMathVector);
+    YAxisMathVector__init_2(this, p_magnitudeBasicDecimal, p_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func YAxisMathVector__m_getResult_0(this: long) -> long {
+    YAxisMathVector__uget_resultBasicDecimal(this)
+};
+func YAxisMathVector__m_calculate_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_result = 0L;
+    l_result = { jn_t0 = jm_getUnscaled_0(jm_getMagnitude_0(this)); jn_t1 = jm_getDirection_0(this); YAxisMathVectorUtil__s_calculate_2__hLI(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        YAxisMathVector__uset_resultBasicDecimal(this, BasicDecimal__new_1(l_result));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

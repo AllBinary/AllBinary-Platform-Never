@@ -1,0 +1,114 @@
+# jpackage org.allbinary.media.graphics.geography.pathfinding
+# jclass PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase
+var PathFindingNodeCostInfoFactory__sinit = 0L;
+func PathFindingNodeCostInfoFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PathFindingNodeCostInfoFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathFindingNodeCostInfoFactory__sinit = 1L;
+        PathFindingNodeCostInfoFactoryBase__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingNodeCostInfoFactory__initFields(this: long) -> long {
+    0L
+};
+func PathFindingNodeCostInfoFactory__init_1(this: long, p_max: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_max = 0L;
+    l_max = p_max;
+    PathFindingNodeCostInfoFactoryBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathFindingNodeCostInfoFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingNodeCostInfoFactory__new_1(p_max: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PathFindingNodeCostInfoFactory__clinit();
+    this = jnew(jcid_PathFindingNodeCostInfoFactory, jsize_PathFindingNodeCostInfoFactory);
+    PathFindingNodeCostInfoFactory__init_1(this, p_max);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingNodeCostInfoFactory__m_create_5__pOOOLL(this: long, p_geographicMapInterface: long, p_goingToGeographicMapCellPosition: long, p_geographicMapCellPosition: long, p_costFromStart: long, p_costToEnd: long) -> long {
+    var l_geographicMapInterface = 0L;
+    var l_goingToGeographicMapCellPosition = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var l_costFromStart = 0L;
+    var l_costToEnd = 0L;
+    l_geographicMapInterface = p_geographicMapInterface;
+    l_goingToGeographicMapCellPosition = p_goingToGeographicMapCellPosition;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    l_costFromStart = p_costFromStart;
+    l_costToEnd = p_costToEnd;
+    0L
+};
+func PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO(this: long, p_geographicMapInterface: long, p_comingFromGeographicMapCellPosition: long, p_geographicMapCellPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterface = 0L;
+    var l_comingFromGeographicMapCellPosition = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var l_geographicMapCellType = 0L;
+    var l_geographicMapCellType2 = 0L;
+    var l_raceTrackGeographicMapCellType = 0L;
+    var l_raceTrackGeographicMapCellType2 = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_geographicMapInterface = p_geographicMapInterface;
+    l_comingFromGeographicMapCellPosition = p_comingFromGeographicMapCellPosition;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    l_geographicMapCellType = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_comingFromGeographicMapCellPosition);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_geographicMapCellType2 = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_geographicMapCellPosition);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_raceTrackGeographicMapCellType = l_geographicMapCellType;
+        l_raceTrackGeographicMapCellType2 = l_geographicMapCellType2;
+        jn_ret = { jn_t0 = jm_getTravelCost_0(l_raceTrackGeographicMapCellType); jn_t1 = jm_getTravelCost_0(l_raceTrackGeographicMapCellType2); jladd(jn_t0, jn_t1) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

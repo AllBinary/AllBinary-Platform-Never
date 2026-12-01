@@ -1,0 +1,100 @@
+# jpackage views.generic.address.shipping
+# jclass AddValidationView extends ShippingAddressView implements ValidationComponentInterface
+var AddValidationView__sinit = 0L;
+func AddValidationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AddValidationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AddValidationView__sinit = 1L;
+        ShippingAddressView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AddValidationView__initFields(this: long) -> long {
+    0L
+};
+func AddValidationView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    ShippingAddressView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AddValidationView__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AddValidationView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AddValidationView__clinit();
+    this = jnew(jcid_AddValidationView, jsize_AddValidationView);
+    AddValidationView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AddValidationView__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AddValidationView__uset_streetAddress(this, StreetAddress__new_1(jm_getRequest_0(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isValid_0(AddValidationView__uget_streetAddress(this)) == 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AddValidationView__m_validationInfo_0(this: long) -> long {
+    jm_validationInfo_0(AddValidationView__uget_streetAddress(this))
+};
+func AddValidationView__m_toValidationInfoDoc_0(this: long) -> long {
+    0L
+};
+func AddValidationView__m_toValidationInfoNode_1__pO(this: long, p_document: long) -> long {
+    var l_document = 0L;
+    l_document = p_document;
+    0L
+};
+func AddValidationView__m_getTransformInfoInterface_0(this: long) -> long {
+    ShippingAddressView__m_getTransformInfoInterface_0(this)
+};
+

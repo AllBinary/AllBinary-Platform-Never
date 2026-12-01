@@ -1,0 +1,200 @@
+# jpackage org.allbinary.input.motion.button
+# jclass TouchButtonInput extends Input implements GameKeyEventSourceInterface
+# jfield TouchButtonInput logUtil gameKeyEventFactory TOUCH_BUTTON_SOURCE_ID gameKeyEvent
+var TouchButtonInput__sinit = 0L;
+func TouchButtonInput__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TouchButtonInput__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TouchButtonInput__sinit = 1L;
+        Input__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TouchButtonInput__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TouchButtonInput__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TouchButtonInput__uset_gameKeyEventFactory(this, GameKeyEventFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TouchButtonInput__uset_TOUCH_BUTTON_SOURCE_ID(this, jgetf_TOUCH_BUTTON_SOURCE_ID(TouchButtonInput__uget_gameKeyEventFactory(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TouchButtonInput__uset_gameKeyEvent(this, GameKeyEvent__sget_NONE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TouchButtonInput__init_2(this: long, p_id: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_id = 0L;
+    var l_name = 0L;
+    var l_inputFactory = 0L;
+    l_id = p_id;
+    l_name = p_name;
+    Input__init_2(this, l_id, l_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TouchButtonInput__initFields(this);
+        l_inputFactory = InputFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_2__hIO(l_inputFactory, jm_getId_0(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TouchButtonInput__new_2(p_id: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TouchButtonInput__clinit();
+    this = jnew(jcid_TouchButtonInput, jsize_TouchButtonInput);
+    TouchButtonInput__init_2(this, p_id, p_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TouchButtonInput__m_update_1__pO(this: long, p_inputToGameKeyMapping: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputToGameKeyMapping = 0L;
+    var l_gameKey = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_inputToGameKeyMapping = p_inputToGameKeyMapping;
+    while (jn_flow == 0) {
+        l_gameKey = jm_getInstance_1__hI(l_inputToGameKeyMapping, jm_getId_0(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            TouchButtonInput__uset_gameKeyEvent(this, jm_getInstanceForInput_2__hOO(TouchButtonInput__uget_gameKeyEventFactory(this), this, l_gameKey));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = TouchButtonInput__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jn_t2 = jgetf_UPDATE(l_commonStrings); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TouchButtonInput__m_getSourceId_0(this: long) -> long {
+    TouchButtonInput__uget_TOUCH_BUTTON_SOURCE_ID(this)
+};
+func TouchButtonInput__m_getGameKeyEvent_0(this: long) -> long {
+    TouchButtonInput__uget_gameKeyEvent(this)
+};
+

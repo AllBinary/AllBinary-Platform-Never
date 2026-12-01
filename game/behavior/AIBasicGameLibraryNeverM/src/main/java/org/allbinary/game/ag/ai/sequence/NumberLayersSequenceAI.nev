@@ -1,0 +1,103 @@
+# jpackage org.allbinary.game.ag.ai.sequence
+# jclass NumberLayersSequenceAI extends SequenceAI
+# jfield NumberLayersSequenceAI numberOfLayersLeft
+var NumberLayersSequenceAI__sinit = 0L;
+func NumberLayersSequenceAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NumberLayersSequenceAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NumberLayersSequenceAI__sinit = 1L;
+        SequenceAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberLayersSequenceAI__initFields(this: long) -> long {
+    0L
+};
+func NumberLayersSequenceAI__init_4(this: long, p_numberOfEnemiesLeft: long, p_artificialIntelligenceInterface: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_numberOfEnemiesLeft = 0L;
+    var l_artificialIntelligenceInterface = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    l_numberOfEnemiesLeft = p_numberOfEnemiesLeft;
+    l_artificialIntelligenceInterface = p_artificialIntelligenceInterface;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    SequenceAI__init_3(this, l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NumberLayersSequenceAI__initFields(this);
+        NumberLayersSequenceAI__uset_numberOfLayersLeft(this, l_numberOfEnemiesLeft);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberLayersSequenceAI__new_4(p_numberOfEnemiesLeft: long, p_artificialIntelligenceInterface: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NumberLayersSequenceAI__clinit();
+    this = jnew(jcid_NumberLayersSequenceAI, jsize_NumberLayersSequenceAI);
+    NumberLayersSequenceAI__init_4(this, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberLayersSequenceAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    if ((jm_getIndex_0(this) == 0L)) {
+        if ((jm_getSize_0(l_allBinaryLayerManager) < NumberLayersSequenceAI__uget_numberOfLayersLeft(this))) {
+            jm_setIndex_1__hI(this, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        SequenceAI__m_processAI_1__hO(this, l_allBinaryLayerManager);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

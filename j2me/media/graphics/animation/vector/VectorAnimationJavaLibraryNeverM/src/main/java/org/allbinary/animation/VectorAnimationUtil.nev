@@ -1,0 +1,419 @@
+# jpackage org.allbinary.animation
+# jclass VectorAnimationUtil extends Object
+var VectorAnimationUtil__sinit = 0L;
+var VectorAnimationUtil__sv_instance = 0L;
+func VectorAnimationUtil__sget_instance() -> long {
+    VectorAnimationUtil__clinit();
+    VectorAnimationUtil__sv_instance
+};
+func VectorAnimationUtil__sset_instance(v: long) -> long {
+    VectorAnimationUtil__clinit();
+    VectorAnimationUtil__sv_instance = v;
+    v
+};
+func VectorAnimationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VectorAnimationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorAnimationUtil__sinit = 1L;
+        Object__clinit();
+        VectorAnimationUtil__sv_instance = VectorAnimationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorAnimationUtil__initFields(this: long) -> long {
+    0L
+};
+func VectorAnimationUtil__s_getInstance_0() -> long {
+    VectorAnimationUtil__clinit();
+    VectorAnimationUtil__sget_instance()
+};
+func VectorAnimationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorAnimationUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorAnimationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VectorAnimationUtil__clinit();
+    this = jnew(jcid_VectorAnimationUtil, jsize_VectorAnimationUtil);
+    VectorAnimationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI(this: long, p_vector: long, p_pointsPerFrame: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_vector = 0L;
+    var l_pointsPerFrame = 0L;
+    var l_size = 0L;
+    var l_points = 0L;
+    var l_nextBasicArrayList = 0L;
+    var l_framePoints = 0L;
+    var l_index = 0L;
+    var jfirst_N66680 = false;
+    var l_pointIndex = 0L;
+    var jfirst_N66784 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_vector = p_vector;
+    l_pointsPerFrame = p_pointsPerFrame;
+    l_size = jm_size_0(l_vector);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_points = jr_newArray3(l_size, l_pointsPerFrame, 2L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nextBasicArrayList = 0L;
+        l_framePoints = 0L;
+        l_index = 0L;
+        jfirst_N66680 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N66680)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N66680 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO(this, l_nextBasicArrayList);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_pointIndex = 0L;
+                jfirst_N66784 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N66784)) {
+                        l_pointIndex = ((((l_pointIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N66784 = false;
+                    if ((!(l_pointIndex < jr_alen(l_framePoints)))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t0 = jr_aget(jr_aget(l_points, l_index), l_pointIndex); jn_t1 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 0L); jr_aset(jn_t0, 0L, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = jr_aget(jr_aget(l_points, l_index), l_pointIndex); jn_t3 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 1L); jr_aset(jn_t2, 1L, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_points;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO(this: long, p_vector: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_vector = 0L;
+    var l_size = 0L;
+    var l_points = 0L;
+    var l_nextBasicArrayList = 0L;
+    var l_framePoints = 0L;
+    var l_index = 0L;
+    var jfirst_N67376 = false;
+    var l_pointIndex = 0L;
+    var jfirst_N67548 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_vector = p_vector;
+    l_size = jm_size_0(l_vector);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_points = jr_newArray3(l_size, 0L, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nextBasicArrayList = 0L;
+        l_framePoints = 0L;
+        l_index = 0L;
+        jfirst_N67376 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67376)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67376 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO(this, l_nextBasicArrayList);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_points, l_index, jr_newArray2(jr_alen(l_framePoints), 2L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_pointIndex = 0L;
+                jfirst_N67548 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N67548)) {
+                        l_pointIndex = ((((l_pointIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N67548 = false;
+                    if ((!(l_pointIndex < jr_alen(l_framePoints)))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t0 = jr_aget(jr_aget(l_points, l_index), l_pointIndex); jn_t1 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 0L); jr_aset(jn_t0, 0L, jn_t1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = jr_aget(jr_aget(l_points, l_index), l_pointIndex); jn_t3 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 1L); jr_aset(jn_t2, 1L, jn_t3) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_points;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO(this: long, p_list: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_points = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N68045 = false;
+    var l_nextPoint = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_list = p_list;
+    l_points = jr_newArray2(jm_size_0(l_list), 2L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_list);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N68045 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68045)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68045 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextPoint = jr_aget(jgetf_objectArray(l_list), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jr_aget(l_points, l_index); jn_t1 = jm_getX_0(l_nextPoint); jr_aset(jn_t0, 0L, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = jr_aget(l_points, l_index); jn_t3 = jm_getY_0(l_nextPoint); jr_aset(jn_t2, 1L, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_points;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

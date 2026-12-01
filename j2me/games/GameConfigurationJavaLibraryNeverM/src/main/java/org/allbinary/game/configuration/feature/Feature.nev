@@ -1,0 +1,126 @@
+# jpackage org.allbinary.game.configuration.feature
+# jclass Feature extends Object
+# jfield Feature name
+var Feature__sinit = 0L;
+var Feature__sv_hashtable = 0L;
+func Feature__sget_hashtable() -> long {
+    Feature__clinit();
+    Feature__sv_hashtable
+};
+func Feature__sset_hashtable(v: long) -> long {
+    Feature__clinit();
+    Feature__sv_hashtable = v;
+    v
+};
+func Feature__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Feature__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Feature__sinit = 1L;
+        Object__clinit();
+        Feature__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Feature__initFields(this: long) -> long {
+    0L
+};
+func Feature__init_1(this: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    l_name = p_name;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Feature__initFields(this);
+        Feature__uset_name(this, l_name);
+        Feature__s_add_2__hSO(l_name, this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hO(ChangedGameFeatureListener__s_getInstance_0(), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Feature__new_1(p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Feature__clinit();
+    this = jnew(jcid_Feature, jsize_Feature);
+    Feature__init_1(this, p_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Feature__s_getInstance_1__pS(p_name: long) -> long {
+    var l_name = 0L;
+    Feature__clinit();
+    l_name = p_name;
+    jm_get_1__hS(Feature__sget_hashtable(), l_name)
+};
+func Feature__s_add_2__pSO(p_name: long, p_gameFeature: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_gameFeature = 0L;
+    Feature__clinit();
+    l_name = p_name;
+    l_gameFeature = p_gameFeature;
+    jm_put_2__hSO(Feature__sget_hashtable(), l_name, l_gameFeature);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Feature__m_toString_0(this: long) -> long {
+    jm_getName_0(this)
+};
+func Feature__m_getName_0(this: long) -> long {
+    Feature__uget_name(this)
+};
+

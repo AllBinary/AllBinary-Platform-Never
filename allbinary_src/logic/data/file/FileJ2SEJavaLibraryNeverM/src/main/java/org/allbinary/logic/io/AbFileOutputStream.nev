@@ -1,0 +1,92 @@
+# jpackage org.allbinary.logic.io
+# jclass AbFileOutputStream extends FileOutputStream
+var AbFileOutputStream__sinit = 0L;
+func AbFileOutputStream__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFileOutputStream__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileOutputStream__sinit = 1L;
+        FileOutputStream__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__initFields(this: long) -> long {
+    0L
+};
+func AbFileOutputStream__s_createFromAbFile_1__pO(p_file: long) -> long {
+    var l_file = 0L;
+    AbFileOutputStream__clinit();
+    l_file = p_file;
+    AbFileOutputStream__new_2(jm_getPath_0(l_file), 0L)
+};
+func AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file: long, p_append: long) -> long {
+    var l_file = 0L;
+    var l_append = 0L;
+    AbFileOutputStream__clinit();
+    l_file = p_file;
+    l_append = p_append;
+    AbFileOutputStream__new_2(jm_getPath_0(l_file), l_append)
+};
+func AbFileOutputStream__s_createFromFilePath_1__pS(p_name: long) -> long {
+    var l_name = 0L;
+    AbFileOutputStream__clinit();
+    l_name = p_name;
+    AbFileOutputStream__new_2(l_name, 0L)
+};
+func AbFileOutputStream__s_createFromFilePathAppend_2__pSZ(p_name: long, p_append: long) -> long {
+    var l_name = 0L;
+    var l_append = 0L;
+    AbFileOutputStream__clinit();
+    l_name = p_name;
+    l_append = p_append;
+    AbFileOutputStream__new_2(l_name, l_append)
+};
+func AbFileOutputStream__init_2(this: long, p_name: long, p_append: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_append = 0L;
+    l_name = p_name;
+    l_append = p_append;
+    FileOutputStream__init_2(this, l_name, l_append);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileOutputStream__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__new_2(p_name: long, p_append: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFileOutputStream__clinit();
+    this = jnew(jcid_AbFileOutputStream, jsize_AbFileOutputStream);
+    AbFileOutputStream__init_2(this, p_name, p_append);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

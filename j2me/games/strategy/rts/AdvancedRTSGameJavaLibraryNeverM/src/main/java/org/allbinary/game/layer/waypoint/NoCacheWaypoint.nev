@@ -1,0 +1,459 @@
+# jpackage org.allbinary.game.layer.waypoint
+# jclass NoCacheWaypoint extends WaypointBase implements BuildingEventListenerInterface
+# jfield NoCacheWaypoint ownerLayer
+var NoCacheWaypoint__sinit = 0L;
+func NoCacheWaypoint__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NoCacheWaypoint__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoCacheWaypoint__sinit = 1L;
+        WaypointBase__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__initFields(this: long) -> long {
+    0L
+};
+func NoCacheWaypoint__init_2(this: long, p_ownerLayer: long, p_sound: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_sound = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_sound = p_sound;
+    WaypointBase__init_1(this, l_sound);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoCacheWaypoint__initFields(this);
+        NoCacheWaypoint__uset_ownerLayer(this, l_ownerLayer);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__new_2(p_ownerLayer: long, p_sound: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NoCacheWaypoint__clinit();
+    this = jnew(jcid_NoCacheWaypoint, jsize_NoCacheWaypoint);
+    NoCacheWaypoint__init_2(this, p_ownerLayer, p_sound);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__m_setAllBinaryGameLayerManager_1__pO(this: long, p_allBinaryGameLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryGameLayerManager = 0L;
+    l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
+    WaypointBase__m_setAllBinaryGameLayerManager_1__hO(this, l_allBinaryGameLayerManager);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__m_releaseCachedPaths_0(this: long) -> long {
+    0L
+};
+func NoCacheWaypoint__m_getPathsListFromCacheOnly_1__pO(this: long, p_geographicMapCellPosition: long) -> long {
+    var l_geographicMapCellPosition = 0L;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+};
+func NoCacheWaypoint__m_getPathsListRunnable_1__pO(this: long, p_geographicMapCellPosition: long) -> long {
+    var l_geographicMapCellPosition = 0L;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    jm_createPaths_1__hO(this, l_geographicMapCellPosition)
+};
+func NoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO(this: long, p_startGeographicMapCellPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_startGeographicMapCellPosition = 0L;
+    var l_endList = 0L;
+    var l_endGeographicMapCellPosition = 0L;
+    var l_index = 0L;
+    var jfirst_N79718 = false;
+    l_startGeographicMapCellPosition = p_startGeographicMapCellPosition;
+    l_endList = jm_getEndGeographicMapCellPositionList_0(NoCacheWaypoint__uget_ownerLayer(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_endGeographicMapCellPosition = jm_getRandom_1__hO(BasicArrayListUtil__s_getInstance_0(), l_endList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
+            l_index = ((((jm_size_0(l_endList) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            jfirst_N79718 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N79718)) {
+                    l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N79718 = false;
+                if ((!(l_index >= 0L))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_endGeographicMapCellPosition = jm_get_1__hI(l_endList, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((l_startGeographicMapCellPosition != l_endGeographicMapCellPosition)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_endGeographicMapCellPosition;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__m_createPaths_1__pO(this: long, p_startGeographicMapCellPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_startGeographicMapCellPosition = 0L;
+    var l_endGeographicMapCellPosition = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_geographicMapCompositeInterface = 0L;
+    var l_geographicMapInterface = 0L;
+    var l_raceTrackGeographicMap = 0L;
+    var l_raceTrackGeographicMapCellTypeFactory = 0L;
+    var l_customMapGenerator = 0L;
+    var l_customMapArray = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_pathFindingInfo = 0L;
+    var l_list = 0L;
+    l_startGeographicMapCellPosition = p_startGeographicMapCellPosition;
+    l_endGeographicMapCellPosition = jm_getEndGeographicMapCellPosition_1__hO(this, l_startGeographicMapCellPosition);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_endGeographicMapCellPosition == 0L)) {
+            jn_ret = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
+            if ((jm_shouldHandleStartSameAsEnd_0(NoCacheWaypoint__uget_ownerLayer(this)) != 0L)) {
+                jn_ret = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            } else {
+                jthrow(Exception__new_1({ jn_t0 = jr_str((jls_49be707648d0fa4b != 0L ? jls_49be707648d0fa4b : (jls_49be707648d0fa4b = jr_lit("Start should not be End: ")))); jn_t1 = jr_strOf(l_endGeographicMapCellPosition); jr_concat(jn_t0, jn_t1) }));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_geographicMapCompositeInterface = NoCacheWaypoint__uget_allBinaryGameLayerManagerP(this);
+        l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_raceTrackGeographicMap = l_geographicMapInterface;
+        l_raceTrackGeographicMapCellTypeFactory = jm_getGeographicMapCellTypeFactory_0(l_raceTrackGeographicMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_customMapGenerator = jm_getCustomMapGenerator_0(l_raceTrackGeographicMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_copyMapIntoCustomMap_0(l_customMapGenerator);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_customMapArray = jm_getCustomMapArray_0(l_customMapGenerator);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = jr_aget(l_customMapArray, jm_getRow_0(l_startGeographicMapCellPosition)); jn_t3 = jm_getColumn_0(l_startGeographicMapCellPosition); jn_t4 = jm_getStartType_0(l_raceTrackGeographicMapCellTypeFactory); jr_aset(jn_t2, jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t5 = jr_aget(l_customMapArray, jm_getRow_0(l_endGeographicMapCellPosition)); jn_t6 = jm_getColumn_0(l_endGeographicMapCellPosition); jn_t7 = jm_getEndType_0(l_raceTrackGeographicMapCellTypeFactory); jr_aset(jn_t5, jn_t6, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_pathFindingInfo = jm_getInstancePathFindingInfo_2__hOA(PathFindingInfoFactory__s_getInstance_0(), l_raceTrackGeographicMap, l_customMapArray);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_list = jm_getInstanceNoCache_3__hOOI(PathGenerator__s_getInstance_0(), l_geographicMapInterface, l_pathFindingInfo, 2L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(l_list) < 1L)) {
+            jthrow(Exception__new_1(jr_str((jls_d91ff453fcd4f477 != 0L ? jls_d91ff453fcd4f477 : (jls_d91ff453fcd4f477 = jr_lit("Path may have been cleared by clearing caching"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_list;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__m_onEvent_1__pO(this: long, p_eventObject: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_eventObject = 0L;
+    l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__m_onBuildingEvent_1__pO(this: long, p_event: long) -> long {
+    var l_event = 0L;
+    l_event = p_event;
+    0L
+};
+func NoCacheWaypoint__m_reset_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_clear_0(jm_getConnectedWaypointList_0(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoCacheWaypoint__m_visit_1__pO(this: long, p_unitLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_unitLayer = 0L;
+    var l_size = 0L;
+    var l_unitWaypointBehavior = 0L;
+    var l_rtsLayer = 0L;
+    l_unitLayer = p_unitLayer;
+    if ((jr_aget(jm_getGroupInterface_0(l_unitLayer), 0L) != jr_aget(jm_getGroupInterface_0(NoCacheWaypoint__uget_ownerLayer(this)), 0L))) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(jm_getConnectedWaypointList_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_size > 0L)) {
+            l_unitWaypointBehavior = jm_getWaypointBehavior_0(l_unitLayer);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                while (jn_flow == 0 && (jm_size_0(jm_getConnectedWaypointList_0(this)) > 0L)) {
+                    l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0(this), 0L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_isDestroyed_0(l_rtsLayer) != 0L)) {
+                            jm_remove_1__hO(jm_getConnectedWaypointList_0(this), l_rtsLayer);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        } else {
+                            jm_handleCost_1__hO(l_unitLayer, NoCacheWaypoint__uget_ownerLayer(this));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_insertWaypoint_2__hIO(l_unitWaypointBehavior, 0L, l_rtsLayer);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

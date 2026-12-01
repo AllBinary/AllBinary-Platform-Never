@@ -1,0 +1,158 @@
+# jpackage org.allbinary.game.layer.pickup
+# jclass RaceTrackPickupLayer extends PickupLayer
+# jfield RaceTrackPickupLayer viewPositionEventHandler
+var RaceTrackPickupLayer__sinit = 0L;
+var RaceTrackPickupLayer__sv_NAME = 0L;
+func RaceTrackPickupLayer__sget_NAME() -> long {
+    RaceTrackPickupLayer__clinit();
+    RaceTrackPickupLayer__sv_NAME
+};
+func RaceTrackPickupLayer__sset_NAME(v: long) -> long {
+    RaceTrackPickupLayer__clinit();
+    RaceTrackPickupLayer__sv_NAME = v;
+    v
+};
+func RaceTrackPickupLayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RaceTrackPickupLayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RaceTrackPickupLayer__sinit = 1L;
+        PickupLayer__clinit();
+        RaceTrackPickupLayer__sv_NAME = jr_str((jls_fa4ce5e785976659 != 0L ? jls_fa4ce5e785976659 : (jls_fa4ce5e785976659 = jr_lit("RaceTrackPickupLayer"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RaceTrackPickupLayer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RaceTrackPickupLayer__uset_viewPositionEventHandler(this, ViewPositionEventHandler__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RaceTrackPickupLayer__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    { jn_t0 = RaceTrackPickupLayer__uget_NAME(this); jn_t1 = RemoteInfo__sget_REMOTE_INFO(); jn_t2 = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY(); jn_t3 = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0L); jn_t4 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0L, 0L); jn_t5 = TileLayerPositionIntoViewPosition__new_0(); PickupLayer__init_7(this, jn_t0, jn_t1, 0L, jn_t2, jn_t3, jn_t4, jn_t5) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RaceTrackPickupLayer__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RaceTrackPickupLayer__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RaceTrackPickupLayer__clinit();
+    this = jnew(jcid_RaceTrackPickupLayer, jsize_RaceTrackPickupLayer);
+    RaceTrackPickupLayer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RaceTrackPickupLayer__m_setTiledLayer_1__pO(this: long, p_tiledLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_tiledLayer = 0L;
+    var l_viewPosition = 0L;
+    l_tiledLayer = p_tiledLayer;
+    l_viewPosition = jm_getViewPosition_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setTiledLayer_1__hO(l_viewPosition, l_tiledLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RaceTrackPickupLayer__m_setDestroyed_1__pZ(this: long, p_destroyed: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_destroyed = 0L;
+    l_destroyed = p_destroyed;
+    PickupLayer__m_setDestroyed_1__hZ(this, l_destroyed);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isDestroyed_0(this) != 0L)) {
+            jm_removeListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler(this), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

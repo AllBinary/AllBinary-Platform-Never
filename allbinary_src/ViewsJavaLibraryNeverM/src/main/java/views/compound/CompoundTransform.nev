@@ -1,0 +1,147 @@
+# jpackage views.compound
+# jclass CompoundTransform extends AbTransformer
+# jfield CompoundTransform logUtil abeClientInformation
+var CompoundTransform__sinit = 0L;
+func CompoundTransform__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CompoundTransform__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CompoundTransform__sinit = 1L;
+        AbTransformer__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CompoundTransform__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CompoundTransform__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CompoundTransform__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CompoundTransform__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_objectConfig = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_templateInputStream = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    AbTransformer__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CompoundTransform__initFields(this);
+        jm_setURIResolver_1__hO(this, { jn_t0 = jm_getTransformInfoInterface_0(this); jn_t1 = jm_getURIResolver_0(this); StoreUriResolver__new_2(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_objectConfig = { jn_t2 = CompoundTransform__uget_abeClientInformation(this); jn_t3 = jm_getTransformInfoInterface_0(this); jn_t4 = jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this))); CompoundContextTransformInfoObjectConfig__new_3(jn_t2, jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+            { jn_t9 = CompoundTransform__uget_logUtil(this); jn_t10 = { jn_t7 = jr_str((jls_fc48e2f5c5eb8565 != 0L ? jls_fc48e2f5c5eb8565 : (jls_fc48e2f5c5eb8565 = jr_lit("~000AObjectConfig: ~000A")))); jn_t8 = jm_toString_0(l_objectConfig); jr_concat(jn_t7, jn_t8) }; jn_t11 = jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t9, jn_t10, this, jn_t11) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_templateInputStream = jm_createInputStream_0(l_objectConfig);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setInputStream_1__hO(this, l_templateInputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CompoundTransform__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CompoundTransform__clinit();
+    this = jnew(jcid_CompoundTransform, jsize_CompoundTransform);
+    CompoundTransform__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

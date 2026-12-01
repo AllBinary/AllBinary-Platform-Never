@@ -1,0 +1,502 @@
+# jpackage org.allbinary.data.resource
+# jclass ResourceUtil extends Object
+# jfield ResourceUtil logUtil
+var ResourceUtil__sinit = 0L;
+var ResourceUtil__sv_instance = 0L;
+func ResourceUtil__sget_instance() -> long {
+    ResourceUtil__clinit();
+    ResourceUtil__sv_instance
+};
+func ResourceUtil__sset_instance(v: long) -> long {
+    ResourceUtil__clinit();
+    ResourceUtil__sv_instance = v;
+    v
+};
+func ResourceUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ResourceUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResourceUtil__sinit = 1L;
+        Object__clinit();
+        ResourceUtil__sv_instance = ResourceUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ResourceUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__s_getInstance_0() -> long {
+    ResourceUtil__clinit();
+    ResourceUtil__sget_instance()
+};
+func ResourceUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResourceUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ResourceUtil__clinit();
+    this = jnew(jcid_ResourceUtil, jsize_ResourceUtil);
+    ResourceUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_setLoadingPaths_2__pSS(this: long, p_path: long, p_ext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_ext = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_path = p_path;
+    l_ext = p_ext;
+    { jn_t0 = ResourceUtil__uget_logUtil(this); jn_t1 = jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0()); jn_t2 = jr_str((jls_d7c679cf06e434cb != 0L ? jls_d7c679cf06e434cb : (jls_d7c679cf06e434cb = jr_lit("setLoadingPaths")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_getResourceAsStream_1__pS(this: long, p_resource: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resource = 0L;
+    var l_inputStream = 0L;
+    var l_stringMaker = 0L;
+    var l_index = 0L;
+    var l_resourcePath = 0L;
+    var l_RES = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_COLON = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_RESOURCE_STRING = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    l_resource = p_resource;
+    l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resource);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_inputStream == 0L)) {
+            l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 2L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_inputStream == 0L)) {
+                    l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 1L);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_inputStream == 0L)) {
+                            l_stringMaker = StringMaker__new_0();
+                            if ((jexc != 0L)) {
+                                jn_ret = 0L;
+                                jn_flow = 1;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_index = String__m_lastIndexOfChar_1(l_resource, 47L);
+                                if ((jexc != 0L)) {
+                                    jn_ret = 0L;
+                                    jn_flow = 1;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_resourcePath = jm_substring_1__hI(l_resource, ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                                if ((jexc != 0L)) {
+                                    jn_ret = 0L;
+                                    jn_flow = 1;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                if ((jexc != 0L)) {
+                                    jn_ret = 0L;
+                                    jn_flow = 1;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                if ((l_inputStream == 0L)) {
+                                    l_resourcePath = jm_substring_1__hI(l_resource, l_index);
+                                    if ((jexc != 0L)) {
+                                        jn_ret = 0L;
+                                        jn_flow = 1;
+                                        0
+                                    };
+                                    if (jn_flow == 0) {
+                                        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                        if ((jexc != 0L)) {
+                                            jn_ret = 0L;
+                                            jn_flow = 1;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    if (jn_flow == 0) {
+                                        if ((l_inputStream == 0L)) {
+                                            l_RES = jr_str((jls_76e064417e41189e != 0L ? jls_76e064417e41189e : (jls_76e064417e41189e = jr_lit("res"))));
+                                            l_resourcePath = jm_toString_0({ jn_t0 = jm_append_1__hS(l_stringMaker, l_RES); jn_t1 = jm_substring_1__hI(l_resource, l_index); jm_append_1__hS(jn_t0, jn_t1) });
+                                            if ((jexc != 0L)) {
+                                                jn_ret = 0L;
+                                                jn_flow = 1;
+                                                0
+                                            };
+                                            if (jn_flow == 0) {
+                                                l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                                if ((jexc != 0L)) {
+                                                    jn_ret = 0L;
+                                                    jn_flow = 1;
+                                                    0
+                                                };
+                                                0
+                                            };
+                                            if (jn_flow == 0) {
+                                                if ((l_inputStream == 0L)) {
+                                                    jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                                                    if ((jexc != 0L)) {
+                                                        jn_ret = 0L;
+                                                        jn_flow = 1;
+                                                        0
+                                                    };
+                                                    if (jn_flow == 0) {
+                                                        l_resourcePath = jm_toString_0({ jn_t2 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str((jls_26c3ee43d5e8a401 != 0L ? jls_26c3ee43d5e8a401 : (jls_26c3ee43d5e8a401 = jr_lit("/"))))), l_RES); jn_t3 = jm_substring_1__hI(l_resource, l_index); jm_append_1__hS(jn_t2, jn_t3) });
+                                                        if ((jexc != 0L)) {
+                                                            jn_ret = 0L;
+                                                            jn_flow = 1;
+                                                            0
+                                                        };
+                                                        0
+                                                    };
+                                                    if (jn_flow == 0) {
+                                                        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                                        if ((jexc != 0L)) {
+                                                            jn_ret = 0L;
+                                                            jn_flow = 1;
+                                                            0
+                                                        };
+                                                        0
+                                                    };
+                                                    if (jn_flow == 0) {
+                                                        l_COLON = jgetf_COLON(CommonSeps__s_getInstance_0());
+                                                        if ((jexc != 0L)) {
+                                                            jn_ret = 0L;
+                                                            jn_flow = 1;
+                                                            0
+                                                        };
+                                                        0
+                                                    };
+                                                    if (jn_flow == 0) {
+                                                        if ((l_inputStream == 0L)) {
+                                                            jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                                                            if ((jexc != 0L)) {
+                                                                jn_ret = 0L;
+                                                                jn_flow = 1;
+                                                                0
+                                                            };
+                                                            if (jn_flow == 0) {
+                                                                l_resourcePath = jm_toString_0({ jn_t4 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RES), l_COLON); jn_t5 = jm_substring_1__hI(l_resource, l_index); jm_append_1__hS(jn_t4, jn_t5) });
+                                                                if ((jexc != 0L)) {
+                                                                    jn_ret = 0L;
+                                                                    jn_flow = 1;
+                                                                    0
+                                                                };
+                                                                0
+                                                            };
+                                                            if (jn_flow == 0) {
+                                                                l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                                                if ((jexc != 0L)) {
+                                                                    jn_ret = 0L;
+                                                                    jn_flow = 1;
+                                                                    0
+                                                                };
+                                                                0
+                                                            };
+                                                            if (jn_flow == 0) {
+                                                                if ((l_inputStream == 0L)) {
+                                                                    jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                                                                    if ((jexc != 0L)) {
+                                                                        jn_ret = 0L;
+                                                                        jn_flow = 1;
+                                                                        0
+                                                                    };
+                                                                    if (jn_flow == 0) {
+                                                                        l_resourcePath = jm_toString_0({ jn_t6 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RES), l_COLON); jn_t7 = jm_substring_1__hI(l_resource, ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)); jm_append_1__hS(jn_t6, jn_t7) });
+                                                                        if ((jexc != 0L)) {
+                                                                            jn_ret = 0L;
+                                                                            jn_flow = 1;
+                                                                            0
+                                                                        };
+                                                                        0
+                                                                    };
+                                                                    if (jn_flow == 0) {
+                                                                        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                                                        if ((jexc != 0L)) {
+                                                                            jn_ret = 0L;
+                                                                            jn_flow = 1;
+                                                                            0
+                                                                        };
+                                                                        0
+                                                                    };
+                                                                    if (jn_flow == 0) {
+                                                                        if ((l_inputStream == 0L)) {
+                                                                            l_RESOURCE_STRING = jr_str((jls_758f924bc4a81c70 != 0L ? jls_758f924bc4a81c70 : (jls_758f924bc4a81c70 = jr_lit("resource"))));
+                                                                            jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                                                                            if ((jexc != 0L)) {
+                                                                                jn_ret = 0L;
+                                                                                jn_flow = 1;
+                                                                                0
+                                                                            };
+                                                                            if (jn_flow == 0) {
+                                                                                l_resourcePath = jm_toString_0({ jn_t8 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RESOURCE_STRING), l_COLON); jn_t9 = jm_substring_1__hI(l_resource, l_index); jm_append_1__hS(jn_t8, jn_t9) });
+                                                                                if ((jexc != 0L)) {
+                                                                                    jn_ret = 0L;
+                                                                                    jn_flow = 1;
+                                                                                    0
+                                                                                };
+                                                                                0
+                                                                            };
+                                                                            if (jn_flow == 0) {
+                                                                                l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                                                                if ((jexc != 0L)) {
+                                                                                    jn_ret = 0L;
+                                                                                    jn_flow = 1;
+                                                                                    0
+                                                                                };
+                                                                                0
+                                                                            };
+                                                                            if (jn_flow == 0) {
+                                                                                if ((l_inputStream == 0L)) {
+                                                                                    jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                                                                                    if ((jexc != 0L)) {
+                                                                                        jn_ret = 0L;
+                                                                                        jn_flow = 1;
+                                                                                        0
+                                                                                    };
+                                                                                    if (jn_flow == 0) {
+                                                                                        l_resourcePath = jm_toString_0({ jn_t10 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RESOURCE_STRING), l_COLON); jn_t11 = jm_substring_1__hI(l_resource, ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)); jm_append_1__hS(jn_t10, jn_t11) });
+                                                                                        if ((jexc != 0L)) {
+                                                                                            jn_ret = 0L;
+                                                                                            jn_flow = 1;
+                                                                                            0
+                                                                                        };
+                                                                                        0
+                                                                                    };
+                                                                                    if (jn_flow == 0) {
+                                                                                        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+                                                                                        if ((jexc != 0L)) {
+                                                                                            jn_ret = 0L;
+                                                                                            jn_flow = 1;
+                                                                                            0
+                                                                                        };
+                                                                                        0
+                                                                                    };
+                                                                                    if (jn_flow == 0) {
+                                                                                        if ((l_inputStream == 0L)) {
+                                                                                            jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                                                                                            if ((jexc != 0L)) {
+                                                                                                jn_ret = 0L;
+                                                                                                jn_flow = 1;
+                                                                                                0
+                                                                                            };
+                                                                                            if (jn_flow == 0) {
+                                                                                                jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str((jls_a0596f4088c5c789 != 0L ? jls_a0596f4088c5c789 : (jls_a0596f4088c5c789 = jr_lit("Unable to obtain: "))))), l_resource))));
+                                                                                                if ((jexc != 0L)) {
+                                                                                                    jn_ret = 0L;
+                                                                                                    jn_flow = 1;
+                                                                                                    0
+                                                                                                };
+                                                                                                0
+                                                                                            };
+                                                                                            0
+                                                                                        };
+                                                                                        0
+                                                                                    };
+                                                                                    0
+                                                                                };
+                                                                                0
+                                                                            };
+                                                                            0
+                                                                        };
+                                                                        0
+                                                                    };
+                                                                    0
+                                                                };
+                                                                0
+                                                            };
+                                                            0
+                                                        };
+                                                        0
+                                                    };
+                                                    0
+                                                };
+                                                0
+                                            };
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_inputStream;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: long, p_resource: long, p_startIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resource = 0L;
+    var l_startIndex = 0L;
+    var l_stringMaker = 0L;
+    var l_index = 0L;
+    var l_resourcePath = 0L;
+    var l_inputStream = 0L;
+    l_resource = p_resource;
+    l_startIndex = p_startIndex;
+    l_stringMaker = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = jm_indexOf_1__hS(l_resource, jgetf_COLON(CommonSeps__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_resourcePath = jm_substring_1__hI(l_resource, ((((l_index + l_startIndex) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_inputStream != 0L)) {
+            jn_ret = l_inputStream;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_inputStream;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_addResource_2__pSO(this: long, p_resource: long, p_value: long) -> long {
+    var l_resource = 0L;
+    var l_value = 0L;
+    l_resource = p_resource;
+    l_value = p_value;
+    0L
+};
+

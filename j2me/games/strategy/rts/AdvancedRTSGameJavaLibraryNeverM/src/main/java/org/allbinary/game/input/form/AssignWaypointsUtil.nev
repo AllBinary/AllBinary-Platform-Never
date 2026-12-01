@@ -1,0 +1,250 @@
+# jpackage org.allbinary.game.input.form
+# jclass AssignWaypointsUtil extends Object
+# jfield AssignWaypointsUtil logUtil WAYPOINT_EVENT
+var AssignWaypointsUtil__sinit = 0L;
+var AssignWaypointsUtil__sv_instance = 0L;
+func AssignWaypointsUtil__sget_instance() -> long {
+    AssignWaypointsUtil__clinit();
+    AssignWaypointsUtil__sv_instance
+};
+func AssignWaypointsUtil__sset_instance(v: long) -> long {
+    AssignWaypointsUtil__clinit();
+    AssignWaypointsUtil__sv_instance = v;
+    v
+};
+func AssignWaypointsUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AssignWaypointsUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AssignWaypointsUtil__sinit = 1L;
+        Object__clinit();
+        AssignWaypointsUtil__sv_instance = AssignWaypointsUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AssignWaypointsUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AssignWaypointsUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AssignWaypointsUtil__uset_WAYPOINT_EVENT(this, RTSLayerEvent__new_1(NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AssignWaypointsUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AssignWaypointsUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AssignWaypointsUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AssignWaypointsUtil__clinit();
+    this = jnew(jcid_AssignWaypointsUtil, jsize_AssignWaypointsUtil);
+    AssignWaypointsUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AssignWaypointsUtil__s_getInstance_0() -> long {
+    AssignWaypointsUtil__clinit();
+    AssignWaypointsUtil__sget_instance()
+};
+func AssignWaypointsUtil__m_set_2__pOO(this: long, p_unitLayer: long, p_ownerAdvancedRTSGameLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_unitLayer = 0L;
+    var l_ownerAdvancedRTSGameLayer = 0L;
+    var l_list = 0L;
+    var l_unitWaypointBehavior = 0L;
+    var l_index = 0L;
+    var jfirst_N79143 = false;
+    var l_ownedWaypointLayer = 0L;
+    var l_waypointLayer = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_unitLayer = p_unitLayer;
+    l_ownerAdvancedRTSGameLayer = p_ownerAdvancedRTSGameLayer;
+    while (jn_flow == 0) {
+        l_list = jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(l_ownerAdvancedRTSGameLayer));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_unitWaypointBehavior = jm_getWaypointBehavior_0(l_unitLayer);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_index = ((((jm_size_0(l_list) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            jfirst_N79143 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N79143)) {
+                    l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N79143 = false;
+                if ((!(l_index >= 0L))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_ownedWaypointLayer = jm_get_1__hI(l_list, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(this), l_ownedWaypointLayer);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_onWaypointEvent_1__hO(l_unitWaypointBehavior, AssignWaypointsUtil__uget_WAYPOINT_EVENT(this));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_waypointLayer = jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_waypointLayer != NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())) {
+                jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(this), l_waypointLayer);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_onWaypointEvent_1__hO(l_unitWaypointBehavior, AssignWaypointsUtil__uget_WAYPOINT_EVENT(this));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = AssignWaypointsUtil__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jn_t2 = jr_str((jls_84acd17ea46081e8 != 0L ? jls_84acd17ea46081e8 : (jls_84acd17ea46081e8 = jr_lit("set")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

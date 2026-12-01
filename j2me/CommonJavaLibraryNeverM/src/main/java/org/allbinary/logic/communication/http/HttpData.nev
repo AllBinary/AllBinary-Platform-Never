@@ -1,0 +1,102 @@
+# jpackage org.allbinary.logic.communication.http
+# jclass HttpData extends Object
+# jfield HttpData EQUALS PARAM_SEP URL_PARAM_SEP URL_LABEL
+var HttpData__sinit = 0L;
+var HttpData__sv_instance = 0L;
+func HttpData__sget_instance() -> long {
+    HttpData__clinit();
+    HttpData__sv_instance
+};
+func HttpData__sset_instance(v: long) -> long {
+    HttpData__clinit();
+    HttpData__sv_instance = v;
+    v
+};
+func HttpData__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HttpData__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpData__sinit = 1L;
+        Object__clinit();
+        HttpData__sv_instance = HttpData__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpData__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HttpData__uset_URL_LABEL(this, jr_str((jls_b9900be59b6a351c != 0L ? jls_b9900be59b6a351c : (jls_b9900be59b6a351c = jr_lit("Url: ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpData__s_getInstance_0() -> long {
+    HttpData__clinit();
+    HttpData__sget_instance()
+};
+func HttpData__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_commonSeps = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpData__initFields(this);
+        l_commonSeps = CommonSeps__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HttpData__uset_EQUALS(this, jgetf_EQUALS(l_commonSeps));
+        HttpData__uset_PARAM_SEP(this, jgetf_AMPERSAND(l_commonSeps));
+        HttpData__uset_URL_PARAM_SEP(this, jgetf_QUESTION(l_commonSeps));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpData__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HttpData__clinit();
+    this = jnew(jcid_HttpData, jsize_HttpData);
+    HttpData__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

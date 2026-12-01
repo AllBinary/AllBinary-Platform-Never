@@ -1,0 +1,339 @@
+# jpackage org.allbinary.graphics.opengles
+# jclass OpenGLLogUtil extends Object
+# jfield OpenGLLogUtil MAX_TEXTURE LOG_ERROR IMAGE
+var OpenGLLogUtil__sinit = 0L;
+var OpenGLLogUtil__sv_instance = 0L;
+func OpenGLLogUtil__sget_instance() -> long {
+    OpenGLLogUtil__clinit();
+    OpenGLLogUtil__sv_instance
+};
+func OpenGLLogUtil__sset_instance(v: long) -> long {
+    OpenGLLogUtil__clinit();
+    OpenGLLogUtil__sv_instance = v;
+    v
+};
+func OpenGLLogUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OpenGLLogUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLLogUtil__sinit = 1L;
+        Object__clinit();
+        OpenGLLogUtil__sv_instance = OpenGLLogUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLLogUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OpenGLLogUtil__uset_MAX_TEXTURE(this, jr_str((jls_b5b00bb96bfae4ec != 0L ? jls_b5b00bb96bfae4ec : (jls_b5b00bb96bfae4ec = jr_lit(" Max Texture Size: ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLLogUtil__uset_LOG_ERROR(this, jr_str((jls_24f4bedd0705da72 != 0L ? jls_24f4bedd0705da72 : (jls_24f4bedd0705da72 = jr_lit("logError")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLLogUtil__uset_IMAGE(this, jr_str((jls_71a6cd26f06217c6 != 0L ? jls_71a6cd26f06217c6 : (jls_71a6cd26f06217c6 = jr_lit(" Image: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLLogUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = OpenGLLogUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLLogUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OpenGLLogUtil__clinit();
+    this = jnew(jcid_OpenGLLogUtil, jsize_OpenGLLogUtil);
+    OpenGLLogUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLLogUtil__s_getInstance_0() -> long {
+    OpenGLLogUtil__clinit();
+    OpenGLLogUtil__sget_instance()
+};
+func OpenGLLogUtil__m_logError_1__pO(this: long, p_gl: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gl = 0L;
+    var l_error = 0L;
+    var l_stringBuffer = 0L;
+    var l_maxTextureSize = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_gl = p_gl;
+    l_error = jm_glGetError_0(l_gl);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_error != GL10__sget_GL_NO_ERROR())) {
+            l_stringBuffer = StringMaker__new_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0()));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_stringBuffer, l_error);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_error == 1281L)) {
+                    jm_append_1__hS(l_stringBuffer, OpenGLLogUtil__uget_MAX_TEXTURE(this));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_maxTextureSize = jr_newArray(1L);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_glGetIntegerv_3__hIAI(l_gl, GL10__sget_GL_MAX_TEXTURE_SIZE(), l_maxTextureSize, 0L);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_appendint_1__hI(l_stringBuffer, jr_aget(l_maxTextureSize, 0L));
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_error == 1280L)) {
+                    { jn_t0 = jm_toString_0(l_stringBuffer); jn_t1 = jgetf_SET(OpenGLStrings__s_getInstance_0()); PreLogUtil__s_put_3__hSOS(jn_t0, this, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                } else {
+                    ForcedLogUtil__s_log_2__hSO(jm_toString_0(l_stringBuffer), this);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLLogUtil__m_logError_2__pOO(this: long, p_gl: long, p_image: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gl = 0L;
+    var l_image = 0L;
+    var l_error = 0L;
+    var l_stringBuffer = 0L;
+    var l_maxTextureSize = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_gl = p_gl;
+    l_image = p_image;
+    l_error = jm_glGetError_0(l_gl);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_error != GL10__sget_GL_NO_ERROR())) {
+            l_stringBuffer = StringMaker__new_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0()));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_stringBuffer, l_error);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_error == 1281L)) {
+                    jm_append_1__hS(l_stringBuffer, OpenGLLogUtil__uget_MAX_TEXTURE(this));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_maxTextureSize = jr_newArray(1L);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_glGetIntegerv_3__hIAI(l_gl, GL10__sget_GL_MAX_TEXTURE_SIZE(), l_maxTextureSize, 0L);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_appendint_1__hI(l_stringBuffer, jr_aget(l_maxTextureSize, 0L));
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, OpenGLLogUtil__uget_IMAGE(this));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(l_image));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jm_toString_0(l_stringBuffer); jn_t1 = OpenGLLogUtil__uget_LOG_ERROR(this); PreLogUtil__s_put_3__hSOS(jn_t0, this, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

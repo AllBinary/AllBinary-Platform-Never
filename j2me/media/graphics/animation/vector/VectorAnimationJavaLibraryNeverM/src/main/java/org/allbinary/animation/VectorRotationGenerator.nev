@@ -1,0 +1,351 @@
+# jpackage org.allbinary.animation
+# jclass VectorRotationGenerator extends Object
+# jfield VectorRotationGenerator logUtil vectorAnimationUtil angleFactory
+var VectorRotationGenerator__sinit = 0L;
+var VectorRotationGenerator__sv_instance = 0L;
+func VectorRotationGenerator__sget_instance() -> long {
+    VectorRotationGenerator__clinit();
+    VectorRotationGenerator__sv_instance
+};
+func VectorRotationGenerator__sset_instance(v: long) -> long {
+    VectorRotationGenerator__clinit();
+    VectorRotationGenerator__sv_instance = v;
+    v
+};
+func VectorRotationGenerator__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VectorRotationGenerator__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorRotationGenerator__sinit = 1L;
+        Object__clinit();
+        VectorRotationGenerator__sv_instance = VectorRotationGenerator__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationGenerator__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    VectorRotationGenerator__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorRotationGenerator__uset_vectorAnimationUtil(this, VectorAnimationUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        VectorRotationGenerator__uset_angleFactory(this, AngleFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationGenerator__s_getInstance_0() -> long {
+    VectorRotationGenerator__clinit();
+    VectorRotationGenerator__sget_instance()
+};
+func VectorRotationGenerator__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorRotationGenerator__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationGenerator__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VectorRotationGenerator__clinit();
+    this = jnew(jcid_VectorRotationGenerator, jsize_VectorRotationGenerator);
+    VectorRotationGenerator__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationGenerator__m_getInstance_1__pO(this: long, p_vectorRotationInfo: long) -> long {
+    var l_vectorRotationInfo = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_vectorRotationInfo = p_vectorRotationInfo;
+    { jn_t0 = jm_getWidth_0(l_vectorRotationInfo); jn_t1 = jm_getHeight_0(l_vectorRotationInfo); jn_t2 = jm_getPoints_0(l_vectorRotationInfo); jn_t3 = jm_getTotalFrames_0(l_vectorRotationInfo); jm_getInstanceFrames_4__hIIUI(this, jn_t0, jn_t1, jn_t2, jn_t3) }
+};
+func VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(this: long, p_width: long, p_height: long, p_points: long, p_frames: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_points = 0L;
+    var l_frames = 0L;
+    var l_totalAngle = 0L;
+    var l_angleIncrement = 0L;
+    var l_pointsBasicArrayList = 0L;
+    var l_pointBasicArrayList = 0L;
+    var l_pointFactory = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69311 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_index_d1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_newPoints = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_width = p_width;
+    l_height = p_height;
+    l_points = p_points;
+    l_frames = p_frames;
+    while (jn_flow == 0) {
+        l_totalAngle = jgetf_TOTAL_ANGLE(VectorRotationGenerator__uget_angleFactory(this));
+        l_angleIncrement = jidiv(l_totalAngle, l_frames);
+        l_pointsBasicArrayList = BasicArrayListS__new_1(jidiv(l_totalAngle, l_angleIncrement));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_pointBasicArrayList = BasicArrayListS__new_1(jr_alen(l_points));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_pointFactory = PointFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_size = jr_alen(l_points);
+            l_index = 0L;
+            jfirst_N69311 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N69311)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N69311 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hU(l_pointBasicArrayList, { jn_t0 = jr_aget(jr_aget(l_points, l_index), 0L); jn_t1 = jr_aget(jr_aget(l_points, l_index), 1L); jm_createXY_2__hUU(l_pointFactory, jn_t0, jn_t1) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_index_d1 = 0L;
+            while (jn_flow == 0 && (l_index_d1 < l_totalAngle)) {
+                jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU(this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(this), l_index_d1)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_index_d1 = ((((l_index_d1 + l_angleIncrement) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_newPoints = { jn_t2 = VectorRotationGenerator__uget_vectorAnimationUtil(this); jn_t3 = jm_size_0(l_pointBasicArrayList); jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(jn_t2, l_pointsBasicArrayList, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_newPoints;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = VectorRotationGenerator__uget_logUtil(this); jn_t5 = jgetf_EXCEPTION(l_commonStrings); jn_t6 = jgetf_GET_INSTANCE(l_commonStrings); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationGenerator__m_getListAtAngle_4__pIIOO(this: long, p_width: long, p_height: long, p_pointBasicArrayList: long, p_angle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_pointBasicArrayList = 0L;
+    var l_angle = 0L;
+    var l_graphicsPipe = 0L;
+    l_width = p_width;
+    l_height = p_height;
+    l_pointBasicArrayList = p_pointBasicArrayList;
+    l_angle = p_angle;
+    l_graphicsPipe = BasicGraphicsPipeline__new_1(l_pointBasicArrayList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_createMatrix_0(l_graphicsPipe);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_translate_2__hII(l_graphicsPipe, ((((0L - jishr(l_width, 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((0L - jishr(l_height, 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_rotateToAngle_1__hO(l_graphicsPipe, l_angle);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_translate_2__hII(l_graphicsPipe, jishr(l_width, 1L), jishr(l_height, 1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getMatrix_0(l_graphicsPipe);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

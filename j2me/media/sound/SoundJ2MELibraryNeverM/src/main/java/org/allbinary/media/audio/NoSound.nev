@@ -1,0 +1,84 @@
+# jpackage org.allbinary.media.audio
+# jclass NoSound extends Sound
+var NoSound__sinit = 0L;
+var NoSound__sv_instance = 0L;
+func NoSound__sget_instance() -> long {
+    NoSound__clinit();
+    NoSound__sv_instance
+};
+func NoSound__sset_instance(v: long) -> long {
+    NoSound__clinit();
+    NoSound__sv_instance = v;
+    v
+};
+func NoSound__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NoSound__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoSound__sinit = 1L;
+        Sound__clinit();
+        NoSound__sv_instance = NoSound__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoSound__initFields(this: long) -> long {
+    0L
+};
+func NoSound__s_getInstance_0() -> long {
+    NoSound__clinit();
+    NoSound__sget_instance()
+};
+func NoSound__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Sound__init_1(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoSound__initFields(this);
+        jm_setPlayerP_1__hU(this, NoPlayer__sget_NO_PLAYER());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoSound__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NoSound__clinit();
+    this = jnew(jcid_NoSound, jsize_NoSound);
+    NoSound__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

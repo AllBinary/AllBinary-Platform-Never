@@ -1,0 +1,262 @@
+# jpackage org.allbinary.media.graphics.geography.map.racetrack
+# jclass BaseRaceTrackGeographicMap extends BasicGeographicMap implements RaceTrackGeographicMapInterface
+# jfield BaseRaceTrackGeographicMap logUtil raceTrackInfo raceTrackData miniGeographicMap
+var BaseRaceTrackGeographicMap__sinit = 0L;
+func BaseRaceTrackGeographicMap__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BaseRaceTrackGeographicMap__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BaseRaceTrackGeographicMap__sinit = 1L;
+        BasicGeographicMap__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BaseRaceTrackGeographicMap__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BaseRaceTrackGeographicMap__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BaseRaceTrackGeographicMap__init_7(this: long, p_raceTrackInfo: long, p_raceTrackData: long, p_tiledLayer: long, p_miniGeographicMap: long, p_geographicMapCellPositionFactoryInterface: long, p_geographicMapCellPositionBaseFactory: long, p_geographicMapCellTypeFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_raceTrackInfo = 0L;
+    var l_raceTrackData = 0L;
+    var l_tiledLayer = 0L;
+    var l_miniGeographicMap = 0L;
+    var l_geographicMapCellPositionFactoryInterface = 0L;
+    var l_geographicMapCellPositionBaseFactory = 0L;
+    var l_geographicMapCellTypeFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_miniTiledLayer = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_error = 0L;
+    var l_commonStrings = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var l_error_d1 = 0L;
+    var l_commonStrings_d1 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    l_raceTrackInfo = p_raceTrackInfo;
+    l_raceTrackData = p_raceTrackData;
+    l_tiledLayer = p_tiledLayer;
+    l_miniGeographicMap = p_miniGeographicMap;
+    l_geographicMapCellPositionFactoryInterface = p_geographicMapCellPositionFactoryInterface;
+    l_geographicMapCellPositionBaseFactory = p_geographicMapCellPositionBaseFactory;
+    l_geographicMapCellTypeFactory = p_geographicMapCellTypeFactory;
+    { jn_t0 = jm_getId_0(l_raceTrackInfo); jn_t1 = jm_getName_0(l_raceTrackInfo); jn_t2 = jm_getCellTypeIdToGeographicMapCellTypeArray_0(l_raceTrackData); jn_t3 = jm_getForegroundBasicColor_0(l_raceTrackInfo); jn_t4 = jm_getBackgroundBasicColor_0(l_raceTrackInfo); BasicGeographicMap__init_9(this, jn_t0, jn_t1, jn_t2, l_tiledLayer, jn_t3, jn_t4, l_geographicMapCellPositionFactoryInterface, l_geographicMapCellPositionBaseFactory, l_geographicMapCellTypeFactory) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BaseRaceTrackGeographicMap__initFields(this);
+        BaseRaceTrackGeographicMap__uset_raceTrackInfo(this, l_raceTrackInfo);
+        BaseRaceTrackGeographicMap__uset_raceTrackData(this, l_raceTrackData);
+        BaseRaceTrackGeographicMap__uset_miniGeographicMap(this, l_miniGeographicMap);
+        l_miniTiledLayer = jm_getAllBinaryTiledLayer_0(BaseRaceTrackGeographicMap__uget_miniGeographicMap(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getColumns_0(l_miniTiledLayer) != jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this)))) {
+            l_error = jm_toString_0({ jn_t11 = { jn_t9 = { jn_t7 = { jn_t5 = StringMaker__new_0(); jn_t6 = jr_str((jls_58aa660645babb70 != 0L ? jls_58aa660645babb70 : (jls_58aa660645babb70 = jr_lit("RaceTrackMap has incorrect Mini Map columns: ")))); jm_append_1__hS(jn_t5, jn_t6) }; jn_t8 = jm_getColumns_0(l_miniTiledLayer); jm_appendint_1__hI(jn_t7, jn_t8) }; jn_t10 = jr_str((jls_0fc5700514fe6eba != 0L ? jls_0fc5700514fe6eba : (jls_0fc5700514fe6eba = jr_lit(" != ")))); jm_append_1__hS(jn_t9, jn_t10) }; jn_t12 = jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this)); jm_appendint_1__hI(jn_t11, jn_t12) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t13 = BaseRaceTrackGeographicMap__uget_logUtil(this); jn_t14 = jgetf_EXCEPTION(l_commonStrings); jn_t15 = jgetf_CONSTRUCTOR(l_commonStrings); jm_putF_3__hSOS(jn_t13, jn_t14, this, jn_t15) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(Exception__new_1(l_error));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getRows_0(l_miniTiledLayer) != jm_getRows_0(jm_getGeographicMapCellPositionFactory_0(this)))) {
+            l_error_d1 = jr_str((jls_6c9e92b6bec62461 != 0L ? jls_6c9e92b6bec62461 : (jls_6c9e92b6bec62461 = jr_lit("RaceTrackMap has incorrect Mini Map rows"))));
+            l_commonStrings_d1 = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t16 = BaseRaceTrackGeographicMap__uget_logUtil(this); jn_t17 = jgetf_EXCEPTION(l_commonStrings_d1); jn_t18 = jgetf_CONSTRUCTOR(l_commonStrings_d1); jm_putF_3__hSOS(jn_t16, jn_t17, this, jn_t18) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(Exception__new_1(l_error_d1));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BaseRaceTrackGeographicMap__new_7(p_raceTrackInfo: long, p_raceTrackData: long, p_tiledLayer: long, p_miniGeographicMap: long, p_geographicMapCellPositionFactoryInterface: long, p_geographicMapCellPositionBaseFactory: long, p_geographicMapCellTypeFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BaseRaceTrackGeographicMap__clinit();
+    this = jnew(jcid_BaseRaceTrackGeographicMap, jsize_BaseRaceTrackGeographicMap);
+    BaseRaceTrackGeographicMap__init_7(this, p_raceTrackInfo, p_raceTrackData, p_tiledLayer, p_miniGeographicMap, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BaseRaceTrackGeographicMap__m_getRaceTrackInfo_0(this: long) -> long {
+    BaseRaceTrackGeographicMap__uget_raceTrackInfo(this)
+};
+func BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO(this: long, p_aRaceTrackInfo: long) -> long {
+    var l_aRaceTrackInfo = 0L;
+    l_aRaceTrackInfo = p_aRaceTrackInfo;
+    BaseRaceTrackGeographicMap__uset_raceTrackInfo(this, l_aRaceTrackInfo);
+    0L
+};
+func BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO(this: long, p_miniBasicGeographicMap: long) -> long {
+    var l_miniBasicGeographicMap = 0L;
+    l_miniBasicGeographicMap = p_miniBasicGeographicMap;
+    BaseRaceTrackGeographicMap__uset_miniGeographicMap(this, l_miniBasicGeographicMap);
+    0L
+};
+func BaseRaceTrackGeographicMap__m_getMiniBasicGeographicMap_0(this: long) -> long {
+    BaseRaceTrackGeographicMap__uget_miniGeographicMap(this)
+};
+func BaseRaceTrackGeographicMap__m_getRaceTrackData_0(this: long) -> long {
+    BaseRaceTrackGeographicMap__uget_raceTrackData(this)
+};
+func BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO(this: long, p_raceTrackData: long) -> long {
+    var l_raceTrackData = 0L;
+    l_raceTrackData = p_raceTrackData;
+    BaseRaceTrackGeographicMap__uset_raceTrackData(this, l_raceTrackData);
+    0L
+};
+func BaseRaceTrackGeographicMap__m_getId_0(this: long) -> long {
+    BasicGeographicMap__m_getId_0(this)
+};
+func BaseRaceTrackGeographicMap__m_getName_0(this: long) -> long {
+    BasicGeographicMap__m_getName_0(this)
+};
+func BaseRaceTrackGeographicMap__m_reset_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicGeographicMap__m_reset_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BaseRaceTrackGeographicMap__m_getAllBinaryTiledLayer_0(this: long) -> long {
+    BasicGeographicMap__m_getAllBinaryTiledLayer_0(this)
+};
+func BaseRaceTrackGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI(this: long, p_cellTypeId: long) -> long {
+    var l_cellTypeId = 0L;
+    l_cellTypeId = p_cellTypeId;
+    BasicGeographicMap__m_getCellTypeFromMapCellTypeInt_1__hI(this, l_cellTypeId)
+};
+func BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO(this: long, p_cellPosition: long) -> long {
+    var l_cellPosition = 0L;
+    l_cellPosition = p_cellPosition;
+    BasicGeographicMap__m_getCellTypeAt_1__hO(this, l_cellPosition)
+};
+func BaseRaceTrackGeographicMap__m_getForegroundBasicColor_0(this: long) -> long {
+    BasicGeographicMap__m_getForegroundBasicColor_0(this)
+};
+func BaseRaceTrackGeographicMap__m_getBackgroundBasicColor_0(this: long) -> long {
+    BasicGeographicMap__m_getBackgroundBasicColor_0(this)
+};
+

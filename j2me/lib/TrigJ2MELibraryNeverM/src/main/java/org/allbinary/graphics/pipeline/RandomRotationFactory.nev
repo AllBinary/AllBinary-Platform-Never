@@ -1,0 +1,143 @@
+# jpackage org.allbinary.graphics.pipeline
+# jclass RandomRotationFactory extends Object
+# jfield RandomRotationFactory myRandomFactory angleFactory
+var RandomRotationFactory__sinit = 0L;
+var RandomRotationFactory__sv_instance = 0L;
+func RandomRotationFactory__sget_instance() -> long {
+    RandomRotationFactory__clinit();
+    RandomRotationFactory__sv_instance
+};
+func RandomRotationFactory__sset_instance(v: long) -> long {
+    RandomRotationFactory__clinit();
+    RandomRotationFactory__sv_instance = v;
+    v
+};
+func RandomRotationFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RandomRotationFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RandomRotationFactory__sinit = 1L;
+        Object__clinit();
+        RandomRotationFactory__sv_instance = RandomRotationFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RandomRotationFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RandomRotationFactory__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RandomRotationFactory__uset_angleFactory(this, AngleFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RandomRotationFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = RandomRotationFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RandomRotationFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RandomRotationFactory__clinit();
+    this = jnew(jcid_RandomRotationFactory, jsize_RandomRotationFactory);
+    RandomRotationFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RandomRotationFactory__s_getInstance_0() -> long {
+    RandomRotationFactory__clinit();
+    RandomRotationFactory__sget_instance()
+};
+func RandomRotationFactory__m_getInstanceList_2__pOI(this: long, p_vector: long, p_howMuch: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_vector = 0L;
+    var l_howMuch = 0L;
+    var l_graphicsPipe = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_vector = p_vector;
+    l_howMuch = p_howMuch;
+    l_graphicsPipe = BasicGraphicsPipeline__new_1(l_vector);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_createMatrix_0(l_graphicsPipe);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_rotateToAngle_1__hU(l_graphicsPipe, { jn_t0 = RandomRotationFactory__uget_angleFactory(this); jn_t1 = jm_getNextRandomAngle_1__hI(this, l_howMuch); jm_getAt_1__hI(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getMatrix_0(l_graphicsPipe);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RandomRotationFactory__m_getNextRandomAngle_1__pI(this: long, p_howMuch: long) -> long {
+    var l_howMuch = 0L;
+    l_howMuch = p_howMuch;
+    jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory(this), ((((l_howMuch * 10L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))
+};
+

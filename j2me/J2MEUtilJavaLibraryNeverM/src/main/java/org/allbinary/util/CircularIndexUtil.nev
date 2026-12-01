@@ -1,0 +1,206 @@
+# jpackage org.allbinary.util
+# jclass CircularIndexUtil extends Object
+# jfield CircularIndexUtil index lastIndex size
+var CircularIndexUtil__sinit = 0L;
+var CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL = 0L;
+func CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL() -> long {
+    CircularIndexUtil__clinit();
+    CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL
+};
+func CircularIndexUtil__sset_NULL_CIRCULAR_INDEX_UTIL(v: long) -> long {
+    CircularIndexUtil__clinit();
+    CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL = v;
+    v
+};
+func CircularIndexUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CircularIndexUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CircularIndexUtil__sinit = 1L;
+        Object__clinit();
+        CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL = CircularIndexUtil__new_2(0L, 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CircularIndexUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CircularIndexUtil__uset_index(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CircularIndexUtil__uset_lastIndex(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CircularIndexUtil__uset_size(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CircularIndexUtil__init_2(this: long, p_index: long, p_size: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    var l_size = 0L;
+    l_index = p_index;
+    l_size = p_size;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CircularIndexUtil__initFields(this);
+        jm_setSize_1__hI(this, l_size);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setIndex_1__hI(this, l_index);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CircularIndexUtil__new_2(p_index: long, p_size: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CircularIndexUtil__clinit();
+    this = jnew(jcid_CircularIndexUtil, jsize_CircularIndexUtil);
+    CircularIndexUtil__init_2(this, p_index, p_size);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CircularIndexUtil__m_next_0(this: long) -> long {
+    if ((CircularIndexUtil__uget_index(this) >= CircularIndexUtil__uget_lastIndex(this))) {
+        CircularIndexUtil__uset_index(this, 0L);
+        0
+    } else {
+        CircularIndexUtil__uset_index(this, ((((CircularIndexUtil__uget_index(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        0
+    };
+    CircularIndexUtil__uget_index(this)
+};
+func CircularIndexUtil__m_previous_0(this: long) -> long {
+    if ((CircularIndexUtil__uget_index(this) < 1L)) {
+        CircularIndexUtil__uset_index(this, CircularIndexUtil__uget_lastIndex(this));
+        0
+    } else {
+        CircularIndexUtil__uset_index(this, ((((CircularIndexUtil__uget_index(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        0
+    };
+    CircularIndexUtil__uget_index(this)
+};
+func CircularIndexUtil__m_setIndex_1__pI(this: long, p_index: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    l_index = p_index;
+    if ((l_index > CircularIndexUtil__uget_lastIndex(this))) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CircularIndexUtil__uset_index(this, l_index);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CircularIndexUtil__m_getIndex_0(this: long) -> long {
+    CircularIndexUtil__uget_index(this)
+};
+func CircularIndexUtil__s_createInstance_1__pI(p_max: long) -> long {
+    var l_max = 0L;
+    CircularIndexUtil__clinit();
+    l_max = p_max;
+    CircularIndexUtil__new_2(0L, l_max)
+};
+func CircularIndexUtil__s_createInstanceAt_2__pII(p_index: long, p_max: long) -> long {
+    var l_index = 0L;
+    var l_max = 0L;
+    CircularIndexUtil__clinit();
+    l_index = p_index;
+    l_max = p_max;
+    CircularIndexUtil__new_2(l_index, l_max)
+};
+func CircularIndexUtil__m_setSize_1__pI(this: long, p_size: long) -> long {
+    var l_size = 0L;
+    l_size = p_size;
+    CircularIndexUtil__uset_size(this, l_size);
+    CircularIndexUtil__uset_lastIndex(this, ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    CircularIndexUtil__uset_index(this, 0L);
+    0L
+};
+func CircularIndexUtil__m_getSize_0(this: long) -> long {
+    CircularIndexUtil__uget_size(this)
+};
+func CircularIndexUtil__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    jm_toString_0({ jn_t10 = { jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = CircularIndexUtil__uget_index(this); jm_appendint_1__hI(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_76b93c19f9ea0839 != 0L ? jls_76b93c19f9ea0839 : (jls_76b93c19f9ea0839 = jr_lit("lastIndex: ")))); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = CircularIndexUtil__uget_lastIndex(this); jm_appendint_1__hI(jn_t6, jn_t7) }; jn_t9 = jr_str((jls_62921fb92131f7a0 != 0L ? jls_62921fb92131f7a0 : (jls_62921fb92131f7a0 = jr_lit("size: ")))); jm_append_1__hS(jn_t8, jn_t9) }; jn_t11 = CircularIndexUtil__uget_size(this); jm_appendint_1__hI(jn_t10, jn_t11) })
+};
+

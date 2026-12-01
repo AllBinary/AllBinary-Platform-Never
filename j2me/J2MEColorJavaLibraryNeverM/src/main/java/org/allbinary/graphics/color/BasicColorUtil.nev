@@ -1,0 +1,159 @@
+# jpackage org.allbinary.graphics.color
+# jclass BasicColorUtil extends Object
+# jfield BasicColorUtil ZERO_ARRAY ALPHA isAlpha ffOpaque
+var BasicColorUtil__sinit = 0L;
+var BasicColorUtil__sv_instance = 0L;
+func BasicColorUtil__sget_instance() -> long {
+    BasicColorUtil__clinit();
+    BasicColorUtil__sv_instance
+};
+func BasicColorUtil__sset_instance(v: long) -> long {
+    BasicColorUtil__clinit();
+    BasicColorUtil__sv_instance = v;
+    v
+};
+func BasicColorUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicColorUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicColorUtil__sinit = 1L;
+        Object__clinit();
+        BasicColorUtil__sv_instance = BasicColorUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicColorUtil__uset_ZERO_ARRAY(this, jr_newArray(0L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicColorUtil__uset_ALPHA(this, (((4278190080L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicColorUtil__uset_isAlpha(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicColorUtil__uset_ffOpaque(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BasicColorUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicColorUtil__clinit();
+    this = jnew(jcid_BasicColorUtil, jsize_BasicColorUtil);
+    BasicColorUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicColorUtil__s_getInstance_0() -> long {
+    BasicColorUtil__clinit();
+    BasicColorUtil__sget_instance()
+};
+func BasicColorUtil__m_getRGB_3__pIII(this: long, p_red: long, p_green: long, p_blue: long) -> long {
+    var l_red = 0L;
+    var l_green = 0L;
+    var l_blue = 0L;
+    var l_value = 0L;
+    l_red = p_red;
+    l_green = p_green;
+    l_blue = p_blue;
+    l_value = 0L;
+    if ((BasicColorUtil__uget_isAlpha(this) != 0L)) {
+        if ((BasicColorUtil__uget_ffOpaque(this) != 0L)) {
+            l_value = BasicColorUtil__uget_ALPHA(this);
+            0
+        };
+        0
+    };
+    l_value = (jishl(l_red, 16L) ||| l_value);
+    l_value = (jishl(l_green, 8L) ||| l_value);
+    l_value = (l_blue ||| l_value);
+    l_value
+};
+func BasicColorUtil__m_getARGB_4__pIIII(this: long, p_alphaValue: long, p_r: long, p_g: long, p_b: long) -> long {
+    var l_alphaValue = 0L;
+    var l_r = 0L;
+    var l_g = 0L;
+    var l_b = 0L;
+    l_alphaValue = p_alphaValue;
+    l_r = p_r;
+    l_g = p_g;
+    l_b = p_b;
+    (((((((((((((jishl(l_alphaValue, 24L) &&& BasicColorUtil__uget_ALPHA(this)) + (jishl(l_r, 16L) &&& 16711680L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + (jishl(l_g, 8L) &&& 65280L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + (l_b &&& 255L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func BasicColorUtil__m_get_2__pII(this: long, p_alphaValue: long, p_color: long) -> long {
+    var l_alphaValue = 0L;
+    var l_color = 0L;
+    l_alphaValue = p_alphaValue;
+    l_color = p_color;
+    (((((jishl(l_alphaValue, 24L) &&& BasicColorUtil__uget_ALPHA(this)) + l_color) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func BasicColorUtil__m_invert_1__pI(this: long, p_color: long) -> long {
+    var l_color = 0L;
+    l_color = p_color;
+    (((((16777215L - l_color) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) ||| BasicColorUtil__uget_ALPHA(this))
+};
+

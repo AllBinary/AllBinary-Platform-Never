@@ -1,0 +1,555 @@
+# jpackage org.allbinary.logic.system.loader
+# jclass AbeFactory extends Object
+# jfield AbeFactory logUtil useCustomLoader
+var AbeFactory__sinit = 0L;
+var AbeFactory__sv_instance = 0L;
+func AbeFactory__sget_instance() -> long {
+    AbeFactory__clinit();
+    AbeFactory__sv_instance
+};
+func AbeFactory__sset_instance(v: long) -> long {
+    AbeFactory__clinit();
+    AbeFactory__sv_instance = v;
+    v
+};
+func AbeFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbeFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbeFactory__sinit = 1L;
+        Object__clinit();
+        AbeFactory__sv_instance = AbeFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbeFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbeFactory__uset_useCustomLoader(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeFactory__s_getInstance_0() -> long {
+    AbeFactory__clinit();
+    AbeFactory__sget_instance()
+};
+func AbeFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbeFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbeFactory__clinit();
+    this = jnew(jcid_AbeFactory, jsize_AbeFactory);
+    AbeFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeFactory__m_getInstance_2__pOS(this: long, p_abeClientInformation: long, p_className: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_className = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e_d1 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_className = p_className;
+    while (jn_flow == 0) {
+        jn_ret = jm_newInstance_0(jm_getClass_2__hOS(this, l_abeClientInformation, l_className));
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_LicensingException))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = AbeFactory__uget_logUtil(this); jn_t3 = jr_concat(jr_str((jls_d3c319484cd3b617 != 0L ? jls_d3c319484cd3b617 : (jls_d3c319484cd3b617 = jr_lit("Failure for: ")))), l_className); jn_t4 = jr_str((jls_7324c47df5c0ca1b != 0L ? jls_7324c47df5c0ca1b : (jls_7324c47df5c0ca1b = jr_lit("getInstance(classname)")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+                { jn_t7 = AbeFactory__uget_logUtil(this); jn_t8 = jr_concat(jr_str((jls_d3c319484cd3b617 != 0L ? jls_d3c319484cd3b617 : (jls_d3c319484cd3b617 = jr_lit("Failure for: ")))), l_className); jn_t9 = jr_str((jls_7324c47df5c0ca1b != 0L ? jls_7324c47df5c0ca1b : (jls_7324c47df5c0ca1b = jr_lit("getInstance(classname)")))); jm_put_4__hSOSU(jn_t7, jn_t8, this, jn_t9, l_e_d1) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeFactory__m_getInstance_4__pOSAA(this: long, p_abeClientInformation: long, p_className: long, p_classes: long, p_params: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_className = 0L;
+    var l_classes = 0L;
+    var l_params = 0L;
+    var l_constructor = 0L;
+    var l_parent = 0L;
+    var l_loader = 0L;
+    var l_myClass = 0L;
+    var l_myClass_d1 = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e_d1 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_stringBuffer_d1 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_className = p_className;
+    l_classes = p_classes;
+    l_params = p_params;
+    l_constructor = 0L;
+    while (jn_flow == 0) {
+        l_parent = WebappClassLoaderInfo__s_getLoader_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((AbeFactory__uget_useCustomLoader(this) != 0L)) {
+                l_loader = AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_myClass = jm_loadClass_1__hS(l_loader, l_className);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_constructor = jm_getConstructor_1__hA(l_myClass, l_classes);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = jm_newInstance_1__hA(l_constructor, l_params);
+                    jn_flow = 1;
+                    0
+                };
+                0
+            } else {
+                l_myClass_d1 = jm_loadClass_1__hS(l_parent, l_className);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_constructor = jm_getConstructor_1__hA(l_myClass_d1, l_classes);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = jm_newInstance_1__hA(l_constructor, l_params);
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_LicensingException))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                l_stringBuffer = StringMaker__new_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jr_str((jls_d3c319484cd3b617 != 0L ? jls_d3c319484cd3b617 : (jls_d3c319484cd3b617 = jr_lit("Failure for: ")))));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, l_className);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_view_2__hOS(l_constructor, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t2 = AbeFactory__uget_logUtil(this); jn_t3 = jm_toString_0(l_stringBuffer); jn_t4 = jr_str((jls_ca523d9850797903 != 0L ? jls_ca523d9850797903 : (jls_ca523d9850797903 = jr_lit("getInstance(className,params)")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+                l_stringBuffer_d1 = StringMaker__new_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer_d1, jr_str((jls_d3c319484cd3b617 != 0L ? jls_d3c319484cd3b617 : (jls_d3c319484cd3b617 = jr_lit("Failure for: ")))));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer_d1, l_className);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer_d1, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer_d1, ConstructorUtil__s_view_2__hOS(l_constructor, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t7 = AbeFactory__uget_logUtil(this); jn_t8 = jm_toString_0(l_stringBuffer_d1); jn_t9 = jr_str((jls_ca523d9850797903 != 0L ? jls_ca523d9850797903 : (jls_ca523d9850797903 = jr_lit("getInstance(className,params)")))); jm_put_4__hSOSU(jn_t7, jn_t8, this, jn_t9, l_e_d1) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeFactory__m_getClass_2__pOS(this: long, p_abeClientInformation: long, p_className: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_className = 0L;
+    var l_parent = 0L;
+    var l_loader = 0L;
+    var l_c = 0L;
+    var l_c_d1 = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e_d1 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_className = p_className;
+    while (jn_flow == 0) {
+        l_parent = WebappClassLoaderInfo__s_getLoader_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((AbeFactory__uget_useCustomLoader(this) != 0L)) {
+                l_loader = AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_c = jm_loadClass_1__hS(l_loader, l_className);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = l_c;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            } else {
+                l_c_d1 = jm_loadClass_1__hS(l_parent, l_className);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = l_c_d1;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_LicensingException))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = AbeFactory__uget_logUtil(this); jn_t3 = jr_concat(jr_str((jls_d3c319484cd3b617 != 0L ? jls_d3c319484cd3b617 : (jls_d3c319484cd3b617 = jr_lit("Failure for: ")))), l_className); jn_t4 = jr_str((jls_09959fc0ea9caadc != 0L ? jls_09959fc0ea9caadc : (jls_09959fc0ea9caadc = jr_lit("getClass(className)")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+                { jn_t7 = AbeFactory__uget_logUtil(this); jn_t8 = jr_concat(jr_str((jls_d3c319484cd3b617 != 0L ? jls_d3c319484cd3b617 : (jls_d3c319484cd3b617 = jr_lit("Failure for: ")))), l_className); jn_t9 = jr_str((jls_09959fc0ea9caadc != 0L ? jls_09959fc0ea9caadc : (jls_09959fc0ea9caadc = jr_lit("getClass(className)")))); jm_put_4__hSOSU(jn_t7, jn_t8, this, jn_t9, l_e_d1) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,154 @@
+# jpackage views.admin.storefront
+# jclass StoreFrontComponent extends HttpStoreComponentView
+# jfield StoreFrontComponent logUtil newStoreFrontInterface
+var StoreFrontComponent__sinit = 0L;
+func StoreFrontComponent__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreFrontComponent__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontComponent__sinit = 1L;
+        HttpStoreComponentView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontComponent__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StoreFrontComponent__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontComponent__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontComponent__initFields(this);
+        StoreFrontComponent__uset_newStoreFrontInterface(this, StoreFront__new_1(jm_getRequest_0(jm_getPageContext_0(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getName_0(StoreFrontComponent__uget_newStoreFrontInterface(this)) == 0L)) {
+            { jn_t0 = StoreFrontComponent__uget_newStoreFrontInterface(this); jn_t1 = jm_getStoreName_0(jm_getWeblisketSession_0(this)); jm_setName_1__hS(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontComponent__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreFrontComponent__clinit();
+    this = jnew(jcid_StoreFrontComponent, jsize_StoreFrontComponent);
+    StoreFrontComponent__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontComponent__m_view_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = HttpStoreComponentView__m_view_0(this);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = StoreFrontComponent__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(StoreFrontComponent__uget_commonStrings(this)); jn_t4 = jr_str((jls_77f6b73ed4e138c1 != 0L ? jls_77f6b73ed4e138c1 : (jls_77f6b73ed4e138c1 = jr_lit("view")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

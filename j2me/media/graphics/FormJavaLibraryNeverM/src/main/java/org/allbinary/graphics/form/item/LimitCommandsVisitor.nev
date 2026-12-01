@@ -1,0 +1,108 @@
+# jpackage org.allbinary.graphics.form.item
+# jclass LimitCommandsVisitor extends Visitor
+# jfield LimitCommandsVisitor isNotSmallDisplay
+var LimitCommandsVisitor__sinit = 0L;
+func LimitCommandsVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LimitCommandsVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LimitCommandsVisitor__sinit = 1L;
+        Visitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LimitCommandsVisitor__initFields(this: long) -> long {
+    0L
+};
+func LimitCommandsVisitor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayInfo = 0L;
+    Visitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LimitCommandsVisitor__initFields(this);
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LimitCommandsVisitor__uset_isNotSmallDisplay(this, ((((jm_isPortrait_0(l_displayInfo) != 0L) && (jm_getLastHeight_0(l_displayInfo) > jgetf_SMALL_WIDTH(ScreenInfo__s_getInstance_0()))) || ((jnot(jm_isPortrait_0(l_displayInfo)) != 0L) && (jm_getLastHeight_0(l_displayInfo) > jgetf_SMALL_HEIGHT(ScreenInfo__s_getInstance_0())))) ? 1L : 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LimitCommandsVisitor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LimitCommandsVisitor__clinit();
+    this = jnew(jcid_LimitCommandsVisitor, jsize_LimitCommandsVisitor);
+    LimitCommandsVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LimitCommandsVisitor__m_visit_1__pO(this: long, p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    var l_command = 0L;
+    var l_booleanFactory = 0L;
+    l_anyType = p_anyType;
+    l_command = l_anyType;
+    l_booleanFactory = BooleanFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((((LimitCommandsVisitor__uget_isNotSmallDisplay(this) != 0L) || (jm_getPriority_0(l_command) == 1L)) || (l_command == jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0()))) || (l_command == jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0())))) {
+            jn_ret = jgetf_TRUE(l_booleanFactory);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jgetf_FALSE(l_booleanFactory);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

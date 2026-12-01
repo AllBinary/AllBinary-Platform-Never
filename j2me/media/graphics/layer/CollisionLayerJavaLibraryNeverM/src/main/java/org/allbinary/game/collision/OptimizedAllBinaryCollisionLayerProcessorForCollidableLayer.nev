@@ -1,0 +1,191 @@
+# jpackage org.allbinary.game.collision
+# jclass OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer extends LayerProcessor
+var OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__sinit = 0L;
+func OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__sinit = 1L;
+        LayerProcessor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__initFields(this: long) -> long {
+    0L
+};
+func OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LayerProcessor__init_1(this, OptimizedAllBinaryCollisionLayerManager__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__clinit();
+    this = jnew(jcid_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, jsize_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer);
+    OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__m_processAt_3__pOOI(this: long, p_allBinaryLayerManager: long, p_layerInterface: long, p_startIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_layerInterface = 0L;
+    var l_startIndex = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    var l_collidableBase = 0L;
+    var l_layerManager = 0L;
+    var l_size = 0L;
+    var l_collidableInterfaceCompositeInterface2 = 0L;
+    var l_collidableBase2 = 0L;
+    var l_index = 0L;
+    var jfirst_N70569 = false;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_layerInterface = p_layerInterface;
+    l_startIndex = p_startIndex;
+    l_collidableInterfaceCompositeInterface = l_layerInterface;
+    l_collidableBase = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isCollidable_1__hO(l_collidableBase, l_collidableInterfaceCompositeInterface) != 0L)) {
+            l_layerManager = jm_getLayerManager_0(this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = jm_getSize_0(l_layerManager);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_collidableInterfaceCompositeInterface2 = 0L;
+                l_collidableBase2 = 0L;
+                l_index = ((((l_startIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                jfirst_N70569 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N70569)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N70569 = false;
+                    if ((!(l_index < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_collidableInterfaceCompositeInterface2 = jm_getLayerAt_1__hI(l_layerManager, l_index);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_collidableBase2 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface2);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if (((jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface) != 0L) && (jm_isCollision_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2) != 0L))) {
+                            jm_collide_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_collide_2__hOO(l_collidableBase2, l_collidableInterfaceCompositeInterface2, l_collidableInterfaceCompositeInterface);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO(this: long, p_layerInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    l_layerInterface = p_layerInterface;
+    if ((jm_implmentsCollidableInterface_0(l_layerInterface) != 0L)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

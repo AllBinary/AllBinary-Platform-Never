@@ -1,0 +1,229 @@
+# jpackage org.allbinary.content
+# jclass NotificationUtil extends Object
+# jfield NotificationUtil logUtil notificationManager notificationBuilder
+var NotificationUtil__sinit = 0L;
+var NotificationUtil__sv_SINGLETON = 0L;
+func NotificationUtil__sget_SINGLETON() -> long {
+    NotificationUtil__clinit();
+    NotificationUtil__sv_SINGLETON
+};
+func NotificationUtil__sset_SINGLETON(v: long) -> long {
+    NotificationUtil__clinit();
+    NotificationUtil__sv_SINGLETON = v;
+    v
+};
+func NotificationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NotificationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NotificationUtil__sinit = 1L;
+        Object__clinit();
+        NotificationUtil__sv_SINGLETON = NotificationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NotificationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    NotificationUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NotificationUtil__uset_notificationManager(this, { jn_t0 = jm_getContext_0(ResourceUtil__s_getInstance_0()); jn_t1 = Context__sget_NOTIFICATION_SERVICE(); jm_getSystemService_1__hU(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NotificationUtil__s_getInstance_0() -> long {
+    NotificationUtil__clinit();
+    NotificationUtil__sget_SINGLETON()
+};
+func NotificationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_SDK_VERSION = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NotificationUtil__initFields(this);
+        l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_SDK_VERSION > 22L)) {
+            NotificationUtil__uset_notificationBuilder(this, NotificationBuilderAPI23__new_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            NotificationUtil__uset_notificationBuilder(this, NotificationBuilder__sget_NULL_NOTIFICATION_BUILDER());
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NotificationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NotificationUtil__clinit();
+    this = jnew(jcid_NotificationUtil, jsize_NotificationUtil);
+    NotificationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NotificationUtil__m_notify_3__pOSS(this: long, p_command: long, p_resource: long, p_message: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_command = 0L;
+    var l_resource = 0L;
+    var l_message = 0L;
+    var l_context = 0L;
+    var l_intent = 0L;
+    var l_integer = 0L;
+    var l_FLAG_IMMUTABLE = 0L;
+    var l_SDK_VERSION = 0L;
+    var l_pendingIntent = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_command = p_command;
+    l_resource = p_resource;
+    l_message = p_message;
+    l_context = jm_getContext_0(ResourceUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_intent = jm_getIntent_1__hO(CommandUriAction__s_getInstance_0(), l_command);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_integer = jm_getResourceId_1__hS(ResourceUtil__s_getInstance_0(), l_resource);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_FLAG_IMMUTABLE = jishl(1L, 26L);
+        l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_pendingIntent = PendingIntent__s_getActivity_4__hOIOI(l_context, 0L, l_intent, ((l_SDK_VERSION > 22L) ? l_FLAG_IMMUTABLE : 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((NotificationUtil__uget_notificationBuilder(this) == 0L)) {
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = NotificationUtil__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jn_t2 = jgetf_NOT_IMPLEMENTED(l_commonStrings); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_build_5__hOOSOO(NotificationUtil__uget_notificationBuilder(this), l_context, l_command, l_message, l_integer, l_pendingIntent);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,225 @@
+# jpackage org.allbinary.game.ag.life
+# jclass Life extends Object implements LifeInterface
+# jfield Life lives startLives maxlives
+var Life__sinit = 0L;
+var Life__sv_NO_LIFE = 0L;
+func Life__sget_NO_LIFE() -> long {
+    Life__clinit();
+    Life__sv_NO_LIFE
+};
+func Life__sset_NO_LIFE(v: long) -> long {
+    Life__clinit();
+    Life__sv_NO_LIFE = v;
+    v
+};
+func Life__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Life__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Life__sinit = 1L;
+        Object__clinit();
+        Life__sv_NO_LIFE = Life__s_createLife_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__initFields(this: long) -> long {
+    0L
+};
+func Life__s_createLife_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    Life__clinit();
+    while (jn_flow == 0) {
+        jn_ret = Life__new_2(jr_i16(0L), jr_i16(0L));
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(RuntimeException__new_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__init_2(this: long, p_lives: long, p_maxlives: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lives = 0L;
+    var l_maxlives = 0L;
+    l_lives = p_lives;
+    l_maxlives = p_maxlives;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Life__initFields(this);
+        Life__uset_maxlives(this, l_maxlives);
+        if ((l_lives > Life__uget_maxlives(this))) {
+            jthrow(Exception__new_1(jr_str((jls_550d21798ccbd6a0 != 0L ? jls_550d21798ccbd6a0 : (jls_550d21798ccbd6a0 = jr_lit("To Many Lives"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Life__uset_lives(this, l_lives);
+        Life__uset_startLives(this, l_lives);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__new_2(p_lives: long, p_maxlives: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Life__clinit();
+    this = jnew(jcid_Life, jsize_Life);
+    Life__init_2(this, p_lives, p_maxlives);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__m_get_0(this: long) -> long {
+    Life__uget_lives(this)
+};
+func Life__m_set_1__pI(this: long, p_lives: long) -> long {
+    var l_lives = 0L;
+    l_lives = p_lives;
+    Life__uset_lives(this, l_lives);
+    0L
+};
+func Life__m_reset_0(this: long) -> long {
+    Life__uset_lives(this, Life__uget_startLives(this));
+    0L
+};
+func Life__m_add_1__pI(this: long, p_lives: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lives = 0L;
+    l_lives = p_lives;
+    if ((jnot(jm_reachedLimit_0(this)) != 0L)) {
+        if ((((((Life__uget_lives(this) + l_lives) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) <= jm_getMaxlives_0(this))) {
+            Life__uset_lives(this, jr_i16(((((Life__uget_lives(this) + l_lives) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)));
+            0
+        } else {
+            Life__uset_lives(this, jm_getMaxlives_0(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__m_isAlive_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Life__uget_lives(this) <= 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__m_getMaxlives_0(this: long) -> long {
+    Life__uget_maxlives(this)
+};
+func Life__m_reachedLimit_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if (((Life__uget_lives(this) > Life__uget_maxlives(this)) || (Life__uget_lives(this) < 0L))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Life__m_deaths_1__pI(this: long, p_lives: long) -> long {
+    var l_lives = 0L;
+    l_lives = p_lives;
+    if ((jnot(jm_reachedLimit_0(this)) != 0L)) {
+        if ((((((Life__uget_lives(this) - l_lives) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) >= 0L)) {
+            Life__uset_lives(this, jr_i16(((((Life__uget_lives(this) - l_lives) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)));
+            0
+        } else {
+            Life__uset_lives(this, 0L);
+            0
+        };
+        0
+    };
+    0L
+};
+func Life__m_getStartLives_0(this: long) -> long {
+    Life__uget_startLives(this)
+};
+func Life__m_setStartLives_1__pI(this: long, p_startLives: long) -> long {
+    var l_startLives = 0L;
+    l_startLives = p_startLives;
+    Life__uset_startLives(this, l_startLives);
+    0L
+};
+

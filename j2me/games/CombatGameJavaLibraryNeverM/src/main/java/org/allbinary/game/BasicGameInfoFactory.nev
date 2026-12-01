@@ -1,0 +1,101 @@
+# jpackage org.allbinary.game
+# jclass BasicGameInfoFactory extends Object
+# jfield BasicGameInfoFactory currentReleaseIndex currentDestroyIndex total
+var BasicGameInfoFactory__sinit = 0L;
+var BasicGameInfoFactory__sv_SINGLETON = 0L;
+func BasicGameInfoFactory__sget_SINGLETON() -> long {
+    BasicGameInfoFactory__clinit();
+    BasicGameInfoFactory__sv_SINGLETON
+};
+func BasicGameInfoFactory__sset_SINGLETON(v: long) -> long {
+    BasicGameInfoFactory__clinit();
+    BasicGameInfoFactory__sv_SINGLETON = v;
+    v
+};
+func BasicGameInfoFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicGameInfoFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicGameInfoFactory__sinit = 1L;
+        Object__clinit();
+        BasicGameInfoFactory__sv_SINGLETON = BasicGameInfoFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGameInfoFactory__initFields(this: long) -> long {
+    0L
+};
+func BasicGameInfoFactory__s_getInstance_0() -> long {
+    BasicGameInfoFactory__clinit();
+    BasicGameInfoFactory__sget_SINGLETON()
+};
+func BasicGameInfoFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicGameInfoFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGameInfoFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicGameInfoFactory__clinit();
+    this = jnew(jcid_BasicGameInfoFactory, jsize_BasicGameInfoFactory);
+    BasicGameInfoFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGameInfoFactory__m_init_1__pI(this: long, p_total: long) -> long {
+    var l_total = 0L;
+    l_total = p_total;
+    BasicGameInfoFactory__uset_currentReleaseIndex(this, 0L);
+    BasicGameInfoFactory__uset_currentDestroyIndex(this, 0L);
+    BasicGameInfoFactory__uset_total(this, l_total);
+    0L
+};
+func BasicGameInfoFactory__m_isPeaked_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicGameInfoFactory__uget_currentDestroyIndex(this) >= BasicGameInfoFactory__uget_total(this))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGameInfoFactory__m_howManyLeft_0(this: long) -> long {
+    ((((BasicGameInfoFactory__uget_total(this) - BasicGameInfoFactory__uget_currentDestroyIndex(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+

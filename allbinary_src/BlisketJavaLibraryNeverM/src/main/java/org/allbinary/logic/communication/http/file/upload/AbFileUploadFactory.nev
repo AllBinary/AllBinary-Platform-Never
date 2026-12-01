@@ -1,0 +1,315 @@
+# jpackage org.allbinary.logic.communication.http.file.upload
+# jclass AbFileUploadFactory extends Object
+# jfield AbFileUploadFactory logUtil
+var AbFileUploadFactory__sinit = 0L;
+var AbFileUploadFactory__sv_instance = 0L;
+func AbFileUploadFactory__sget_instance() -> long {
+    AbFileUploadFactory__clinit();
+    AbFileUploadFactory__sv_instance
+};
+func AbFileUploadFactory__sset_instance(v: long) -> long {
+    AbFileUploadFactory__clinit();
+    AbFileUploadFactory__sv_instance = v;
+    v
+};
+func AbFileUploadFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFileUploadFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileUploadFactory__sinit = 1L;
+        Object__clinit();
+        AbFileUploadFactory__sv_instance = AbFileUploadFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUploadFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbFileUploadFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUploadFactory__s_getInstance_0() -> long {
+    AbFileUploadFactory__clinit();
+    AbFileUploadFactory__sget_instance()
+};
+func AbFileUploadFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileUploadFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUploadFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFileUploadFactory__clinit();
+    this = jnew(jcid_AbFileUploadFactory, jsize_AbFileUploadFactory);
+    AbFileUploadFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUploadFactory__m_getFileItemStreamList_1__pO(this: long, p_httpServletRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_httpServletRequest = 0L;
+    var l_fileUpload = 0L;
+    var l_iterator = 0L;
+    var l_items = 0L;
+    var l_fileItemStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_fileItem = 0L;
+    var l_e = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_httpServletRequest = p_httpServletRequest;
+    while (jn_flow == 0) {
+        l_fileUpload = AbFileUpload__new_1(AbFileItemFactory__new_0());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_iterator = jm_getItemIterator_1__hO(l_fileUpload, l_httpServletRequest);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_items = ArrayList__new_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            while (jn_flow == 0 && (jm_hasNext_0(l_iterator) != 0L)) {
+                l_fileItemStream = jm_next_0(l_iterator);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    HttpFileUploadUtil__s_log_1__hO(l_fileItemStream);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_fileItem = { jn_t0 = jm_getName_0(l_fileItemStream); jn_t1 = jm_getFieldName_0(l_fileItemStream); jn_t2 = jm_getBytes_1__hO(FileItemUtil__s_getInstance_0(), l_fileItemStream); AbFileItem__new_3(jn_t0, jn_t1, jn_t2) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hO(l_items, l_fileItem);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_items;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t3 = LogConfigTypes__sget_LOGGING(); jn_t4 = jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t3, jn_t4) } != 0L)) {
+                l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t5 = AbFileUploadFactory__uget_logUtil(this); jn_t6 = jgetf_EXCEPTION(l_commonStrings); jn_t7 = jr_str((jls_0c8c6f091f2efa30 != 0L ? jls_0c8c6f091f2efa30 : (jls_0c8c6f091f2efa30 = jr_lit("get()")))); jm_put_4__hSOSU(jn_t5, jn_t6, this, jn_t7, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileUploadFactory__m_getFileItemList_1__pO(this: long, p_httpServletRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_httpServletRequest = 0L;
+    var l_abFileUpload = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_httpServletRequest = p_httpServletRequest;
+    while (jn_flow == 0) {
+        l_abFileUpload = AbFileUpload__new_1(AbFileItemFactory__new_0());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_parseRequest_1__hO(l_abFileUpload, l_httpServletRequest);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                    { jn_t2 = AbFileUploadFactory__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jr_str((jls_0c8c6f091f2efa30 != 0L ? jls_0c8c6f091f2efa30 : (jls_0c8c6f091f2efa30 = jr_lit("get()")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

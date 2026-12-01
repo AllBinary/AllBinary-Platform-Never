@@ -1,0 +1,292 @@
+# jpackage org.allbinary.media.audio
+# jclass AllBinaryMediaManager extends Object
+var AllBinaryMediaManager__sinit = 0L;
+var AllBinaryMediaManager__sv_THIS = 0L;
+func AllBinaryMediaManager__sget_THIS() -> long {
+    AllBinaryMediaManager__clinit();
+    AllBinaryMediaManager__sv_THIS
+};
+func AllBinaryMediaManager__sset_THIS(v: long) -> long {
+    AllBinaryMediaManager__clinit();
+    AllBinaryMediaManager__sv_THIS = v;
+    v
+};
+func AllBinaryMediaManager__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryMediaManager__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryMediaManager__sinit = 1L;
+        Object__clinit();
+        AllBinaryMediaManager__sv_THIS = jr_str((jls_718d5a56184dc0cd != 0L ? jls_718d5a56184dc0cd : (jls_718d5a56184dc0cd = jr_lit("AllBinaryMediaManagerNoMediaMIDP1"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__initFields(this: long) -> long {
+    0L
+};
+func AllBinaryMediaManager__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryMediaManager__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryMediaManager__clinit();
+    this = jnew(jcid_AllBinaryMediaManager, jsize_AllBinaryMediaManager);
+    AllBinaryMediaManager__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__s_isMuted_0() -> long {
+    AllBinaryMediaManager__clinit();
+    0L
+};
+func AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted: long) -> long {
+    var l_aMuted = 0L;
+    AllBinaryMediaManager__clinit();
+    l_aMuted = p_aMuted;
+    0L
+};
+func AllBinaryMediaManager__s_update_0() -> long {
+    AllBinaryMediaManager__clinit();
+    1L
+};
+func AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_soundsFactoryInterface = 0L;
+    var l_logUtil = 0L;
+    var l_commonString = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    AllBinaryMediaManager__clinit();
+    l_soundsFactoryInterface = p_soundsFactoryInterface;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonString = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jgetf_START(l_commonString); jn_t1 = AllBinaryMediaManager__sget_THIS(); jn_t2 = jgetf_INIT(l_commonString); jm_putF_3__hSSS(l_logUtil, jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = ProgressCanvasFactory__s_getInstance_0(); jn_t4 = jr_str((jls_5b7a18368cc88d8d != 0L ? jls_5b7a18368cc88d8d : (jls_5b7a18368cc88d8d = jr_lit("Media Manager")))); jm_addNormalPortion_2__hIS(jn_t3, 50L, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_init_0(Sounds__new_1(l_soundsFactoryInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_soundsFactoryInterface = 0L;
+    AllBinaryMediaManager__clinit();
+    l_soundsFactoryInterface = p_soundsFactoryInterface;
+    jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_gc_0(TsUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream: long, p_type: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stream = 0L;
+    var l_type = 0L;
+    var l_logUtil = 0L;
+    var l_commonString = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    AllBinaryMediaManager__clinit();
+    l_stream = p_stream;
+    l_type = p_type;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonString = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jgetf_START(l_commonString); jn_t1 = AllBinaryMediaManager__sget_THIS(); jn_t2 = jr_str((jls_39d8583fa8f71a4e != 0L ? jls_39d8583fa8f71a4e : (jls_39d8583fa8f71a4e = jr_lit("creatPlayer(InputStream)")))); jm_putF_3__hSSS(l_logUtil, jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = NoPlayer__sget_NO_PLAYER();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__s_createPlayer_1__pS(p_locator: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_locator = 0L;
+    var l_logUtil = 0L;
+    var l_commonString = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    AllBinaryMediaManager__clinit();
+    l_locator = p_locator;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonString = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jgetf_START(l_commonString); jn_t1 = AllBinaryMediaManager__sget_THIS(); jn_t2 = jr_str((jls_34ec7a541cca60eb != 0L ? jls_34ec7a541cca60eb : (jls_34ec7a541cca60eb = jr_lit("creatPlayer(locator)")))); jm_putF_3__hSSS(l_logUtil, jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = NoPlayer__sget_NO_PLAYER();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: long, p_time: long, p_volume: long) -> long {
+    var l_frequency = 0L;
+    var l_time = 0L;
+    var l_volume = 0L;
+    AllBinaryMediaManager__clinit();
+    l_frequency = p_frequency;
+    l_time = p_time;
+    l_volume = p_volume;
+    0L
+};
+func AllBinaryMediaManager__s_getSupportedContentTypes_1__pS(p_protocol: long) -> long {
+    var l_protocol = 0L;
+    AllBinaryMediaManager__clinit();
+    l_protocol = p_protocol;
+    jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+};
+func AllBinaryMediaManager__s_getSupportedProtocols_1__pS(p_content_type: long) -> long {
+    var l_content_type = 0L;
+    AllBinaryMediaManager__clinit();
+    l_content_type = p_content_type;
+    jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+};
+

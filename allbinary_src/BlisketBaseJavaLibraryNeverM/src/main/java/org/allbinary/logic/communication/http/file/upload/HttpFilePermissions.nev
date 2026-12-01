@@ -1,0 +1,163 @@
+# jpackage org.allbinary.logic.communication.http.file.upload
+# jclass HttpFilePermissions extends Object
+# jfield HttpFilePermissions logUtil commonStrings file userRoles
+var HttpFilePermissions__sinit = 0L;
+func HttpFilePermissions__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HttpFilePermissions__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpFilePermissions__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissions__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HttpFilePermissions__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpFilePermissions__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HttpFilePermissions__uset_userRoles(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissions__init_1(this: long, p_fullPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fullPath = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    l_fullPath = p_fullPath;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpFilePermissions__initFields(this);
+        HttpFilePermissions__uset_file(this, AbFile__s_createAbFileFromAbPath_1__hO({ jn_t0 = jm_toFileSystemString_0(l_fullPath); jn_t1 = jgetf_FILE(FileUploadData__s_getInstance_0()); AbPath__new_2(jn_t0, jn_t1) }));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+            { jn_t6 = HttpFilePermissions__uget_logUtil(this); jn_t7 = { jn_t4 = jr_str((jls_f503f5c42e59fe36 != 0L ? jls_f503f5c42e59fe36 : (jls_f503f5c42e59fe36 = jr_lit("Loading Privileges: ")))); jn_t5 = jm_toFileSystemString_0(l_fullPath); jr_concat(jn_t4, jn_t5) }; jn_t8 = jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isFile_0(this) != 0L)) {
+            { jn_t9 = HttpFilePermissions__uget_userRoles(this); jn_t10 = jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0()); jm_add_1__hU(jn_t9, jn_t10) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t11 = LogConfigTypes__sget_LOGGING(); jn_t12 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t11, jn_t12) } != 0L)) {
+            { jn_t15 = HttpFilePermissions__uget_logUtil(this); jn_t16 = { jn_t13 = jr_str((jls_c99b2808f6d2179f != 0L ? jls_c99b2808f6d2179f : (jls_c99b2808f6d2179f = jr_lit("User Roles: ")))); jn_t14 = jr_strOf(HttpFilePermissions__uget_userRoles(this)); jr_concat(jn_t13, jn_t14) }; jn_t17 = jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t15, jn_t16, this, jn_t17) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissions__new_1(p_fullPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HttpFilePermissions__clinit();
+    this = jnew(jcid_HttpFilePermissions, jsize_HttpFilePermissions);
+    HttpFilePermissions__init_1(this, p_fullPath);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissions__m_isFile_0(this: long) -> long {
+    jm_isFile_0(HttpFilePermissions__uget_file(this))
+};
+func HttpFilePermissions__m_getUserRoles_0(this: long) -> long {
+    HttpFilePermissions__uget_userRoles(this)
+};
+

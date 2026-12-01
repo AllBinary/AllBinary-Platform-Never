@@ -1,0 +1,317 @@
+# jpackage org.allbinary.logic.communication.log
+# jclass LogUtil extends Object
+# jfield LogUtil LOG_SUCCESS logFormatUtil
+var LogUtil__sinit = 0L;
+var LogUtil__sv_instance = 0L;
+func LogUtil__sget_instance() -> long {
+    LogUtil__clinit();
+    LogUtil__sv_instance
+};
+func LogUtil__sset_instance(v: long) -> long {
+    LogUtil__clinit();
+    LogUtil__sv_instance = v;
+    v
+};
+func LogUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LogUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LogUtil__sinit = 1L;
+        Object__clinit();
+        LogUtil__sv_instance = LogUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LogUtil__uset_LOG_SUCCESS(this, jr_str((jls_ceb44e287d615429 != 0L ? jls_ceb44e287d615429 : (jls_ceb44e287d615429 = jr_lit("org.allbinary: ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LogUtil__uset_logFormatUtil(this, LogFormatUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__s_getInstance_0() -> long {
+    LogUtil__clinit();
+    LogUtil__sget_instance()
+};
+func LogUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LogUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LogUtil__clinit();
+    this = jnew(jcid_LogUtil, jsize_LogUtil);
+    LogUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__m_putL_1__pO(this: long, p_log: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_log = 0L;
+    var l_specialMessage = 0L;
+    var l_anyType = 0L;
+    var l_functionName = 0L;
+    var l_exception = 0L;
+    l_log = p_log;
+    l_specialMessage = jm_getSpecialMessage_0(l_log);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_anyType = jm_getObject_0(l_log);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_functionName = jm_getFunctionName_0(l_log);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_exception = jm_getThrowable_0(l_log);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_put_4__hSOSO(this, l_specialMessage, l_anyType, l_functionName, l_exception);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__m_putF_3__pSOS(this: long, p_specialMessage: long, p_anyType: long, p_functionName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_specialMessage = 0L;
+    var l_anyType = 0L;
+    var l_functionName = 0L;
+    var l_className = 0L;
+    var l_message = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_specialMessage = p_specialMessage;
+    l_anyType = p_anyType;
+    l_functionName = p_functionName;
+    l_className = PreLogUtil__s_getClassName_1__hO(l_anyType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_className == 0L)) {
+            l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_message = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = PlayN__s_log_0(); jn_t1 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message); jm_debug_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__m_putFS_3__pSSS(this: long, p_specialMessage: long, p_className: long, p_functionName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_specialMessage = 0L;
+    var l_className = 0L;
+    var l_functionName = 0L;
+    var l_message = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_specialMessage = p_specialMessage;
+    l_className = p_className;
+    l_functionName = p_functionName;
+    l_message = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = PlayN__s_log_0(); jn_t1 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message); jm_debug_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LogUtil__m_put_4__pSOSO(this: long, p_specialMessage: long, p_anyType: long, p_functionName: long, p_exception: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_specialMessage = 0L;
+    var l_anyType = 0L;
+    var l_functionName = 0L;
+    var l_exception = 0L;
+    var l_className = 0L;
+    var l_message = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_specialMessage = p_specialMessage;
+    l_anyType = p_anyType;
+    l_functionName = p_functionName;
+    l_exception = p_exception;
+    l_className = PreLogUtil__s_getClassName_1__hO(l_anyType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_className == 0L)) {
+            l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage, l_exception);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_exception != 0L)) {
+            { jn_t0 = PlayN__s_log_0(); jn_t1 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message); jm_error_2__hSO(jn_t0, jn_t1, l_exception) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            { jn_t2 = PlayN__s_log_0(); jn_t3 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message); jm_debug_1__hS(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

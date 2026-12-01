@@ -1,0 +1,344 @@
+# jpackage org.allbinary.logic.system.security.licensing
+# jclass SetLicenseInitInfo extends Object
+# jfield SetLicenseInitInfo vector
+var SetLicenseInitInfo__sinit = 0L;
+var SetLicenseInitInfo__sv_stdinput = 0L;
+func SetLicenseInitInfo__sget_stdinput() -> long {
+    SetLicenseInitInfo__clinit();
+    SetLicenseInitInfo__sv_stdinput
+};
+func SetLicenseInitInfo__sset_stdinput(v: long) -> long {
+    SetLicenseInitInfo__clinit();
+    SetLicenseInitInfo__sv_stdinput = v;
+    v
+};
+func SetLicenseInitInfo__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SetLicenseInitInfo__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SetLicenseInitInfo__sinit = 1L;
+        Object__clinit();
+        SetLicenseInitInfo__sv_stdinput = BufferedReader__new_1(InputStreamReader__new_1(System__sget_in()));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SetLicenseInitInfo__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    SetLicenseInitInfo__uset_vector(this, BasicArrayListD__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SetLicenseInitInfo__init_1(this: long, p_options: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_options = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_index = 0L;
+    var jfirst_N68804 = false;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_options = p_options;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SetLicenseInitInfo__initFields(this);
+        { jn_t2 = LicenseInitInfoUtil__s_getInstance_0(); jn_t3 = { jn_t0 = PrintLicenseInitInfo__sget_PATH(); jn_t1 = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()); jr_concat(jn_t0, jn_t1) }; jm_setFilePath_1__hS(jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 1L;
+        jfirst_N68804 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68804)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68804 = false;
+            if ((!(l_index < jr_alen(l_options)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = SetLicenseInitInfo__uget_vector(this); jn_t5 = jr_aget(l_options, l_index); jm_add_1__hS(jn_t4, jn_t5) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SetLicenseInitInfo__new_1(p_options: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SetLicenseInitInfo__clinit();
+    this = jnew(jcid_SetLicenseInitInfo, jsize_SetLicenseInitInfo);
+    SetLicenseInitInfo__init_1(this, p_options);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SetLicenseInitInfo__m_getLicenseInitInfo_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_licenseInitInfoUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_licenseInitInfoUtil = LicenseInitInfoUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = FileFactory__s_getInstance_0(); jn_t1 = jgetf_INITFILENAME(l_licenseInitInfoUtil); jm_isFile_1__hS(jn_t0, jn_t1) } != 0L)) {
+            jn_ret = jm_read_0(l_licenseInitInfoUtil);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = LicenseInitInfo__new_0();
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO(this: long, p_licenceServerVector: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_licenceServerVector = 0L;
+    var l_licenseInitInfo = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_file = 0L;
+    var l_reader = 0L;
+    var l_lineNumberReader = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_licenceServerVector = p_licenceServerVector;
+    while (jn_flow == 0) {
+        if ((l_licenceServerVector == 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_142016bf2a4ba13c != 0L ? jls_142016bf2a4ba13c : (jls_142016bf2a4ba13c = jr_lit("null BasicArrayList Passed - Just Make Empty if you want"))))));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_licenseInitInfo = jm_getLicenseInitInfo_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jr_println(jr_str((jls_75282e733c318311 != 0L ? jls_75282e733c318311 : (jls_75282e733c318311 = jr_lit("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")))));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_clearServers_0(l_licenseInitInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_file = File__new_1({ jn_t0 = PrintLicenseInitInfo__sget_PATH(); jn_t1 = jr_str((jls_dd676a4cedfea4f6 != 0L ? jls_dd676a4cedfea4f6 : (jls_dd676a4cedfea4f6 = jr_lit("licenseservers.txt")))); jr_concat(jn_t0, jn_t1) });
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_reader = FileReader__new_1(l_file);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_lineNumberReader = LineNumberReader__new_1(l_reader);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            while (jn_flow == 0 && (jm_ready_0(l_lineNumberReader) != 0L)) {
+                jm_addServer_1__hU(l_licenseInitInfo, jm_readLine_0(l_lineNumberReader));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_write_1__hO(LicenseInitInfoUtil__s_getInstance_0(), l_licenseInitInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_read_0(LicenseInitInfoUtil__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        jr_print({ jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SetLicenseInitInfo__s_main_1__pA(p_args: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_args = 0L;
+    var l_initInfo = 0L;
+    SetLicenseInitInfo__clinit();
+    l_args = p_args;
+    l_initInfo = SetLicenseInitInfo__new_1(l_args);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_createNewLicenseInitInfo_1__hO(l_initInfo, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

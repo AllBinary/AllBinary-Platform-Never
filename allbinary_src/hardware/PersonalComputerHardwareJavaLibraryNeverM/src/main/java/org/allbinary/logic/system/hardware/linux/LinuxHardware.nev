@@ -1,0 +1,922 @@
+# jpackage org.allbinary.logic.system.hardware.linux
+# jclass LinuxHardware extends Object implements HardwareInterface
+# jfield LinuxHardware logUtil commonStrings componentInterfaceVector videoInterfaceVector hardDriveControllerInterfaceVector cpuInterfaceVector usbInterfaceVector ethernetInterfaceVector multimediaInterfaceVector fireWireInterfaceVector bridgeInterfaceVector hardDriveInterfaceVector macInterfaceVector monitorInterfaceVector NAME MINHARDWARE
+var LinuxHardware__sinit = 0L;
+var LinuxHardware__sv_PCIFILE = 0L;
+func LinuxHardware__sget_PCIFILE() -> long {
+    LinuxHardware__clinit();
+    LinuxHardware__sv_PCIFILE
+};
+func LinuxHardware__sset_PCIFILE(v: long) -> long {
+    LinuxHardware__clinit();
+    LinuxHardware__sv_PCIFILE = v;
+    v
+};
+func LinuxHardware__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LinuxHardware__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxHardware__sinit = 1L;
+        Object__clinit();
+        LinuxHardware__sv_PCIFILE = jr_str((jls_dfa329bfc15c8a19 != 0L ? jls_dfa329bfc15c8a19 : (jls_dfa329bfc15c8a19 = jr_lit("/proc/pci"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LinuxHardware__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxHardware__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxHardware__uset_NAME(this, jr_str((jls_56eeba811cc183b2 != 0L ? jls_56eeba811cc183b2 : (jls_56eeba811cc183b2 = jr_lit("Linux Hardware Profile")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxHardware__uset_MINHARDWARE(this, 5L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__init_1(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    l_path = p_path;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxHardware__initFields(this);
+        jm_init_1__hS(this, l_path);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__new_1(p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LinuxHardware__clinit();
+    this = jnew(jcid_LinuxHardware, jsize_LinuxHardware);
+    LinuxHardware__init_1(this, p_path);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cpu = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxHardware__initFields(this);
+        jm_init_1__hS(this, LinuxHardware__uget_PCIFILE(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(LinuxHardware__uget_componentInterfaceVector(this)) < LinuxHardware__uget_MINHARDWARE(this))) {
+            jthrow(Exception__new_1(jr_str((jls_da777fd5fa7f75fb != 0L ? jls_da777fd5fa7f75fb : (jls_da777fd5fa7f75fb = jr_lit("Not Enough Data For A Valid License On Linux"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_cpu = Cpu__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_cpu != 0L)) {
+            jm_add_1__hO(LinuxHardware__uget_cpuInterfaceVector(this), l_cpu);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector(this), l_cpu);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t4 = LinuxHardware__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_64a388afd31282c9 != 0L ? jls_64a388afd31282c9 : (jls_64a388afd31282c9 = jr_lit("Hardware Data: ")))); jn_t3 = jm_toString_0(this); jr_concat(jn_t2, jn_t3) }; jn_t6 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LinuxHardware__clinit();
+    this = jnew(jcid_LinuxHardware, jsize_LinuxHardware);
+    LinuxHardware__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__m_init_1__pS(this: long, p_filePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePath = 0L;
+    var l_lineNumberReader = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_filePath = p_filePath;
+    l_lineNumberReader = 0L;
+    while (jn_flow == 0) {
+        jm_init_2__hOS(this, l_lineNumberReader, l_filePath);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t4 = LinuxHardware__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_64a388afd31282c9 != 0L ? jls_64a388afd31282c9 : (jls_64a388afd31282c9 = jr_lit("Hardware Data: ")))); jn_t3 = jm_toString_0(this); jr_concat(jn_t2, jn_t3) }; jn_t6 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__m_init_2__pOS(this: long, p_lineNumberReader: long, p_filePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lineNumberReader = 0L;
+    var l_filePath = 0L;
+    var l_pciFile = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_fileVector = 0L;
+    var l_file = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_nextLine = 0L;
+    var l_componentData = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_componentType = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var l_componentInterface = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jsave_N91296 = 0L;
+    l_lineNumberReader = p_lineNumberReader;
+    l_filePath = p_filePath;
+    while (jn_flow == 0) {
+        LinuxHardware__uset_componentInterfaceVector(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_videoInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_hardDriveControllerInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_cpuInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_usbInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_ethernetInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_multimediaInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_fireWireInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_bridgeInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_hardDriveInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_macInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LinuxHardware__uset_monitorInterfaceVector(this, BasicArrayListD__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_pciFile = FileReader__new_1(l_filePath);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_lineNumberReader = LineNumberReader__new_1(l_pciFile);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_lineNumberReader == 0L)) {
+                l_fileVector = { jn_t0 = SubDirectory__s_getInstance_0(); jn_t1 = AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0())); jm_search_2__hSU(jn_t0, l_filePath, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jnot(jm_isEmpty_0(l_fileVector)) != 0L)) {
+                        l_file = jm_get_1__hI(l_fileVector, 0L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0(l_file)));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((l_lineNumberReader == 0L)) {
+                        jthrow(Exception__new_1(jr_str((jls_0a2d66dca041535f != 0L ? jls_0a2d66dca041535f : (jls_0a2d66dca041535f = jr_lit("No Linux File Data"))))));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_lineNumberReader != 0L)) {
+                if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+                    { jn_t4 = LinuxHardware__uget_logUtil(this); jn_t5 = jr_str((jls_325ce514c3eb2c1c != 0L ? jls_325ce514c3eb2c1c : (jls_325ce514c3eb2c1c = jr_lit("PCI File Found")))); jn_t6 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_nextLine = jm_readLine_0(l_lineNumberReader);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    while (jn_flow == 0 && (l_nextLine != 0L)) {
+                        if ((jm_isNextHardware_1__hS(this, l_nextLine) != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_nextLine = jm_readLine_0(l_lineNumberReader);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 2) {
+                        jn_flow = 0;
+                        0
+                    };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    while (jn_flow == 0 && (jm_isNextHardware_1__hS(this, l_nextLine) != 0L)) {
+                        l_componentData = StringMaker__new_0();
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                                { jn_t11 = LinuxHardware__uget_logUtil(this); jn_t12 = { jn_t9 = jr_str((jls_3eafe38ae0360340 != 0L ? jls_3eafe38ae0360340 : (jls_3eafe38ae0360340 = jr_lit("Found Hardware Device: ")))); jn_t10 = jr_strOfLong(jm_size_0(LinuxHardware__uget_componentInterfaceVector(this))); jr_concat(jn_t9, jn_t10) }; jn_t13 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_componentData, l_nextLine);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_nextLine = jm_readLine_0(l_lineNumberReader);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_componentType = jm_getComponentType_1__hS(PCComponentFactory__s_getInstance_0(), l_nextLine);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            while (jn_flow == 0 && (1L != 0L)) {
+                                jm_append_1__hS(l_componentData, l_nextLine);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    l_nextLine = jm_readLine_0(l_lineNumberReader);
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if (((l_nextLine == 0L) || (jm_isNextHardware_1__hS(this, l_nextLine) != 0L))) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 2) {
+                                jn_flow = 0;
+                                0
+                            };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_componentInterface = { jn_t14 = PCComponentFactory__s_getInstance_0(); jn_t15 = jm_toString_0(l_componentData); jm_getInstance_2__hSS(jn_t14, l_componentType, jn_t15) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if ((l_componentInterface != 0L)) {
+                                jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector(this), l_componentInterface);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 2) {
+                        jn_flow = 0;
+                        0
+                    };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                if (({ jn_t16 = LogConfigTypes__sget_LOGGING(); jn_t17 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t16, jn_t17) } != 0L)) {
+                    { jn_t18 = LinuxHardware__uget_logUtil(this); jn_t19 = jr_str((jls_72009ea955ebd05f != 0L ? jls_72009ea955ebd05f : (jls_72009ea955ebd05f = jr_lit("Could not load PCI File")))); jn_t20 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t18, jn_t19, this, jn_t20) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_0(l_lineNumberReader);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    jsave_N91296 = jexc;
+    jexc = 0L;
+    if ((l_lineNumberReader != 0L)) {
+        jm_close_0(l_lineNumberReader);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc == 0L)) {
+            jexc = jsave_N91296;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__m_getMultimedia_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_multimediaInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getBridge_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_bridgeInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getCpu_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_cpuInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getEthernet_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_ethernetInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getFireWire_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_fireWireInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getHardDriveController_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_hardDriveControllerInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getHardDrive_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_hardDriveInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getMachineAccessControlAddress_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_macInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getMonitor_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_monitorInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getUsb_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_usbInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getVideo_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_videoInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_getComponent_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jm_get_1__hI(LinuxHardware__uget_componentInterfaceVector(this), l_index)
+};
+func LinuxHardware__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hardwareBuffer = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N94618 = false;
+    var l_componentInterface = 0L;
+    l_hardwareBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(LinuxHardware__uget_componentInterfaceVector(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N94618 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N94618)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N94618 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_componentInterface = jm_get_1__hI(LinuxHardware__uget_componentInterfaceVector(this), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_hardwareBuffer, jr_str((jls_89cac5866382dc06 != 0L ? jls_89cac5866382dc06 : (jls_89cac5866382dc06 = jr_lit("Component ")))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_hardwareBuffer, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_hardwareBuffer, jr_str((jls_30cdb6327dad6025 != 0L ? jls_30cdb6327dad6025 : (jls_30cdb6327dad6025 = jr_lit(": ~000A")))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_hardwareBuffer, jm_toString_0(l_componentInterface));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_hardwareBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_hardwareBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxHardware__m_compareTo_1__pO(this: long, p_hardwareInterface: long) -> long {
+    var l_hardwareInterface = 0L;
+    l_hardwareInterface = p_hardwareInterface;
+    1L
+};
+func LinuxHardware__m_difference_1__pO(this: long, p_hardwareInterface: long) -> long {
+    var l_hardwareInterface = 0L;
+    l_hardwareInterface = p_hardwareInterface;
+    jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+};
+func LinuxHardware__m_isNextHardware_1__pS(this: long, p_nextLine: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_nextLine = 0L;
+    var l_index = 0L;
+    l_nextLine = p_nextLine;
+    if ((l_nextLine != 0L)) {
+        l_index = jm_indexOf_1__hS(l_nextLine, jr_str((jls_33eb4ebd74d795b6 != 0L ? jls_33eb4ebd74d795b6 : (jls_33eb4ebd74d795b6 = jr_lit("Bus")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if (((l_index >= 0L) && (l_index < 4L))) {
+                jn_ret = 1L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,335 @@
+# jpackage taghelpers
+# jclass OrderHistoryHelper extends TagHelper
+# jfield OrderHistoryHelper logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext request streetAddress id groupId status newStatus
+var OrderHistoryHelper__sinit = 0L;
+func OrderHistoryHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OrderHistoryHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderHistoryHelper__sinit = 1L;
+        TagHelper__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderHistoryHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OrderHistoryHelper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderHistoryHelper__init_2(this: long, p_propertiesHashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_propertiesHashMap = 0L;
+    var l_pageContext = 0L;
+    var l_storeName = 0L;
+    l_propertiesHashMap = p_propertiesHashMap;
+    l_pageContext = p_pageContext;
+    TagHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderHistoryHelper__initFields(this);
+        OrderHistoryHelper__uset_propertiesHashMap(this, l_propertiesHashMap);
+        OrderHistoryHelper__uset_pageContext(this, l_pageContext);
+        OrderHistoryHelper__uset_request(this, jm_getRequest_0(l_pageContext));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_storeName = jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OrderHistoryHelper__uset_newStatus(this, jm_get_1__hS(l_propertiesHashMap, OrderHistoryData__sget_STATUS()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_storeName != 0L)) {
+            OrderHistoryHelper__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_getFormData_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderHistoryHelper__new_2(p_propertiesHashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OrderHistoryHelper__clinit();
+    this = jnew(jcid_OrderHistoryHelper, jsize_OrderHistoryHelper);
+    OrderHistoryHelper__init_2(this, p_propertiesHashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderHistoryHelper__m_getFormData_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    OrderHistoryHelper__uset_id(this, { jn_t0 = OrderHistoryHelper__uget_request(this); jn_t1 = OrderData__sget_ID(); jm_getParameter_1__hS(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderHistoryHelper__uset_groupId(this, { jn_t2 = OrderHistoryHelper__uget_request(this); jn_t3 = ShippingMethodData__sget_GROUP(); jm_getParameter_1__hS(jn_t2, jn_t3) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((OrderHistoryHelper__uget_newStatus(this) == 0L)) {
+            OrderHistoryHelper__uset_newStatus(this, { jn_t4 = OrderHistoryHelper__uget_request(this); jn_t5 = OrderHistoryData__sget_STATUS(); jm_getParameter_1__hS(jn_t4, jn_t5) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderHistoryHelper__m_setOrderStatus_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_success = 0L;
+    var l_orderReviewInterface = 0L;
+    var l_status = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var l_orderHistoryEntityInterface = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    var jn_t25 = 0L;
+    var jn_t26 = 0L;
+    var jn_t27 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t28 = 0L;
+    var jn_t29 = 0L;
+    var jn_t30 = 0L;
+    var jn_t31 = 0L;
+    var jn_t32 = 0L;
+    var jn_t33 = 0L;
+    var jn_t34 = 0L;
+    var jn_t35 = 0L;
+    var jn_t36 = 0L;
+    var jn_t37 = 0L;
+    var jn_t38 = 0L;
+    while (jn_flow == 0) {
+        l_success = { jn_t0 = jr_str((jls_42341e2e35b4f092 != 0L ? jls_42341e2e35b4f092 : (jls_42341e2e35b4f092 = jr_lit("Status successfully set to: ")))); jn_t1 = OrderHistoryHelper__uget_status(this); jr_concat(jn_t0, jn_t1) };
+        l_orderReviewInterface = OrderHistoryFactory__s_getInstance_1__hS(OrderHistoryHelper__uget_id(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_status = jm_getStatus_0(l_orderReviewInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_CANCELLED()) == 0L)) {
+                jn_ret = { jn_t4 = { jn_t2 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t3 = OrderHistoryHelper__uget_id(this); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_4171a83f0dfa1436 != 0L ? jls_4171a83f0dfa1436 : (jls_4171a83f0dfa1436 = jr_lit(" Already Cancelled<br/>")))); jr_concat(jn_t4, jn_t5) };
+                jn_flow = 1;
+                0
+            } else if ((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_SHIPPED()) == 0L)) {
+                jn_ret = { jn_t8 = { jn_t6 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t7 = OrderHistoryHelper__uget_id(this); jr_concat(jn_t6, jn_t7) }; jn_t9 = jr_str((jls_ae65bcc1b796e1d1 != 0L ? jls_ae65bcc1b796e1d1 : (jls_ae65bcc1b796e1d1 = jr_lit(" Already Shipped. You can't cancel a shipped order.<br/>")))); jr_concat(jn_t8, jn_t9) };
+                jn_flow = 1;
+                0
+            } else if ((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PREPROCESSING()) == 0L)) {
+                jn_ret = { jn_t12 = { jn_t10 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t11 = OrderHistoryHelper__uget_id(this); jr_concat(jn_t10, jn_t11) }; jn_t13 = jr_str((jls_2ff6c798bfd0067a != 0L ? jls_2ff6c798bfd0067a : (jls_2ff6c798bfd0067a = jr_lit(" has been cancelled.<br/>")))); jr_concat(jn_t12, jn_t13) };
+                jn_flow = 1;
+                0
+            } else if ((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PARTIALLYSHIPPED()) == 0L)) {
+                jn_ret = { jn_t16 = { jn_t14 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t15 = OrderHistoryHelper__uget_id(this); jr_concat(jn_t14, jn_t15) }; jn_t17 = jr_str((jls_70826e665d0ad3db != 0L ? jls_70826e665d0ad3db : (jls_70826e665d0ad3db = jr_lit(" Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>")))); jr_concat(jn_t16, jn_t17) };
+                jn_flow = 1;
+                0
+            } else if ((jm_compareTo_1__hS(l_status, OrderHistoryData__sget_PROCESSING()) == 0L)) {
+                l_orderHistoryEntityInterface = OrderHistoryEntityFactory__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t18 = OrderHistoryHelper__uget_id(this); jn_t19 = OrderHistoryHelper__uget_newStatus(this); jm_setStatus_2__hSS(l_orderHistoryEntityInterface, jn_t18, jn_t19) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = { jn_t22 = { jn_t20 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t21 = OrderHistoryHelper__uget_id(this); jr_concat(jn_t20, jn_t21) }; jn_t23 = jr_str((jls_2ff6c798bfd0067a != 0L ? jls_2ff6c798bfd0067a : (jls_2ff6c798bfd0067a = jr_lit(" has been cancelled.<br/>")))); jr_concat(jn_t22, jn_t23) };
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t24 = LogConfigTypes__sget_LOGGING(); jn_t25 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t24, jn_t25) } != 0L)) {
+                { jn_t26 = OrderHistoryHelper__uget_logUtil(this); jn_t27 = jr_str((jls_634c197c30c37718 != 0L ? jls_634c197c30c37718 : (jls_634c197c30c37718 = jr_lit("setOrderStatus()")))); jm_putF_3__hSOS(jn_t26, l_success, this, jn_t27) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jr_str((jls_84123ed0c9ea3cc6 != 0L ? jls_84123ed0c9ea3cc6 : (jls_84123ed0c9ea3cc6 = jr_lit("Error Setting Order Status"))));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_f7910422b2b3807f != 0L ? jls_f7910422b2b3807f : (jls_f7910422b2b3807f = jr_lit("Failed to set order status"))));
+            if (({ jn_t28 = LogConfigTypes__sget_LOGGING(); jn_t29 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t28, jn_t29) } != 0L)) {
+                { jn_t30 = OrderHistoryHelper__uget_logUtil(this); jn_t31 = jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings(this)); jn_t32 = jr_str((jls_634c197c30c37718 != 0L ? jls_634c197c30c37718 : (jls_634c197c30c37718 = jr_lit("setOrderStatus()")))); jm_put_4__hSOSU(jn_t30, jn_t31, this, jn_t32, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = { jn_t37 = { jn_t35 = { jn_t33 = jr_concat(l_error, jr_str((jls_08e6f999973a8230 != 0L ? jls_08e6f999973a8230 : (jls_08e6f999973a8230 = jr_lit("<br/>"))))); jn_t34 = jr_str((jls_d7d34f41c5446909 != 0L ? jls_d7d34f41c5446909 : (jls_d7d34f41c5446909 = jr_lit("Exception: ")))); jr_concat(jn_t33, jn_t34) }; jn_t36 = jr_strOf(l_e); jr_concat(jn_t35, jn_t36) }; jn_t38 = jr_str((jls_08e6f999973a8230 != 0L ? jls_08e6f999973a8230 : (jls_08e6f999973a8230 = jr_lit("<br/>")))); jr_concat(jn_t37, jn_t38) };
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

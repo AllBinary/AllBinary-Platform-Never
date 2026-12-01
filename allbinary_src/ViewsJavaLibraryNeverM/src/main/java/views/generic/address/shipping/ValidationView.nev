@@ -1,0 +1,176 @@
+# jpackage views.generic.address.shipping
+# jclass ValidationView extends ShippingAddressesView implements ValidationComponentInterface
+var ValidationView__sinit = 0L;
+func ValidationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ValidationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ValidationView__sinit = 1L;
+        ShippingAddressesView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ValidationView__initFields(this: long) -> long {
+    0L
+};
+func ValidationView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    ShippingAddressesView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ValidationView__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ValidationView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ValidationView__clinit();
+    this = jnew(jcid_ValidationView, jsize_ValidationView);
+    ValidationView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ValidationView__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_billingAddressesEntity = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N72273 = false;
+    var l_streetAddress = 0L;
+    l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ValidationView__uset_streetAddressList(this, jm_get_0(l_billingAddressesEntity));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((ValidationView__uget_streetAddressList(this) == 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(ValidationView__uget_streetAddressList(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N72273 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N72273)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N72273 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_streetAddress = jm_get_1__hI(ValidationView__uget_streetAddressList(this), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_isValid_0(l_streetAddress) == 0L)) {
+                    jm_remove_1__hO(ValidationView__uget_streetAddressList(this), l_streetAddress);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(ValidationView__uget_streetAddressList(this)) < 1L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ValidationView__m_validationInfo_0(this: long) -> long {
+    jr_str((jls_2d14080b49c40d91 != 0L ? jls_2d14080b49c40d91 : (jls_2d14080b49c40d91 = jr_lit("No Shipping Addresses to display.<br />"))))
+};
+func ValidationView__m_toValidationInfoDoc_0(this: long) -> long {
+    0L
+};
+func ValidationView__m_toValidationInfoNode_1__pO(this: long, p_document: long) -> long {
+    var l_document = 0L;
+    l_document = p_document;
+    0L
+};
+func ValidationView__m_getTransformInfoInterface_0(this: long) -> long {
+    ShippingAddressesView__m_getTransformInfoInterface_0(this)
+};
+

@@ -1,0 +1,123 @@
+# jpackage org.allbinary.util
+# jclass EnumerationUtil extends Object
+var EnumerationUtil__sinit = 0L;
+var EnumerationUtil__sv_instance = 0L;
+func EnumerationUtil__sget_instance() -> long {
+    EnumerationUtil__clinit();
+    EnumerationUtil__sv_instance
+};
+func EnumerationUtil__sset_instance(v: long) -> long {
+    EnumerationUtil__clinit();
+    EnumerationUtil__sv_instance = v;
+    v
+};
+func EnumerationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EnumerationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EnumerationUtil__sinit = 1L;
+        Object__clinit();
+        EnumerationUtil__sv_instance = EnumerationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EnumerationUtil__initFields(this: long) -> long {
+    0L
+};
+func EnumerationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = EnumerationUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EnumerationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EnumerationUtil__clinit();
+    this = jnew(jcid_EnumerationUtil, jsize_EnumerationUtil);
+    EnumerationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EnumerationUtil__s_getInstance_0() -> long {
+    EnumerationUtil__clinit();
+    EnumerationUtil__sget_instance()
+};
+func EnumerationUtil__m_hasMoreElements_1__pO(this: long, p_enumeration: long) -> long {
+    var l_enumeration = 0L;
+    l_enumeration = p_enumeration;
+    jm_hasMoreElements_0(l_enumeration)
+};
+func EnumerationUtil__m_nextElement_1__pO(this: long, p_enumeration: long) -> long {
+    var l_enumeration = 0L;
+    l_enumeration = p_enumeration;
+    jm_nextElement_0(l_enumeration)
+};
+func EnumerationUtil__m_getAsArray_1__pO(this: long, p_enumeration: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_enumeration = 0L;
+    var l_basicArrayList = 0L;
+    l_enumeration = p_enumeration;
+    l_basicArrayList = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0 && (jm_hasMoreElements_1__hO(this, l_enumeration) != 0L)) {
+            jm_add_1__hO(l_basicArrayList, jm_nextElement_1__hO(this, l_enumeration));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toArray_0(l_basicArrayList);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

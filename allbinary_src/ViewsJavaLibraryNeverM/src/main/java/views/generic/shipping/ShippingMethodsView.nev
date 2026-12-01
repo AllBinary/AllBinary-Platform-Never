@@ -1,0 +1,516 @@
+# jpackage views.generic.shipping
+# jclass ShippingMethodsView extends HttpStoreComponentView implements DomNodeInterface
+# jfield ShippingMethodsView logUtil shippingMethods storeFrontInterface
+var ShippingMethodsView__sinit = 0L;
+func ShippingMethodsView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ShippingMethodsView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ShippingMethodsView__sinit = 1L;
+        HttpStoreComponentView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShippingMethodsView__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ShippingMethodsView__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShippingMethodsView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    HttpStoreComponentView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ShippingMethodsView__initFields(this);
+        ShippingMethodsView__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ShippingMethodsView__uset_shippingMethods(this, { jn_t0 = ShippingMethodsView__uget_abeClientInformation(this); jn_t1 = ShippingMethodsView__uget_storeFrontInterface(this); ShippingMethods__new_2(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShippingMethodsView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ShippingMethodsView__clinit();
+    this = jnew(jcid_ShippingMethodsView, jsize_ShippingMethodsView);
+    ShippingMethodsView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShippingMethodsView__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_shippingMethodsNode = 0L;
+    var l_order = 0L;
+    var l_basket = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_shippingAddressesEntityInterface = 0L;
+    var l_streetAddress = 0L;
+    var l_shippingVector = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N73750 = false;
+    var l_shippingMethodNode = 0L;
+    var l_shipping = 0L;
+    var l_shippingView = 0L;
+    var l_shippingCost = 0L;
+    var l_subTotal = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_taxRate = 0L;
+    var l_tax = 0L;
+    var l_total = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var l_e = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    l_document = p_document;
+    while (jn_flow == 0) {
+        l_shippingMethodsNode = jm_createElement_1__hS(l_document, ShippingMethodsData__sget_SHIPPINGMETHODSORDERSUMMARIES());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_order = jm_getOrder_0(jm_getWeblisketSession_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_basket = jm_getBasket_0(jm_getOrder_0(jm_getWeblisketSession_0(this)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_shippingAddressesEntityInterface = { jn_t0 = ShippingAddressesEntityFactory__s_getInstance_0(); jn_t1 = jm_getUserName_0(jm_getWeblisketSession_0(this)); jm_getInstance_1__hS(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_streetAddress = jm_getDefault_0(l_shippingAddressesEntityInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_shippingVector = jm_get_0(ShippingMethodsView__uget_shippingMethods(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_size = jm_size_0(l_shippingVector);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_index = 0L;
+            jfirst_N73750 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N73750)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N73750 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_shippingMethodNode = jm_createElement_1__hS(l_document, ShippingMethodsData__sget_SHIPPINGMETHODORDERSUMMARY());
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_shipping = jm_get_1__hI(l_shippingVector, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_shippingView = l_shipping;
+                    jm_appendChild_1__hU(l_shippingMethodNode, jm_toXmlNode_1__hO(l_shippingView, l_document));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_shippingCost = jm_getCost_1__hO(l_shipping, l_order);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_subTotal = jm_getSubTotal_0(l_basket);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_taxRate = { jn_t5 = { jn_t2 = TaxFactory__s_getInstance_0(); jn_t3 = ShippingMethodsView__uget_abeClientInformation(this); jn_t4 = ShippingMethodsView__uget_storeFrontInterface(this); jm_getInstance_2__hUO(jn_t2, jn_t3, jn_t4) }; jn_t6 = ShippingMethodsView__uget_storeFrontInterface(this); jm_getTaxRate_2__hOO(jn_t5, l_streetAddress, jn_t6) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_tax = Money__new_0();
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_total = Money__new_0();
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_total, jm_toString_0(l_shippingCost));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_total, jm_toString_0(l_subTotal));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_tax, jm_toString_0(l_total));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_multiply_1__hO(l_tax, l_taxRate);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_total, jm_toString_0(l_tax));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_shippingMethodNode, { jn_t7 = ShippingMethodsData__sget_SHIPPINGCOST(); jn_t8 = jm_toString_0(l_shippingCost); ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jn_t7, jn_t8) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_shippingMethodNode, { jn_t9 = ShippingMethodsData__sget_TAXRATE(); jn_t10 = jm_toString_0(l_taxRate); ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jn_t9, jn_t10) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_shippingMethodNode, { jn_t11 = ShippingMethodsData__sget_SUBTOTAL(); jn_t12 = jm_toString_0(l_subTotal); ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jn_t11, jn_t12) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_shippingMethodNode, { jn_t13 = ShippingMethodsData__sget_TAX(); jn_t14 = jm_toString_0(l_tax); ModDomHelper__s_createNameValueNodes_3__hOUS(l_document, jn_t13, jn_t14) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_shippingMethodNode, { jn_t15 = ShippingMethodsData__sget_TOTAL(); jn_t16 = jm_toString_0(l_total); ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jn_t15, jn_t16) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hU(l_shippingMethodNode, { jn_t17 = jgetf_DEFAULT(EntryData__s_getInstance_0()); jn_t18 = jm_getName_0(jm_getDefault_0(ShippingMethodsView__uget_shippingMethods(this))); ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jn_t17, jn_t18) });
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_appendChild_1__hO(l_shippingMethodsNode, l_shippingMethodNode);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_shippingMethodsNode;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t19 = LogConfigTypes__sget_LOGGING(); jn_t20 = jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t19, jn_t20) } != 0L)) {
+                { jn_t21 = ShippingMethodsView__uget_logUtil(this); jn_t22 = jgetf_FAILURE(ShippingMethodsView__uget_commonStrings(this)); jn_t23 = jr_str((jls_ce2ade6018d6bed9 != 0L ? jls_ce2ade6018d6bed9 : (jls_ce2ade6018d6bed9 = jr_lit("toXmlNode")))); jm_put_4__hSOSU(jn_t21, jn_t22, this, jn_t23, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShippingMethodsView__m_addDomNodeInterfaces_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_addDomNodeInterface_1__hO(this, this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ShippingMethodsView__m_view_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        jm_addDomNodeInterfaces_0(this);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = HttpStoreComponentView__m_view_0(this);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_1237ee04f419b678 != 0L ? jls_1237ee04f419b678 : (jls_1237ee04f419b678 = jr_lit("Failed to view ShippingMethods"))));
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = ShippingMethodsView__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(ShippingMethodsView__uget_commonStrings(this)); jn_t4 = jr_str((jls_638ccad77dc53dc9 != 0L ? jls_638ccad77dc53dc9 : (jls_638ccad77dc53dc9 = jr_lit("view()")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

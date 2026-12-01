@@ -1,0 +1,170 @@
+# jpackage org.allbinary.game.part.weapon
+# jclass ArcedMultiBeamWeaponPart extends BasicWeaponPart
+# jfield ArcedMultiBeamWeaponPart weaponLayerCircularStaticPool total TOTAL_ANGLE
+var ArcedMultiBeamWeaponPart__sinit = 0L;
+func ArcedMultiBeamWeaponPart__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ArcedMultiBeamWeaponPart__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ArcedMultiBeamWeaponPart__sinit = 1L;
+        BasicWeaponPart__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArcedMultiBeamWeaponPart__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ArcedMultiBeamWeaponPart__uset_TOTAL_ANGLE(this, (((jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArcedMultiBeamWeaponPart__init_7(this: long, p_animationInterface: long, p_sourceLayerInterface: long, p_weaponLayerCircularStaticPool: long, p_total: long, p_weaponProperties: long, p_scoreableInterface: long, p_relativeRelationship: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_animationInterface = 0L;
+    var l_sourceLayerInterface = 0L;
+    var l_weaponLayerCircularStaticPool = 0L;
+    var l_total = 0L;
+    var l_weaponProperties = 0L;
+    var l_scoreableInterface = 0L;
+    var l_relativeRelationship = 0L;
+    l_animationInterface = p_animationInterface;
+    l_sourceLayerInterface = p_sourceLayerInterface;
+    l_weaponLayerCircularStaticPool = p_weaponLayerCircularStaticPool;
+    l_total = p_total;
+    l_weaponProperties = p_weaponProperties;
+    l_scoreableInterface = p_scoreableInterface;
+    l_relativeRelationship = p_relativeRelationship;
+    BasicWeaponPart__init_5(this, l_animationInterface, l_sourceLayerInterface, l_weaponProperties, l_scoreableInterface, l_relativeRelationship);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ArcedMultiBeamWeaponPart__initFields(this);
+        ArcedMultiBeamWeaponPart__uset_total(this, l_total);
+        ArcedMultiBeamWeaponPart__uset_weaponLayerCircularStaticPool(this, l_weaponLayerCircularStaticPool);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArcedMultiBeamWeaponPart__new_7(p_animationInterface: long, p_sourceLayerInterface: long, p_weaponLayerCircularStaticPool: long, p_total: long, p_weaponProperties: long, p_scoreableInterface: long, p_relativeRelationship: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ArcedMultiBeamWeaponPart__clinit();
+    this = jnew(jcid_ArcedMultiBeamWeaponPart, jsize_ArcedMultiBeamWeaponPart);
+    ArcedMultiBeamWeaponPart__init_7(this, p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO(this: long, p_allbinaryLayerManager: long, p_angle: long, p_otherAngle: long, p_weaponProperties: long, p_scoreableInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allbinaryLayerManager = 0L;
+    var l_angle = 0L;
+    var l_otherAngle = 0L;
+    var l_weaponProperties = 0L;
+    var l_scoreableInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_increment = 0L;
+    var l_minAngle = 0L;
+    var l_next = 0L;
+    var l_weaponLayer = 0L;
+    var l_index = 0L;
+    var jfirst_N73847 = false;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_allbinaryLayerManager = p_allbinaryLayerManager;
+    l_angle = p_angle;
+    l_otherAngle = p_otherAngle;
+    l_weaponProperties = p_weaponProperties;
+    l_scoreableInterface = p_scoreableInterface;
+    l_increment = jr_i16({ jn_t0 = ((((ArcedMultiBeamWeaponPart__uget_total(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = ArcedMultiBeamWeaponPart__uget_TOTAL_ANGLE(this); jidiv(jn_t0, jn_t1) });
+    l_minAngle = jr_i16(((((l_angle - jishr(((((l_increment * ArcedMultiBeamWeaponPart__uget_total(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    l_next = 0L;
+    l_weaponLayer = 0L;
+    l_index = 0L;
+    jfirst_N73847 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N73847)) {
+            l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N73847 = false;
+        if ((!(l_index < ArcedMultiBeamWeaponPart__uget_total(this)))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_weaponLayer = { jn_t2 = ArcedMultiBeamWeaponPart__uget_weaponLayerCircularStaticPool(this); jn_t3 = jm_getOwnerLayerInterface_0(this); jn_t4 = jm_getX_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)); jn_t5 = jm_getY_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)); jn_t6 = ((((l_minAngle + l_increment) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_getInstanceWeaponLayer_8__hUIIIIIOO(jn_t2, jn_t3, jn_t4, jn_t5, 0L, jn_t6, l_otherAngle, l_weaponProperties, l_scoreableInterface) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1(l_allbinaryLayerManager, jr_strOf(l_weaponLayer));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_next = ((((l_next + l_increment) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

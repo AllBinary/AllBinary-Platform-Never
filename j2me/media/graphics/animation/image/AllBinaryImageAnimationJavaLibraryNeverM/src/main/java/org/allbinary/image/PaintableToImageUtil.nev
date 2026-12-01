@@ -1,0 +1,115 @@
+# jpackage org.allbinary.image
+# jclass PaintableToImageUtil extends Object
+var PaintableToImageUtil__sinit = 0L;
+var PaintableToImageUtil__sv_instance = 0L;
+func PaintableToImageUtil__sget_instance() -> long {
+    PaintableToImageUtil__clinit();
+    PaintableToImageUtil__sv_instance
+};
+func PaintableToImageUtil__sset_instance(v: long) -> long {
+    PaintableToImageUtil__clinit();
+    PaintableToImageUtil__sv_instance = v;
+    v
+};
+func PaintableToImageUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PaintableToImageUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PaintableToImageUtil__sinit = 1L;
+        Object__clinit();
+        PaintableToImageUtil__sv_instance = PaintableToImageUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaintableToImageUtil__initFields(this: long) -> long {
+    0L
+};
+func PaintableToImageUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = PaintableToImageUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaintableToImageUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PaintableToImageUtil__clinit();
+    this = jnew(jcid_PaintableToImageUtil, jsize_PaintableToImageUtil);
+    PaintableToImageUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaintableToImageUtil__s_getImage_3__pOII(p_paintableInterface: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_paintableInterface = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_image = 0L;
+    var l_graphics = 0L;
+    PaintableToImageUtil__clinit();
+    l_paintableInterface = p_paintableInterface;
+    l_width = p_width;
+    l_height = p_height;
+    l_image = { jn_t0 = GameFeatureImageCacheFactory__s_getInstance_0(); jn_t1 = jr_classNameOf(PaintableToImageUtil__sget_instance()); jm_get_3__hSII(jn_t0, jn_t1, l_width, l_height) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_graphics = jm_getGraphics_0(l_image);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_paint_1__hO(l_paintableInterface, l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_image;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

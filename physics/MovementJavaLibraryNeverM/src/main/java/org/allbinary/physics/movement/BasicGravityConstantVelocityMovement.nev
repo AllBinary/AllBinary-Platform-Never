@@ -1,0 +1,108 @@
+# jpackage org.allbinary.physics.movement
+# jclass BasicGravityConstantVelocityMovement extends BasicConstantVelocityMovement
+# jfield BasicGravityConstantVelocityMovement gravityUtil
+var BasicGravityConstantVelocityMovement__sinit = 0L;
+func BasicGravityConstantVelocityMovement__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicGravityConstantVelocityMovement__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicGravityConstantVelocityMovement__sinit = 1L;
+        BasicConstantVelocityMovement__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGravityConstantVelocityMovement__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicGravityConstantVelocityMovement__uset_gravityUtil(this, GravityUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGravityConstantVelocityMovement__init_1(this: long, p_speedBasicDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_speedBasicDecimal = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_speedBasicDecimal = p_speedBasicDecimal;
+    BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, { jn_t0 = (((jm_getUnscaled_0(l_speedBasicDecimal) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = (((jm_getUnscaled_0(l_speedBasicDecimal) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); VelocityProperties__new_2(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicGravityConstantVelocityMovement__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGravityConstantVelocityMovement__new_1(p_speedBasicDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicGravityConstantVelocityMovement__clinit();
+    this = jnew(jcid_BasicGravityConstantVelocityMovement, jsize_BasicGravityConstantVelocityMovement);
+    BasicGravityConstantVelocityMovement__init_1(this, p_speedBasicDecimal);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicGravityConstantVelocityMovement__m_process_1__pO(this: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_layer = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(this, l_layer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = BasicGravityConstantVelocityMovement__uget_gravityUtil(this); jn_t1 = jm_getVelocityProperties_0(this); jn_t2 = jgetf_GAME_GRAVITY_VELOCITY(BasicGravityConstantVelocityMovement__uget_gravityUtil(this)); jm_process_2__hUI(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

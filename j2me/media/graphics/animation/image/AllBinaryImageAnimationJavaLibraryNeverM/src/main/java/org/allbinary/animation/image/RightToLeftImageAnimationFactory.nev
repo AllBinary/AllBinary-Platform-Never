@@ -1,0 +1,115 @@
+# jpackage org.allbinary.animation.image
+# jclass RightToLeftImageAnimationFactory extends BaseImageAnimationFactory
+var RightToLeftImageAnimationFactory__sinit = 0L;
+func RightToLeftImageAnimationFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RightToLeftImageAnimationFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RightToLeftImageAnimationFactory__sinit = 1L;
+        BaseImageAnimationFactory__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RightToLeftImageAnimationFactory__initFields(this: long) -> long {
+    0L
+};
+func RightToLeftImageAnimationFactory__init_4(this: long, p_image: long, p_dx: long, p_dy: long, p_animationBehaviorFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_image = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    var l_animationBehaviorFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_image = p_image;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    l_animationBehaviorFactory = p_animationBehaviorFactory;
+    { jn_t0 = PrimitiveIntUtil__s_getArrayInstance_0(); jn_t1 = jm_getWidth_0(l_image); jn_t2 = jm_getHeight_0(l_image); BaseImageAnimationFactory__init_7(this, l_image, jn_t0, jn_t1, jn_t2, l_dx, l_dy, l_animationBehaviorFactory) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RightToLeftImageAnimationFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RightToLeftImageAnimationFactory__new_4(p_image: long, p_dx: long, p_dy: long, p_animationBehaviorFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RightToLeftImageAnimationFactory__clinit();
+    this = jnew(jcid_RightToLeftImageAnimationFactory, jsize_RightToLeftImageAnimationFactory);
+    RightToLeftImageAnimationFactory__init_4(this, p_image, p_dx, p_dy, p_animationBehaviorFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RightToLeftImageAnimationFactory__m_getInstance_1__pI(this: long, p_instanceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_instanceId = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_scaledImage = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_instanceId = p_instanceId;
+    l_scaledImage = { jn_t0 = RightToLeftImageAnimationFactory__uget_animationFactoryImageScaleUtil(this); jn_t1 = jm_getImage_0(this); jn_t2 = jgetf_width(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)); jn_t3 = jgetf_height(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)); jn_t4 = jgetf_scaleWidth(RightToLeftImageAnimationFactory__uget_scaleProperties(this)); jn_t5 = jgetf_scaleHeight(RightToLeftImageAnimationFactory__uget_scaleProperties(this)); jm_createImage_5__hUIIII(jn_t0, jn_t1, jn_t2, jn_t3, jn_t4, jn_t5) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jgetf_dx(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0L) || (jgetf_dy(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) != 0L))) {
+            jm_processAdjust_1__hO(RightToLeftImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = { jn_t6 = jgetf_dx(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)); jn_t7 = jgetf_dy(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)); jn_t8 = jm_getOrCreateInstance_0(RightToLeftImageAnimationFactory__uget_animationBehaviorFactory(this)); AdjustedRightToLeftImageAnimation__new_4(l_scaledImage, jn_t6, jn_t7, jn_t8) };
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jn_ret = RightToLeftImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(RightToLeftImageAnimationFactory__uget_animationBehaviorFactory(this)));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

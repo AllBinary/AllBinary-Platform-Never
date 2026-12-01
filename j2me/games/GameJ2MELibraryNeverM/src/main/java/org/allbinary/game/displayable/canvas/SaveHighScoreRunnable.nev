@@ -1,0 +1,167 @@
+# jpackage org.allbinary.game.displayable.canvas
+# jclass SaveHighScoreRunnable extends Object implements Runnable
+# jfield SaveHighScoreRunnable progressCanvas isLast textBox
+var SaveHighScoreRunnable__sinit = 0L;
+func SaveHighScoreRunnable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SaveHighScoreRunnable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SaveHighScoreRunnable__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SaveHighScoreRunnable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    SaveHighScoreRunnable__uset_progressCanvas(this, ProgressCanvasFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SaveHighScoreRunnable__init_2(this: long, p_isLast: long, p_textBox: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_isLast = 0L;
+    var l_textBox = 0L;
+    l_isLast = p_isLast;
+    l_textBox = p_textBox;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SaveHighScoreRunnable__initFields(this);
+        SaveHighScoreRunnable__uset_isLast(this, l_isLast);
+        SaveHighScoreRunnable__uset_textBox(this, l_textBox);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SaveHighScoreRunnable__new_2(p_isLast: long, p_textBox: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SaveHighScoreRunnable__clinit();
+    this = jnew(jcid_SaveHighScoreRunnable, jsize_SaveHighScoreRunnable);
+    SaveHighScoreRunnable__init_2(this, p_isLast, p_textBox);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SaveHighScoreRunnable__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            if ((SaveHighScoreRunnable__uget_isLast(this) != 0L)) {
+                jm_submit_0(SaveHighScoreRunnable__uget_textBox(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else {
+                jm_saveHighScore_0(SaveHighScoreRunnable__uget_textBox(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jr_str((jls_63445929407009c8 != 0L ? jls_63445929407009c8 : (jls_63445929407009c8 = jr_lit("run")))); jm_put_4__hSOSU(l_logUtil, jn_t0, this, jn_t1, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_end_0(SaveHighScoreRunnable__uget_progressCanvas(this));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

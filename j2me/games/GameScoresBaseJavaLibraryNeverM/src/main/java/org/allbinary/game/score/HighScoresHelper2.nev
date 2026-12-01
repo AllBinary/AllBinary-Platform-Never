@@ -1,0 +1,211 @@
+# jpackage org.allbinary.game.score
+# jclass HighScoresHelper2 extends HighScoresHelperBase
+# jfield HighScoresHelper2 circularIndexUtil selectedHighScores
+var HighScoresHelper2__sinit = 0L;
+func HighScoresHelper2__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HighScoresHelper2__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HighScoresHelper2__sinit = 1L;
+        HighScoresHelperBase__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HighScoresHelper2__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HighScoresHelper2__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstanceAt_2__hII(0L, 0L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HighScoresHelper2__uset_selectedHighScores(this, NullHighScoresSingletonFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HighScoresHelper2__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HighScoresHelperBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = HighScoresHelper2__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HighScoresHelper2__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HighScoresHelper2__clinit();
+    this = jnew(jcid_HighScoresHelper2, jsize_HighScoresHelper2);
+    HighScoresHelper2__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HighScoresHelper2__m_setSelectedHighScores_1__pO(this: long, p_selectedHighScores: long) -> long {
+    var l_selectedHighScores = 0L;
+    l_selectedHighScores = p_selectedHighScores;
+    HighScoresHelper2__uset_selectedHighScores(this, l_selectedHighScores);
+    0L
+};
+func HighScoresHelper2__m_getSelectedHighScores_0(this: long) -> long {
+    HighScoresHelper2__uget_selectedHighScores(this)
+};
+func HighScoresHelper2__m_setHighScoresArray_1__pA(this: long, p_highScoresArrayP: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_highScoresArrayP = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_highScoresArrayP = p_highScoresArrayP;
+    HighScoresHelperBase__m_setHighScoresArray_1__hA(this, l_highScoresArrayP);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = HighScoresHelper2__uget_circularIndexUtil(this); jn_t1 = jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)); jm_setSize_1__hI(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_selectHighScores_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HighScoresHelper2__m_selectHighScores_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_highScores = 0L;
+    var l_index = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    if ((jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)) == 0L)) {
+        jm_setSelectedHighScores_1__hU(this, NullHighScoresSingletonFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_highScores = { jn_t0 = HighScoresHelper2__uget_highScoresArrayP(this); jn_t1 = jm_getIndex_0(HighScoresHelper2__uget_circularIndexUtil(this)); jr_aget(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        while (jn_flow == 0 && ((jm_getTotal_0(l_highScores) < 1L) && (l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this))))) {
+            l_highScores = { jn_t2 = HighScoresHelper2__uget_highScoresArrayP(this); jn_t3 = jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this)); jr_aget(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setSelectedHighScores_1__hO(this, l_highScores);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

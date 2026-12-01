@@ -1,0 +1,114 @@
+# jpackage org.allbinary.image
+# jclass ImageFactory extends Object
+var ImageFactory__sinit = 0L;
+var ImageFactory__sv_instance = 0L;
+func ImageFactory__sget_instance() -> long {
+    ImageFactory__clinit();
+    ImageFactory__sv_instance
+};
+func ImageFactory__sset_instance(v: long) -> long {
+    ImageFactory__clinit();
+    ImageFactory__sv_instance = v;
+    v
+};
+func ImageFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageFactory__sinit = 1L;
+        Object__clinit();
+        ImageFactory__sv_instance = ImageFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFactory__initFields(this: long) -> long {
+    0L
+};
+func ImageFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ImageFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageFactory__clinit();
+    this = jnew(jcid_ImageFactory, jsize_ImageFactory);
+    ImageFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFactory__s_getInstance_0() -> long {
+    ImageFactory__clinit();
+    ImageFactory__sget_instance()
+};
+func ImageFactory__m_createImageUrl_1__pS(this: long, p_url: long) -> long {
+    var l_url = 0L;
+    l_url = p_url;
+    Image__s_createImage_1(l_url)
+};
+func ImageFactory__m_createImage_3__pSII(this: long, p_caller: long, p_width: long, p_height: long) -> long {
+    var l_caller = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    l_caller = p_caller;
+    l_width = p_width;
+    l_height = p_height;
+    Image__s_createImageWH_2__hII(l_width, l_height)
+};
+func ImageFactory__m_createImageFromInputStream_2__pOO(this: long, p_key: long, p_inputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_key = 0L;
+    var l_inputStream = 0L;
+    var l_image = 0L;
+    l_key = p_key;
+    l_inputStream = p_inputStream;
+    l_image = Image__s_createImageFromInputStream_1__hO(l_inputStream);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_image;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFactory__m_createImageFromInputStream_1__pO(this: long, p_inputStream: long) -> long {
+    var l_inputStream = 0L;
+    l_inputStream = p_inputStream;
+    Image__s_createImageFromInputStream_1__hO(l_inputStream)
+};
+

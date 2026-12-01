@@ -1,0 +1,223 @@
+# jpackage admin.taghelpers
+# jclass AuthenticationHelperUtil extends Object
+# jfield AuthenticationHelperUtil logUtil
+var AuthenticationHelperUtil__sinit = 0L;
+var AuthenticationHelperUtil__sv_instance = 0L;
+func AuthenticationHelperUtil__sget_instance() -> long {
+    AuthenticationHelperUtil__clinit();
+    AuthenticationHelperUtil__sv_instance
+};
+func AuthenticationHelperUtil__sset_instance(v: long) -> long {
+    AuthenticationHelperUtil__clinit();
+    AuthenticationHelperUtil__sv_instance = v;
+    v
+};
+func AuthenticationHelperUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AuthenticationHelperUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationHelperUtil__sinit = 1L;
+        Object__clinit();
+        AuthenticationHelperUtil__sv_instance = AuthenticationHelperUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationHelperUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AuthenticationHelperUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationHelperUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AuthenticationHelperUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationHelperUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AuthenticationHelperUtil__clinit();
+    this = jnew(jcid_AuthenticationHelperUtil, jsize_AuthenticationHelperUtil);
+    AuthenticationHelperUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationHelperUtil__s_getInstance_0() -> long {
+    AuthenticationHelperUtil__clinit();
+    AuthenticationHelperUtil__sget_instance()
+};
+func AuthenticationHelperUtil__m_isAuthorized_2__pOS(this: long, p_authenticationHelper: long, p_filePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_authenticationHelper = 0L;
+    var l_filePath = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_endIndex = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_fullPath = 0L;
+    var l_downloadFilePermissions = 0L;
+    var l_userRoles = 0L;
+    var l_userRole = 0L;
+    var l_basicUserRole = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    l_authenticationHelper = p_authenticationHelper;
+    l_filePath = p_filePath;
+    if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+        { jn_t2 = AuthenticationHelperUtil__uget_logUtil(this); jn_t3 = jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath); jn_t4 = jr_str((jls_5bdb5408eb319aa8 != 0L ? jls_5bdb5408eb319aa8 : (jls_5bdb5408eb319aa8 = jr_lit("isAuthorized()")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_endIndex = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0(), l_filePath);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_fullPath = { jn_t7 = { jn_t5 = URLGLOBALS__s_getWebappPath_0(); jn_t6 = jm_substring_2__hII(l_filePath, 0L, l_endIndex); jr_concat(jn_t5, jn_t6) }; jn_t8 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); AbPath__new_2(jn_t7, jn_t8) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_downloadFilePermissions = HttpFilePermissions__new_1(l_fullPath);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_userRoles = jm_getUserRoles_0(l_downloadFilePermissions);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_userRole = jm_getRole_0(l_authenticationHelper);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_basicUserRole = jm_getBasicUserRole_0(l_userRole);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_contains_1__hO(l_userRoles, l_basicUserRole) != 0L)) {
+            if (({ jn_t9 = LogConfigTypes__sget_LOGGING(); jn_t10 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t9, jn_t10) } != 0L)) {
+                { jn_t11 = AuthenticationHelperUtil__uget_logUtil(this); jn_t12 = jr_str((jls_ad83e47d5f9f77b7 != 0L ? jls_ad83e47d5f9f77b7 : (jls_ad83e47d5f9f77b7 = jr_lit("Authorized")))); jn_t13 = jr_str((jls_5bdb5408eb319aa8 != 0L ? jls_5bdb5408eb319aa8 : (jls_5bdb5408eb319aa8 = jr_lit("isAuthorized()")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 1L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            if (({ jn_t14 = LogConfigTypes__sget_LOGGING(); jn_t15 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t14, jn_t15) } != 0L)) {
+                { jn_t18 = AuthenticationHelperUtil__uget_logUtil(this); jn_t19 = { jn_t16 = jr_str((jls_4ecb2dad19c25d89 != 0L ? jls_4ecb2dad19c25d89 : (jls_4ecb2dad19c25d89 = jr_lit("Not Authorized: ")))); jn_t17 = jm_toString_0(l_basicUserRole); jr_concat(jn_t16, jn_t17) }; jn_t20 = jr_str((jls_5bdb5408eb319aa8 != 0L ? jls_5bdb5408eb319aa8 : (jls_5bdb5408eb319aa8 = jr_lit("isAuthorized()")))); jm_putF_3__hSOS(jn_t18, jn_t19, this, jn_t20) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

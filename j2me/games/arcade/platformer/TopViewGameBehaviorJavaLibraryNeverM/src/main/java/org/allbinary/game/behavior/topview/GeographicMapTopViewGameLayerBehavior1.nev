@@ -1,0 +1,639 @@
+# jpackage org.allbinary.game.behavior.topview
+# jclass GeographicMapTopViewGameLayerBehavior1 extends GeographicMapTopViewLayerBehavior
+# jfield GeographicMapTopViewGameLayerBehavior1 logUtil gravityUtil geographicMapBehavior autoStepBlocks offsetY previousGeographicMapCellPosition
+var GeographicMapTopViewGameLayerBehavior1__sinit = 0L;
+func GeographicMapTopViewGameLayerBehavior1__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GeographicMapTopViewGameLayerBehavior1__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapTopViewGameLayerBehavior1__sinit = 1L;
+        GeographicMapTopViewLayerBehavior__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GeographicMapTopViewGameLayerBehavior1__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapTopViewGameLayerBehavior1__uset_gravityUtil(this, GravityUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapTopViewGameLayerBehavior1__uset_geographicMapBehavior(this, MultiGeographicMapBehavior__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapTopViewGameLayerBehavior1__uset_previousGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__init_3(this: long, p_maxGravityActionIndex: long, p_autoStepBlocks: long, p_offsetY: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_maxGravityActionIndex = 0L;
+    var l_autoStepBlocks = 0L;
+    var l_offsetY = 0L;
+    l_maxGravityActionIndex = p_maxGravityActionIndex;
+    l_autoStepBlocks = p_autoStepBlocks;
+    l_offsetY = p_offsetY;
+    GeographicMapTopViewLayerBehavior__init_1(this, l_maxGravityActionIndex);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapTopViewGameLayerBehavior1__initFields(this);
+        GeographicMapTopViewGameLayerBehavior1__uset_autoStepBlocks(this, l_autoStepBlocks);
+        GeographicMapTopViewGameLayerBehavior1__uset_offsetY(this, l_offsetY);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__new_3(p_maxGravityActionIndex: long, p_autoStepBlocks: long, p_offsetY: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GeographicMapTopViewGameLayerBehavior1__clinit();
+    this = jnew(jcid_GeographicMapTopViewGameLayerBehavior1, jsize_GeographicMapTopViewGameLayerBehavior1);
+    GeographicMapTopViewGameLayerBehavior1__init_3(this, p_maxGravityActionIndex, p_autoStepBlocks, p_offsetY);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_gravity_4__pOAAO(this: long, p_velocityProperties: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_geographicMapCellPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_velocityProperties = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var l_hasSolidBlock = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_velocityProperties = p_velocityProperties;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    if ((l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(l_hasSolidBlock) != 0L)) {
+                { jn_t0 = GeographicMapTopViewGameLayerBehavior1__uget_gravityUtil(this); jn_t1 = jgetf_GAME_GRAVITY_VELOCITY(GeographicMapTopViewGameLayerBehavior1__uget_gravityUtil(this)); jm_process_2__hOI(jn_t0, l_velocityProperties, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_limitXYToForwardAndReverseMaxVelocity_0(l_velocityProperties);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_gravity_0(this);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_getPosition_4__pAOII(this: long, p_geographicMapInterfaceArray: long, p_layer: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_layer = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_xCellPosition = 0L;
+    var l_yCellPosition = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_layer = p_layer;
+    l_x = p_x;
+    l_y = p_y;
+    l_xCellPosition = ((((((((jm_getXP_0(l_layer) + ((((0L - l_x) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + jm_getWidth_0(l_layer)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_yCellPosition = ((((((((jm_getYP_0(l_layer) + ((((0L - l_y) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + jm_getHeight_0(l_layer)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getCellPositionAtXYNoThrow_2__hII(jr_aget(l_geographicMapInterfaceArray, 0L), l_xCellPosition, l_yCellPosition);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_getLeftPosition_2__pAO(this: long, p_geographicMapInterfaceArray: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_layer = 0L;
+    var l_xCellPosition = 0L;
+    var l_yCellPosition = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_layer = p_layer;
+    l_xCellPosition = jm_getXP_0(l_layer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_yCellPosition = ((((jm_getYP_0(l_layer) + jm_getHeight_0(l_layer)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getCellPositionAtXYNoThrow_2__hII(jr_aget(l_geographicMapInterfaceArray, 0L), l_xCellPosition, l_yCellPosition);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_getRightPosition_2__pAO(this: long, p_geographicMapInterfaceArray: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_layer = 0L;
+    var l_xCellPosition = 0L;
+    var l_yCellPosition = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_layer = p_layer;
+    l_xCellPosition = ((((jm_getXP_0(l_layer) + jm_getWidth_0(l_layer)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_yCellPosition = ((((jm_getYP_0(l_layer) + jm_getHeight_0(l_layer)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getCellPositionAtXYNoThrow_2__hII(jr_aget(l_geographicMapInterfaceArray, 0L), l_xCellPosition, l_yCellPosition);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__pAAOOII(this: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_velocityProperties: long, p_layer: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_velocityProperties = 0L;
+    var l_layer = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var l_possibleStepGeographicMapCellPosition = 0L;
+    var l_tiledLayer = 0L;
+    var l_hasSolidBlock = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_velocityProperties = p_velocityProperties;
+    l_layer = p_layer;
+    l_x = p_x;
+    l_y = p_y;
+    l_geographicMapCellPosition = jm_getPosition_4__hAOII(this, l_geographicMapInterfaceArray, l_layer, l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((GeographicMapTopViewGameLayerBehavior1__uget_previousGeographicMapCellPosition(this) != l_geographicMapCellPosition) && (l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()))) {
+            l_possibleStepGeographicMapCellPosition = l_geographicMapCellPosition;
+            l_tiledLayer = jm_getAllBinaryTiledLayer_0(jr_aget(l_geographicMapInterfaceArray, 0L));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if (((((jm_getColumn_0(l_possibleStepGeographicMapCellPosition) > 0L) && (jm_getRow_0(l_possibleStepGeographicMapCellPosition) > 0L)) && (jm_getColumn_0(l_possibleStepGeographicMapCellPosition) < jm_getColumns_0(l_tiledLayer))) && (jm_getRow_0(l_possibleStepGeographicMapCellPosition) < jm_getRows_0(l_tiledLayer)))) {
+                    jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_hasSolidBlock != 0L)) {
+                            jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0L);
+                            if ((jexc != 0L)) {
+                                jn_ret = 0L;
+                                jn_flow = 1;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                GeographicMapTopViewGameLayerBehavior1__uset_previousGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION());
+                                jn_ret = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
+                                jn_flow = 1;
+                                0
+                            };
+                            0
+                        } else {
+                            GeographicMapTopViewGameLayerBehavior1__uset_previousGeographicMapCellPosition(this, l_possibleStepGeographicMapCellPosition);
+                            jn_ret = l_possibleStepGeographicMapCellPosition;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapTopViewGameLayerBehavior1__uset_previousGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION());
+        jn_ret = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_moveAndLand_7__pAAOOOII(this: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_geographicMapCellPosition: long, p_velocityProperties: long, p_layer: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var l_velocityProperties = 0L;
+    var l_layer = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_topViewCharacterInterface = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    l_velocityProperties = p_velocityProperties;
+    l_layer = p_layer;
+    l_x = p_x;
+    l_y = p_y;
+    if ((l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+        l_topViewCharacterInterface = l_layer;
+        jm_terrainMove_4__hAAII(l_topViewCharacterInterface, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_x, l_y);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_move_6__pAAOOII(this: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_velocityProperties: long, p_layer: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_velocityProperties = 0L;
+    var l_layer = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_geographicMapCellPosition = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_velocityProperties = p_velocityProperties;
+    l_layer = p_layer;
+    l_x = p_x;
+    l_y = p_y;
+    l_geographicMapCellPosition = jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__hAAOOII(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_velocityProperties, l_layer, l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_moveAndLand_7__hAAOOOII(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition, l_velocityProperties, l_layer, l_x, l_y);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_left_4__pAAOO(this: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_velocityProperties: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_velocityProperties = 0L;
+    var l_layer = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_possibleStepGeographicMapCellPosition = 0L;
+    var l_hasSolidBlock = 0L;
+    var l_topViewCharacterInterface = 0L;
+    var l_topViewCharacterInterface_d1 = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_velocityProperties = p_velocityProperties;
+    l_layer = p_layer;
+    l_geographicMapCellPosition = jm_getLeftPosition_2__hAO(this, l_geographicMapInterfaceArray, l_layer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+            l_possibleStepGeographicMapCellPosition = { jn_t0 = jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0L)); jn_t1 = jm_getColumn_0(l_geographicMapCellPosition); jn_t2 = ((((jm_getRow_0(l_geographicMapCellPosition) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_getAt_2__hII(jn_t0, jn_t1, jn_t2) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_hasSolidBlock != 0L)) {
+                    if ((GeographicMapTopViewGameLayerBehavior1__uget_autoStepBlocks(this) != 0L)) {
+                        l_topViewCharacterInterface = l_layer;
+                        jm_leftp_0(l_topViewCharacterInterface);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    } else {
+                        jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0L);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    l_topViewCharacterInterface_d1 = l_layer;
+                    jm_leftp_0(l_topViewCharacterInterface_d1);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapTopViewGameLayerBehavior1__m_right_4__pAAOO(this: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_velocityProperties: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_velocityProperties = 0L;
+    var l_layer = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_possibleStepGeographicMapCellPosition = 0L;
+    var l_hasSolidBlock = 0L;
+    var l_topViewCharacterInterface = 0L;
+    var l_topViewCharacterInterface_d1 = 0L;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_velocityProperties = p_velocityProperties;
+    l_layer = p_layer;
+    l_geographicMapCellPosition = jm_getRightPosition_2__hAO(this, l_geographicMapInterfaceArray, l_layer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
+            l_possibleStepGeographicMapCellPosition = { jn_t0 = jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0L)); jn_t1 = jm_getColumn_0(l_geographicMapCellPosition); jn_t2 = ((((jm_getRow_0(l_geographicMapCellPosition) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_getAt_2__hII(jn_t0, jn_t1, jn_t2) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_hasSolidBlock != 0L)) {
+                    if ((GeographicMapTopViewGameLayerBehavior1__uget_autoStepBlocks(this) != 0L)) {
+                        l_topViewCharacterInterface = l_layer;
+                        jm_rightp_0(l_topViewCharacterInterface);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    } else {
+                        jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0L);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    l_topViewCharacterInterface_d1 = l_layer;
+                    jm_rightp_0(l_topViewCharacterInterface_d1);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

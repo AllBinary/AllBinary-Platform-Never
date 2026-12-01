@@ -1,0 +1,163 @@
+# jpackage org.allbinary.game.displayable
+# jclass RepaintBehavior extends Object
+# jfield RepaintBehavior logUtil NAME
+var RepaintBehavior__sinit = 0L;
+var RepaintBehavior__sv_instance = 0L;
+func RepaintBehavior__sget_instance() -> long {
+    RepaintBehavior__clinit();
+    RepaintBehavior__sv_instance
+};
+func RepaintBehavior__sset_instance(v: long) -> long {
+    RepaintBehavior__clinit();
+    RepaintBehavior__sv_instance = v;
+    v
+};
+func RepaintBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RepaintBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RepaintBehavior__sinit = 1L;
+        Object__clinit();
+        RepaintBehavior__sv_instance = RepaintBehavior__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RepaintBehavior__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RepaintBehavior__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RepaintBehavior__uset_NAME(this, jr_str((jls_a6d9d30ed23f0e24 != 0L ? jls_a6d9d30ed23f0e24 : (jls_a6d9d30ed23f0e24 = jr_lit("RepaintBehavior")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RepaintBehavior__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = RepaintBehavior__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RepaintBehavior__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RepaintBehavior__clinit();
+    this = jnew(jcid_RepaintBehavior, jsize_RepaintBehavior);
+    RepaintBehavior__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RepaintBehavior__s_getInstance_0() -> long {
+    RepaintBehavior__clinit();
+    RepaintBehavior__sget_instance()
+};
+func RepaintBehavior__m_repaint_1__pO(this: long, p_canvas: long) -> long {
+    var l_canvas = 0L;
+    l_canvas = p_canvas;
+    0L
+};
+func RepaintBehavior__m_onChangeRepaint_1__pO(this: long, p_canvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_canvas = 0L;
+    var l_features = 0L;
+    var l_openGLFeatureFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_thread = 0L;
+    l_canvas = p_canvas;
+    l_features = Features__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0L)) {
+            jm_process_0(DisplayInfoSingleton__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            l_thread = { jn_t0 = RepaintRunnable__new_1(l_canvas); jn_t1 = RepaintBehavior__uget_NAME(this); Thread__new_2(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_start_0(l_thread);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

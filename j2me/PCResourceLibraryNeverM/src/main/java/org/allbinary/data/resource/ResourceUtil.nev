@@ -1,0 +1,227 @@
+# jpackage org.allbinary.data.resource
+# jclass ResourceUtil extends Object
+# jfield ResourceUtil logUtil path ext
+var ResourceUtil__sinit = 0L;
+var ResourceUtil__sv_instance = 0L;
+func ResourceUtil__sget_instance() -> long {
+    ResourceUtil__clinit();
+    ResourceUtil__sv_instance
+};
+func ResourceUtil__sset_instance(v: long) -> long {
+    ResourceUtil__clinit();
+    ResourceUtil__sv_instance = v;
+    v
+};
+func ResourceUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ResourceUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResourceUtil__sinit = 1L;
+        Object__clinit();
+        ResourceUtil__sv_instance = ResourceUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ResourceUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResourceUtil__uset_path(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ResourceUtil__uset_ext(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__s_getInstance_0() -> long {
+    ResourceUtil__clinit();
+    ResourceUtil__sget_instance()
+};
+func ResourceUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ResourceUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ResourceUtil__clinit();
+    this = jnew(jcid_ResourceUtil, jsize_ResourceUtil);
+    ResourceUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_setLoadingPaths_2__pSS(this: long, p_path: long, p_ext: long) -> long {
+    var l_path = 0L;
+    var l_ext = 0L;
+    l_path = p_path;
+    l_ext = p_ext;
+    ResourceUtil__uset_path(this, l_path);
+    ResourceUtil__uset_ext(this, l_ext);
+    0L
+};
+func ResourceUtil__m_setClassLoader_1__pO(this: long, p_classLoader: long) -> long {
+    var l_classLoader = 0L;
+    l_classLoader = p_classLoader;
+    0L
+};
+func ResourceUtil__m_getResourceAsStream_1__pS(this: long, p_resource: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resource = 0L;
+    var l_inputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_resource = p_resource;
+    l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 2L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_inputStream == 0L)) {
+            l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_inputStream == 0L)) {
+                    jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_a0596f4088c5c789 != 0L ? jls_a0596f4088c5c789 : (jls_a0596f4088c5c789 = jr_lit("Unable to obtain: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_resource))));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_inputStream;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: long, p_resource: long, p_startIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resource = 0L;
+    var l_startIndex = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_inputStream = 0L;
+    var l_byteArray = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_resource = p_resource;
+    l_startIndex = p_startIndex;
+    l_inputStream = FileInputStream__new_1(jm_toString_0({ jn_t2 = jm_append_1__hS({ jn_t0 = StringMaker__new_0(); jn_t1 = ResourceUtil__uget_path(this); jm_append_1__hS(jn_t0, jn_t1) }, l_resource); jn_t3 = ResourceUtil__uget_ext(this); jm_append_1__hS(jn_t2, jn_t3) }));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_inputStream != 0L)) {
+            l_byteArray = jr_newArray(jm_available_0(l_inputStream));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = StreamUtil__s_getInstance_0(); jn_t5 = ByteArrayOutputStream__new_0(); jm_getByteArray_3__hOOA(jn_t4, l_inputStream, jn_t5, l_byteArray) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = ByteArrayInputStream__new_1(l_byteArray);
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_inputStream;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ResourceUtil__m_addResource_2__pSO(this: long, p_resource: long, p_value: long) -> long {
+    var l_resource = 0L;
+    var l_value = 0L;
+    l_resource = p_resource;
+    l_value = p_value;
+    0L
+};
+

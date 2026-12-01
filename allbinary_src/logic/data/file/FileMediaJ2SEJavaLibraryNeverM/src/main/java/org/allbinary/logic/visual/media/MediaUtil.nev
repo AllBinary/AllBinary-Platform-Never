@@ -1,0 +1,497 @@
+# jpackage org.allbinary.logic.visual.media
+# jclass MediaUtil extends Object
+# jfield MediaUtil logUtil
+var MediaUtil__sinit = 0L;
+var MediaUtil__sv_instance = 0L;
+func MediaUtil__sget_instance() -> long {
+    MediaUtil__clinit();
+    MediaUtil__sv_instance
+};
+func MediaUtil__sset_instance(v: long) -> long {
+    MediaUtil__clinit();
+    MediaUtil__sv_instance = v;
+    v
+};
+func MediaUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MediaUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MediaUtil__sinit = 1L;
+        Object__clinit();
+        MediaUtil__sv_instance = MediaUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MediaUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MediaUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MediaUtil__s_getInstance_0() -> long {
+    MediaUtil__clinit();
+    MediaUtil__sget_instance()
+};
+func MediaUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MediaUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MediaUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MediaUtil__clinit();
+    this = jnew(jcid_MediaUtil, jsize_MediaUtil);
+    MediaUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MediaUtil__m_saveImageFile_6__pOSSOII(this: long, p_originalImageFile: long, p_newImageFileName: long, p_category: long, p_mediaData: long, p_newWidth: long, p_newHeight: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImageFile = 0L;
+    var l_newImageFileName = 0L;
+    var l_category = 0L;
+    var l_mediaData = 0L;
+    var l_newWidth = 0L;
+    var l_newHeight = 0L;
+    var l_bufferedImage = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_hashMap = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_imageFile = 0L;
+    var l_imageUtil = 0L;
+    var l_newBufferedImage = 0L;
+    var l_isWritten = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_commonLabels = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    l_originalImageFile = p_originalImageFile;
+    l_newImageFileName = p_newImageFileName;
+    l_category = p_category;
+    l_mediaData = p_mediaData;
+    l_newWidth = p_newWidth;
+    l_newHeight = p_newHeight;
+    if (((l_originalImageFile == 0L) || (jnot(jm_isFile_0(l_originalImageFile)) != 0L))) {
+        jthrow(Exception__new_1(jr_str((jls_3fe4c02b18448110 != 0L ? jls_3fe4c02b18448110 : (jls_3fe4c02b18448110 = jr_lit("Original Image File Does Not Exist."))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_bufferedImage = ImageIOUtil__s_read_1__hO(l_originalImageFile);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_bufferedImage == 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_c80c1be87f2b22a7 != 0L ? jls_c80c1be87f2b22a7 : (jls_c80c1be87f2b22a7 = jr_lit("Unable to find ImageReader for this file."))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            l_hashMap = jm_getImageBufferPropertyHashMap_1__hO(this, l_bufferedImage);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = MediaUtil__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_434e7ee0aa7ea6bb != 0L ? jls_434e7ee0aa7ea6bb : (jls_434e7ee0aa7ea6bb = jr_lit("Image Properties: ")))); jn_t3 = jm_toString_0(l_hashMap); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_99a9f1b2e461b02d != 0L ? jls_99a9f1b2e461b02d : (jls_99a9f1b2e461b02d = jr_lit("saveImageFile()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_imageFile = AbFile__s_createAbFile_1__hS(jr_concat(l_category, l_newImageFileName));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_createNewFile_0(l_imageFile);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_imageUtil = ImageUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_newBufferedImage = jm_createBufferedImageForSave_3__hOII(l_imageUtil, l_bufferedImage, l_newWidth, l_newHeight);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_isWritten = ImageIOUtil__s_write_3__hOSO(l_newBufferedImage, jm_getName_0(l_mediaData), l_imageFile);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(l_isWritten) != 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_5352ffd9018f9bdd != 0L ? jls_5352ffd9018f9bdd : (jls_5352ffd9018f9bdd = jr_lit("Unable to write."))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+            l_commonLabels = CommonLabels__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_stringBuffer = StringMaker__new_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_c04b06c3afb7204c != 0L ? jls_c04b06c3afb7204c : (jls_c04b06c3afb7204c = jr_lit("Get Path: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_originalImageFile));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_16862698d5936a3f != 0L ? jls_16862698d5936a3f : (jls_16862698d5936a3f = jr_lit("~000ANewImageFileName: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_newImageFileName);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_fa3767bafc605da7 != 0L ? jls_fa3767bafc605da7 : (jls_fa3767bafc605da7 = jr_lit("~000ACategory: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_category);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_8f0fb5427607a492 != 0L ? jls_8f0fb5427607a492 : (jls_8f0fb5427607a492 = jr_lit("~000ASave File Type: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_getName_0(l_mediaData));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t9 = jm_append_1__hS(l_stringBuffer, jr_str((jls_c9e63aed3f617779 != 0L ? jls_c9e63aed3f617779 : (jls_c9e63aed3f617779 = jr_lit("~000ANew"))))); jn_t10 = jgetf_WIDTH_LABEL(l_commonLabels); jm_append_1__hS(jn_t9, jn_t10) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_stringBuffer, l_newWidth);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t11 = jm_append_1__hS(l_stringBuffer, jr_str((jls_c9e63aed3f617779 != 0L ? jls_c9e63aed3f617779 : (jls_c9e63aed3f617779 = jr_lit("~000ANew"))))); jn_t12 = jgetf_HEIGHT_LABEL(l_commonLabels); jm_append_1__hS(jn_t11, jn_t12) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_stringBuffer, l_newHeight);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_22be18453752a742 != 0L ? jls_22be18453752a742 : (jls_22be18453752a742 = jr_lit("~000AFile Length: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_originalImageFile));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_43a9a8055cd9a928 != 0L ? jls_43a9a8055cd9a928 : (jls_43a9a8055cd9a928 = jr_lit("~000ANew File Length: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_imageFile));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t13 = MediaUtil__uget_logUtil(this); jn_t14 = jm_toString_0(l_stringBuffer); jn_t15 = jr_str((jls_99a9f1b2e461b02d != 0L ? jls_99a9f1b2e461b02d : (jls_99a9f1b2e461b02d = jr_lit("saveImageFile()")))); jm_putF_3__hSOS(jn_t13, jn_t14, this, jn_t15) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MediaUtil__s_getImageBufferPropertyHashMap_1__pO(p_bufferedImage: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_hashMap = 0L;
+    var l_propertyStringArray = 0L;
+    var l_index = 0L;
+    var jfirst_N73765 = false;
+    var l_propertyObject = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    MediaUtil__clinit();
+    l_bufferedImage = p_bufferedImage;
+    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_propertyStringArray = jm_getPropertyNames_0(l_bufferedImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_propertyStringArray != 0L)) {
+            l_index = 0L;
+            jfirst_N73765 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N73765)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N73765 = false;
+                if ((!(l_index < jr_alen(l_propertyStringArray)))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_propertyObject = jm_getProperty_1__hS(l_bufferedImage, jr_aget(l_propertyStringArray, l_index));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t0 = jr_aget(l_propertyStringArray, l_index); jn_t1 = jm_toString_0(l_propertyObject); jm_put_2__hSS(l_hashMap, jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

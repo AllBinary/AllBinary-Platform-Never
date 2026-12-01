@@ -1,0 +1,340 @@
+# jpackage org.allbinary.game.input
+# jclass GameInput extends Object
+# jfield GameInput logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
+var GameInput__sinit = 0L;
+func GameInput__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GameInput__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameInput__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GameInput__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameInput__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__init_2(this: long, p_gameKeyEventList: long, p_removalGameKeyEventList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameKeyEventList = 0L;
+    var l_removalGameKeyEventList = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_gameKeyEventList = p_gameKeyEventList;
+    l_removalGameKeyEventList = p_removalGameKeyEventList;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameInput__initFields(this);
+        GameInput__uset_gameKeyEventList(this, l_gameKeyEventList);
+        GameInput__uset_removalGameKeyEventList(this, l_removalGameKeyEventList);
+        GameInput__uset_isRemoveDuplicateKeyPresses(this, { jn_t0 = Features__s_getInstance_0(); jn_t1 = jgetf_REMOVE_DUPLICATE_KEY_PRESSES(InputFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__new_2(p_gameKeyEventList: long, p_removalGameKeyEventList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameInput__clinit();
+    this = jnew(jcid_GameInput, jsize_GameInput);
+    GameInput__init_2(this, p_gameKeyEventList, p_removalGameKeyEventList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__m_add_1__pO(this: long, p_gameKeyEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameKeyEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_gameKeyEvent = p_gameKeyEvent;
+    if (((GameInput__uget_isRemoveDuplicateKeyPresses(this) != 0L) && (jm_contains_1__hO(GameInput__uget_gameKeyEventList(this), l_gameKeyEvent) != 0L))) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_gameKeyEvent != 0L)) {
+            jm_add_1__hO(GameInput__uget_gameKeyEventList(this), l_gameKeyEvent);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            { jn_t0 = GameInput__uget_logUtil(this); jn_t1 = jr_str((jls_295f5b44d256c11e != 0L ? jls_295f5b44d256c11e : (jls_295f5b44d256c11e = jr_lit("Danger Passed Null GameKeyEvent")))); jn_t2 = jgetf_ADD(GameInput__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__m_addForRemoval_1__pO(this: long, p_gameKeyEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameKeyEvent = 0L;
+    l_gameKeyEvent = p_gameKeyEvent;
+    jm_add_1__hO(GameInput__uget_removalGameKeyEventList(this), l_gameKeyEvent);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__m_isForRemoval_1__pO(this: long, p_gameKeyEvent: long) -> long {
+    var l_gameKeyEvent = 0L;
+    l_gameKeyEvent = p_gameKeyEvent;
+    jm_contains_1__hO(GameInput__uget_removalGameKeyEventList(this), l_gameKeyEvent)
+};
+func GameInput__m_clear_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_clear_0(GameInput__uget_gameKeyEventList(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__m_removeNonAIInputGameKeyEvents_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_gameKeyEvent = 0L;
+    var l_index = 0L;
+    var jfirst_N69046 = false;
+    l_list = GameInput__uget_gameKeyEventList(this);
+    l_gameKeyEvent = 0L;
+    l_index = jm_size_0(l_list);
+    jfirst_N69046 = true;
+    while (jn_flow == 0) {
+        jfirst_N69046 = false;
+        if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_getSourceId_0(l_gameKeyEvent) != 1L)) {
+                jm_removeAt_1__hI(l_list, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_removeList = 0L;
+    var l_list = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69389 = false;
+    var l_anyType = 0L;
+    var l_index2 = 0L;
+    var jfirst_N69452 = false;
+    l_removeList = GameInput__uget_removalGameKeyEventList(this);
+    l_list = GameInput__uget_gameKeyEventList(this);
+    l_size = jm_size_0(l_removeList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N69389 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69389)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69389 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_anyType = jr_aget(jgetf_objectArray(l_removeList), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index2 = jm_size_0(l_list);
+                jfirst_N69452 = true;
+                while (jn_flow == 0) {
+                    jfirst_N69452 = false;
+                    if ((!((l_index2 = (((l_index2 - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jr_aget(jgetf_objectArray(l_list), l_index2) == l_anyType)) {
+                            jm_removeAt_1__hI(l_list, l_index2);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_clear_0(l_removeList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInput__m_getRemovalGameKeyEventList_0(this: long) -> long {
+    GameInput__uget_removalGameKeyEventList(this)
+};
+func GameInput__m_getGameKeyEventList_0(this: long) -> long {
+    GameInput__uget_gameKeyEventList(this)
+};
+

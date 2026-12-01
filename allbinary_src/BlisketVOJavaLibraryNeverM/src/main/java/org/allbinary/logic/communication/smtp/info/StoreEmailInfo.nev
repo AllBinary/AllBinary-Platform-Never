@@ -1,0 +1,153 @@
+# jpackage org.allbinary.logic.communication.smtp.info
+# jclass StoreEmailInfo extends BasicEmailInfo
+# jfield StoreEmailInfo logUtil storeFrontInterface
+var StoreEmailInfo__sinit = 0L;
+func StoreEmailInfo__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreEmailInfo__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreEmailInfo__sinit = 1L;
+        BasicEmailInfo__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreEmailInfo__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StoreEmailInfo__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreEmailInfo__init_3(this: long, p_storeFrontInterface: long, p_subject: long, p_textBody: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_storeFrontInterface = 0L;
+    var l_subject = 0L;
+    var l_textBody = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_storeFrontInterface = p_storeFrontInterface;
+    l_subject = p_subject;
+    l_textBody = p_textBody;
+    BasicEmailInfo__init_2(this, l_subject, l_textBody);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreEmailInfo__initFields(this);
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = StoreEmailInfo__uget_logUtil(this); jn_t3 = jgetf_START(l_commonStrings); jn_t4 = jgetf_CONSTRUCTOR(l_commonStrings); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StoreEmailInfo__uset_storeFrontInterface(this, l_storeFrontInterface);
+        jm_init_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreEmailInfo__new_3(p_storeFrontInterface: long, p_subject: long, p_textBody: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreEmailInfo__clinit();
+    this = jnew(jcid_StoreEmailInfo, jsize_StoreEmailInfo);
+    StoreEmailInfo__init_3(this, p_storeFrontInterface, p_subject, p_textBody);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreEmailInfo__m_init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_contextConfigurationInterface = 0L;
+    var l_emailServerConfigurationInterface = 0L;
+    l_contextConfigurationInterface = jm_getContextConfigurationInterface_0(StoreEmailInfo__uget_storeFrontInterface(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_emailServerConfigurationInterface = jm_getEmailServerConfigurationInterface_0(l_contextConfigurationInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setEmailServerConfigurationInterface_1__hO(this, l_emailServerConfigurationInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

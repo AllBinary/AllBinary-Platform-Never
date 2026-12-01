@@ -1,0 +1,280 @@
+# jpackage org.allbinary.servlet
+# jclass CloudImageServlet extends HttpServlet
+# jfield CloudImageServlet logUtil commonStrings
+var CloudImageServlet__sinit = 0L;
+func CloudImageServlet__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CloudImageServlet__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CloudImageServlet__sinit = 1L;
+        HttpServlet__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CloudImageServlet__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CloudImageServlet__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HttpServlet__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = CloudImageServlet__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CloudImageServlet__clinit();
+    this = jnew(jcid_CloudImageServlet, jsize_CloudImageServlet);
+    CloudImageServlet__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__m_processRequest_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    var l_inputStream = 0L;
+    var l_requestURI = 0L;
+    var l_file = 0L;
+    var l_outputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_byteArray = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jsave_N71279 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    l_inputStream = 0L;
+    while (jn_flow == 0) {
+        jm_init_1__hO(BlisketServletUtil__s_getInstance_0(), l_request);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_requestURI = jm_getRequestURI_0(l_request);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_requestURI));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0(), l_file);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_outputStream = ByteArrayOutputStream__new_1(8000L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_byteArray = { jn_t0 = StreamUtil__s_getInstance_0(); jn_t1 = jr_newArray(16384L); jm_getByteArray_3__hOOA(jn_t0, l_inputStream, l_outputStream, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setContentType_1__hS(l_response, jr_str((jls_c32e4282d81f583c != 0L ? jls_c32e4282d81f583c : (jls_c32e4282d81f583c = jr_lit("image/jpeg;charset=utf-8")))));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_write_1__hA(jm_getOutputStream_0(l_response), l_byteArray);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+            { jn_t4 = CloudImageServlet__uget_logUtil(this); jn_t5 = jgetf_EXCEPTION(CloudImageServlet__uget_commonStrings(this)); jn_t6 = jr_str((jls_7f80d7c42f3b7047 != 0L ? jls_7f80d7c42f3b7047 : (jls_7f80d7c42f3b7047 = jr_lit("processRequest()")))); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N71279 = jexc;
+        jexc = 0L;
+        { jn_t7 = StreamUtil__s_getInstance_0(); jn_t8 = jm_getOutputStream_0(l_response); jm_close_1__hU(jn_t7, jn_t8) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0L)) {
+                jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N71279;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__m_doGet_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    jm_processRequest_2__hOO(this, l_request, l_response);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__m_doPost_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    jm_processRequest_2__hOO(this, l_request, l_response);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CloudImageServlet__m_getServletInfo_0(this: long) -> long {
+    jr_str((jls_8937f17f2b4b241b != 0L ? jls_8937f17f2b4b241b : (jls_8937f17f2b4b241b = jr_lit("Serves Up Cloud Image"))))
+};
+

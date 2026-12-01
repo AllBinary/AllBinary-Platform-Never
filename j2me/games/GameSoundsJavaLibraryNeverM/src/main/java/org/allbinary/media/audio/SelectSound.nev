@@ -1,0 +1,75 @@
+# jpackage org.allbinary.media.audio
+# jclass SelectSound extends CompositeSound
+var SelectSound__sinit = 0L;
+var SelectSound__sv_soundInterface = 0L;
+func SelectSound__sget_soundInterface() -> long {
+    SelectSound__clinit();
+    SelectSound__sv_soundInterface
+};
+func SelectSound__sset_soundInterface(v: long) -> long {
+    SelectSound__clinit();
+    SelectSound__sv_soundInterface = v;
+    v
+};
+func SelectSound__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SelectSound__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SelectSound__sinit = 1L;
+        CompositeSound__clinit();
+        SelectSound__sv_soundInterface = SelectSound__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SelectSound__initFields(this: long) -> long {
+    0L
+};
+func SelectSound__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CompositeSound__init_1(this, jr_str((jls_61a46d086ffbcc25 != 0L ? jls_61a46d086ffbcc25 : (jls_61a46d086ffbcc25 = jr_lit("resource:/wav/select.wav")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SelectSound__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SelectSound__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SelectSound__clinit();
+    this = jnew(jcid_SelectSound, jsize_SelectSound);
+    SelectSound__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SelectSound__s_getInstance_0() -> long {
+    SelectSound__clinit();
+    SelectSound__sget_soundInterface()
+};
+

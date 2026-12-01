@@ -1,0 +1,228 @@
+# jpackage org.allbinary.game.ai.path
+# jclass BasicDirectionAIHelper extends Object
+# jfield BasicDirectionAIHelper name angleInfo
+var BasicDirectionAIHelper__sinit = 0L;
+func BasicDirectionAIHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicDirectionAIHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicDirectionAIHelper__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDirectionAIHelper__initFields(this: long) -> long {
+    0L
+};
+func BasicDirectionAIHelper__init_2(this: long, p_name: long, p_angleInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_angleInfo = 0L;
+    l_name = p_name;
+    l_angleInfo = p_angleInfo;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicDirectionAIHelper__initFields(this);
+        BasicDirectionAIHelper__uset_name(this, l_name);
+        BasicDirectionAIHelper__uset_angleInfo(this, l_angleInfo);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDirectionAIHelper__new_2(p_name: long, p_angleInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicDirectionAIHelper__clinit();
+    this = jnew(jcid_BasicDirectionAIHelper, jsize_BasicDirectionAIHelper);
+    BasicDirectionAIHelper__init_2(this, p_name, p_angleInfo);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDirectionAIHelper__m_turnAI_1__pI(this: long, p_frame: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_frame = 0L;
+    var l_keyDirection = 0L;
+    var l_directionAngle = 0L;
+    var l_angle = 0L;
+    var l_degrees = 0L;
+    l_frame = p_frame;
+    l_keyDirection = (-1L);
+    l_directionAngle = jm_getFrameAngle_1__hI(jm_getAngleIncrementInfo_0(BasicDirectionAIHelper__uget_angleInfo(this)), l_frame);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_angle = jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_degrees = jr_iabs(((((l_directionAngle - l_angle) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_degrees < 180L)) {
+            if ((l_angle > l_directionAngle)) {
+                l_keyDirection = Canvas__sget_LEFT();
+                0
+            } else if ((l_angle < l_directionAngle)) {
+                l_keyDirection = Canvas__sget_RIGHT();
+                0
+            };
+            0
+        } else {
+            if ((l_angle > l_directionAngle)) {
+                l_keyDirection = Canvas__sget_RIGHT();
+                0
+            } else if ((l_angle < l_directionAngle)) {
+                l_keyDirection = Canvas__sget_LEFT();
+                0
+            };
+            0
+        };
+        jn_ret = l_keyDirection;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDirectionAIHelper__m_getAIKeyPressed_1__pO(this: long, p_frame: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_frame = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_angle = 0L;
+    l_frame = p_frame;
+    l_angle = jr_i16({ jn_t0 = jm_getAngleIncrementInfo_0(BasicDirectionAIHelper__uget_angleInfo(this)); jn_t1 = jm_intValue_0(l_frame); jm_getFrameAngle_1__hI(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this)) != l_angle)) {
+            jn_ret = jm_turnAI_1__hI(this, jm_intValue_0(l_frame));
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = Canvas__sget_UP();
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO(this: long, p_geographicMapDirectionData: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapDirectionData = 0L;
+    var l_keyDirection = 0L;
+    var l_angleIncrementInfo = 0L;
+    var l_directionFactory = 0L;
+    l_geographicMapDirectionData = p_geographicMapDirectionData;
+    l_keyDirection = (-1L);
+    l_angleIncrementInfo = jm_getAngleIncrementInfo_0(BasicDirectionAIHelper__uget_angleInfo(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_directionFactory = DirectionFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory))) {
+            l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_DOWN_FRAME(l_angleIncrementInfo));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((l_geographicMapDirectionData == jgetf_UP(l_directionFactory))) {
+            l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_UP_FRAME(l_angleIncrementInfo));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory))) {
+            l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_LEFT_FRAME(l_angleIncrementInfo));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory))) {
+            l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_RIGHT_FRAME(l_angleIncrementInfo));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_keyDirection;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDirectionAIHelper__m_getAngleInfoP_0(this: long) -> long {
+    BasicDirectionAIHelper__uget_angleInfo(this)
+};
+func BasicDirectionAIHelper__m_getName_0(this: long) -> long {
+    BasicDirectionAIHelper__uget_name(this)
+};
+

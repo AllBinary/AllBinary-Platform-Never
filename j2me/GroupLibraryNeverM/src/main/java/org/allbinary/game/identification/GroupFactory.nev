@@ -1,0 +1,271 @@
+# jpackage org.allbinary.game.identification
+# jclass GroupFactory extends Object
+# jfield GroupFactory logUtil NULL_GROUP_ARRAY list index
+var GroupFactory__sinit = 0L;
+var GroupFactory__sv_instance = 0L;
+func GroupFactory__sget_instance() -> long {
+    GroupFactory__clinit();
+    GroupFactory__sv_instance
+};
+func GroupFactory__sset_instance(v: long) -> long {
+    GroupFactory__clinit();
+    GroupFactory__sv_instance = v;
+    v
+};
+func GroupFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GroupFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GroupFactory__sinit = 1L;
+        Object__clinit();
+        GroupFactory__sv_instance = GroupFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GroupFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GroupFactory__uset_NULL_GROUP_ARRAY(this, jr_newArray(0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GroupFactory__uset_list(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GroupFactory__uset_index(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = GroupFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GroupFactory__clinit();
+    this = jnew(jcid_GroupFactory, jsize_GroupFactory);
+    GroupFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupFactory__s_getInstance_0() -> long {
+    GroupFactory__clinit();
+    GroupFactory__sget_instance()
+};
+func GroupFactory__m_getNextGroup_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_group = 0L;
+    l_group = { jn_t0 = jgetf_objectArray(GroupFactory__uget_list(this)); jn_t1 = GroupFactory__uget_index(this); jr_aget(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GroupFactory__uset_index(this, ((((GroupFactory__uget_index(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        jn_ret = l_group;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupFactory__m_getNextGroupByName_1__pS(this: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_group = 0L;
+    l_name = p_name;
+    l_group = jm_getNextGroup_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setName_1__hS(l_group, l_name);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_group;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupFactory__m_init_2__pIA(this: long, p_groups: long, p_nameArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groups = 0L;
+    var l_nameArray = 0L;
+    var l_stringMaker = 0L;
+    var l_stringUtil = 0L;
+    var l_TEAM = 0L;
+    var l_size = 0L;
+    var l_name = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_groups = p_groups;
+    l_nameArray = p_nameArray;
+    l_stringMaker = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringUtil = StringUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_TEAM = jr_str((jls_f39b5590e0b201ae != 0L ? jls_f39b5590e0b201ae : (jls_f39b5590e0b201ae = jr_lit("Team "))));
+        jm_clear_0(GroupFactory__uget_list(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GroupFactory__uset_index(this, 0L);
+        l_size = jm_size_0(GroupFactory__uget_list(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_name = 0L;
+        while (jn_flow == 0 && (l_size < l_groups)) {
+            l_name = jgetf_EMPTY_STRING(l_stringUtil);
+            if ((l_size < jr_alen(l_nameArray))) {
+                l_name = jr_aget(l_nameArray, l_size);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else {
+                jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_name = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, l_TEAM), l_size));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = GroupFactory__uget_list(this); jn_t1 = Group__new_2(l_name, jr_i16(((((l_size + 3L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))); jm_add_1__hO(jn_t0, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = ((((l_size + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

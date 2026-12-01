@@ -1,0 +1,133 @@
+# jpackage org.allbinary.media.graphics.geography.map
+# jclass GeographicMapCellPosition extends CellPosition
+# jfield GeographicMapCellPosition point midPoint
+var GeographicMapCellPosition__sinit = 0L;
+func GeographicMapCellPosition__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GeographicMapCellPosition__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapCellPosition__sinit = 1L;
+        CellPosition__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapCellPosition__initFields(this: long) -> long {
+    0L
+};
+func GeographicMapCellPosition__init_6(this: long, p_column: long, p_row: long, p_columns: long, p_rows: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_column = 0L;
+    var l_row = 0L;
+    var l_columns = 0L;
+    var l_rows = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_pointFactory = 0L;
+    l_column = p_column;
+    l_row = p_row;
+    l_columns = p_columns;
+    l_rows = p_rows;
+    l_width = p_width;
+    l_height = p_height;
+    CellPosition__init_4(this, l_column, l_row, l_columns, l_rows);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapCellPosition__initFields(this);
+        l_x = ((((jm_getColumn_0(this) * l_width) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_y = ((((jm_getRow_0(this) * l_height) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_pointFactory = PointFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapCellPosition__uset_point(this, jm_createXY_2__hII(l_pointFactory, l_x, l_y));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GeographicMapCellPosition__uset_midPoint(this, jm_createXY_2__hII(l_pointFactory, ((((l_x + jishr(l_width, 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((l_y + jishr(l_height, 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapCellPosition__new_6(p_column: long, p_row: long, p_columns: long, p_rows: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GeographicMapCellPosition__clinit();
+    this = jnew(jcid_GeographicMapCellPosition, jsize_GeographicMapCellPosition);
+    GeographicMapCellPosition__init_6(this, p_column, p_row, p_columns, p_rows, p_width, p_height);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GeographicMapCellPosition__m_getPoint_0(this: long) -> long {
+    GeographicMapCellPosition__uget_point(this)
+};
+func GeographicMapCellPosition__m_getMidPoint_0(this: long) -> long {
+    GeographicMapCellPosition__uget_midPoint(this)
+};
+func GeographicMapCellPosition__m_setMidPoint_1__pO(this: long, p_midPoint: long) -> long {
+    var l_midPoint = 0L;
+    l_midPoint = p_midPoint;
+    GeographicMapCellPosition__uset_midPoint(this, l_midPoint);
+    0L
+};
+

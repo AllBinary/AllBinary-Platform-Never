@@ -1,0 +1,373 @@
+# jpackage views.generic.user
+# jclass EditValidationView extends UserView implements ValidationComponentInterface
+# jfield EditValidationView logUtil
+var EditValidationView__sinit = 0L;
+func EditValidationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EditValidationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EditValidationView__sinit = 1L;
+        UserView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EditValidationView__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    EditValidationView__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EditValidationView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    UserView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EditValidationView__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EditValidationView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EditValidationView__clinit();
+    this = jnew(jcid_EditValidationView, jsize_EditValidationView);
+    EditValidationView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EditValidationView__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var l_e = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = UserName__s_getInstance_0(); jn_t1 = jm_getUserName_0(jm_getWeblisketSession_0(this)); jm_isValid_1__hS(jn_t0, jn_t1) } == 0L)) {
+            if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+                { jn_t4 = EditValidationView__uget_logUtil(this); jn_t5 = jr_str((jls_bd07d79dab276105 != 0L ? jls_bd07d79dab276105 : (jls_bd07d79dab276105 = jr_lit("Failed to validate username")))); jn_t6 = jgetf_IS_VALID(EditValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            EditValidationView__uset_user(this, { jn_t7 = UserEntityFactory__s_getInstance_0(); jn_t8 = jm_getUserName_0(jm_getWeblisketSession_0(this)); jm_getUser_1__hS(jn_t7, jn_t8) });
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((EditValidationView__uget_user(this) == 0L)) {
+                if (({ jn_t9 = LogConfigTypes__sget_LOGGING(); jn_t10 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t9, jn_t10) } != 0L)) {
+                    { jn_t11 = EditValidationView__uget_logUtil(this); jn_t12 = jr_str((jls_0258f6277018cee9 != 0L ? jls_0258f6277018cee9 : (jls_0258f6277018cee9 = jr_lit("User does not exist")))); jn_t13 = jgetf_IS_VALID(EditValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_isValid_0(EditValidationView__uget_user(this)) == 0L)) {
+                if (({ jn_t14 = LogConfigTypes__sget_LOGGING(); jn_t15 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t14, jn_t15) } != 0L)) {
+                    { jn_t16 = EditValidationView__uget_logUtil(this); jn_t17 = jr_str((jls_21da3a7eccec38e0 != 0L ? jls_21da3a7eccec38e0 : (jls_21da3a7eccec38e0 = jr_lit("User exists but is invalid - Probably manually modified")))); jn_t18 = jgetf_IS_VALID(EditValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t16, jn_t17, this, jn_t18) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t19 = LogConfigTypes__sget_LOGGING(); jn_t20 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t19, jn_t20) } != 0L)) {
+                { jn_t21 = EditValidationView__uget_logUtil(this); jn_t22 = jr_str((jls_0138904463a23bfc != 0L ? jls_0138904463a23bfc : (jls_0138904463a23bfc = jr_lit("Failed to validate")))); jn_t23 = jgetf_IS_VALID(EditValidationView__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t21, jn_t22, this, jn_t23, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EditValidationView__m_validationInfo_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var l_e = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    while (jn_flow == 0) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = UserName__s_getInstance_0(); jn_t1 = jm_getUserName_0(jm_getWeblisketSession_0(this)); jm_isValid_1__hS(jn_t0, jn_t1) } == 0L)) {
+                if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+                    { jn_t4 = EditValidationView__uget_logUtil(this); jn_t5 = jr_str((jls_bd07d79dab276105 != 0L ? jls_bd07d79dab276105 : (jls_bd07d79dab276105 = jr_lit("Failed to validate username")))); jn_t6 = jr_str((jls_b8603d7783315ce3 != 0L ? jls_b8603d7783315ce3 : (jls_b8603d7783315ce3 = jr_lit("validationInfo()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jr_str((jls_b2d90c9f9be3b389 != 0L ? jls_b2d90c9f9be3b389 : (jls_b2d90c9f9be3b389 = jr_lit("Session User Name is not valid - Your session data has been logged!")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((EditValidationView__uget_user(this) == 0L)) {
+                if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                    { jn_t9 = EditValidationView__uget_logUtil(this); jn_t10 = jr_str((jls_0258f6277018cee9 != 0L ? jls_0258f6277018cee9 : (jls_0258f6277018cee9 = jr_lit("User does not exist")))); jn_t11 = jgetf_IS_VALID(EditValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t9, jn_t10, this, jn_t11) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jr_str((jls_125f80e870b48957 != 0L ? jls_125f80e870b48957 : (jls_125f80e870b48957 = jr_lit("User profile does not exist - Your session data has been logged!")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_isValid_0(EditValidationView__uget_user(this)) == 0L)) {
+                if (({ jn_t12 = LogConfigTypes__sget_LOGGING(); jn_t13 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t12, jn_t13) } != 0L)) {
+                    { jn_t14 = EditValidationView__uget_logUtil(this); jn_t15 = jr_str((jls_21da3a7eccec38e0 != 0L ? jls_21da3a7eccec38e0 : (jls_21da3a7eccec38e0 = jr_lit("User exists but is invalid - Probably manually modified")))); jn_t16 = jgetf_IS_VALID(EditValidationView__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t14, jn_t15, this, jn_t16) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(EditValidationView__uget_user(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_toString_0(l_stringBuffer);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t17 = LogConfigTypes__sget_LOGGING(); jn_t18 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t17, jn_t18) } != 0L)) {
+                { jn_t19 = EditValidationView__uget_logUtil(this); jn_t20 = jr_str((jls_8f7920efc8ad6b01 != 0L ? jls_8f7920efc8ad6b01 : (jls_8f7920efc8ad6b01 = jr_lit("Failed to generate validation error info")))); jn_t21 = jr_str((jls_b8603d7783315ce3 != 0L ? jls_b8603d7783315ce3 : (jls_b8603d7783315ce3 = jr_lit("validationInfo()")))); jm_put_4__hSOSU(jn_t19, jn_t20, this, jn_t21, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jr_str((jls_7f61dd1b278abdff != 0L ? jls_7f61dd1b278abdff : (jls_7f61dd1b278abdff = jr_lit("Error Getting Validation Info"))));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EditValidationView__m_toValidationInfoDoc_0(this: long) -> long {
+    0L
+};
+func EditValidationView__m_toValidationInfoNode_1__pO(this: long, p_document: long) -> long {
+    var l_document = 0L;
+    l_document = p_document;
+    0L
+};
+func EditValidationView__m_getTransformInfoInterface_0(this: long) -> long {
+    UserView__m_getTransformInfoInterface_0(this)
+};
+

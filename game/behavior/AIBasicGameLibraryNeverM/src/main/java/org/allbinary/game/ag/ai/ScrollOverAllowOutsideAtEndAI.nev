@@ -1,0 +1,185 @@
+# jpackage org.allbinary.game.ag.ai
+# jclass ScrollOverAllowOutsideAtEndAI extends BasicAI
+var ScrollOverAllowOutsideAtEndAI__sinit = 0L;
+func ScrollOverAllowOutsideAtEndAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ScrollOverAllowOutsideAtEndAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScrollOverAllowOutsideAtEndAI__sinit = 1L;
+        BasicAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScrollOverAllowOutsideAtEndAI__initFields(this: long) -> long {
+    0L
+};
+func ScrollOverAllowOutsideAtEndAI__init_2(this: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScrollOverAllowOutsideAtEndAI__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScrollOverAllowOutsideAtEndAI__new_2(p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ScrollOverAllowOutsideAtEndAI__clinit();
+    this = jnew(jcid_ScrollOverAllowOutsideAtEndAI, jsize_ScrollOverAllowOutsideAtEndAI);
+    ScrollOverAllowOutsideAtEndAI__init_2(this, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScrollOverAllowOutsideAtEndAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_displayInfo = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_x = jm_getXP_0(l_ownerLayerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_y = jm_getYP_0(l_ownerLayerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_width = jm_getWidth_0(l_ownerLayerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_height = jm_getHeight_0(l_ownerLayerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_x > jm_getLastWidth_0(l_displayInfo))) {
+            jm_setPosition_3__hIII(l_ownerLayerInterface, ((((0L - l_width) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_y, jm_getZP_0(l_ownerLayerInterface));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_y > jm_getLastHeight_0(l_displayInfo))) {
+            jm_setPosition_3__hIII(l_ownerLayerInterface, l_x, ((((0L - l_height) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), jm_getZP_0(l_ownerLayerInterface));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_x < ((((0L - l_width) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+            { jn_t0 = ((((jm_getLastWidth_0(l_displayInfo) + l_width) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = jm_getZP_0(l_ownerLayerInterface); jm_setPosition_3__hIII(l_ownerLayerInterface, jn_t0, l_y, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_y < ((((0L - l_height) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+            { jn_t2 = ((((jm_getLastHeight_0(l_displayInfo) + l_height) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = jm_getZP_0(l_ownerLayerInterface); jm_setPosition_3__hIII(l_ownerLayerInterface, l_x, jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

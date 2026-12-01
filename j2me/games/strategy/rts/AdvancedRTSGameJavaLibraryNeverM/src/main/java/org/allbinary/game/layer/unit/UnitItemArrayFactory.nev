@@ -1,0 +1,234 @@
+# jpackage org.allbinary.game.layer.unit
+# jclass UnitItemArrayFactory extends Object implements ItemArraySingletonFactoryInterface
+# jfield UnitItemArrayFactory commonSeps basicColor resources
+var UnitItemArrayFactory__sinit = 0L;
+var UnitItemArrayFactory__sv_ITEMS = 0L;
+func UnitItemArrayFactory__sget_ITEMS() -> long {
+    UnitItemArrayFactory__clinit();
+    UnitItemArrayFactory__sv_ITEMS
+};
+func UnitItemArrayFactory__sset_ITEMS(v: long) -> long {
+    UnitItemArrayFactory__clinit();
+    UnitItemArrayFactory__sv_ITEMS = v;
+    v
+};
+func UnitItemArrayFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((UnitItemArrayFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UnitItemArrayFactory__sinit = 1L;
+        Object__clinit();
+        UnitItemArrayFactory__sv_ITEMS = jgetf_CUSTOM_ITEM_ARRAY(CustomItemUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UnitItemArrayFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UnitItemArrayFactory__uset_commonSeps(this, CommonSeps__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UnitItemArrayFactory__uset_basicColor(this, jgetf_WHITE(BasicColorFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UnitItemArrayFactory__init_1(this: long, p_resources: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resources = 0L;
+    l_resources = p_resources;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UnitItemArrayFactory__initFields(this);
+        UnitItemArrayFactory__uset_resources(this, l_resources);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UnitItemArrayFactory__new_1(p_resources: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UnitItemArrayFactory__clinit();
+    this = jnew(jcid_UnitItemArrayFactory, jsize_UnitItemArrayFactory);
+    UnitItemArrayFactory__init_1(this, p_resources);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UnitItemArrayFactory__m_createFlagItem_2__pOO(this: long, p_flagResources: long, p_layerInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_flagResources = 0L;
+    var l_layerInterfaceFactoryInterface = 0L;
+    var l_name = 0L;
+    var l_index = 0L;
+    l_flagResources = p_flagResources;
+    l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface;
+    l_name = jgetf_NAME(l_flagResources);
+    l_index = jm_indexOf_1__hS(l_name, jgetf_SPACE(UnitItemArrayFactory__uget_commonSeps(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_index >= 0L)) {
+            l_name = jm_substring_1__hI(l_name, l_index);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_createNamedFlagItem_3__hOSO(this, l_flagResources, l_name, l_layerInterfaceFactoryInterface);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO(this: long, p_flagResources: long, p_name: long, p_layerInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_flagResources = 0L;
+    var l_name = 0L;
+    var l_layerInterfaceFactoryInterface = 0L;
+    var l_IMAGE_CACHE = 0L;
+    var l_image = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_item = 0L;
+    l_flagResources = p_flagResources;
+    l_name = p_name;
+    l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface;
+    l_IMAGE_CACHE = GameFeatureImageCacheFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_image = jm_getWithKey_1__hS(l_IMAGE_CACHE, jgetf_RESOURCE_ICON(l_flagResources));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_item = { jn_t1 = LcduiImageItem__sget_LAYOUT_DEFAULT(); jn_t2 = jgetf_NAME(l_flagResources); jn_t3 = UnitItemArrayFactory__uget_basicColor(this); jn_t4 = { jn_t0 = jr_newArray(1L); jr_aset(jn_t0, 0L, RTSLayerTextAnimation__new_2(jgetf_DRAGGABLE(RTSGameStrings__s_getInstance_0()), l_image)); jn_t0 }; LayerInterfaceFactoryImageItem__new_7(l_name, l_image, jn_t1, jn_t2, jn_t3, jn_t4, l_layerInterfaceFactoryInterface) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_item;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UnitItemArrayFactory__m_getItems_0(this: long) -> long {
+    UnitItemArrayFactory__sget_ITEMS()
+};
+func UnitItemArrayFactory__m_getResources_0(this: long) -> long {
+    UnitItemArrayFactory__uget_resources(this)
+};
+func UnitItemArrayFactory__m_indexOf_1__pO(this: long, p_basicGameResources: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicGameResources = 0L;
+    var l_index = 0L;
+    var jfirst_N78789 = false;
+    l_basicGameResources = p_basicGameResources;
+    l_index = ((((jr_alen(UnitItemArrayFactory__uget_resources(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    jfirst_N78789 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N78789)) {
+            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N78789 = false;
+        if ((!(l_index >= 0L))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jr_aget(UnitItemArrayFactory__uget_resources(this), l_index) == l_basicGameResources)) {
+                jn_ret = l_index;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = (-1L);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,446 @@
+# jpackage org.allbinary.game.configuration
+# jclass LoadGameForm extends CommandForm
+# jfield LoadGameForm meUtil areChoices
+var LoadGameForm__sinit = 0L;
+func LoadGameForm__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LoadGameForm__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LoadGameForm__sinit = 1L;
+        CommandForm__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LoadGameForm__uset_meUtil(this, MIDPUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__init_4(this: long, p_commandListener: long, p_title: long, p_backgrounBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_commandListener = 0L;
+    var l_title = 0L;
+    var l_backgrounBasicColor = 0L;
+    var l_foregroundBasicColor = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_commandListener = p_commandListener;
+    l_title = p_title;
+    l_backgrounBasicColor = p_backgrounBasicColor;
+    l_foregroundBasicColor = p_foregroundBasicColor;
+    CommandForm__init_4(this, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LoadGameForm__initFields(this);
+        { jn_t0 = LoadGameForm__uget_logUtil(this); jn_t1 = jgetf_START(LoadGameForm__uget_commonStrings(this)); jn_t2 = jgetf_CONSTRUCTOR(LoadGameForm__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_update_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_initCommands_1__hO(this, l_commandListener);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__new_4(p_commandListener: long, p_title: long, p_backgrounBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LoadGameForm__clinit();
+    this = jnew(jcid_LoadGameForm, jsize_LoadGameForm);
+    LoadGameForm__init_4(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__m_initCommands_1__pO(this: long, p_cmdListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cmdListener = 0L;
+    var l_gameCommandsFactory = 0L;
+    l_cmdListener = p_cmdListener;
+    l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_removeAllCommands_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addCommand_1__hU(this, jgetf_LOAD_FILE(l_gameCommandsFactory));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addCommand_1__hU(this, jgetf_DELETE_FILE(l_gameCommandsFactory));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setCommandListener_1__hO(this, l_cmdListener);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_list = jm_getIds_0(GamePersistanceSingleton__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_deleteAll_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(l_list) > 0L)) {
+            { jn_t0 = jr_str((jls_df376f7e2ecb96d1 != 0L ? jls_df376f7e2ecb96d1 : (jls_df376f7e2ecb96d1 = jr_lit("Select A Saved Game")))); jn_t1 = Choice__sget_EXCLUSIVE(); jm_add_3__hOSI(this, l_list, jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                LoadGameForm__uset_areChoices(this, 1L);
+                0
+            };
+            0
+        } else {
+            { jn_t5 = LoadGameForm__uget_meUtil(this); jn_t6 = { jn_t2 = jr_str((jls_6346188bdd7b0ecc != 0L ? jls_6346188bdd7b0ecc : (jls_6346188bdd7b0ecc = jr_lit("No Saved Games")))); jn_t3 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t4 = LcduiItem__sget_PLAIN(); StringItem__new_3(jn_t2, jn_t3, jn_t4) }; jm_appendItem_2__hOO(jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                LoadGameForm__uset_areChoices(this, 0L);
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CommandForm__m_update_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__m_add_3__pOSI(this: long, p_list: long, p_name: long, p_option: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_name = 0L;
+    var l_option = 0L;
+    var l_choiceGroup = 0L;
+    l_list = p_list;
+    l_name = p_name;
+    l_option = p_option;
+    l_choiceGroup = jm_getChoiceGroup_3__hOSI(this, l_list, l_name, l_option);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(l_list) > 0L)) {
+            jm_setSelectedIndex_2__hIZ(l_choiceGroup, 0L, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendItem_2__hOO(LoadGameForm__uget_meUtil(this), this, l_choiceGroup);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__m_getChoiceGroup_3__pOSI(this: long, p_list: long, p_name: long, p_option: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_name = 0L;
+    var l_option = 0L;
+    var l_METHOD_NAME = 0L;
+    var l_ADDING_CHOICE = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_choiceGroup = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N80747 = false;
+    var l_anyType = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_list = p_list;
+    l_name = p_name;
+    l_option = p_option;
+    l_METHOD_NAME = jr_str((jls_bfdbdf4f3ba2e627 != 0L ? jls_bfdbdf4f3ba2e627 : (jls_bfdbdf4f3ba2e627 = jr_lit("getChoiceGroup"))));
+    l_ADDING_CHOICE = jr_str((jls_04c22ec68013c212 != 0L ? jls_04c22ec68013c212 : (jls_04c22ec68013c212 = jr_lit("Adding Choice: "))));
+    l_choiceGroup = { jn_t0 = jm_getArrayInstance_0(StringUtil__s_getInstance_0()); jn_t1 = NullImage__sget_NULL_IMAGE_ARRAY(); ChoiceGroup__new_4(l_name, l_option, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_list);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N80747 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N80747)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N80747 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_anyType = jr_aget(jgetf_objectArray(l_list), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = LoadGameForm__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = jm_append_1__hS(StringMaker__new_0(), l_ADDING_CHOICE); jn_t3 = jm_toString_0(l_anyType); jm_append_1__hS(jn_t2, jn_t3) }); jm_putF_3__hSOS(jn_t4, jn_t5, this, l_METHOD_NAME) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t6 = jm_toString_0(l_anyType); jn_t7 = NullImage__sget_NULL_IMAGE(); jm_append_2__hSU(l_choiceGroup, jn_t6, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_choiceGroup;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__m_getSelectedId_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_choiceGroup = 0L;
+    if ((LoadGameForm__uget_areChoices(this) != 0L)) {
+        l_choiceGroup = jm_get_1__hI(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_getSelectedIndex_0(l_choiceGroup);
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = (-1L);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LoadGameForm__m_getSelectedText_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_choiceGroup = 0L;
+    var l_value = 0L;
+    if ((LoadGameForm__uget_areChoices(this) != 0L)) {
+        l_choiceGroup = jm_get_1__hI(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_value = jm_intValue_0(Integer__s_valueOfString_1(jm_getString_1__hI(l_choiceGroup, jm_getSelectedIndex_0(l_choiceGroup))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_value;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = (-1L);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

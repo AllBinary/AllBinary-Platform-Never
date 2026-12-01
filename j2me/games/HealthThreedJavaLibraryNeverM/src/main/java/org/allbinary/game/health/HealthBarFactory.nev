@@ -1,0 +1,101 @@
+# jpackage org.allbinary.game.health
+# jclass HealthBarFactory extends Object
+var HealthBarFactory__sinit = 0L;
+func HealthBarFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HealthBarFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBarFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarFactory__initFields(this: long) -> long {
+    0L
+};
+func HealthBarFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = HealthBarFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HealthBarFactory__clinit();
+    this = jnew(jcid_HealthBarFactory, jsize_HealthBarFactory);
+    HealthBarFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarFactory__m_getInstance_4__pOOII(this: long, p_layerInterface: long, p_healthInterface: long, p_location: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    var l_healthInterface = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_featuredAnimationInterfaceFactoryInterfaceFactory = 0L;
+    var l_healthBarAnimationInterfaceFactory = 0L;
+    l_layerInterface = p_layerInterface;
+    l_healthInterface = p_healthInterface;
+    l_location = p_location;
+    l_direction = p_direction;
+    if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0L)) {
+        l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_healthBarAnimationInterfaceFactory = jm_get_1__hS(l_featuredAnimationInterfaceFactoryInterfaceFactory, Health__sget_NAME());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = HealthBar__new_4(l_layerInterface, l_healthInterface, jm_getInstanceByLocation_2__hOI(l_healthBarAnimationInterfaceFactory, l_layerInterface, l_location), l_direction);
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = HealthBar__new_4(l_layerInterface, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

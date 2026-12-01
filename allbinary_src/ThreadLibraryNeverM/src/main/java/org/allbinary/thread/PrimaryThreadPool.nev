@@ -1,0 +1,167 @@
+# jpackage org.allbinary.thread
+# jclass PrimaryThreadPool extends ThreadPool
+var PrimaryThreadPool__sinit = 0L;
+var PrimaryThreadPool__sv_THREAD_POOL = 0L;
+func PrimaryThreadPool__sget_THREAD_POOL() -> long {
+    PrimaryThreadPool__clinit();
+    PrimaryThreadPool__sv_THREAD_POOL
+};
+func PrimaryThreadPool__sset_THREAD_POOL(v: long) -> long {
+    PrimaryThreadPool__clinit();
+    PrimaryThreadPool__sv_THREAD_POOL = v;
+    v
+};
+func PrimaryThreadPool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((PrimaryThreadPool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PrimaryThreadPool__sinit = 1L;
+        ThreadPool__clinit();
+        PrimaryThreadPool__sv_THREAD_POOL = { jn_t0 = jr_str((jls_e68bd58907f3d0c5 != 0L ? jls_e68bd58907f3d0c5 : (jls_e68bd58907f3d0c5 = jr_lit("Primary")))); jn_t1 = ThreadPool__sget_NORMAL_PRIORITY(); ThreadPool__new_3(jn_t0, 1L, jn_t1) };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimaryThreadPool__initFields(this: long) -> long {
+    0L
+};
+func PrimaryThreadPool__s_getInstance_0() -> long {
+    PrimaryThreadPool__clinit();
+    PrimaryThreadPool__sget_THREAD_POOL()
+};
+func PrimaryThreadPool__init_3(this: long, p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_poolName = 0L;
+    var l_numThreads = 0L;
+    var l_priority = 0L;
+    l_poolName = p_poolName;
+    l_numThreads = p_numThreads;
+    l_priority = p_priority;
+    ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PrimaryThreadPool__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimaryThreadPool__new_3(p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PrimaryThreadPool__clinit();
+    this = jnew(jcid_PrimaryThreadPool, jsize_PrimaryThreadPool);
+    PrimaryThreadPool__init_3(this, p_poolName, p_numThreads, p_priority);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimaryThreadPool__m_runTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_task = p_task;
+    { jn_t4 = PrimaryThreadPool__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = System__s_currentTimeMillis_0(); jm_appendlong_1__hL(jn_t2, jn_t3) }); jn_t6 = jgetf_ADD_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__m_runTask_1__hO(this, l_task);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimaryThreadPool__m_startTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_task = p_task;
+    { jn_t4 = PrimaryThreadPool__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_START_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimaryThreadPool__m_completedTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_task = p_task;
+    { jn_t4 = PrimaryThreadPool__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_COMPLETE_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,164 @@
+# jpackage org.allbinary.input.automation.module.game
+# jclass GraphicsAnalysisUtil extends Object
+var GraphicsAnalysisUtil__sinit = 0L;
+var GraphicsAnalysisUtil__sv_MAX = 0L;
+func GraphicsAnalysisUtil__sget_MAX() -> long {
+    GraphicsAnalysisUtil__clinit();
+    GraphicsAnalysisUtil__sv_MAX
+};
+func GraphicsAnalysisUtil__sset_MAX(v: long) -> long {
+    GraphicsAnalysisUtil__clinit();
+    GraphicsAnalysisUtil__sv_MAX = v;
+    v
+};
+func GraphicsAnalysisUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GraphicsAnalysisUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicsAnalysisUtil__sinit = 1L;
+        Object__clinit();
+        GraphicsAnalysisUtil__sv_MAX = 122L;
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicsAnalysisUtil__initFields(this: long) -> long {
+    0L
+};
+func GraphicsAnalysisUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicsAnalysisUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicsAnalysisUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GraphicsAnalysisUtil__clinit();
+    this = jnew(jcid_GraphicsAnalysisUtil, jsize_GraphicsAnalysisUtil);
+    GraphicsAnalysisUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage: long, p_min_x: long, p_max_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_min_x = 0L;
+    var l_max_x = 0L;
+    var l_y = 0L;
+    var l_index = 0L;
+    var jfirst_N67176 = false;
+    var l_colorInteger = 0L;
+    var l_automaticCacheInterface = 0L;
+    var l_colorCacheable = 0L;
+    var l_color = 0L;
+    GraphicsAnalysisUtil__clinit();
+    l_bufferedImage = p_bufferedImage;
+    l_min_x = p_min_x;
+    l_max_x = p_max_x;
+    l_y = p_y;
+    l_index = jm_intValue_0(l_max_x);
+    jfirst_N67176 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N67176)) {
+            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N67176 = false;
+        if ((!(l_index > jm_intValue_0(l_min_x)))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_colorInteger = Integer__s_valueOf_1__hU(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_automaticCacheInterface = ColorCacheFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_colorCacheable = jm_get_1__hO(l_automaticCacheInterface, l_colorInteger);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_color = jm_getColor_0(l_colorCacheable);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((((jm_getRed_0(l_color) < GraphicsAnalysisUtil__sget_MAX()) && (jm_getGreen_0(l_color) < GraphicsAnalysisUtil__sget_MAX())) && (jm_getBlue_0(l_color) < GraphicsAnalysisUtil__sget_MAX()))) {
+                0
+            } else {
+                jn_ret = jl2d(((((l_index - jm_intValue_0(l_min_x)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jd(0.0d);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,132 @@
+# jpackage org.allbinary.logic.communication.http.request
+# jclass HttpRequestUtil extends Object
+var HttpRequestUtil__sinit = 0L;
+var HttpRequestUtil__sv_instance = 0L;
+func HttpRequestUtil__sget_instance() -> long {
+    HttpRequestUtil__clinit();
+    HttpRequestUtil__sv_instance
+};
+func HttpRequestUtil__sset_instance(v: long) -> long {
+    HttpRequestUtil__clinit();
+    HttpRequestUtil__sv_instance = v;
+    v
+};
+func HttpRequestUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HttpRequestUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpRequestUtil__sinit = 1L;
+        Object__clinit();
+        HttpRequestUtil__sv_instance = HttpRequestUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpRequestUtil__initFields(this: long) -> long {
+    0L
+};
+func HttpRequestUtil__s_getInstance_0() -> long {
+    HttpRequestUtil__clinit();
+    HttpRequestUtil__sget_instance()
+};
+func HttpRequestUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpRequestUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpRequestUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HttpRequestUtil__clinit();
+    this = jnew(jcid_HttpRequestUtil, jsize_HttpRequestUtil);
+    HttpRequestUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpRequestUtil__m_getLastSeparatorIndex_1__pS(this: long, p_requestPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_requestPath = 0L;
+    var l_beginIndex = 0L;
+    l_requestPath = p_requestPath;
+    l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_beginIndex < 0L)) {
+            l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jr_str((jls_b8d60de517969795 != 0L ? jls_b8d60de517969795 : (jls_b8d60de517969795 = jr_lit("~005C")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_beginIndex;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpRequestUtil__m_generateFileName_1__pS(this: long, p_requestPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_requestPath = 0L;
+    var l_beginIndex = 0L;
+    l_requestPath = p_requestPath;
+    l_beginIndex = jm_getLastSeparatorIndex_1__hS(this, l_requestPath);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_beginIndex < 0L)) {
+            jn_ret = l_requestPath;
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jm_substring_1__hI(l_requestPath, ((((l_beginIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,200 @@
+# jpackage org.allbinary.game.collision.layer
+# jclass AllBinaryCollisionManager extends Object
+var AllBinaryCollisionManager__sinit = 0L;
+var AllBinaryCollisionManager__sv_allBinaryCollisionManager = 0L;
+func AllBinaryCollisionManager__sget_allBinaryCollisionManager() -> long {
+    AllBinaryCollisionManager__clinit();
+    AllBinaryCollisionManager__sv_allBinaryCollisionManager
+};
+func AllBinaryCollisionManager__sset_allBinaryCollisionManager(v: long) -> long {
+    AllBinaryCollisionManager__clinit();
+    AllBinaryCollisionManager__sv_allBinaryCollisionManager = v;
+    v
+};
+func AllBinaryCollisionManager__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryCollisionManager__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryCollisionManager__sinit = 1L;
+        Object__clinit();
+        AllBinaryCollisionManager__sv_allBinaryCollisionManager = AllBinaryCollisionManager__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryCollisionManager__initFields(this: long) -> long {
+    0L
+};
+func AllBinaryCollisionManager__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryCollisionManager__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryCollisionManager__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryCollisionManager__clinit();
+    this = jnew(jcid_AllBinaryCollisionManager, jsize_AllBinaryCollisionManager);
+    AllBinaryCollisionManager__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryCollisionManager__s_getInstance_0() -> long {
+    AllBinaryCollisionManager__clinit();
+    AllBinaryCollisionManager__sget_allBinaryCollisionManager()
+};
+func AllBinaryCollisionManager__m_process_3__pOOI(this: long, p_layerManager: long, p_collidableInterfaceCompositeInterface: long, p_startIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerManager = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    var l_startIndex = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69963 = false;
+    var l_collidableInterfaceCompositeInterface2 = 0L;
+    l_layerManager = p_layerManager;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    l_startIndex = p_startIndex;
+    l_size = jm_getSize_0(l_layerManager);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = ((((l_startIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N69963 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69963)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69963 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_collidableInterfaceCompositeInterface2 = jm_getLayerAt_1__hI(l_layerManager, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_collide_3__hOOO(this, l_layerManager, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryCollisionManager__m_collide_3__pOOO(this: long, p_layerManager: long, p_collidableInterfaceCompositeInterface: long, p_collidableInterfaceCompositeInterface2: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerManager = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    var l_collidableInterfaceCompositeInterface2 = 0L;
+    var l_collidableBase2 = 0L;
+    var l_collidableBase = 0L;
+    l_layerManager = p_layerManager;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    l_collidableInterfaceCompositeInterface2 = p_collidableInterfaceCompositeInterface2;
+    l_collidableBase2 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface2);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_collidableBase = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface) != 0L)) {
+            if ((jm_isCollisionInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2) != 0L)) {
+                jm_collideInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_collideInterface_2__hOO(l_collidableBase2, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

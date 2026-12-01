@@ -1,0 +1,183 @@
+# jpackage org.allbinary.game.ag.layer.hud.basic.notification
+# jclass GameNotificationHud extends BasicHud implements GameNotificationListenerInterface
+# jfield GameNotificationHud METHOD_NAME lastGameNotificationEvent
+var GameNotificationHud__sinit = 0L;
+var GameNotificationHud__sv_NULL_GAME_NOTIFICATION = 0L;
+func GameNotificationHud__sget_NULL_GAME_NOTIFICATION() -> long {
+    GameNotificationHud__clinit();
+    GameNotificationHud__sv_NULL_GAME_NOTIFICATION
+};
+func GameNotificationHud__sset_NULL_GAME_NOTIFICATION(v: long) -> long {
+    GameNotificationHud__clinit();
+    GameNotificationHud__sv_NULL_GAME_NOTIFICATION = v;
+    v
+};
+func GameNotificationHud__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    if ((GameNotificationHud__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameNotificationHud__sinit = 1L;
+        BasicHud__clinit();
+        GameNotificationHud__sv_NULL_GAME_NOTIFICATION = { jn_t0 = jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()); jn_t1 = jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()); jn_t2 = jgetf_RED(BasicColorFactory__s_getInstance_0()); GameNotificationHud__new_4(jn_t0, jn_t1, 0L, jn_t2) };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameNotificationHud__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GameNotificationHud__uset_METHOD_NAME(this, jr_str((jls_9a11eba3780c3f72 != 0L ? jls_9a11eba3780c3f72 : (jls_9a11eba3780c3f72 = jr_lit("onGameNotificationEvent")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameNotificationHud__uset_lastGameNotificationEvent(this, GameNotification__sget_NULL_GAME_NOTIFICATION_EVENT());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameNotificationHud__init_4(this: long, p_location: long, p_direction: long, p_bufferZone: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_bufferZone = 0L;
+    var l_basicColor = 0L;
+    l_location = p_location;
+    l_direction = p_direction;
+    l_bufferZone = p_bufferZone;
+    l_basicColor = p_basicColor;
+    BasicHud__init_4(this, l_location, l_direction, l_bufferZone, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameNotificationHud__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameNotificationHud__new_4(p_location: long, p_direction: long, p_bufferZone: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameNotificationHud__clinit();
+    this = jnew(jcid_GameNotificationHud, jsize_GameNotificationHud);
+    GameNotificationHud__init_4(this, p_location, p_direction, p_bufferZone, p_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameNotificationHud__m_onEvent_1__pO(this: long, p_eventObject: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_eventObject = 0L;
+    l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameNotificationHud__m_onGameNotificationEvent_1__pO(this: long, p_gameNotificationEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameNotificationEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_gameNotificationEvent = p_gameNotificationEvent;
+    if ((GameNotificationHud__uget_lastGameNotificationEvent(this) != l_gameNotificationEvent)) {
+        GameNotificationHud__uset_lastGameNotificationEvent(this, l_gameNotificationEvent);
+        { jn_t0 = GameNotificationHud__uget_logUtil(this); jn_t1 = jm_getString_0(l_gameNotificationEvent); jn_t2 = GameNotificationHud__uget_METHOD_NAME(this); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = jm_getString_0(l_gameNotificationEvent); jn_t4 = jm_getSeconds_0(l_gameNotificationEvent); jn_t5 = jm_getBasicColorP_0(l_gameNotificationEvent); jn_t6 = jm_getPermanent_0(l_gameNotificationEvent); jm_add_4__hSUUU(this, jn_t3, jn_t4, jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameNotificationHud__m_add_4__pSOOO(this: long, p_string: long, p_seconds: long, p_basicColor: long, p_permanent: long) -> long {
+    var l_string = 0L;
+    var l_seconds = 0L;
+    var l_basicColor = 0L;
+    var l_permanent = 0L;
+    l_string = p_string;
+    l_seconds = p_seconds;
+    l_basicColor = p_basicColor;
+    l_permanent = p_permanent;
+    0L
+};
+func GameNotificationHud__m_processTick_0(this: long) -> long {
+    0L
+};
+func GameNotificationHud__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    0L
+};
+func GameNotificationHud__m_clear_0(this: long) -> long {
+    0L
+};
+

@@ -1,0 +1,146 @@
+# jpackage org.allbinary.thread
+# jclass ThreadUtil extends Object
+# jfield ThreadUtil logUtil JOIN
+var ThreadUtil__sinit = 0L;
+var ThreadUtil__sv_instance = 0L;
+func ThreadUtil__sget_instance() -> long {
+    ThreadUtil__clinit();
+    ThreadUtil__sv_instance
+};
+func ThreadUtil__sset_instance(v: long) -> long {
+    ThreadUtil__clinit();
+    ThreadUtil__sv_instance = v;
+    v
+};
+func ThreadUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ThreadUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadUtil__sinit = 1L;
+        Object__clinit();
+        ThreadUtil__sv_instance = ThreadUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ThreadUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadUtil__uset_JOIN(this, jr_str((jls_a3dc3150ae8e6fc2 != 0L ? jls_a3dc3150ae8e6fc2 : (jls_a3dc3150ae8e6fc2 = jr_lit("join")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ThreadUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ThreadUtil__clinit();
+    this = jnew(jcid_ThreadUtil, jsize_ThreadUtil);
+    ThreadUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadUtil__s_getInstance_0() -> long {
+    ThreadUtil__clinit();
+    ThreadUtil__sget_instance()
+};
+func ThreadUtil__m_isRunning_1__pO(this: long, p_thread: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_thread = 0L;
+    l_thread = p_thread;
+    if (((l_thread != 0L) && (jm_isAlive_0(l_thread) != 0L))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadUtil__m_join_1__pO(this: long, p_thread: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_thread = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_thread = p_thread;
+    if ((jm_isRunning_1__hO(ThreadUtil__s_getInstance_0(), l_thread) != 0L)) {
+        { jn_t0 = ThreadUtil__uget_logUtil(this); jn_t1 = jr_str((jls_65600bdccd468de9 != 0L ? jls_65600bdccd468de9 : (jls_65600bdccd468de9 = jr_lit("Waiting for Thread To Join/End")))); jn_t2 = ThreadUtil__uget_JOIN(this); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_join_0(l_thread);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

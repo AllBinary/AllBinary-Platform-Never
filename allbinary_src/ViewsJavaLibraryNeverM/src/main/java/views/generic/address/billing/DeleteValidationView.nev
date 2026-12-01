@@ -1,0 +1,140 @@
+# jpackage views.generic.address.billing
+# jclass DeleteValidationView extends BillingAddressView implements ValidationComponentInterface
+# jfield DeleteValidationView value
+var DeleteValidationView__sinit = 0L;
+func DeleteValidationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DeleteValidationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DeleteValidationView__sinit = 1L;
+        BillingAddressView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__initFields(this: long) -> long {
+    0L
+};
+func DeleteValidationView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    var l_httpTransformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    BillingAddressView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DeleteValidationView__initFields(this);
+        l_httpTransformInfoInterface = jm_getTransformInfoInterface_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        DeleteValidationView__uset_value(this, { jn_t0 = jm_getRequest_0(jm_getPageContext_0(l_httpTransformInfoInterface)); jn_t1 = StreetAddressData__sget_ID(); jm_getParameter_1__hS(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DeleteValidationView__clinit();
+    this = jnew(jcid_DeleteValidationView, jsize_DeleteValidationView);
+    DeleteValidationView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_billingAddressesEntity = 0L;
+    if ((jm_getUserName_0(jm_getWeblisketSession_0(this)) != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_billingAddressesEntity = BillingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        DeleteValidationView__uset_streetAddress(this, jm_get_1__hO(l_billingAddressesEntity, Integer__new_1(DeleteValidationView__uget_value(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((DeleteValidationView__uget_streetAddress(this) == 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_isValid_0(DeleteValidationView__uget_streetAddress(this));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DeleteValidationView__m_validationInfo_0(this: long) -> long {
+    jm_validationInfo_0(DeleteValidationView__uget_streetAddress(this))
+};
+func DeleteValidationView__m_toValidationInfoDoc_0(this: long) -> long {
+    0L
+};
+func DeleteValidationView__m_toValidationInfoNode_1__pO(this: long, p_document: long) -> long {
+    var l_document = 0L;
+    l_document = p_document;
+    0L
+};
+func DeleteValidationView__m_getTransformInfoInterface_0(this: long) -> long {
+    BillingAddressView__m_getTransformInfoInterface_0(this)
+};
+

@@ -1,0 +1,261 @@
+# jpackage org.allbinary.game.paint
+# jclass PressStartMenuPaintable extends Paintable implements UpdateMyFontInterface
+# jfield PressStartMenuPaintable displayInfo PRESS_START KEY_START MENU_START myFontProcessor startString timeDelayHelper flash anchor beginWidth line
+var PressStartMenuPaintable__sinit = 0L;
+func PressStartMenuPaintable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PressStartMenuPaintable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__sinit = 1L;
+        Paintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PressStartMenuPaintable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PressStartMenuPaintable__uset_displayInfo(this, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_PRESS_START(this, jr_str((jls_8a2c450b8ce52390 != 0L ? jls_8a2c450b8ce52390 : (jls_8a2c450b8ce52390 = jr_lit("Press Screen To Start")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_KEY_START(this, jr_str((jls_9dd7ee701fee8d8f != 0L ? jls_9dd7ee701fee8d8f : (jls_9dd7ee701fee8d8f = jr_lit("Press or Click F2 To Begin")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_MENU_START(this, jr_str((jls_87d7bd63be5d50ee != 0L ? jls_87d7bd63be5d50ee : (jls_87d7bd63be5d50ee = jr_lit("Press Start From The Menu To Begin")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_startString(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_timeDelayHelper(this, TimeDelayHelper__new_1(1100L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_anchor(this, Anchor__sget_TOP_LEFT());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PressStartMenuPaintable__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Paintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__initFields(this);
+        if ((jm_isTouch_0(TouchScreenFactory__s_getInstance_0()) != 0L)) {
+            PressStartMenuPaintable__uset_startString(this, PressStartMenuPaintable__uget_PRESS_START(this));
+            0
+        } else if ((AppletUtil__s_isAppletLoader_1__hO(this) != 0L)) {
+            PressStartMenuPaintable__uset_startString(this, PressStartMenuPaintable__uget_KEY_START(this));
+            0
+        } else {
+            PressStartMenuPaintable__uset_startString(this, PressStartMenuPaintable__uget_MENU_START(this));
+            0
+        };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PressStartMenuPaintable__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PressStartMenuPaintable__clinit();
+    this = jnew(jcid_PressStartMenuPaintable, jsize_PressStartMenuPaintable);
+    PressStartMenuPaintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PressStartMenuPaintable__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_beginWidth(this, jishr({ jn_t0 = jm_getFont_0(l_graphics); jn_t1 = PressStartMenuPaintable__uget_startString(this); jm_stringWidth_1__hS(jn_t0, jn_t1) }, 1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_line(this, ((((((((4L * MyFontProcessor__s_defaultCharWidth_1__hO(l_font)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + jishr(jm_getHeight_0(l_font), 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PressStartMenuPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PressStartMenuPaintable__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_graphics = p_graphics;
+    if ((jm_isTimeTNT_0(PressStartMenuPaintable__uget_timeDelayHelper(this)) != 0L)) {
+        if ((jm_isFlash_0(this) != 0L)) {
+            jm_setFlash_1__hZ(this, 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setFlash_1__hZ(this, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isFlash_0(this) != 0L)) {
+            jm_process_1__hO(PressStartMenuPaintable__uget_myFontProcessor(this), l_graphics);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = PressStartMenuPaintable__uget_startString(this); jn_t1 = ((((jm_getLastHalfWidth_0(PressStartMenuPaintable__uget_displayInfo(this)) - PressStartMenuPaintable__uget_beginWidth(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t2 = ((((jm_getLastHeight_0(PressStartMenuPaintable__uget_displayInfo(this)) - PressStartMenuPaintable__uget_line(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = PressStartMenuPaintable__uget_anchor(this); jm_drawString_4__hSIII(l_graphics, jn_t0, jn_t1, jn_t2, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PressStartMenuPaintable__m_setFlash_1__pZ(this: long, p_flash: long) -> long {
+    var l_flash = 0L;
+    l_flash = p_flash;
+    PressStartMenuPaintable__uset_flash(this, l_flash);
+    0L
+};
+func PressStartMenuPaintable__m_isFlash_0(this: long) -> long {
+    PressStartMenuPaintable__uget_flash(this)
+};
+

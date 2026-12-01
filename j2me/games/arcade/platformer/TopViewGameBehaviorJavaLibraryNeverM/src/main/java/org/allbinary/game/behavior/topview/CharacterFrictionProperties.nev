@@ -1,0 +1,103 @@
+# jpackage org.allbinary.game.behavior.topview
+# jclass CharacterFrictionProperties extends FrictionProperties
+# jfield CharacterFrictionProperties WATER_FRICTION_NOMINATOR AIR_FRICTION_NOMINATOR COLLISION_FRICTION_NOMINATOR
+var CharacterFrictionProperties__sinit = 0L;
+func CharacterFrictionProperties__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CharacterFrictionProperties__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CharacterFrictionProperties__sinit = 1L;
+        FrictionProperties__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CharacterFrictionProperties__initFields(this: long) -> long {
+    0L
+};
+func CharacterFrictionProperties__init_3(this: long, p_airFriction: long, p_waterFriction: long, p_collisionFriction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_airFriction = 0L;
+    var l_waterFriction = 0L;
+    var l_collisionFriction = 0L;
+    l_airFriction = p_airFriction;
+    l_waterFriction = p_waterFriction;
+    l_collisionFriction = p_collisionFriction;
+    FrictionProperties__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CharacterFrictionProperties__initFields(this);
+        CharacterFrictionProperties__uset_AIR_FRICTION_NOMINATOR(this, ((((FrictionData__s_getFrictionDenominator_0() - l_airFriction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CharacterFrictionProperties__uset_COLLISION_FRICTION_NOMINATOR(this, ((((FrictionData__s_getFrictionDenominator_0() - l_collisionFriction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CharacterFrictionProperties__uset_WATER_FRICTION_NOMINATOR(this, ((((FrictionData__s_getFrictionDenominator_0() - l_waterFriction) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CharacterFrictionProperties__new_3(p_airFriction: long, p_waterFriction: long, p_collisionFriction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CharacterFrictionProperties__clinit();
+    this = jnew(jcid_CharacterFrictionProperties, jsize_CharacterFrictionProperties);
+    CharacterFrictionProperties__init_3(this, p_airFriction, p_waterFriction, p_collisionFriction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0(this: long) -> long {
+    CharacterFrictionProperties__uget_WATER_FRICTION_NOMINATOR(this)
+};
+func CharacterFrictionProperties__m_getAIR_FRICTION_NOMINATOR_0(this: long) -> long {
+    CharacterFrictionProperties__uget_AIR_FRICTION_NOMINATOR(this)
+};
+func CharacterFrictionProperties__m_getCOLLISION_FRICTION_NOMINATOR_0(this: long) -> long {
+    CharacterFrictionProperties__uget_COLLISION_FRICTION_NOMINATOR(this)
+};
+

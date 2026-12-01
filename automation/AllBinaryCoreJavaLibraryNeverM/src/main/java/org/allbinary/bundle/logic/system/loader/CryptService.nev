@@ -1,0 +1,331 @@
+# jpackage org.allbinary.bundle.logic.system.loader
+# jclass CryptService extends Object
+# jfield CryptService logUtil commonStrings abCryptUtil
+var CryptService__sinit = 0L;
+func CryptService__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CryptService__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CryptService__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CryptService__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CryptService__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CryptService__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CryptService__uset_abCryptUtil(this, AbCryptUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CryptService__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CryptService__initFields(this);
+        { jn_t0 = Globals__s_getInstance_0(); jn_t1 = jm_getClassLoader_0(jr_classNameOf(this)); jn_t2 = jr_str((jls_b58a1cb079cdda0f != 0L ? jls_b58a1cb079cdda0f : (jls_b58a1cb079cdda0f = jr_lit("./")))); jm_init_2__hUS(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t5 = CryptService__uget_logUtil(this); jn_t6 = { jn_t3 = jr_str((jls_6d1556b1d4a74d0f != 0L ? jls_6d1556b1d4a74d0f : (jls_6d1556b1d4a74d0f = jr_lit("Set Globals: ")))); jn_t4 = URLGLOBALS__s_getWebappPath_0(); jr_concat(jn_t3, jn_t4) }; jn_t7 = jgetf_CONSTRUCTOR(CryptService__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t5, jn_t6, this, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CryptService__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CryptService__clinit();
+    this = jnew(jcid_CryptService, jsize_CryptService);
+    CryptService__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CryptService__m_getDecryptedInputStream_3__pOSO(this: long, p_abeClientInformation: long, p_name: long, p_inputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_name = 0L;
+    var l_inputStream = 0L;
+    var l_key = 0L;
+    var l_decrypted = 0L;
+    var l_e = 0L;
+    var l_e_d1 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_name = p_name;
+    l_inputStream = p_inputStream;
+    while (jn_flow == 0) {
+        l_key = jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_name);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_decrypted = jm_decrypt_2__hOS(CryptService__uget_abCryptUtil(this), l_inputStream, l_key);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = ByteArrayInputStream__new_1(l_decrypted);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_LicensingException))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_showLicenseDialog_2__hOU(this, l_abeClientInformation, l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            jm_showLicenseDialog_2__hOU(this, l_abeClientInformation, l_e_d1);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CryptService__m_showLicenseDialog_2__pOO(this: long, p_abeClientInformation: long, p_e: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_basicTextJDialog = 0L;
+    var l_abeLicenseInterface = 0L;
+    var l_e2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e3 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_e = p_e;
+    while (jn_flow == 0) {
+        { jn_t0 = CryptService__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(CryptService__uget_commonStrings(this)); jn_t2 = jgetf_INIT(CryptService__uget_commonStrings(this)); jm_put_4__hSOSO(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_basicTextJDialog = BasicTextJDialog__new_1(jm_getMessage_0(l_e));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            while (jn_flow == 0) {
+                l_abeLicenseInterface = jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((l_abeLicenseInterface != AbeNoLicense__s_getInstance_0())) {
+                        if ((jm_isValid_0(l_abeLicenseInterface) != 0L)) {
+                            jm_setText_1__hS(l_basicTextJDialog, jr_str((jls_58380de72a87b28c != 0L ? jls_58380de72a87b28c : (jls_58380de72a87b28c = jr_lit("Subscription Invalid")))));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_LicensingException))) {
+                l_e2 = jexc;
+                jexc = 0L;
+                { jn_t3 = CryptService__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(CryptService__uget_commonStrings(this)); jn_t5 = jgetf_INIT(CryptService__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t3, jn_t4, this, jn_t5, l_e2) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_addCloseListener_1__hO(l_basicTextJDialog, ExitCloseListener__new_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setVisible_1__hZ(l_basicTextJDialog, 1L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e3 = jexc;
+        jexc = 0L;
+        { jn_t6 = CryptService__uget_logUtil(this); jn_t7 = jgetf_EXCEPTION(CryptService__uget_commonStrings(this)); jn_t8 = jgetf_INIT(CryptService__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t6, jn_t7, this, jn_t8, l_e3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

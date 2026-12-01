@@ -1,0 +1,959 @@
+# jpackage admin.taghelpers
+# jclass QuoteHelper extends BasicTable
+# jfield QuoteHelper logUtil abeClientInformation weblisketSession storeFrontInterface portion
+var QuoteHelper__sinit = 0L;
+func QuoteHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((QuoteHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        QuoteHelper__sinit = 1L;
+        BasicTable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    QuoteHelper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        QuoteHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__init_2(this: long, p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_pageContext = 0L;
+    var l_storeName = 0L;
+    l_hashMap = p_hashMap;
+    l_pageContext = p_pageContext;
+    BasicTable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        QuoteHelper__initFields(this);
+        l_storeName = jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_storeName != 0L)) {
+            QuoteHelper__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            QuoteHelper__uset_storeFrontInterface(this, StoreFront__new_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        QuoteHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_pageContext));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        QuoteHelper__uset_portion(this, Portion__new_1(l_hashMap));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__new_2(p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    QuoteHelper__clinit();
+    this = jnew(jcid_QuoteHelper, jsize_QuoteHelper);
+    QuoteHelper__init_2(this, p_hashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_emailUser_1__pO(this: long, p_quoteRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_quoteRequest = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_user = 0L;
+    var l_userEmailSubject = 0L;
+    var l_stringBuffer = 0L;
+    var l_userEmailTextBody = 0L;
+    var l_basicEmailInfo = 0L;
+    var l_emailInfo = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_userEmailEventHandler = 0L;
+    l_quoteRequest = p_quoteRequest;
+    l_user = { jn_t0 = UserEntityFactory__s_getInstance_0(); jn_t1 = jm_getUserName_0(l_quoteRequest); jm_getUser_1__hS(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_userEmailSubject = jr_str((jls_87ba26d2eb850150 != 0L ? jls_87ba26d2eb850150 : (jls_87ba26d2eb850150 = jr_lit("Quote Request Receipt"))));
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_e052ea9929ea4a6d != 0L ? jls_e052ea9929ea4a6d : (jls_e052ea9929ea4a6d = jr_lit("This is just a verification email. ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_74ff777198bbc4b7 != 0L ? jls_74ff777198bbc4b7 : (jls_74ff777198bbc4b7 = jr_lit("We usually respond to quote request within 24 hours.")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_bedef1f84c73c944 != 0L ? jls_bedef1f84c73c944 : (jls_bedef1f84c73c944 = jr_lit("~000A~000AThank You For Your Business.")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_userEmailTextBody = jm_toString_0(l_stringBuffer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_basicEmailInfo = StoreEmailInfo__new_3(QuoteHelper__uget_storeFrontInterface(this), l_userEmailSubject, l_userEmailTextBody);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_emailInfo = EmailInfo__new_1(l_basicEmailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_userEmailEventHandler = { jn_t2 = UserEmailEventHandlerSingletons__s_getInstance_0(); jn_t3 = QuoteHelper__uget_abeClientInformation(this); jn_t4 = UserEmailEventNameData__sget_QUOTEREQUEST(); jm_getInstance_3__hOUO(jn_t2, jn_t3, jn_t4, l_user) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_receiveEmailInfo_2__hUO(l_userEmailEventHandler, UserEmailEventNameData__sget_QUOTEREQUEST(), l_emailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_emailAdmins_1__pO(this: long, p_quoteRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_quoteRequest = 0L;
+    var l_adminEmailSubject = 0L;
+    var l_stringBuffer = 0L;
+    var l_adminEmailTextBody = 0L;
+    var l_basicEmailInfo = 0L;
+    var l_emailInfo = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_storeAdminUserEmailEventHandler = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_adminUserEmailEventHandler = 0L;
+    l_quoteRequest = p_quoteRequest;
+    l_adminEmailSubject = jr_str((jls_f3cf2f11fb70dc5e != 0L ? jls_f3cf2f11fb70dc5e : (jls_f3cf2f11fb70dc5e = jr_lit("Quote Request"))));
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_b6ec8b2c04459704 != 0L ? jls_b6ec8b2c04459704 : (jls_b6ec8b2c04459704 = jr_lit("~000AUserName: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getUserName_0(l_quoteRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_92175a1bd172989b != 0L ? jls_92175a1bd172989b : (jls_92175a1bd172989b = jr_lit("~000AProject Info: ~000A")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getProjectInfo_0(l_quoteRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_c3b46a3fd057ddd0 != 0L ? jls_c3b46a3fd057ddd0 : (jls_c3b46a3fd057ddd0 = jr_lit("~000AUser Comments: ~000A")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getUserComments_0(l_quoteRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_5431a97806c39b65 != 0L ? jls_5431a97806c39b65 : (jls_5431a97806c39b65 = jr_lit("~000ABudget: ~000A")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getBudget_0(l_quoteRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_fe9fc821d21be023 != 0L ? jls_fe9fc821d21be023 : (jls_fe9fc821d21be023 = jr_lit("~000ATime Frame: ~000A")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getTimeFrame_0(l_quoteRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_231cba80705b2b69 != 0L ? jls_231cba80705b2b69 : (jls_231cba80705b2b69 = jr_lit("~000AComments: ~000A")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getComments_0(l_quoteRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_adminEmailTextBody = jm_toString_0(l_stringBuffer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_basicEmailInfo = StoreEmailInfo__new_3(QuoteHelper__uget_storeFrontInterface(this), l_adminEmailSubject, l_adminEmailTextBody);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_emailInfo = EmailInfo__new_1(l_basicEmailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_storeAdminUserEmailEventHandler = { jn_t0 = AdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t1 = QuoteHelper__uget_abeClientInformation(this); jn_t2 = UserEmailEventNameData__sget_QUOTEREQUEST(); jm_getInstance_2__hOU(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_adminUserEmailEventHandler = { jn_t3 = StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t4 = UserEmailEventNameData__sget_QUOTEREQUEST(); jn_t5 = QuoteHelper__uget_abeClientInformation(this); jn_t6 = QuoteHelper__uget_storeFrontInterface(this); jm_getInstance_3__hUOO(jn_t3, jn_t4, jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_receiveEmailInfo_2__hUO(l_storeAdminUserEmailEventHandler, UserEmailEventNameData__sget_QUOTEREQUEST(), l_emailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_QUOTEREQUEST(), l_emailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_email_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_quoteRequestEntity = 0L;
+    var l_userName = 0L;
+    var l_vector = 0L;
+    var l_id = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N79497 = false;
+    var l_nextId = 0L;
+    var l_quoteRequest = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        l_quoteRequestEntity = jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_userName = jm_getUserName_0(QuoteHelper__uget_weblisketSession(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_vector = jm_getIds_1__hS(l_quoteRequestEntity, l_userName);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_id = 0L;
+            l_size = jm_size_0(l_vector);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_index = 0L;
+            jfirst_N79497 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N79497)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N79497 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_nextId = jm_intValue_0(jm_get_1__hI(l_vector, l_index));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((l_id < l_nextId)) {
+                        l_id = l_nextId;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_quoteRequest = jm_get_2__hSI(l_quoteRequestEntity, l_userName, l_id);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_quoteRequest != 0L)) {
+                jm_emailUser_1__hO(this, l_quoteRequest);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_emailAdmins_1__hO(this, l_quoteRequest);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = jr_str((jls_d4d8c61b0a978775 != 0L ? jls_d4d8c61b0a978775 : (jls_d4d8c61b0a978775 = jr_lit("Thank You For Your Business.<p/>"))));
+                    jn_flow = 1;
+                    0
+                };
+                0
+            } else {
+                jthrow(Exception__new_1(jr_str((jls_d0da654172f6808f != 0L ? jls_d0da654172f6808f : (jls_d0da654172f6808f = jr_lit("No Quote Request"))))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = QuoteHelper__uget_logUtil(this); jn_t3 = jgetf_FAILURE(QuoteHelper__uget_commonStrings(this)); jn_t4 = jr_str((jls_9b27faf2da721467 != 0L ? jls_9b27faf2da721467 : (jls_9b27faf2da721467 = jr_lit("email")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jr_str((jls_639e33d463b91cda != 0L ? jls_639e33d463b91cda : (jls_639e33d463b91cda = jr_lit("Thank You For Your Business.<p>"))));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_drop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_success = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    while (jn_flow == 0) {
+        l_success = jm_dropTable_0(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = QuoteHelper__uget_logUtil(this); jn_t3 = jgetf_DROP(QuoteHelper__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, l_success, this, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_9f265ac867f6de50 != 0L ? jls_9f265ac867f6de50 : (jls_9f265ac867f6de50 = jr_lit("Failed to drop QuoteRequest table"))));
+            if (({ jn_t4 = LogConfigTypes__sget_LOGGING(); jn_t5 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t4, jn_t5) } != 0L)) {
+                { jn_t6 = QuoteHelper__uget_logUtil(this); jn_t7 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)); jn_t8 = jgetf_DROP(QuoteHelper__uget_commonStrings(this)); jm_put_4__hUOSU(jn_t6, jn_t7, this, jn_t8, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_create_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_success = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    while (jn_flow == 0) {
+        l_success = jm_createTable_0(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = QuoteHelper__uget_logUtil(this); jn_t3 = jr_str((jls_937ce888b47bf3e0 != 0L ? jls_937ce888b47bf3e0 : (jls_937ce888b47bf3e0 = jr_lit("create()")))); jm_putF_3__hSOS(jn_t2, l_success, this, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_bb9ce98a4da830fd != 0L ? jls_bb9ce98a4da830fd : (jls_bb9ce98a4da830fd = jr_lit("Failed to create new QuoteRequest table"))));
+            if (({ jn_t4 = LogConfigTypes__sget_LOGGING(); jn_t5 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t4, jn_t5) } != 0L)) {
+                { jn_t6 = QuoteHelper__uget_logUtil(this); jn_t7 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)); jn_t8 = jr_str((jls_937ce888b47bf3e0 != 0L ? jls_937ce888b47bf3e0 : (jls_937ce888b47bf3e0 = jr_lit("create()")))); jm_put_4__hUOSU(jn_t6, jn_t7, this, jn_t8, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_restore_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_success = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_result = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    while (jn_flow == 0) {
+        l_success = jr_str((jls_76fae927f2537f7c != 0L ? jls_76fae927f2537f7c : (jls_76fae927f2537f7c = jr_lit("Restore Successful"))));
+        l_result = { jn_t0 = AbSqlTableUtil__s_getInstance_0(); jn_t1 = jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()); jn_t2 = QuoteHelper__uget_portion(this); jm_restoreTable_2__hUO(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t3 = LogConfigTypes__sget_LOGGING(); jn_t4 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t3, jn_t4) } != 0L)) {
+                { jn_t5 = QuoteHelper__uget_logUtil(this); jn_t6 = jr_str((jls_b9fb5e35c278db07 != 0L ? jls_b9fb5e35c278db07 : (jls_b9fb5e35c278db07 = jr_lit("restore()")))); jm_putF_3__hSOS(jn_t5, l_success, this, jn_t6) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_result;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_a7b9f094840cceb8 != 0L ? jls_a7b9f094840cceb8 : (jls_a7b9f094840cceb8 = jr_lit("Failed to restore backup"))));
+            if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                { jn_t9 = QuoteHelper__uget_logUtil(this); jn_t10 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)); jn_t11 = jr_str((jls_b9fb5e35c278db07 != 0L ? jls_b9fb5e35c278db07 : (jls_b9fb5e35c278db07 = jr_lit("restore()")))); jm_put_4__hUOSU(jn_t9, jn_t10, this, jn_t11, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func QuoteHelper__m_backup_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_success = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_result = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    while (jn_flow == 0) {
+        l_success = jr_str((jls_76fae927f2537f7c != 0L ? jls_76fae927f2537f7c : (jls_76fae927f2537f7c = jr_lit("Restore Successful"))));
+        l_result = { jn_t0 = AbSqlTableUtil__s_getInstance_0(); jn_t1 = jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()); jm_backupTable_1__hU(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+                { jn_t4 = QuoteHelper__uget_logUtil(this); jn_t5 = jr_str((jls_5d9c5361465a06a5 != 0L ? jls_5d9c5361465a06a5 : (jls_5d9c5361465a06a5 = jr_lit("backup()")))); jm_putF_3__hSOS(jn_t4, l_success, this, jn_t5) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_result;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_26234cc151f6574d != 0L ? jls_26234cc151f6574d : (jls_26234cc151f6574d = jr_lit("Failed to make backup"))));
+            if (({ jn_t6 = LogConfigTypes__sget_LOGGING(); jn_t7 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t6, jn_t7) } != 0L)) {
+                { jn_t8 = QuoteHelper__uget_logUtil(this); jn_t9 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)); jn_t10 = jr_str((jls_5d9c5361465a06a5 != 0L ? jls_5d9c5361465a06a5 : (jls_5d9c5361465a06a5 = jr_lit("backup()")))); jm_put_4__hUOSU(jn_t8, jn_t9, this, jn_t10, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

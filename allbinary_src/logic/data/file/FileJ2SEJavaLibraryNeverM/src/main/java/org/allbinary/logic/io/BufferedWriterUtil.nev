@@ -1,0 +1,423 @@
+# jpackage org.allbinary.logic.io
+# jclass BufferedWriterUtil extends Object
+# jfield BufferedWriterUtil logUtil commonStrings commonLabels REMOVING_OLD
+var BufferedWriterUtil__sinit = 0L;
+var BufferedWriterUtil__sv_instance = 0L;
+func BufferedWriterUtil__sget_instance() -> long {
+    BufferedWriterUtil__clinit();
+    BufferedWriterUtil__sv_instance
+};
+func BufferedWriterUtil__sset_instance(v: long) -> long {
+    BufferedWriterUtil__clinit();
+    BufferedWriterUtil__sv_instance = v;
+    v
+};
+func BufferedWriterUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BufferedWriterUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BufferedWriterUtil__sinit = 1L;
+        Object__clinit();
+        BufferedWriterUtil__sv_instance = BufferedWriterUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedWriterUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BufferedWriterUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BufferedWriterUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BufferedWriterUtil__uset_commonLabels(this, CommonLabels__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BufferedWriterUtil__uset_REMOVING_OLD(this, jr_str((jls_500b20ed3d51684c != 0L ? jls_500b20ed3d51684c : (jls_500b20ed3d51684c = jr_lit("Remove old for overwriting: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedWriterUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BufferedWriterUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedWriterUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BufferedWriterUtil__clinit();
+    this = jnew(jcid_BufferedWriterUtil, jsize_BufferedWriterUtil);
+    BufferedWriterUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedWriterUtil__s_getInstance_0() -> long {
+    BufferedWriterUtil__clinit();
+    BufferedWriterUtil__sget_instance()
+};
+func BufferedWriterUtil__m_overwrite_2__pSS(this: long, p_path: long, p_data: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_data = 0L;
+    var l_abFile = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_name = 0L;
+    var l_abFileDirectory = 0L;
+    var l_stringBuilder = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_result = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    l_path = p_path;
+    l_data = p_data;
+    l_abFile = AbFile__s_createAbFile_1__hS(l_path);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_exists_0(l_abFile) != 0L)) {
+            { jn_t0 = BufferedWriterUtil__uget_logUtil(this); jn_t1 = jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this), l_path); jn_t2 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_delete_0(l_abFile);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), l_path);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_abFileDirectory = AbFile__s_createAbFile_1__hS(l_name);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_exists_0(l_abFileDirectory) != 0L)) {
+                    0
+                } else {
+                    l_stringBuilder = StringMaker__new_0();
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t5 = BufferedWriterUtil__uget_logUtil(this); jn_t6 = jm_toString_0(jm_append_1__hS({ jn_t3 = jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this))); jn_t4 = jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this)); jm_append_1__hS(jn_t3, jn_t4) }, l_name)); jn_t7 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t5, jn_t6, this, jn_t7) };
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_result = jm_mkdirs_0(l_abFileDirectory);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_delete_2__hII(l_stringBuilder, 0L, jm_length_0(l_stringBuilder));
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t8 = BufferedWriterUtil__uget_logUtil(this); jn_t9 = jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this))), l_result)); jn_t10 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t8, jn_t9, this, jn_t10) };
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_write_2__hOS(this, l_abFile, l_data);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedWriterUtil__m_overwrite_2__pOS(this: long, p_abFile: long, p_data: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abFile = 0L;
+    var l_data = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_name = 0L;
+    var l_abFileDirectory = 0L;
+    var l_stringBuilder = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_result = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    l_abFile = p_abFile;
+    l_data = p_data;
+    if ((jm_exists_0(l_abFile) != 0L)) {
+        { jn_t2 = BufferedWriterUtil__uget_logUtil(this); jn_t3 = { jn_t0 = BufferedWriterUtil__uget_REMOVING_OLD(this); jn_t1 = jm_getPath_0(l_abFile); jr_concat(jn_t0, jn_t1) }; jn_t4 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_delete_0(l_abFile);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    } else {
+        l_name = { jn_t5 = AbPathData__s_getInstance_0(); jn_t6 = jm_getAbsolutePath_0(l_abFile); jm_removeNameFromPath_1__hS(jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_abFileDirectory = AbFile__s_createAbFile_1__hS(l_name);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_exists_0(l_abFileDirectory) != 0L)) {
+                0
+            } else {
+                l_stringBuilder = StringMaker__new_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t9 = BufferedWriterUtil__uget_logUtil(this); jn_t10 = jm_toString_0(jm_append_1__hS({ jn_t7 = jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this))); jn_t8 = jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this)); jm_append_1__hS(jn_t7, jn_t8) }, l_name)); jn_t11 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t9, jn_t10, this, jn_t11) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_result = jm_mkdirs_0(l_abFileDirectory);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_delete_2__hII(l_stringBuilder, 0L, jm_length_0(l_stringBuilder));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t12 = BufferedWriterUtil__uget_logUtil(this); jn_t13 = jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this))), l_result)); jn_t14 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t12, jn_t13, this, jn_t14) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_write_2__hOS(this, l_abFile, l_data);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedWriterUtil__m_write_2__pOS(this: long, p_abFile: long, p_data: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abFile = 0L;
+    var l_data = 0L;
+    var l_fileOut = 0L;
+    l_abFile = p_abFile;
+    l_data = p_data;
+    l_fileOut = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO(l_abFile)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_write_3__hSII(l_fileOut, l_data, 0L, jm_length_0(l_data));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_newLine_0(l_fileOut);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_flush_0(l_fileOut);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

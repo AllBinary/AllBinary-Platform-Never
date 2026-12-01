@@ -1,0 +1,284 @@
+# jpackage org.allbinary.thread
+# jclass PooledThread extends Thread
+# jfield PooledThread logUtil commonStrings threadObjectUtil threadPool INTERRUPT_EXCEPTION
+var PooledThread__sinit = 0L;
+func PooledThread__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PooledThread__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PooledThread__sinit = 1L;
+        Thread__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PooledThread__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PooledThread__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PooledThread__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PooledThread__uset_threadObjectUtil(this, ThreadObjectUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PooledThread__uset_INTERRUPT_EXCEPTION(this, jr_str((jls_3ef7003e3b0bffaa != 0L ? jls_3ef7003e3b0bffaa : (jls_3ef7003e3b0bffaa = jr_lit("Exit InterruptedException")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PooledThread__init_1(this: long, p_threadPool: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_threadPool = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_threadPool = p_threadPool;
+    Thread__init_1(this, jm_createName_0(l_threadPool));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PooledThread__initFields(this);
+        { jn_t0 = PooledThread__uget_logUtil(this); jn_t1 = jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)); jn_t2 = jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PooledThread__uset_threadPool(this, l_threadPool);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PooledThread__new_1(p_threadPool: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PooledThread__clinit();
+    this = jnew(jcid_PooledThread, jsize_PooledThread);
+    PooledThread__init_1(this, p_threadPool);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PooledThread__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task2 = 0L;
+    var l_ex = 0L;
+    var l_logUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var l_logUtil_d1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    jm_threadStarted_0(PooledThread__uget_threadPool(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0 && (1L != 0L)) {
+            l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this));
+            while (jn_flow == 0) {
+                l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jsetf_runningTask(PooledThread__uget_threadPool(this), 1L);
+                    jm_startTask_1__hO(PooledThread__uget_threadPool(this), l_task2);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_InterruptedException))) {
+                l_ex = jexc;
+                jexc = 0L;
+                l_logUtil = LogUtil__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t0 = PooledThread__uget_INTERRUPT_EXCEPTION(this); jn_t1 = jgetf_RUN(PooledThread__uget_commonStrings(this)); jm_putF_3__hSOS(l_logUtil, jn_t0, this, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this)))) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                while (jn_flow == 0) {
+                    jm_run_0(l_task2);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_completedTask_1__hO(PooledThread__uget_threadPool(this), l_task2);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jsetf_runningTask(PooledThread__uget_threadPool(this), 0L);
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                    l_e = jexc;
+                    jexc = 0L;
+                    l_logUtil_d1 = LogUtil__s_getInstance_0();
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t6 = jm_toString_0({ jn_t4 = { jn_t2 = StringMaker__new_0(); jn_t3 = jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings(this)); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task2); jm_append_1__hS(jn_t4, jn_t5) }); jn_t7 = jgetf_RUN(PooledThread__uget_commonStrings(this)); jm_put_4__hSOSU(l_logUtil_d1, jn_t6, this, jn_t7, l_e) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_threadStopped_0(PooledThread__uget_threadPool(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

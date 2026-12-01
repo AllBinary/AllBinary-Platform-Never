@@ -1,0 +1,216 @@
+# jpackage org.allbinary.game.layer.hud.basic
+# jclass ImageHealthGraphic extends HealthGraphic
+# jfield ImageHealthGraphic image
+var ImageHealthGraphic__sinit = 0L;
+func ImageHealthGraphic__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageHealthGraphic__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageHealthGraphic__sinit = 1L;
+        HealthGraphic__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageHealthGraphic__initFields(this: long) -> long {
+    0L
+};
+func ImageHealthGraphic__init_4(this: long, p_animationInterface: long, p_healthInterface: long, p_location: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_animationInterface = 0L;
+    var l_healthInterface = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_imageCacheFactory = 0L;
+    var l_numOfHealth = 0L;
+    var jfirst_N71179 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_numOfHealth_d1 = 0L;
+    var jfirst_N71337 = false;
+    var l_index = 0L;
+    var jfirst_N71345 = false;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_animationInterface = p_animationInterface;
+    l_healthInterface = p_healthInterface;
+    l_location = p_location;
+    l_direction = p_direction;
+    HealthGraphic__init_4(this, l_animationInterface, l_healthInterface, l_location, l_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageHealthGraphic__initFields(this);
+        ImageHealthGraphic__uset_image(this, jr_newArray(jm_getMaxHealth_0(ImageHealthGraphic__uget_healthInterface(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_imageCacheFactory = ImageCacheFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_numOfHealth = 0L;
+        jfirst_N71179 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71179)) {
+                l_numOfHealth = ((((l_numOfHealth + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71179 = false;
+            if ((!(l_numOfHealth <= ImageHealthGraphic__uget_max(this)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = ImageHealthGraphic__uget_image(this); jn_t1 = jm_get_3__hOII(l_imageCacheFactory, this, ((((l_numOfHealth + (((10L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 10L); jr_aset(jn_t0, l_numOfHealth, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_numOfHealth_d1 = 0L;
+        jfirst_N71337 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71337)) {
+                l_numOfHealth_d1 = ((((l_numOfHealth_d1 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71337 = false;
+            if ((!(l_numOfHealth_d1 <= ImageHealthGraphic__uget_max(this)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = 0L;
+                jfirst_N71345 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N71345)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N71345 = false;
+                    if ((!(l_index < l_numOfHealth_d1))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = ImageHealthGraphic__uget_animationInterface(this); jn_t3 = jm_getGraphics_0(jr_aget(ImageHealthGraphic__uget_image(this), l_numOfHealth_d1)); jn_t4 = ((((l_numOfHealth_d1 * 10L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_paint_3__hUII(jn_t2, jn_t3, jn_t4, 0L) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageHealthGraphic__new_4(p_animationInterface: long, p_healthInterface: long, p_location: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageHealthGraphic__clinit();
+    this = jnew(jcid_ImageHealthGraphic, jsize_ImageHealthGraphic);
+    ImageHealthGraphic__init_4(this, p_animationInterface, p_healthInterface, p_location, p_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageHealthGraphic__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_graphics = p_graphics;
+    { jn_t2 = { jn_t0 = ImageHealthGraphic__uget_image(this); jn_t1 = ImageHealthGraphic__uget_max(this); jr_aget(jn_t0, jn_t1) }; jn_t3 = ImageHealthGraphic__uget_x(this); jn_t4 = ImageHealthGraphic__uget_y(this); jn_t5 = Anchor__sget_TOP_LEFT(); jm_drawImage_4__hOUUI(l_graphics, jn_t2, jn_t3, jn_t4, jn_t5) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,147 @@
+# jpackage org.allbinary.input.motion.button
+# jclass ReleaseHelper extends Object
+# jfield ReleaseHelper touchButtonRecognizer
+var ReleaseHelper__sinit = 0L;
+func ReleaseHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ReleaseHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ReleaseHelper__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ReleaseHelper__initFields(this: long) -> long {
+    0L
+};
+func ReleaseHelper__init_1(this: long, p_touchButtonRecognizer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_touchButtonRecognizer = 0L;
+    l_touchButtonRecognizer = p_touchButtonRecognizer;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ReleaseHelper__initFields(this);
+        ReleaseHelper__uset_touchButtonRecognizer(this, l_touchButtonRecognizer);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ReleaseHelper__new_1(p_touchButtonRecognizer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ReleaseHelper__clinit();
+    this = jnew(jcid_ReleaseHelper, jsize_ReleaseHelper);
+    ReleaseHelper__init_1(this, p_touchButtonRecognizer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ReleaseHelper__m_release_2__pOI(this: long, p_touchButtonInput: long, p_deviceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_touchButtonInput = 0L;
+    var l_deviceId = 0L;
+    var l_nextTouchButtonInput = 0L;
+    var l_gameKeyEvent = 0L;
+    var l_index = 0L;
+    var jfirst_N67207 = false;
+    l_touchButtonInput = p_touchButtonInput;
+    l_deviceId = p_deviceId;
+    l_nextTouchButtonInput = 0L;
+    l_gameKeyEvent = 0L;
+    l_index = ((((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this))) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    jfirst_N67207 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N67207)) {
+            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N67207 = false;
+        if ((!(l_index >= 0L))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this)), l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this)), l_gameKeyEvent);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this)), l_deviceId), l_gameKeyEvent);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this)), l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

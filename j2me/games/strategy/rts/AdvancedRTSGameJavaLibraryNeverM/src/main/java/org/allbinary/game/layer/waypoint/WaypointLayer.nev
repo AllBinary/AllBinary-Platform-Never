@@ -1,0 +1,256 @@
+# jpackage org.allbinary.game.layer.waypoint
+# jclass WaypointLayer extends AdvancedRTSGameLayer
+var WaypointLayer__sinit = 0L;
+func WaypointLayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WaypointLayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointLayer__sinit = 1L;
+        AdvancedRTSGameLayer__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__initFields(this: long) -> long {
+    0L
+};
+func WaypointLayer__init_10(this: long, p_remoteInfo: long, p_parentLayer: long, p_groupInterface: long, p_rootName: long, p_name: long, p_animationInterfaceFactoryInterface: long, p_proceduralAnimationInterfaceFactoryInterface: long, p_rectangle: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_remoteInfo = 0L;
+    var l_parentLayer = 0L;
+    var l_groupInterface = 0L;
+    var l_rootName = 0L;
+    var l_name = 0L;
+    var l_animationInterfaceFactoryInterface = 0L;
+    var l_proceduralAnimationInterfaceFactoryInterface = 0L;
+    var l_rectangle = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_remoteInfo = p_remoteInfo;
+    l_parentLayer = p_parentLayer;
+    l_groupInterface = p_groupInterface;
+    l_rootName = p_rootName;
+    l_name = p_name;
+    l_animationInterfaceFactoryInterface = p_animationInterfaceFactoryInterface;
+    l_proceduralAnimationInterfaceFactoryInterface = p_proceduralAnimationInterfaceFactoryInterface;
+    l_rectangle = p_rectangle;
+    l_x = p_x;
+    l_y = p_y;
+    { jn_t0 = AdvancedRTSProperties__s_createProperties_0(); jn_t1 = Health__new_1(1000L); jn_t2 = NullRTSFormInputFactory__s_getInstance_0(); jn_t3 = TileLayerPositionIntoViewPosition__new_0(); AdvancedRTSGameLayer__init_18(this, l_remoteInfo, l_parentLayer, jn_t0, l_groupInterface, l_rootName, l_name, jn_t1, jn_t2, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_animationInterfaceFactoryInterface, l_proceduralAnimationInterfaceFactoryInterface, l_rectangle, l_x, l_y, jn_t3) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointLayer__initFields(this);
+        jm_setCollidableInferface_1__hO(this, CollidableWaypointBehavior__new_1(1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = jm_getWaypointBehavior_0(this); jn_t5 = Waypoint__new_2(this, AttackSound__s_getInstance_0()); jm_setWaypoint_1__hO(jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setAnimationInterface_1__hU(this, WaypointLayer__uget_indexedButShouldBeRotationAnimationInterface(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__new_10(p_remoteInfo: long, p_parentLayer: long, p_groupInterface: long, p_rootName: long, p_name: long, p_animationInterfaceFactoryInterface: long, p_proceduralAnimationInterfaceFactoryInterface: long, p_rectangle: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WaypointLayer__clinit();
+    this = jnew(jcid_WaypointLayer, jsize_WaypointLayer);
+    WaypointLayer__init_10(this, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__m_construct_1__pO(this: long, p_rtsPlayerLayerInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsPlayerLayerInterface = 0L;
+    l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface;
+    WaypointLayer__uset_percentCompleteP(this, 100L);
+    jm_initVisibility_1__hO(this, l_rtsPlayerLayerInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    if ((jm_isVisible_0(this) != 0L)) {
+        AdvancedRTSGameLayer__m_paint_1__hO(this, l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__m_processTick_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    while (jn_flow == 0) {
+        jm_nextFrame_0(WaypointLayer__uget_indexedButShouldBeRotationAnimationInterface(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = WaypointLayer__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(WaypointLayer__uget_commonStrings(this)); jn_t2 = jr_str((jls_c6d7f4b850d8437b != 0L ? jls_c6d7f4b850d8437b : (jls_c6d7f4b850d8437b = jr_lit("processTick")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__m_damage_2__pII(this: long, p_damage: long, p_damageType: long) -> long {
+    var l_damage = 0L;
+    var l_damageType = 0L;
+    l_damage = p_damage;
+    l_damageType = p_damageType;
+    0L
+};
+func WaypointLayer__m_getDamage_1__pI(this: long, p_damageType: long) -> long {
+    var l_damageType = 0L;
+    l_damageType = p_damageType;
+    0L
+};
+func WaypointLayer__m_setDestroyed_1__pZ(this: long, p_destroyed: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_destroyed = 0L;
+    l_destroyed = p_destroyed;
+    AdvancedRTSGameLayer__m_setDestroyed_1__hZ(this, l_destroyed);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isDestroyed_0(this) != 0L)) {
+            jm_removeLayer_1__hO(WaypointCellPositionHistory__s_getInstance_0(), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointLayer__m_getType_0(this: long) -> long {
+    WaypointLayer__s_getStaticType_0()
+};
+func WaypointLayer__s_getStaticType_0() -> long {
+    WaypointLayer__clinit();
+    4L
+};
+func WaypointLayer__m_isSelfUpgradeable_0(this: long) -> long {
+    0L
+};
+

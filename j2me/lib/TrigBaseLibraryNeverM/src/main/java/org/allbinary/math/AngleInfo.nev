@@ -1,0 +1,198 @@
+# jpackage org.allbinary.math
+# jclass AngleInfo extends Object
+# jfield AngleInfo angleIncrementInfo angle frameUtil
+var AngleInfo__sinit = 0L;
+var AngleInfo__sv_ANGLE = 0L;
+func AngleInfo__sget_ANGLE() -> long {
+    AngleInfo__clinit();
+    AngleInfo__sv_ANGLE
+};
+func AngleInfo__sset_ANGLE(v: long) -> long {
+    AngleInfo__clinit();
+    AngleInfo__sv_ANGLE = v;
+    v
+};
+func AngleInfo__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AngleInfo__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AngleInfo__sinit = 1L;
+        Object__clinit();
+        AngleInfo__sv_ANGLE = jr_str((jls_91581dc40f8b2d99 != 0L ? jls_91581dc40f8b2d99 : (jls_91581dc40f8b2d99 = jr_lit("Angle: "))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AngleInfo__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AngleInfo__uset_angle(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AngleInfo__uset_frameUtil(this, FrameUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AngleInfo__s_getInstance_1__pI(p_angleIncrement: long) -> long {
+    var l_angleIncrement = 0L;
+    AngleInfo__clinit();
+    l_angleIncrement = p_angleIncrement;
+    AngleInfo__new_1(jm_getAt_1__hI(AngleIncrementInfoFactory__s_getInstance_0(), l_angleIncrement))
+};
+func AngleInfo__init_1(this: long, p_angleIncrementInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angleIncrementInfo = 0L;
+    l_angleIncrementInfo = p_angleIncrementInfo;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AngleInfo__initFields(this);
+        AngleInfo__uset_angleIncrementInfo(this, l_angleIncrementInfo);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AngleInfo__new_1(p_angleIncrementInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AngleInfo__clinit();
+    this = jnew(jcid_AngleInfo, jsize_AngleInfo);
+    AngleInfo__init_1(this, p_angleIncrementInfo);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AngleInfo__m_adjustAngle_1__pI(this: long, p_frame: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_frame = 0L;
+    var l_newAngle = 0L;
+    l_frame = p_frame;
+    l_newAngle = ((((((((jm_getAngleIncrement_0(AngleInfo__uget_angleIncrementInfo(this)) * l_frame) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - 90L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setAngle_1__hI(this, jr_i16(jm_adjustAngleToFrameAngle_1__hI(AngleInfo__uget_frameUtil(this), l_newAngle)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AngleInfo__m_getAngle_0(this: long) -> long {
+    AngleInfo__uget_angle(this)
+};
+func AngleInfo__m_setAngle_1__pI(this: long, p_angle: long) -> long {
+    var l_angle = 0L;
+    l_angle = p_angle;
+    AngleInfo__uset_angle(this, l_angle);
+    0L
+};
+func AngleInfo__m_getAngleIncrementInfo_0(this: long) -> long {
+    AngleInfo__uget_angleIncrementInfo(this)
+};
+func AngleInfo__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, AngleInfo__sget_ANGLE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendshort_1__hI(l_stringBuffer, AngleInfo__uget_angle(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, { jn_t0 = StringUtil__s_getInstance_0(); jn_t1 = jm_getAngleIncrementInfo_0(this); jm_toString_1__hO(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

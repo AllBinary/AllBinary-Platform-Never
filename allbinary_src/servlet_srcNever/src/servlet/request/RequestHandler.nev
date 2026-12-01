@@ -1,0 +1,279 @@
+# jpackage servlet.request
+# jclass RequestHandler extends HttpServlet
+# jfield RequestHandler logUtil
+var RequestHandler__sinit = 0L;
+func RequestHandler__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RequestHandler__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RequestHandler__sinit = 1L;
+        HttpServlet__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RequestHandler__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HttpServlet__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = RequestHandler__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RequestHandler__clinit();
+    this = jnew(jcid_RequestHandler, jsize_RequestHandler);
+    RequestHandler__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__m_init_1__pO(this: long, p_config: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_config = 0L;
+    l_config = p_config;
+    HttpServlet__m_init_1__hO(this, l_config);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__m_destroy_0(this: long) -> long {
+    0L
+};
+func RequestHandler__m_processRequest_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    var l_out = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_workflowInterface = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_e_d1 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    while (jn_flow == 0) {
+        jm_setContentType_1__hS(l_response, jr_str((jls_d388155f38dfebd4 != 0L ? jls_d388155f38dfebd4 : (jls_d388155f38dfebd4 = jr_lit("text/html")))));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_out = jm_getWriter_0(l_response);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_workflowInterface = { jn_t0 = jm_getServletConfig_0(this); jn_t1 = jm_getServletContext_0(this); RequestWorkFlowFactory__s_getInstance_4__hOOUU(l_request, l_response, jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_workflowInterface != 0L)) {
+                jm_print_1__hU(l_out, jm_process_0(l_workflowInterface));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_flush_0(l_out);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_0(l_out);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_LicensingException))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+            { jn_t4 = RequestHandler__uget_logUtil(this); jn_t5 = jr_str((jls_2037a41f9c93cc51 != 0L ? jls_2037a41f9c93cc51 : (jls_2037a41f9c93cc51 = jr_lit("Servlet LicensingException")))); jn_t6 = jr_str((jls_7f80d7c42f3b7047 != 0L ? jls_7f80d7c42f3b7047 : (jls_7f80d7c42f3b7047 = jr_lit("processRequest()")))); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_sendRedirect_1__hU(l_response, jgetf_LICENSEERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs(this)))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e_d1 = jexc;
+        jexc = 0L;
+        if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+            { jn_t9 = RequestHandler__uget_logUtil(this); jn_t10 = jr_str((jls_1843b28db952e8bc != 0L ? jls_1843b28db952e8bc : (jls_1843b28db952e8bc = jr_lit("Servlet Exception")))); jn_t11 = jr_str((jls_7f80d7c42f3b7047 != 0L ? jls_7f80d7c42f3b7047 : (jls_7f80d7c42f3b7047 = jr_lit("processRequest()")))); jm_put_4__hSOSU(jn_t9, jn_t10, this, jn_t11, l_e_d1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_sendRedirect_1__hU(l_response, jgetf_ERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs(this)))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__m_doGet_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    jm_processRequest_2__hOO(this, l_request, l_response);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__m_doPost_2__pOO(this: long, p_request: long, p_response: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_response = 0L;
+    l_request = p_request;
+    l_response = p_response;
+    jm_processRequest_2__hOO(this, l_request, l_response);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RequestHandler__m_getServletInfo_0(this: long) -> long {
+    jr_str((jls_935812fc269d2035 != 0L ? jls_935812fc269d2035 : (jls_935812fc269d2035 = jr_lit("WorkFlow Request Handler"))))
+};
+

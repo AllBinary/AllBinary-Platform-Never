@@ -1,0 +1,105 @@
+# jpackage org.allbinary.game.paint
+# jclass ColorFillPaintable extends ColorFillBasePaintable
+# jfield ColorFillPaintable displayInfoSingleton
+var ColorFillPaintable__sinit = 0L;
+func ColorFillPaintable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ColorFillPaintable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ColorFillPaintable__sinit = 1L;
+        ColorFillBasePaintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ColorFillPaintable__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintable__init_1(this: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicColor = 0L;
+    l_basicColor = p_basicColor;
+    ColorFillBasePaintable__init_1(this, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ColorFillPaintable__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintable__new_1(p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ColorFillPaintable__clinit();
+    this = jnew(jcid_ColorFillPaintable, jsize_ColorFillPaintable);
+    ColorFillPaintable__init_1(this, p_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintable__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_graphics = p_graphics;
+    jm_setColor_1__hU(l_graphics, ColorFillPaintable__uget_colorP(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jm_getLastWidth_0(ColorFillPaintable__uget_displayInfoSingleton(this)); jn_t1 = jm_getLastHeight_0(ColorFillPaintable__uget_displayInfoSingleton(this)); jm_fillRect_4__hIIII(l_graphics, 0L, 0L, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

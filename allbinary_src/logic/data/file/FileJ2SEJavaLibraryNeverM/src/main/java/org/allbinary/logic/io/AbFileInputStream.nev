@@ -1,0 +1,74 @@
+# jpackage org.allbinary.logic.io
+# jclass AbFileInputStream extends FileInputStream
+var AbFileInputStream__sinit = 0L;
+func AbFileInputStream__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFileInputStream__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileInputStream__sinit = 1L;
+        FileInputStream__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileInputStream__initFields(this: long) -> long {
+    0L
+};
+func AbFileInputStream__init_1(this: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    l_name = p_name;
+    FileInputStream__init_1(this, l_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileInputStream__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileInputStream__new_1(p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFileInputStream__clinit();
+    this = jnew(jcid_AbFileInputStream, jsize_AbFileInputStream);
+    AbFileInputStream__init_1(this, p_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileInputStream__s_createFromAbFile_1__pO(p_file: long) -> long {
+    var l_file = 0L;
+    AbFileInputStream__clinit();
+    l_file = p_file;
+    AbFileInputStream__new_1(jm_getPath_0(AbFileNativeUtil__s_get_1__hO(l_file)))
+};
+func AbFileInputStream__s_createFromFile_1__pO(p_file: long) -> long {
+    var l_file = 0L;
+    AbFileInputStream__clinit();
+    l_file = p_file;
+    AbFileInputStream__new_1(jm_getPath_0(l_file))
+};
+

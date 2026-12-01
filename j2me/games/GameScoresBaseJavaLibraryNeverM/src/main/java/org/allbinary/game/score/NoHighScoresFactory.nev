@@ -1,0 +1,133 @@
+# jpackage org.allbinary.game.score
+# jclass NoHighScoresFactory extends HighScoresBase
+# jfield NoHighScoresFactory logUtil NO_HIGH_SCORES
+var NoHighScoresFactory__sinit = 0L;
+var NoHighScoresFactory__sv_instance = 0L;
+func NoHighScoresFactory__sget_instance() -> long {
+    NoHighScoresFactory__clinit();
+    NoHighScoresFactory__sv_instance
+};
+func NoHighScoresFactory__sset_instance(v: long) -> long {
+    NoHighScoresFactory__clinit();
+    NoHighScoresFactory__sv_instance = v;
+    v
+};
+func NoHighScoresFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NoHighScoresFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoHighScoresFactory__sinit = 1L;
+        HighScoresBase__clinit();
+        NoHighScoresFactory__sv_instance = NoHighScoresFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoHighScoresFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    NoHighScoresFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoHighScoresFactory__uset_NO_HIGH_SCORES(this, jr_newArray(0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoHighScoresFactory__s_getInstance_0() -> long {
+    NoHighScoresFactory__clinit();
+    NoHighScoresFactory__sget_instance()
+};
+func NoHighScoresFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HighScoresBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NoHighScoresFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoHighScoresFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NoHighScoresFactory__clinit();
+    this = jnew(jcid_NoHighScoresFactory, jsize_NoHighScoresFactory);
+    NoHighScoresFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoHighScoresFactory__m_fetchHighScores_2__pOO(this: long, p_gameInfo: long, p_highScoresResultsListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameInfo = 0L;
+    var l_highScoresResultsListener = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_gameInfo = p_gameInfo;
+    l_highScoresResultsListener = p_highScoresResultsListener;
+    { jn_t0 = NoHighScoresFactory__uget_logUtil(this); jn_t1 = jr_str((jls_0aeb1056743dbd86 != 0L ? jls_0aeb1056743dbd86 : (jls_0aeb1056743dbd86 = jr_lit("Getting No HighScores")))); jn_t2 = jr_str((jls_ffda6e7ff8e3bb5d != 0L ? jls_ffda6e7ff8e3bb5d : (jls_ffda6e7ff8e3bb5d = jr_lit("fetchHighScores")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setHighScoresArray_1__hA(l_highScoresResultsListener, NoHighScoresFactory__uget_NO_HIGH_SCORES(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NoHighScoresFactory__m_createHighScoresHelper_0(this: long) -> long {
+    HighScoresHelperBase__new_0()
+};
+

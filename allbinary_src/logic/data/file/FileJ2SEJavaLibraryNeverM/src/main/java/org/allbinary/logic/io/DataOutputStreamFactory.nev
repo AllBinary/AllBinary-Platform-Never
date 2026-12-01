@@ -1,0 +1,144 @@
+# jpackage org.allbinary.logic.io
+# jclass DataOutputStreamFactory extends Object
+var DataOutputStreamFactory__sinit = 0L;
+var DataOutputStreamFactory__sv_instance = 0L;
+func DataOutputStreamFactory__sget_instance() -> long {
+    DataOutputStreamFactory__clinit();
+    DataOutputStreamFactory__sv_instance
+};
+func DataOutputStreamFactory__sset_instance(v: long) -> long {
+    DataOutputStreamFactory__clinit();
+    DataOutputStreamFactory__sv_instance = v;
+    v
+};
+func DataOutputStreamFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DataOutputStreamFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DataOutputStreamFactory__sinit = 1L;
+        Object__clinit();
+        DataOutputStreamFactory__sv_instance = DataOutputStreamFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DataOutputStreamFactory__initFields(this: long) -> long {
+    0L
+};
+func DataOutputStreamFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = DataOutputStreamFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DataOutputStreamFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DataOutputStreamFactory__clinit();
+    this = jnew(jcid_DataOutputStreamFactory, jsize_DataOutputStreamFactory);
+    DataOutputStreamFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DataOutputStreamFactory__s_getInstance_0() -> long {
+    DataOutputStreamFactory__clinit();
+    DataOutputStreamFactory__sget_instance()
+};
+func DataOutputStreamFactory__m_getInstanceForAbFile_1__pO(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var l_idFileOutputStream = 0L;
+    var l_idOutData = 0L;
+    l_file = p_file;
+    l_idFileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO(l_file);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_idOutData = AbDataOutputStream__new_1(l_idFileOutputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_idOutData;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DataOutputStreamFactory__m_getInstance_2__pSS(this: long, p_filePath: long, p_fileName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePath = 0L;
+    var l_fileName = 0L;
+    var l_fileStreamFactory = 0L;
+    var l_fileOutputStream = 0L;
+    var l_idOutData = 0L;
+    l_filePath = p_filePath;
+    l_fileName = p_fileName;
+    l_fileStreamFactory = FileStreamFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, l_filePath, l_fileName);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_idOutData = AbDataOutputStream__new_1(l_fileOutputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_idOutData;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

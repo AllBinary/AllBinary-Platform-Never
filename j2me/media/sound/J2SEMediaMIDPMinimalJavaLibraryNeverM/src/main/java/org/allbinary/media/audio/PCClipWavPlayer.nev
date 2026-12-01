@@ -1,0 +1,789 @@
+# jpackage org.allbinary.media.audio
+# jclass PCClipWavPlayer extends BasicPlayer implements LineListener
+# jfield PCClipWavPlayer logUtil audioInputStream clip
+var PCClipWavPlayer__sinit = 0L;
+func PCClipWavPlayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PCClipWavPlayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCClipWavPlayer__sinit = 1L;
+        BasicPlayer__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PCClipWavPlayer__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__init_1(this: long, p_inputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_audioInputStream = 0L;
+    var l_clip = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_inputStream = p_inputStream;
+    BasicPlayer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCClipWavPlayer__initFields(this);
+        l_audioInputStream = { jn_t0 = ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())); jn_t1 = NullAudioFormat__sget_NULL_AUDIO_FORMAT(); AudioInputStream__new_3(jn_t0, jn_t1, 0L) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_clip = NullClip__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_audioInputStream = AudioSystem__s_getAudioInputStream_1__hO(l_inputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_clip = jm_create_1__hO(this, l_audioInputStream);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_clip == 0L)) {
+                    { jn_t2 = PCClipWavPlayer__uget_logUtil(this); jn_t3 = jr_str((jls_141b8b296d830261 != 0L ? jls_141b8b296d830261 : (jls_141b8b296d830261 = jr_lit("Clip was null")))); jn_t4 = jgetf_CONSTRUCTOR(PCClipWavPlayer__uget_commonStrings(this)); jn_t5 = Exception__new_0(); jm_put_4__hSOSO(jn_t2, jn_t3, this, jn_t4, jn_t5) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jthrow(RuntimeException__new_0());
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t6 = PCClipWavPlayer__uget_logUtil(this); jn_t7 = jgetf_EXCEPTION(PCClipWavPlayer__uget_commonStrings(this)); jn_t8 = jgetf_CONSTRUCTOR(PCClipWavPlayer__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t6, jn_t7, this, jn_t8, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PCClipWavPlayer__uset_audioInputStream(this, l_audioInputStream);
+        PCClipWavPlayer__uset_clip(this, l_clip);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__new_1(p_inputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PCClipWavPlayer__clinit();
+    this = jnew(jcid_PCClipWavPlayer, jsize_PCClipWavPlayer);
+    PCClipWavPlayer__init_1(this, p_inputStream);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = MusicThreadPool__s_getInstance_0(); jn_t1 = PCClipWavPlayer_1__new_1(this); jm_runTask_1__hO(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_close2_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_drain_0(PCClipWavPlayer__uget_clip(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_flush_0(PCClipWavPlayer__uget_clip(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_close_0(PCClipWavPlayer__uget_clip(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_getContentType_0(this: long) -> long {
+    jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+};
+func PCClipWavPlayer__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = MusicThreadPool__s_getInstance_0(); jn_t1 = PCClipWavPlayer_2__new_1(this); jm_runTask_1__hO(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_start2_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    jm_setFramePosition_1__hI(PCClipWavPlayer__uget_clip(this), 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = PCClipWavPlayer__uget_clip(this); jn_t1 = jm_getLoopCount_0(this); jm_loop_1__hI(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_start_0(PCClipWavPlayer__uget_clip(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicPlayer__m_start_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_create_1__pO(this: long, p_audioInputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_audioInputStream = 0L;
+    var l_clip = 0L;
+    l_audioInputStream = p_audioInputStream;
+    l_clip = AudioSystem__s_getClip_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addLineListener_1__hO(l_clip, this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_open_1__hO(l_clip, l_audioInputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_clip;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_stop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = MusicThreadPool__s_getInstance_0(); jn_t1 = PCClipWavPlayer_3__new_1(this); jm_runTask_1__hO(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_stop2_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_stop_0(PCClipWavPlayer__uget_clip(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicPlayer__m_stop_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_getControl_1__pS(this: long, p_controlType: long) -> long {
+    var l_controlType = 0L;
+    l_controlType = p_controlType;
+    NullControl__new_0()
+};
+func PCClipWavPlayer__m_getControls_0(this: long) -> long {
+    jr_newArray(0L)
+};
+func PCClipWavPlayer__m_setVolume_2__pII(this: long, p_leftVolume: long, p_rightVolume: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_leftVolume = 0L;
+    var l_rightVolume = 0L;
+    l_leftVolume = p_leftVolume;
+    l_rightVolume = p_rightVolume;
+    jm_setVolumeF_1__hD(this, jd2f(jd(jn_ddiv(jf(jd2f(jl2d(l_leftVolume))), jf(jd(100.0d))))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_getVolume_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_masterGainFloatControl = 0L;
+    l_masterGainFloatControl = { jn_t0 = PCClipWavPlayer__uget_clip(this); jn_t1 = jgetf_MASTER_GAIN(FloatControl__sget_Type()); jm_getControl_1__hU(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jd2f(Math__s_pow_2(jd(10.0d), jl2d(jd2f(jd(jn_ddiv(jf(jm_getValue_0(l_masterGainFloatControl)), jf(jd(20.0d))))))));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_setVolumeF_1__pD(this: long, p_volume: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_volume = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_masterGainFloatControl = 0L;
+    l_volume = p_volume;
+    if (((jf(l_volume) < jf(jd(0.0d))) || (jf(l_volume) > jf(jd(1.0d))))) {
+        jthrow(IllegalArgumentException__new_1({ jn_t0 = jr_str((jls_76e936c7d2e1528d != 0L ? jls_76e936c7d2e1528d : (jls_76e936c7d2e1528d = jr_lit("Volume: ")))); jn_t1 = jr_strOfFloat(l_volume); jr_concat(jn_t0, jn_t1) }));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_masterGainFloatControl = { jn_t2 = PCClipWavPlayer__uget_clip(this); jn_t3 = jgetf_MASTER_GAIN(FloatControl__sget_Type()); jm_getControl_1__hU(jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setValue_1__hD(l_masterGainFloatControl, jd2f(jd((jf(jd(20.0d)) * jf(jd2f(Math__s_log10_1(l_volume)))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer__m_getDuration_0(this: long) -> long {
+    jldiv(jm_getMicrosecondLength_0(PCClipWavPlayer__uget_clip(this)), 1000L)
+};
+func PCClipWavPlayer__m_update_1__pO(this: long, p_event: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_event = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N85687 = false;
+    var l_listener = 0L;
+    l_event = p_event;
+    if (({ jn_t0 = jm_getType_0(l_event); jn_t1 = jgetf_STOP(LineEvent__sget_Type()); jm_equals_1__hU(jn_t0, jn_t1) } != 0L)) {
+        l_size = jm_size_0(PCClipWavPlayer__uget_listenersList(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_index = 0L;
+            jfirst_N85687 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N85687)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N85687 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_listener = jm_get_1__hI(PCClipWavPlayer__uget_listenersList(this), l_size);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_playerUpdate_3__hOSN(l_listener, this, PlayerListener__sget_END_OF_MEDIA(), 0L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass PCClipWavPlayer_1 extends ARunnable
+# jfield PCClipWavPlayer_1 jouter
+# jouter PCClipWavPlayer_1 PCClipWavPlayer
+func PCClipWavPlayer_1__clinit() -> long {
+    0L
+};
+func PCClipWavPlayer_1__initFields(this: long) -> long {
+    0L
+};
+func PCClipWavPlayer_1__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_PCClipWavPlayer_1, jsize_PCClipWavPlayer_1);
+    PCClipWavPlayer_1__uset_jouter(this, p_jouter);
+    ARunnable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCClipWavPlayer_1__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer_1__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        PCClipWavPlayer_1__u_close2_0(this);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = jgetf_EXCEPTION(PCClipWavPlayer_1__uget_commonStrings(this)); jn_t1 = jgetf_PROCESS(PCClipWavPlayer_1__uget_commonStrings(this)); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass PCClipWavPlayer_2 extends ARunnable
+# jfield PCClipWavPlayer_2 jouter
+# jouter PCClipWavPlayer_2 PCClipWavPlayer
+func PCClipWavPlayer_2__clinit() -> long {
+    0L
+};
+func PCClipWavPlayer_2__initFields(this: long) -> long {
+    0L
+};
+func PCClipWavPlayer_2__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_PCClipWavPlayer_2, jsize_PCClipWavPlayer_2);
+    PCClipWavPlayer_2__uset_jouter(this, p_jouter);
+    ARunnable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCClipWavPlayer_2__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer_2__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        PCClipWavPlayer_2__u_start2_0(this);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = jgetf_EXCEPTION(PCClipWavPlayer_2__uget_commonStrings(this)); jn_t1 = jgetf_PROCESS(PCClipWavPlayer_2__uget_commonStrings(this)); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass PCClipWavPlayer_3 extends ARunnable
+# jfield PCClipWavPlayer_3 jouter
+# jouter PCClipWavPlayer_3 PCClipWavPlayer
+func PCClipWavPlayer_3__clinit() -> long {
+    0L
+};
+func PCClipWavPlayer_3__initFields(this: long) -> long {
+    0L
+};
+func PCClipWavPlayer_3__new_1(p_jouter: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    this = jnew(jcid_PCClipWavPlayer_3, jsize_PCClipWavPlayer_3);
+    PCClipWavPlayer_3__uset_jouter(this, p_jouter);
+    ARunnable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCClipWavPlayer_3__initFields(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCClipWavPlayer_3__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        PCClipWavPlayer_3__u_stop2_0(this);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = jgetf_EXCEPTION(PCClipWavPlayer_3__uget_commonStrings(this)); jn_t1 = jgetf_PROCESS(PCClipWavPlayer_3__uget_commonStrings(this)); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

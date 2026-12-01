@@ -1,0 +1,259 @@
+# jpackage admin.tags
+# jclass BasicTextEmailTag extends CustomTagSupport
+# jfield BasicTextEmailTag logUtil subject body
+var BasicTextEmailTag__sinit = 0L;
+func BasicTextEmailTag__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicTextEmailTag__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTextEmailTag__sinit = 1L;
+        CustomTagSupport__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailTag__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicTextEmailTag__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailTag__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CustomTagSupport__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTextEmailTag__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailTag__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicTextEmailTag__clinit();
+    this = jnew(jcid_BasicTextEmailTag, jsize_BasicTextEmailTag);
+    BasicTextEmailTag__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailTag__m_setSubject_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    BasicTextEmailTag__uset_subject(this, l_value);
+    0L
+};
+func BasicTextEmailTag__m_setBody_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    BasicTextEmailTag__uset_body(this, l_value);
+    0L
+};
+func BasicTextEmailTag__m_send_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_propertiesHashMap = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_anyType = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_method = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    while (jn_flow == 0) {
+        l_propertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = jr_str((jls_ab77b52f26fd62ed != 0L ? jls_ab77b52f26fd62ed : (jls_ab77b52f26fd62ed = jr_lit("Subject")))); jn_t1 = BasicTextEmailTag__uget_subject(this); jm_put_2__hSS(l_propertiesHashMap, jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = jr_str((jls_b36e5d6445e7ff6e != 0L ? jls_b36e5d6445e7ff6e : (jls_b36e5d6445e7ff6e = jr_lit("Body")))); jn_t3 = BasicTextEmailTag__uget_body(this); jm_put_2__hSS(l_propertiesHashMap, jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_anyType = { jn_t4 = BasicTextEmailHelperFactory__new_0(); jn_t5 = BasicTextEmailTag__uget_pageContext(this); jm_getInstance_2__hOU(jn_t4, l_propertiesHashMap, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_method = { jn_t6 = jr_classNameOf(l_anyType); jn_t7 = jr_str((jls_159c0c5f1a03b3c2 != 0L ? jls_159c0c5f1a03b3c2 : (jls_159c0c5f1a03b3c2 = jr_lit("send")))); jm_getMethod_2__hSN(jn_t6, jn_t7, 0L) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_invoke_2__hON(l_method, l_anyType, 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jr_str((jls_eec12e4ed8d1f53e != 0L ? jls_eec12e4ed8d1f53e : (jls_eec12e4ed8d1f53e = jr_lit("Email Sent"))));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_cd70ac6d9837e06a != 0L ? jls_cd70ac6d9837e06a : (jls_cd70ac6d9837e06a = jr_lit("Failed to Send Email."))));
+            if (({ jn_t8 = LogConfigTypes__sget_LOGGING(); jn_t9 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t8, jn_t9) } != 0L)) {
+                { jn_t10 = BasicTextEmailTag__uget_logUtil(this); jn_t11 = jgetf_EXCEPTION(BasicTextEmailTag__uget_commonStrings(this)); jn_t12 = jr_str((jls_f3cc164795ad798a != 0L ? jls_f3cc164795ad798a : (jls_f3cc164795ad798a = jr_lit("send()")))); jm_put_4__hSOSU(jn_t10, jn_t11, this, jn_t12, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailTag__m_doStartTag_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    while (jn_flow == 0) {
+        { jn_t0 = jm_getOut_0(BasicTextEmailTag__uget_pageContext(this)); jn_t1 = jr_strOf(jm_send_0(this)); jm_print_1(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = BasicTextEmailTag__uget_SKIP_BODY(this);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            AbResponseHandler__s_sendJspTagRedirect_2__hUU(BasicTextEmailTag__uget_pageContext(this), l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = BasicTextEmailTag__uget_SKIP_BODY(this);
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

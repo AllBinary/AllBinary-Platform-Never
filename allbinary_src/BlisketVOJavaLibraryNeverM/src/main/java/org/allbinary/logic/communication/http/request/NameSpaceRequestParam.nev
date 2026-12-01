@@ -1,0 +1,623 @@
+# jpackage org.allbinary.logic.communication.http.request
+# jclass NameSpaceRequestParam extends Object
+# jfield NameSpaceRequestParam logUtil nameSpaceVector nameSpacePropertiesHashMap value
+var NameSpaceRequestParam__sinit = 0L;
+func NameSpaceRequestParam__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NameSpaceRequestParam__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NameSpaceRequestParam__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    NameSpaceRequestParam__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__init_2(this: long, p_nameSpace: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_nameSpace = 0L;
+    var l_value = 0L;
+    var l_beginIndex = 0L;
+    var l_packages = 0L;
+    var l_sepTokenizer = 0L;
+    var l_nameSpaceWithPropertiesVector = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_nameSpaceAndPropertiesTokenizer = 0L;
+    var l_packageIndex = 0L;
+    var l_list = 0L;
+    var l_index = 0L;
+    var l_size = 0L;
+    var l_nameSpaceWithProperties = 0L;
+    var l_nameSpaceAndPropertiesVector = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_packageName = 0L;
+    var l_properties = 0L;
+    var l_packagePropertiesHashMap = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    l_nameSpace = p_nameSpace;
+    l_value = p_value;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NameSpaceRequestParam__initFields(this);
+        NameSpaceRequestParam__uset_nameSpaceVector(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        NameSpaceRequestParam__uset_nameSpacePropertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        NameSpaceRequestParam__uset_value(this, l_value);
+        l_beginIndex = jm_indexOf_1__hS(l_nameSpace, NameSpaceRequestParamData__sget_NAME());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_beginIndex < 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_9297318766ad8610 != 0L ? jls_9297318766ad8610 : (jls_9297318766ad8610 = jr_lit("Not a NameSpaceRequest"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_packages = jm_substring_1__hI(l_nameSpace, ((((((((l_beginIndex + jm_length_0(NameSpaceRequestParamData__sget_NAME())) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + jm_length_0(NameSpaceRequestParamData__sget_SEP())) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_sepTokenizer = Tokenizer__new_1(NameSpaceRequestParamData__sget_SEP());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nameSpaceWithPropertiesVector = jm_getTokensFromString_2__hSO(l_sepTokenizer, l_packages, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t4 = NameSpaceRequestParam__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_f8d352755f2e87f4 != 0L ? jls_f8d352755f2e87f4 : (jls_f8d352755f2e87f4 = jr_lit("~000ASep Tokens: ")))); jn_t3 = jm_toString_0(l_nameSpaceWithPropertiesVector); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_eead3ce247b2746e != 0L ? jls_eead3ce247b2746e : (jls_eead3ce247b2746e = jr_lit("NameSpaceRequestParam()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_nameSpaceAndPropertiesTokenizer = Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIES());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_packageIndex = 0L;
+        l_list = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        l_size = jm_size_0(l_nameSpaceWithPropertiesVector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0 && (l_index < l_size)) {
+            l_nameSpaceWithProperties = jm_get_1__hI(l_nameSpaceWithPropertiesVector, ((((l_index = (((l_index + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_clear_0(l_list);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_nameSpaceAndPropertiesVector = jm_getTokensFromString_2__hSO(l_nameSpaceAndPropertiesTokenizer, l_nameSpaceWithProperties, l_list);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                    { jn_t11 = NameSpaceRequestParam__uget_logUtil(this); jn_t12 = { jn_t9 = jr_str((jls_d2a2ad537531bb2d != 0L ? jls_d2a2ad537531bb2d : (jls_d2a2ad537531bb2d = jr_lit("~000APackageName and PackageName Properties Tokens: ")))); jn_t10 = jm_toString_0(l_nameSpaceAndPropertiesVector); jr_concat(jn_t9, jn_t10) }; jn_t13 = jr_str((jls_eead3ce247b2746e != 0L ? jls_eead3ce247b2746e : (jls_eead3ce247b2746e = jr_lit("NameSpaceRequestParam()")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_size_0(l_nameSpaceAndPropertiesVector) > 0L)) {
+                    l_packageName = jm_get_1__hI(l_nameSpaceAndPropertiesVector, 0L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_packageName == 0L)) {
+                            jthrow(Exception__new_1(jr_str((jls_950b78109d36b029 != 0L ? jls_950b78109d36b029 : (jls_950b78109d36b029 = jr_lit("Package Name Is Null"))))));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_add_1__hS(NameSpaceRequestParam__uget_nameSpaceVector(this), l_packageName);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_size_0(l_nameSpaceAndPropertiesVector) > 1L)) {
+                            l_properties = jm_get_1__hI(l_nameSpaceAndPropertiesVector, 1L);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_packagePropertiesHashMap = jm_generatePackagePropertiesHashMap_1__hS(this, l_properties);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                { jn_t14 = NameSpaceRequestParam__uget_nameSpacePropertiesHashMap(this); jn_t15 = jr_strOfLong(l_packageIndex); jm_put_2__hSO(jn_t14, jn_t15, l_packagePropertiesHashMap) };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_packageIndex = ((((l_packageIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t16 = LogConfigTypes__sget_LOGGING(); jn_t17 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t16, jn_t17) } != 0L)) {
+            { jn_t20 = NameSpaceRequestParam__uget_logUtil(this); jn_t21 = { jn_t18 = jr_str((jls_487184aa54967844 != 0L ? jls_487184aa54967844 : (jls_487184aa54967844 = jr_lit("NameSpace: ")))); jn_t19 = jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector(this)); jr_concat(jn_t18, jn_t19) }; jn_t22 = jr_str((jls_eead3ce247b2746e != 0L ? jls_eead3ce247b2746e : (jls_eead3ce247b2746e = jr_lit("NameSpaceRequestParam()")))); jm_putF_3__hSOS(jn_t20, jn_t21, this, jn_t22) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__new_2(p_nameSpace: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NameSpaceRequestParam__clinit();
+    this = jnew(jcid_NameSpaceRequestParam, jsize_NameSpaceRequestParam);
+    NameSpaceRequestParam__init_2(this, p_nameSpace, p_value);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__m_getPackages_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+        { jn_t4 = NameSpaceRequestParam__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_487184aa54967844 != 0L ? jls_487184aa54967844 : (jls_487184aa54967844 = jr_lit("NameSpace: ")))); jn_t3 = jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector(this)); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_f580232678b66446 != 0L ? jls_f580232678b66446 : (jls_f580232678b66446 = jr_lit("getPackages()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = NameSpaceRequestParam__uget_nameSpaceVector(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__m_getPackageProperties_1__pI(this: long, p_packageIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_packageIndex = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_packagePropertiesHashMap = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_packageIndex = p_packageIndex;
+    l_packagePropertiesHashMap = { jn_t0 = NameSpaceRequestParam__uget_nameSpacePropertiesHashMap(this); jn_t1 = jr_strOfLong(l_packageIndex); jm_get_1__hS(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_packagePropertiesHashMap == 0L)) {
+            l_packagePropertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+            { jn_t6 = NameSpaceRequestParam__uget_logUtil(this); jn_t7 = { jn_t4 = jr_str((jls_bd3e56984ad35e27 != 0L ? jls_bd3e56984ad35e27 : (jls_bd3e56984ad35e27 = jr_lit("Package Properties: ")))); jn_t5 = jm_toString_0(l_packagePropertiesHashMap); jr_concat(jn_t4, jn_t5) }; jn_t8 = jr_str((jls_2e0b3e0f04ae0a7e != 0L ? jls_2e0b3e0f04ae0a7e : (jls_2e0b3e0f04ae0a7e = jr_lit("getPackagesProperties()")))); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_packagePropertiesHashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__m_getValue_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+        { jn_t4 = NameSpaceRequestParam__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_4aac263cbef4e0f1 != 0L ? jls_4aac263cbef4e0f1 : (jls_4aac263cbef4e0f1 = jr_lit("~000AValue: ")))); jn_t3 = NameSpaceRequestParam__uget_value(this); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_f1f3bad8d9e30e89 != 0L ? jls_f1f3bad8d9e30e89 : (jls_f1f3bad8d9e30e89 = jr_lit("getValue()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = NameSpaceRequestParam__uget_value(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS(this: long, p_properties: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_properties = 0L;
+    var l_propertiesTokenizer = 0L;
+    var l_packagePropertiesHashMap = 0L;
+    var l_propertyVector = 0L;
+    var l_list = 0L;
+    var l_propertyTokenizer = 0L;
+    var l_index = 0L;
+    var l_size = 0L;
+    var l_property = 0L;
+    var l_propertyNameValueVector = 0L;
+    var l_index2 = 0L;
+    var l_propertyName = 0L;
+    var l_propertyValue = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_properties = p_properties;
+    l_propertiesTokenizer = Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIESSEPARATOR());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_packagePropertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_propertyVector = jm_getTokensFromString_2__hSO(l_propertiesTokenizer, l_properties, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_list = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_propertyTokenizer = Tokenizer__new_1(jgetf_EQUALS(HtmlNameMathData__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        l_size = jm_size_0(l_propertyVector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0 && (l_index < l_size)) {
+            l_property = jm_get_1__hI(l_propertyVector, l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_clear_0(l_list);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_propertyNameValueVector = jm_getTokensFromString_2__hSO(l_propertyTokenizer, l_property, l_list);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index2 = 0L;
+                while (jn_flow == 0 && (l_index2 < jm_size_0(l_propertyNameValueVector))) {
+                    l_propertyName = jm_get_1__hI(l_propertyNameValueVector, ((((l_index2 = (((l_index2 + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_size_0(l_propertyNameValueVector) > 1L)) {
+                            l_propertyValue = jm_get_1__hI(l_propertyNameValueVector, ((((l_index2 = (((l_index2 + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                                    { jn_t4 = NameSpaceRequestParam__uget_logUtil(this); jn_t5 = jr_concat({ jn_t2 = jr_concat(jr_str((jls_214bfcd6936e49ee != 0L ? jls_214bfcd6936e49ee : (jls_214bfcd6936e49ee = jr_lit("~000AProperty Name: ")))), l_propertyName); jn_t3 = jr_str((jls_8ed3f26add3fbd2f != 0L ? jls_8ed3f26add3fbd2f : (jls_8ed3f26add3fbd2f = jr_lit("~000AProperty Value: ")))); jr_concat(jn_t2, jn_t3) }, l_propertyValue); jn_t6 = jr_str((jls_71e43247d0ac4c3d != 0L ? jls_71e43247d0ac4c3d : (jls_71e43247d0ac4c3d = jr_lit("generatePackagePropertiesHashMap()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_put_2__hSS(l_packagePropertiesHashMap, l_propertyName, l_propertyValue);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        } else {
+                            jm_put_2__hSS(l_packagePropertiesHashMap, l_propertyName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_packagePropertiesHashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,326 @@
+# jpackage org.allbinary.graphics.draw
+# jclass DrawStringUtil extends Object
+# jfield DrawStringUtil EMPTY_STRING anchor
+var DrawStringUtil__sinit = 0L;
+var DrawStringUtil__sv_instance = 0L;
+func DrawStringUtil__sget_instance() -> long {
+    DrawStringUtil__clinit();
+    DrawStringUtil__sv_instance
+};
+func DrawStringUtil__sset_instance(v: long) -> long {
+    DrawStringUtil__clinit();
+    DrawStringUtil__sv_instance = v;
+    v
+};
+func DrawStringUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DrawStringUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DrawStringUtil__sinit = 1L;
+        Object__clinit();
+        DrawStringUtil__sv_instance = DrawStringUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DrawStringUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    DrawStringUtil__uset_EMPTY_STRING(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DrawStringUtil__uset_anchor(this, Anchor__sget_TOP_LEFT());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DrawStringUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = DrawStringUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DrawStringUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DrawStringUtil__clinit();
+    this = jnew(jcid_DrawStringUtil, jsize_DrawStringUtil);
+    DrawStringUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DrawStringUtil__s_getInstance_0() -> long {
+    DrawStringUtil__clinit();
+    DrawStringUtil__sget_instance()
+};
+func DrawStringUtil__m_drawCenterString_6__pOSIIII(this: long, p_graphics: long, p_string: long, p_offset: long, p_length: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_string = 0L;
+    var l_offset = 0L;
+    var l_length = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_width = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_graphics = p_graphics;
+    l_string = p_string;
+    l_offset = p_offset;
+    l_length = p_length;
+    l_x = p_x;
+    l_y = p_y;
+    l_width = jishr(jm_substringWidth_3__hSII(jm_getFont_0(l_graphics), l_string, l_offset, l_length), 1L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            jm_drawSubstring_6__hSIIIII(l_graphics, l_string, l_offset, l_length, ((((l_x - l_width) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_y, DrawStringUtil__uget_anchor(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t8 = jm_toString_0(jm_appendint_1__hI({ jn_t6 = jm_appendint_1__hI({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_814f3be371c3748b != 0L ? jls_814f3be371c3748b : (jls_814f3be371c3748b = jr_lit("Exception: stringLength: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_length_0(l_string); jm_appendint_1__hI(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_e13d54c7bd4cdfa3 != 0L ? jls_e13d54c7bd4cdfa3 : (jls_e13d54c7bd4cdfa3 = jr_lit(" offset: ")))); jm_append_1__hS(jn_t4, jn_t5) }, l_offset); jn_t7 = jr_str((jls_5aa20981117f986d != 0L ? jls_5aa20981117f986d : (jls_5aa20981117f986d = jr_lit(" currentLength: ")))); jm_append_1__hS(jn_t6, jn_t7) }, l_length)); jn_t9 = jr_str((jls_4f02c23eee77f0ff != 0L ? jls_4f02c23eee77f0ff : (jls_4f02c23eee77f0ff = jr_lit("drawCenterString")))); PreLogUtil__s_put_3__hSOS(jn_t8, this, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DrawStringUtil__m_drawCenterStrings_6__pOAIIII(this: long, p_graphics: long, p_stringArray: long, p_maxWidth: long, p_charHeight: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_stringArray = 0L;
+    var l_maxWidth = 0L;
+    var l_charHeight = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_extraLines = 0L;
+    var l_index = 0L;
+    var jfirst_N69122 = false;
+    var l_string = 0L;
+    var l_width = 0L;
+    var l_minTotalLines = 0L;
+    var l_linePortion = 0L;
+    var l_offset = 0L;
+    var l_currentLength = 0L;
+    var l_size = 0L;
+    l_graphics = p_graphics;
+    l_stringArray = p_stringArray;
+    l_maxWidth = p_maxWidth;
+    l_charHeight = p_charHeight;
+    l_x = p_x;
+    l_y = p_y;
+    l_extraLines = 0L;
+    l_index = 0L;
+    jfirst_N69122 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N69122)) {
+            l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N69122 = false;
+        if ((!(l_index < jr_alen(l_stringArray)))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_string = jr_aget(l_stringArray, l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_string != DrawStringUtil__uget_EMPTY_STRING(this))) {
+                l_width = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_string);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_minTotalLines = 1L;
+                    if ((l_width > l_maxWidth)) {
+                        l_minTotalLines = ((((jidiv(l_width, l_maxWidth) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    l_linePortion = jidiv(jm_length_0(l_string), l_minTotalLines);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_offset = 0L;
+                    l_currentLength = l_linePortion;
+                    l_size = jm_length_0(l_string);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    while (jn_flow == 0 && (l_offset < l_size)) {
+                        if ((((((l_offset + l_currentLength) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) > l_size)) {
+                            l_currentLength = ((((l_size - l_offset) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                            0
+                        };
+                        if ((((((l_offset + l_currentLength) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) != l_size)) {
+                            while (((l_currentLength > 0L) && (jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ((((l_offset + l_currentLength) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) != 32L))) {
+                                l_currentLength = ((((l_currentLength - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                                0
+                            };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                if ((l_currentLength <= 4L)) {
+                                    l_currentLength = l_linePortion;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_drawCenterString_6__hOSIIII(this, l_graphics, l_string, l_offset, l_currentLength, l_x, ((((l_y + ((((((((l_index + ((((l_extraLines = (((l_extraLines + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) * l_charHeight) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_offset = ((((l_offset + l_currentLength) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                            l_currentLength = l_linePortion;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 2) {
+                        jn_flow = 0;
+                        0
+                    };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_extraLines = ((((l_extraLines - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

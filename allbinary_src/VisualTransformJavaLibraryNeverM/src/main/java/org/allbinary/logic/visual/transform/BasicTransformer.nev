@@ -1,0 +1,968 @@
+# jpackage org.allbinary.logic.visual.transform
+# jclass BasicTransformer extends AbTransformer
+# jfield BasicTransformer logUtil streamUtil abeClientInformation
+var BasicTransformer__sinit = 0L;
+func BasicTransformer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicTransformer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTransformer__sinit = 1L;
+        AbTransformer__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTransformer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicTransformer__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTransformer__uset_streamUtil(this, StreamUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTransformer__init_2(this: long, p_abeClientInformation: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_transformInfoInterface = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_transformInfoInterface = p_transformInfoInterface;
+    AbTransformer__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTransformer__initFields(this);
+        BasicTransformer__uset_abeClientInformation(this, l_abeClientInformation);
+        jm_setTemplateAsInputStream_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTransformer__new_2(p_abeClientInformation: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicTransformer__clinit();
+    this = jnew(jcid_BasicTransformer, jsize_BasicTransformer);
+    BasicTransformer__init_2(this, p_abeClientInformation, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var l_outputStream = 0L;
+    var l_inputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_abCrypt = 0L;
+    var l_decrypted = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_e = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jsave_N73428 = 0L;
+    l_file = p_file;
+    l_outputStream = 0L;
+    l_inputStream = 0L;
+    while (jn_flow == 0) {
+        l_outputStream = ByteArrayOutputStream__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_outputStream = { jn_t0 = BasicTransformer__uget_streamUtil(this); jn_t1 = jr_newArray(16384L); jm_get_3__hOOA(jn_t0, l_inputStream, l_outputStream, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_abCrypt = { jn_t5 = KeySpecFactory__sget_DESEDE(); jn_t6 = { jn_t2 = AbKeys__s_getInstance_0(); jn_t3 = BasicTransformer__uget_abeClientInformation(this); jn_t4 = jm_getAbsolutePath_0(l_file); jm_getKey_2__hOS(jn_t2, jn_t3, jn_t4) }; AbCrypt__new_2(jn_t5, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_decrypted = jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                { jn_t11 = BasicTransformer__uget_logUtil(this); jn_t12 = { jn_t9 = jr_str((jls_d4cdd14ac31db1af != 0L ? jls_d4cdd14ac31db1af : (jls_d4cdd14ac31db1af = jr_lit("Decrypted Template: ~000A")))); jn_t10 = jr_strOf(jr_newString1(l_decrypted)); jr_concat(jn_t9, jn_t10) }; jn_t13 = jr_str((jls_03d94b40e3a186d3 != 0L ? jls_03d94b40e3a186d3 : (jls_03d94b40e3a186d3 = jr_lit("setEncryptedTemplateFileAsInputStream(file)")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setInputStream_1__hO(this, ByteArrayInputStream__new_1(l_decrypted));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setURIResolver_1__hO(this, BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t14 = LogConfigTypes__sget_LOGGING(); jn_t15 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t14, jn_t15) } != 0L)) {
+            l_stringBuffer = StringMaker__new_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_e633bb0b386846f2 != 0L ? jls_e633bb0b386846f2 : (jls_e633bb0b386846f2 = jr_lit("Failed to get Encrypted File: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_61bfb5ce776f39d8 != 0L ? jls_61bfb5ce776f39d8 : (jls_61bfb5ce776f39d8 = jr_lit(" ~000AName:")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_getName_0(l_file));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t16 = BasicTransformer__uget_logUtil(this); jn_t17 = jm_toString_0(l_stringBuffer); jn_t18 = jr_str((jls_bc1c0301bdd47e4b != 0L ? jls_bc1c0301bdd47e4b : (jls_bc1c0301bdd47e4b = jr_lit("setEncryptedTemplateFileAsInputStream()")))); jm_put_4__hSOSU(jn_t16, jn_t17, this, jn_t18, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N73428 = jexc;
+        jexc = 0L;
+        jm_close_1__hO(BasicTransformer__uget_streamUtil(this), l_outputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_1__hO(BasicTransformer__uget_streamUtil(this), l_inputStream);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N73428;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTransformer__m_setEncryptedTemplateAsInputStream_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_outputStream = 0L;
+    var l_inputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_abCrypt = 0L;
+    var l_decrypted = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_e = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jsave_N74571 = 0L;
+    l_outputStream = 0L;
+    l_inputStream = 0L;
+    while (jn_flow == 0) {
+        l_outputStream = ByteArrayOutputStream__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_inputStream = ByteArrayInputStream__new_1(jm_getBytes_0(jm_getTemplate_0(jm_getTransformInfoInterface_0(this))));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_outputStream = { jn_t0 = BasicTransformer__uget_streamUtil(this); jn_t1 = jr_newArray(16384L); jm_get_3__hOOA(jn_t0, l_inputStream, l_outputStream, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_abCrypt = { jn_t5 = KeySpecFactory__sget_DESEDE(); jn_t6 = { jn_t2 = AbKeys__s_getInstance_0(); jn_t3 = BasicTransformer__uget_abeClientInformation(this); jn_t4 = jm_getName_0(jm_getTransformInfoInterface_0(this)); jm_getKey_2__hOS(jn_t2, jn_t3, jn_t4) }; AbCrypt__new_2(jn_t5, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_decrypted = jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                { jn_t11 = BasicTransformer__uget_logUtil(this); jn_t12 = { jn_t9 = jr_str((jls_d4cdd14ac31db1af != 0L ? jls_d4cdd14ac31db1af : (jls_d4cdd14ac31db1af = jr_lit("Decrypted Template: ~000A")))); jn_t10 = jm_toString_0(l_decrypted); jr_concat(jn_t9, jn_t10) }; jn_t13 = jr_str((jls_72ca52ccf6c7bd89 != 0L ? jls_72ca52ccf6c7bd89 : (jls_72ca52ccf6c7bd89 = jr_lit("setEncryptedTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setInputStream_1__hO(this, ByteArrayInputStream__new_1(l_decrypted));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setURIResolver_1__hO(this, BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t14 = LogConfigTypes__sget_LOGGING(); jn_t15 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t14, jn_t15) } != 0L)) {
+            { jn_t18 = BasicTransformer__uget_logUtil(this); jn_t19 = { jn_t16 = jr_str((jls_e20540aa59f7913c != 0L ? jls_e20540aa59f7913c : (jls_e20540aa59f7913c = jr_lit("Failed to set with template: ")))); jn_t17 = jr_strOf(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this))); jr_concat(jn_t16, jn_t17) }; jn_t20 = jr_str((jls_bc1c0301bdd47e4b != 0L ? jls_bc1c0301bdd47e4b : (jls_bc1c0301bdd47e4b = jr_lit("setEncryptedTemplateFileAsInputStream()")))); jm_put_4__hSOSU(jn_t18, jn_t19, this, jn_t20, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N74571 = jexc;
+        jexc = 0L;
+        jm_close_1__hO(BasicTransformer__uget_streamUtil(this), l_outputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_1__hO(BasicTransformer__uget_streamUtil(this), l_inputStream);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N74571;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTransformer__m_setTemplateAsInputStream_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputStream = 0L;
+    var l_outputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_transformInfoTemplateData = 0L;
+    var l_pathUtil = 0L;
+    var l_extension = 0L;
+    var l_filePath = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var l_stringBuffer = 0L;
+    var l_encFile = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var l_file = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    var jn_t25 = 0L;
+    var jn_t26 = 0L;
+    var jn_t27 = 0L;
+    var jn_t28 = 0L;
+    var jn_t29 = 0L;
+    var jn_t30 = 0L;
+    var jn_t31 = 0L;
+    var jn_t32 = 0L;
+    var jn_t33 = 0L;
+    var jn_t34 = 0L;
+    var jn_t35 = 0L;
+    var jn_t36 = 0L;
+    var jn_t37 = 0L;
+    var jn_t38 = 0L;
+    var jn_t39 = 0L;
+    var jn_t40 = 0L;
+    var l_stringBuffer_d1 = 0L;
+    var l_file_d1 = 0L;
+    var jn_t41 = 0L;
+    var jn_t42 = 0L;
+    var l_e = 0L;
+    var jn_t43 = 0L;
+    var jn_t44 = 0L;
+    var jn_t45 = 0L;
+    var jn_t46 = 0L;
+    var jn_t47 = 0L;
+    var jsave_N75535 = 0L;
+    l_inputStream = 0L;
+    l_outputStream = 0L;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t2 = BasicTransformer__uget_logUtil(this); jn_t3 = jm_log_0(jm_getTransformInfoInterface_0(this)); jn_t4 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_transformInfoTemplateData = TransformInfoTemplateData__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_pathUtil = PathUtil__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)) != 0L)) {
+                l_extension = jm_getExtensionWithAbPath_1__hU(l_pathUtil, jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_filePath = jm_getWithoutExtensionWithAbPath_1__hU(l_pathUtil, jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+                        { jn_t7 = BasicTransformer__uget_logUtil(this); jn_t8 = jm_log_0(jm_getTransformInfoInterface_0(this)); jn_t9 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t7, jn_t8, this, jn_t9) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jm_compareTo_1__hS(l_extension, jgetf_UNCRYPTED_EXTENSION(l_transformInfoTemplateData)) == 0L)) {
+                        l_stringBuffer = StringMaker__new_0();
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_stringBuffer, l_filePath);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_stringBuffer, jgetf_ENCRYPTED_EXTENSION(l_transformInfoTemplateData));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_encFile = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if (({ jn_t10 = LogConfigTypes__sget_LOGGING(); jn_t11 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t10, jn_t11) } != 0L)) {
+                                { jn_t12 = BasicTransformer__uget_logUtil(this); jn_t13 = jm_log_0(jm_getTransformInfoInterface_0(this)); jn_t14 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t12, jn_t13, this, jn_t14) };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if (({ jn_t15 = LogConfigTypes__sget_LOGGING(); jn_t16 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t15, jn_t16) } != 0L)) {
+                                l_stringBuffer = StringMaker__new_0();
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jm_append_1__hS(l_stringBuffer, jr_str((jls_b548cb33e71f0e25 != 0L ? jls_b548cb33e71f0e25 : (jls_b548cb33e71f0e25 = jr_lit("Encrypted Template File isFile=")))));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jm_appendboolean_1__hZ(l_stringBuffer, jm_isFile_0(l_encFile));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jm_append_1__hS(l_stringBuffer, jr_str((jls_ffcf25629df2e820 != 0L ? jls_ffcf25629df2e820 : (jls_ffcf25629df2e820 = jr_lit("~000AEncTemplateFilePath: ")))));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_encFile));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    { jn_t17 = BasicTransformer__uget_logUtil(this); jn_t18 = jm_toString_0(l_stringBuffer); jn_t19 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t17, jn_t18, this, jn_t19) };
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if ((jm_isFile_0(l_encFile) != 0L)) {
+                                jm_setEncryptedTemplateFileAsInputStream_1__hO(this, l_encFile);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jn_ret = 0L;
+                                    jn_flow = 1;
+                                    0
+                                };
+                                0
+                            } else {
+                                l_file = AbFile__s_createAbFileFromAbPath_1__hU(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this)));
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if (({ jn_t20 = LogConfigTypes__sget_LOGGING(); jn_t21 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t20, jn_t21) } != 0L)) {
+                                        { jn_t22 = BasicTransformer__uget_logUtil(this); jn_t23 = jm_log_0(jm_getTransformInfoInterface_0(this)); jn_t24 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t22, jn_t23, this, jn_t24) };
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if (({ jn_t25 = LogConfigTypes__sget_LOGGING(); jn_t26 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t25, jn_t26) } != 0L)) {
+                                        { jn_t29 = BasicTransformer__uget_logUtil(this); jn_t30 = { jn_t27 = jr_str((jls_107e5f030ef3d7e5 != 0L ? jls_107e5f030ef3d7e5 : (jls_107e5f030ef3d7e5 = jr_lit("Template File isFile=")))); jn_t28 = jr_strOfBool(jm_isFile_0(l_file)); jr_concat(jn_t27, jn_t28) }; jn_t31 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t29, jn_t30, this, jn_t31) };
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if ((jm_isFile_0(l_file) != 0L)) {
+                                        l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            l_outputStream = ByteArrayOutputStream__new_0();
+                                            if ((jexc != 0L)) {
+                                                jn_flow = 2;
+                                                0
+                                            };
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            l_outputStream = { jn_t32 = BasicTransformer__uget_streamUtil(this); jn_t33 = jr_newArray(16384L); jm_get_3__hOOA(jn_t32, l_inputStream, l_outputStream, jn_t33) };
+                                            if ((jexc != 0L)) {
+                                                jn_flow = 2;
+                                                0
+                                            };
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            if (({ jn_t34 = LogConfigTypes__sget_LOGGING(); jn_t35 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t34, jn_t35) } != 0L)) {
+                                                { jn_t38 = BasicTransformer__uget_logUtil(this); jn_t39 = { jn_t36 = jr_str((jls_80e93535aac12a35 != 0L ? jls_80e93535aac12a35 : (jls_80e93535aac12a35 = jr_lit("Template: ")))); jn_t37 = jm_toString_0(l_outputStream); jr_concat(jn_t36, jn_t37) }; jn_t40 = jr_str((jls_f9064c629e5c6f3e != 0L ? jls_f9064c629e5c6f3e : (jls_f9064c629e5c6f3e = jr_lit("getTemplateAsInputStream()")))); jm_putF_3__hSOS(jn_t38, jn_t39, this, jn_t40) };
+                                                if ((jexc != 0L)) {
+                                                    jn_flow = 2;
+                                                    0
+                                                };
+                                                0
+                                            };
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            jm_setInputStream_1__hO(this, ByteArrayInputStream__new_1(jm_toByteArray_0(l_outputStream)));
+                                            if ((jexc != 0L)) {
+                                                jn_flow = 2;
+                                                0
+                                            };
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            jm_setURIResolver_1__hO(this, BasicUriResolver__new_1(jgetf_UNCRYPTED_EXTENSION(l_transformInfoTemplateData)));
+                                            if ((jexc != 0L)) {
+                                                jn_flow = 2;
+                                                0
+                                            };
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            jn_ret = 0L;
+                                            jn_flow = 1;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    } else if ((jm_compareTo_1__hS(l_extension, jgetf_ENCRYPTED_EXTENSION(l_transformInfoTemplateData)) == 0L)) {
+                        l_stringBuffer_d1 = StringMaker__new_0();
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_stringBuffer_d1, l_filePath);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_stringBuffer_d1, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_append_1__hS(l_stringBuffer_d1, jgetf_ENCRYPTED_EXTENSION(l_transformInfoTemplateData));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_file_d1 = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer_d1));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if ((jm_isFile_0(l_file_d1) != 0L)) {
+                                jm_setEncryptedTemplateFileAsInputStream_1__hO(this, l_file_d1);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    } else {
+                        jthrow(Exception__new_1({ jn_t41 = jr_str((jls_a520cd61f5bdc868 != 0L ? jls_a520cd61f5bdc868 : (jls_a520cd61f5bdc868 = jr_lit("View Template File Type Is Not Recognized: ")))); jn_t42 = jr_strOf(jm_getTemplateFilePath_0(jm_getTransformInfoInterface_0(this))); jr_concat(jn_t41, jn_t42) }));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                jm_setEncryptedTemplateAsInputStream_0(this);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t43 = LogConfigTypes__sget_LOGGING(); jn_t44 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t43, jn_t44) } != 0L)) {
+                { jn_t45 = BasicTransformer__uget_logUtil(this); jn_t46 = jr_str((jls_eef3ed00fb21ff27 != 0L ? jls_eef3ed00fb21ff27 : (jls_eef3ed00fb21ff27 = jr_lit("Failed to get Template Data")))); jn_t47 = jr_str((jls_aa878ccd934dd43e != 0L ? jls_aa878ccd934dd43e : (jls_aa878ccd934dd43e = jr_lit("setTemplateAsInputStream()")))); jm_put_4__hSOSU(jn_t45, jn_t46, this, jn_t47, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N75535 = jexc;
+        jexc = 0L;
+        jm_close_1__hO(BasicTransformer__uget_streamUtil(this), l_outputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_1__hO(BasicTransformer__uget_streamUtil(this), l_inputStream);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N75535;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jthrow(Exception__new_1(jr_str((jls_da227084c7205889 != 0L ? jls_da227084c7205889 : (jls_da227084c7205889 = jr_lit("Error setTemplateAsInputStream()"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

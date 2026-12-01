@@ -1,0 +1,185 @@
+# jpackage org.allbinary.layer
+# jclass LayerProcessor extends Object implements LayerProcessorInterface
+# jfield LayerProcessor commonStrings layerManager
+var LayerProcessor__sinit = 0L;
+func LayerProcessor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LayerProcessor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LayerProcessor__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LayerProcessor__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LayerProcessor__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LayerProcessor__init_1(this: long, p_layerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerManager = 0L;
+    l_layerManager = p_layerManager;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LayerProcessor__initFields(this);
+        LayerProcessor__uset_layerManager(this, l_layerManager);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LayerProcessor__new_1(p_layerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LayerProcessor__clinit();
+    this = jnew(jcid_LayerProcessor, jsize_LayerProcessor);
+    LayerProcessor__init_1(this, p_layerManager);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LayerProcessor__m_processAt_3__pOOI(this: long, p_allBinaryLayerManager: long, p_layerInterface: long, p_index: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_layerInterface = 0L;
+    var l_index = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_layerInterface = p_layerInterface;
+    l_index = p_index;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LayerProcessor__m_isProcessorLayer_1__pO(this: long, p_layerInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    l_layerInterface = p_layerInterface;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LayerProcessor__m_getLayerManager_0(this: long) -> long {
+    LayerProcessor__uget_layerManager(this)
+};
+func LayerProcessor__m_process_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_layerManager = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69925 = false;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_layerManager = jm_getLayerManager_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_getSize_0(l_layerManager);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N69925 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69925)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69925 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_processAt_3__hOOI(this, l_allBinaryLayerManager, jm_getLayerAt_1__hI(l_layerManager, l_index), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

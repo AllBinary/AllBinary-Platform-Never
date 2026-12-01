@@ -1,0 +1,438 @@
+# jpackage org.allbinary.logic.math.permutations
+# jclass OrderedIntArrayPermutationUtil extends Object
+# jfield OrderedIntArrayPermutationUtil TOTAL_ITERATIONS_TABLE FINISHED
+var OrderedIntArrayPermutationUtil__sinit = 0L;
+var OrderedIntArrayPermutationUtil__sv_instance = 0L;
+func OrderedIntArrayPermutationUtil__sget_instance() -> long {
+    OrderedIntArrayPermutationUtil__clinit();
+    OrderedIntArrayPermutationUtil__sv_instance
+};
+func OrderedIntArrayPermutationUtil__sset_instance(v: long) -> long {
+    OrderedIntArrayPermutationUtil__clinit();
+    OrderedIntArrayPermutationUtil__sv_instance = v;
+    v
+};
+func OrderedIntArrayPermutationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OrderedIntArrayPermutationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderedIntArrayPermutationUtil__sinit = 1L;
+        Object__clinit();
+        OrderedIntArrayPermutationUtil__sv_instance = OrderedIntArrayPermutationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OrderedIntArrayPermutationUtil__uset_TOTAL_ITERATIONS_TABLE(this, jr_str((jls_e483b7d6ace86667 != 0L ? jls_e483b7d6ace86667 : (jls_e483b7d6ace86667 = jr_lit("Total Iterations: ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderedIntArrayPermutationUtil__uset_FINISHED(this, jr_str((jls_38dad1ce6ec35505 != 0L ? jls_38dad1ce6ec35505 : (jls_38dad1ce6ec35505 = jr_lit("~000AFINISHED")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__s_getInstance_0() -> long {
+    OrderedIntArrayPermutationUtil__clinit();
+    OrderedIntArrayPermutationUtil__sget_instance()
+};
+func OrderedIntArrayPermutationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderedIntArrayPermutationUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OrderedIntArrayPermutationUtil__clinit();
+    this = jnew(jcid_OrderedIntArrayPermutationUtil, jsize_OrderedIntArrayPermutationUtil);
+    OrderedIntArrayPermutationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__m_getNext_1__pA(this: long, p_data: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_data = 0L;
+    var l_length = 0L;
+    var l_i = 0L;
+    var l_j = 0L;
+    l_data = p_data;
+    l_length = jr_alen(l_data);
+    l_i = ((((l_length - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    while ((jr_aget(l_data, ((((l_i - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= jr_aget(l_data, l_i))) {
+        l_i = ((((l_i - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_j = l_length;
+        while ((jr_aget(l_data, ((((l_j - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) <= jr_aget(l_data, ((((l_i - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)))) {
+            l_j = ((((l_j - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_swap_3__hAII(this, l_data, ((((l_i - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((l_j - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        l_j = l_length;
+        while (jn_flow == 0 && (l_i < l_j)) {
+            jm_swap_3__hAII(this, l_data, ((((l_i - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((l_j - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                l_j = ((((l_j - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__m_swap_3__pAII(this: long, p_data: long, p_a: long, p_b: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_data = 0L;
+    var l_a = 0L;
+    var l_b = 0L;
+    var l_temp = 0L;
+    l_data = p_data;
+    l_a = p_a;
+    l_b = p_b;
+    l_temp = jr_aget(l_data, l_a);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(l_data, l_a, jr_aget(l_data, l_b));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(l_data, l_b, l_temp);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__m_factorial_1__pI(this: long, p_dataLength: long) -> long {
+    var jn_flow = 0;
+    var l_dataLength = 0L;
+    var l_temp = 0L;
+    var l_i = 0L;
+    var jfirst_N67704 = false;
+    l_dataLength = p_dataLength;
+    l_temp = 1L;
+    if ((l_dataLength > 1L)) {
+        l_i = 1L;
+        jfirst_N67704 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67704)) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67704 = false;
+            if ((!(l_i <= l_dataLength))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_temp = jlmul(l_temp, l_i);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    l_temp
+};
+func OrderedIntArrayPermutationUtil__m_generate_2__pAO(this: long, p_data: long, p_visitor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_data = 0L;
+    var l_visitor = 0L;
+    var l_iterations = 0L;
+    var l_count = 0L;
+    var jfirst_N67994 = false;
+    l_data = p_data;
+    l_visitor = p_visitor;
+    l_iterations = jm_factorial_1__hI(this, jr_alen(l_data));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jr_print(OrderedIntArrayPermutationUtil__uget_TOTAL_ITERATIONS_TABLE(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jr_println(jr_strOfLong(l_iterations));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_count = 0L;
+        jfirst_N67994 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67994)) {
+                l_count = jladd(l_count, 1L);
+                0
+            };
+            jfirst_N67994 = false;
+            if ((!(l_count < jlsub(l_iterations, 1L)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_getNext_1__hA(this, l_data);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_visit_1__hO(l_visitor, this);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jr_println(OrderedIntArrayPermutationUtil__uget_FINISHED(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderedIntArrayPermutationUtil__s_main_1__pA(p_args: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_args = 0L;
+    var l_TOTAL = 0L;
+    var l_data = 0L;
+    var l_i = 0L;
+    var jfirst_N68330 = false;
+    var l_permutationVisitor = 0L;
+    var l_ORIGINAL_DATA_LABEL = 0L;
+    OrderedIntArrayPermutationUtil__clinit();
+    l_args = p_args;
+    l_TOTAL = 3L;
+    l_data = jr_newArray(l_TOTAL);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = 0L;
+        jfirst_N68330 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68330)) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68330 = false;
+            if ((!(l_i < l_TOTAL))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_data, l_i, l_i);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_permutationVisitor = IntPermutationVisitor__new_1(l_data);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_ORIGINAL_DATA_LABEL = jr_str((jls_2b8d7c3d3a3d658a != 0L ? jls_2b8d7c3d3a3d658a : (jls_2b8d7c3d3a3d658a = jr_lit("Original Data: "))));
+        jr_print(l_ORIGINAL_DATA_LABEL);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_print_2__hAO(l_permutationVisitor, l_data, StringMaker__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_generate_2__hAO(OrderedIntArrayPermutationUtil__s_getInstance_0(), l_data, l_permutationVisitor);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

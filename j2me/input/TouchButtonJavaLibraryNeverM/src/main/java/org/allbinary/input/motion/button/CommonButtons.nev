@@ -1,0 +1,160 @@
+# jpackage org.allbinary.input.motion.button
+# jclass CommonButtons extends Object
+# jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+var CommonButtons__sinit = 0L;
+var CommonButtons__sv_instance = 0L;
+func CommonButtons__sget_instance() -> long {
+    CommonButtons__clinit();
+    CommonButtons__sv_instance
+};
+func CommonButtons__sset_instance(v: long) -> long {
+    CommonButtons__clinit();
+    CommonButtons__sv_instance = v;
+    v
+};
+func CommonButtons__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CommonButtons__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommonButtons__sinit = 1L;
+        Object__clinit();
+        CommonButtons__sv_instance = CommonButtons__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonButtons__initFields(this: long) -> long {
+    0L
+};
+func CommonButtons__s_getInstance_0() -> long {
+    CommonButtons__clinit();
+    CommonButtons__sget_instance()
+};
+func CommonButtons__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayInfo = 0L;
+    var l_commonButtonSize = 0L;
+    var l_totalColumns = 0L;
+    var l_totalRows = 0L;
+    var l_max = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommonButtons__initFields(this);
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonButtonSize = 128L;
+        while (jn_flow == 0 && (l_commonButtonSize > 64L)) {
+            l_totalColumns = jidiv(jm_getLastWidth_0(l_displayInfo), l_commonButtonSize);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_totalRows = jidiv(jm_getLastHeight_0(l_displayInfo), l_commonButtonSize);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_max = l_totalColumns;
+                if ((l_totalRows > l_max)) {
+                    l_max = l_totalRows;
+                    0
+                };
+                if ((l_max > 9L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_commonButtonSize = jishr(l_commonButtonSize, 1L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CommonButtons__uset_STANDARD_BUTTON_SIZE(this, l_commonButtonSize);
+        CommonButtons__uset_NORMAL_BUTTON(this, { jn_t0 = jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()); jn_t1 = CommonButtons__uget_STANDARD_BUTTON_SIZE(this); jn_t2 = CommonButtons__uget_STANDARD_BUTTON_SIZE(this); Rectangle__new_3(jn_t0, jn_t1, jn_t2) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CommonButtons__uset_LARGE_BUTTON(this, { jn_t3 = jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()); jn_t4 = jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1L); jn_t5 = jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1L); Rectangle__new_3(jn_t3, jn_t4, jn_t5) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonButtons__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CommonButtons__clinit();
+    this = jnew(jcid_CommonButtons, jsize_CommonButtons);
+    CommonButtons__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

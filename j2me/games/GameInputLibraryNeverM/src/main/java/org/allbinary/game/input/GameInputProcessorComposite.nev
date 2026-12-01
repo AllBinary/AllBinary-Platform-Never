@@ -1,0 +1,149 @@
+# jpackage org.allbinary.game.input
+# jclass GameInputProcessorComposite extends PlayerGameInput
+# jfield GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
+var GameInputProcessorComposite__sinit = 0L;
+func GameInputProcessorComposite__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GameInputProcessorComposite__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameInputProcessorComposite__sinit = 1L;
+        PlayerGameInput__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInputProcessorComposite__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GameInputProcessorComposite__uset_NAME_LABEL(this, jr_str((jls_8053cee7b2413613 != 0L ? jls_8053cee7b2413613 : (jls_8053cee7b2413613 = jr_lit(" GameInputProcessorInterface: ")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInputProcessorComposite__init_2(this: long, p_name: long, p_gameInputProcessorInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_gameInputProcessorInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_name = p_name;
+    l_gameInputProcessorInterface = p_gameInputProcessorInterface;
+    { jn_t0 = BasicArrayListD__new_0(); jn_t1 = BasicArrayListD__new_0(); PlayerGameInput__init_3(this, jn_t0, jn_t1, (-1L)) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameInputProcessorComposite__initFields(this);
+        GameInputProcessorComposite__uset_name(this, l_name);
+        GameInputProcessorComposite__uset_gameInputProcessorInterface(this, l_gameInputProcessorInterface);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInputProcessorComposite__new_2(p_name: long, p_gameInputProcessorInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameInputProcessorComposite__clinit();
+    this = jnew(jcid_GameInputProcessorComposite, jsize_GameInputProcessorComposite);
+    GameInputProcessorComposite__init_2(this, p_name, p_gameInputProcessorInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInputProcessorComposite__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        l_list = jm_getGameKeyEventList_0(this);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_onInput_1__hO(GameInputProcessorComposite__uget_gameInputProcessorInterface(this), l_list);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = GameInputProcessorComposite__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(GameInputProcessorComposite__uget_commonStrings(this)); jn_t2 = jgetf_UPDATE(GameInputProcessorComposite__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameInputProcessorComposite__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    jm_toString_0({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = PlayerGameInput__m_toString_0(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = GameInputProcessorComposite__uget_NAME_LABEL(this); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = GameInputProcessorComposite__uget_name(this); jm_append_1__hS(jn_t4, jn_t5) })
+};
+

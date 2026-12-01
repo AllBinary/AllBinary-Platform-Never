@@ -1,0 +1,153 @@
+# jpackage org.allbinary.media.audio
+# jclass Sound extends Object implements SoundInterface Runnable
+# jfield Sound resource player
+var Sound__sinit = 0L;
+func Sound__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Sound__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Sound__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Sound__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Sound__uset_player(this, NoPlayer__sget_NO_PLAYER());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Sound__init_1(this: long, p_resource: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resource = 0L;
+    l_resource = p_resource;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Sound__initFields(this);
+        Sound__uset_resource(this, l_resource);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Sound__new_1(p_resource: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Sound__clinit();
+    this = jnew(jcid_Sound, jsize_Sound);
+    Sound__init_1(this, p_resource);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Sound__m_getResource_0(this: long) -> long {
+    Sound__uget_resource(this)
+};
+func Sound__m_getPlayerP_0(this: long) -> long {
+    Sound__uget_player(this)
+};
+func Sound__m_setPlayerP_1__pO(this: long, p_player: long) -> long {
+    var l_player = 0L;
+    l_player = p_player;
+    Sound__uset_player(this, l_player);
+    0L
+};
+func Sound__m_init_0(this: long) -> long {
+    0L
+};
+func Sound__m_getDuration_0(this: long) -> long {
+    (-1L)
+};
+func Sound__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jm_start_0(Sound__uget_player(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jgetf_RUN(l_commonStrings); PreLogUtil__s_put_3__hSOS(jn_t0, this, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

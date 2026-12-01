@@ -1,0 +1,141 @@
+# jpackage org.allbinary.media.graphics.geography.map
+# jclass CachingGeographicMapCellPositionFactory extends BasicGeographicMapCellPositionFactory
+var CachingGeographicMapCellPositionFactory__sinit = 0L;
+func CachingGeographicMapCellPositionFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CachingGeographicMapCellPositionFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CachingGeographicMapCellPositionFactory__sinit = 1L;
+        BasicGeographicMapCellPositionFactory__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CachingGeographicMapCellPositionFactory__initFields(this: long) -> long {
+    0L
+};
+func CachingGeographicMapCellPositionFactory__init_1(this: long, p_geographicMapInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterface = 0L;
+    l_geographicMapInterface = p_geographicMapInterface;
+    BasicGeographicMapCellPositionFactory__init_1(this, l_geographicMapInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CachingGeographicMapCellPositionFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CachingGeographicMapCellPositionFactory__new_1(p_geographicMapInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CachingGeographicMapCellPositionFactory__clinit();
+    this = jnew(jcid_CachingGeographicMapCellPositionFactory, jsize_CachingGeographicMapCellPositionFactory);
+    CachingGeographicMapCellPositionFactory__init_1(this, p_geographicMapInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII(this: long, p_i_column: long, p_i_row: long, p_width: long, p_height: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_i_column = 0L;
+    var l_i_row = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_hashtable = 0L;
+    var l_cellPositionKey = 0L;
+    var l_cellPositionCanBeNull = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_i_column = p_i_column;
+    l_i_row = p_i_row;
+    l_width = p_width;
+    l_height = p_height;
+    l_hashtable = GeographicMapCellPositionFactory__s_getHashtable_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_cellPositionKey = CellPosition__s_toStringColRow_2__hII(l_i_column, l_i_row);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_cellPositionCanBeNull = jm_get_1__hS(l_hashtable, l_cellPositionKey);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_cellPositionCanBeNull == 0L)) {
+            l_cellPositionCanBeNull = { jn_t0 = CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionFactoryInterface(this); jn_t1 = CachingGeographicMapCellPositionFactory__uget_geographicMapInterface(this); jn_t2 = jm_getColumns_0(this); jn_t3 = jm_getRows_0(this); jm_getInstance_7__hUIIIIII(jn_t0, jn_t1, l_i_column, l_i_row, jn_t2, jn_t3, l_width, l_height) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(jr_aget(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionArray(this), l_i_row), l_i_column, l_cellPositionCanBeNull);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_put_2__hSO(l_hashtable, l_cellPositionKey, l_cellPositionCanBeNull);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_cellPositionCanBeNull;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,205 @@
+# jpackage org.allbinary.game.ag.layer.weapon.mine
+# jclass MineLayer extends SimpleWeaponLayer
+# jfield MineLayer viewPositionEventHandler
+var MineLayer__sinit = 0L;
+var MineLayer__sv_NAME = 0L;
+func MineLayer__sget_NAME() -> long {
+    MineLayer__clinit();
+    MineLayer__sv_NAME
+};
+func MineLayer__sset_NAME(v: long) -> long {
+    MineLayer__clinit();
+    MineLayer__sv_NAME = v;
+    v
+};
+func MineLayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MineLayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MineLayer__sinit = 1L;
+        SimpleWeaponLayer__clinit();
+        MineLayer__sv_NAME = jr_str((jls_e470256caa4b2ab3 != 0L ? jls_e470256caa4b2ab3 : (jls_e470256caa4b2ab3 = jr_lit("MineLayer"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MineLayer__uset_viewPositionEventHandler(this, ViewPositionEventHandler__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__init_1(this: long, p_viewPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_viewPosition = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_viewPosition = p_viewPosition;
+    { jn_t2 = MineLayer__sget_NAME(); jn_t3 = RemoteInfo__sget_REMOTE_INFO(); jn_t4 = jm_getMovmentInstance_0(NoMovementFactory__s_getInstance_0()); jn_t5 = jm_getInstance_1__hI({ jn_t0 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(); jn_t1 = jgetf_RESOURCE(MineWeaponResources__s_getInstance_0()); jm_get_1__hS(jn_t0, jn_t1) }, 0L); jn_t6 = SimpleWeaponLayer__s_createDestroyed_0(); jn_t7 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 10L, 10L); SimpleWeaponLayer__init_8(this, jn_t2, jn_t3, (-1L), jn_t4, jn_t5, jn_t6, jn_t7, l_viewPosition) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MineLayer__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__new_1(p_viewPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MineLayer__clinit();
+    this = jnew(jcid_MineLayer, jsize_MineLayer);
+    MineLayer__init_1(this, p_viewPosition);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__m_initXYZ_3__pIII(this: long, p_x: long, p_y: long, p_z: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    jm_setPosition_3__hIII(this, ((((l_x + 5L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((l_y + 5L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_z);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addListener_1__hO(MineLayer__uget_viewPositionEventHandler(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = SecondaryPlayerQueueFactory__s_getInstance_0(); jn_t1 = DropWeaponSound__s_getInstance_0(); jm_add_1__hU(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__m_damage_2__pII(this: long, p_damage: long, p_damageType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_damage = 0L;
+    var l_damageType = 0L;
+    l_damage = p_damage;
+    l_damageType = p_damageType;
+    MineLayer__uset_totalDamage(this, ((((jm_getInitDamage_0(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__m_getDamage_1__pI(this: long, p_damageType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_damageType = 0L;
+    l_damageType = p_damageType;
+    SimpleWeaponLayer__m_getDamage_1__hI(this, l_damageType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getInitDamage_0(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MineLayer__m_setDestroyed_1__pZ(this: long, p_destroyed: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_destroyed = 0L;
+    l_destroyed = p_destroyed;
+    SimpleWeaponLayer__m_setDestroyed_1__hZ(this, l_destroyed);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isDestroyed_0(this) != 0L)) {
+            jm_removeListener_1__hO(MineLayer__uget_viewPositionEventHandler(this), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

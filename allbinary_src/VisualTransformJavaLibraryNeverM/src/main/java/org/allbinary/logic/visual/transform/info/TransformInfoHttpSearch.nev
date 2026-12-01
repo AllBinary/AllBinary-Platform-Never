@@ -1,0 +1,171 @@
+# jpackage org.allbinary.logic.visual.transform.info
+# jclass TransformInfoHttpSearch extends TransformInfoHttp
+var TransformInfoHttpSearch__sinit = 0L;
+func TransformInfoHttpSearch__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TransformInfoHttpSearch__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TransformInfoHttpSearch__sinit = 1L;
+        TransformInfoHttp__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoHttpSearch__initFields(this: long) -> long {
+    0L
+};
+func TransformInfoHttpSearch__init_1(this: long, p_searchRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_searchRequest = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_dataFileName = 0L;
+    l_searchRequest = p_searchRequest;
+    { jn_t0 = jm_getPropertiesHashMap_0(l_searchRequest); jn_t1 = jm_getPageContext_0(l_searchRequest); TransformInfoHttp__init_2(this, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TransformInfoHttpSearch__initFields(this);
+        if ((jm_getName_0(jm_getStoreFront_0(l_searchRequest)) != 0L)) {
+            jm_setStoreName_1__hS(this, jm_getName_0(jm_getStoreFront_0(l_searchRequest)));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setStoreName_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_dataFileName = jm_getXslFile_0(l_searchRequest);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setTemplateFile_1__hS(this, l_dataFileName);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoHttpSearch__new_1(p_searchRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TransformInfoHttpSearch__clinit();
+    this = jnew(jcid_TransformInfoHttpSearch, jsize_TransformInfoHttpSearch);
+    TransformInfoHttpSearch__init_1(this, p_searchRequest);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoHttpSearch__m_getPath_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hU(l_stringBuffer, jm_getStoreName_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TransformInfoHttpSearch__m_getTemplateFilePath_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jm_getPath_0(this); jn_t1 = jm_getTemplateFile_0(this); AbPath__new_2(jn_t0, jn_t1) }
+};
+func TransformInfoHttpSearch__m_getObjectConfigFilePath_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jm_getPath_0(this); jn_t1 = jm_getObjectConfigFile_0(this); AbPath__new_2(jn_t0, jn_t1) }
+};
+func TransformInfoHttpSearch__m_getDataFilePath_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jm_getPath_0(this); jn_t1 = jm_getDataFile_0(this); AbPath__new_2(jn_t0, jn_t1) }
+};
+

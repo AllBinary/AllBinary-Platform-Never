@@ -1,0 +1,102 @@
+# jpackage org.allbinary.time
+# jclass TimeStampUtil extends Object
+var TimeStampUtil__sinit = 0L;
+var TimeStampUtil__sv_instance = 0L;
+func TimeStampUtil__sget_instance() -> long {
+    TimeStampUtil__clinit();
+    TimeStampUtil__sv_instance
+};
+func TimeStampUtil__sset_instance(v: long) -> long {
+    TimeStampUtil__clinit();
+    TimeStampUtil__sv_instance = v;
+    v
+};
+func TimeStampUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TimeStampUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeStampUtil__sinit = 1L;
+        Object__clinit();
+        TimeStampUtil__sv_instance = TimeStampUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeStampUtil__initFields(this: long) -> long {
+    0L
+};
+func TimeStampUtil__s_getInstance_0() -> long {
+    TimeStampUtil__clinit();
+    TimeStampUtil__sget_instance()
+};
+func TimeStampUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimeStampUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeStampUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TimeStampUtil__clinit();
+    this = jnew(jcid_TimeStampUtil, jsize_TimeStampUtil);
+    TimeStampUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimeStampUtil__m_getAsString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_simpleDataFormat = 0L;
+    var l_date = 0L;
+    l_simpleDataFormat = DateTimeFormat__s_getFormat_1__hS(jr_str((jls_ce4d7d4c837a69dc != 0L ? jls_ce4d7d4c837a69dc : (jls_ce4d7d4c837a69dc = jr_lit("yyyy-MM-dd HH:mm:ss.SSS")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_date = Date__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_format_1__hO(l_simpleDataFormat, l_date);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

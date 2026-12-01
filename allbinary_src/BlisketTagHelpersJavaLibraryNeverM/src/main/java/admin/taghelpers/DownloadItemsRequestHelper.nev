@@ -1,0 +1,419 @@
+# jpackage admin.taghelpers
+# jclass DownloadItemsRequestHelper extends ModifyTable
+# jfield DownloadItemsRequestHelper logUtil downloadableItem
+var DownloadItemsRequestHelper__sinit = 0L;
+func DownloadItemsRequestHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DownloadItemsRequestHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadItemsRequestHelper__sinit = 1L;
+        ModifyTable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadItemsRequestHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    DownloadItemsRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadItemsRequestHelper__init_2(this: long, p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_pageContext = 0L;
+    var l_inventoryTag = 0L;
+    var l_inventoryItemViewParentTagHelper = 0L;
+    var l_downloadableInventoryItemView = 0L;
+    l_hashMap = p_hashMap;
+    l_pageContext = p_pageContext;
+    ModifyTable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadItemsRequestHelper__initFields(this);
+        l_inventoryTag = jm_get_1__hS(l_hashMap, AbTagData__sget_PARENT());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_inventoryItemViewParentTagHelper = InventoryItemViewParentTagHelper__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_downloadableInventoryItemView = jm_getDownloadableInventoryItemView_1__hO(l_inventoryItemViewParentTagHelper, l_inventoryTag);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        DownloadItemsRequestHelper__uset_downloadableItem(this, jm_getDownloadableItem_0(l_downloadableInventoryItemView));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadItemsRequestHelper__new_2(p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DownloadItemsRequestHelper__clinit();
+    this = jnew(jcid_DownloadItemsRequestHelper, jsize_DownloadItemsRequestHelper);
+    DownloadItemsRequestHelper__init_2(this, p_hashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadItemsRequestHelper__m_insert_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_vector = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_success = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_e = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_error = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    while (jn_flow == 0) {
+        l_vector = jm_toVector_0(DownloadItemsRequestHelper__uget_downloadableItem(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_insert_1__hO(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0()), l_vector);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_success = { jn_t2 = { jn_t0 = jr_str((jls_b0213be3eb5fd1a3 != 0L ? jls_b0213be3eb5fd1a3 : (jls_b0213be3eb5fd1a3 = jr_lit("Successfully inserted ")))); jn_t1 = jm_getId_0(DownloadItemsRequestHelper__uget_downloadableItem(this)); jr_concat(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_9e77d674d4f5a496 != 0L ? jls_9e77d674d4f5a496 : (jls_9e77d674d4f5a496 = jr_lit(" into downloaditems table")))); jr_concat(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t4 = LogConfigTypes__sget_LOGGING(); jn_t5 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t4, jn_t5) } != 0L)) {
+                { jn_t6 = DownloadItemsRequestHelper__uget_logUtil(this); jn_t7 = jr_str((jls_367a7cd7a619f69f != 0L ? jls_367a7cd7a619f69f : (jls_367a7cd7a619f69f = jr_lit("insert()")))); jm_putF_3__hSOS(jn_t6, l_success, this, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = { jn_t10 = { jn_t8 = jr_str((jls_282ce0dcc393a91e != 0L ? jls_282ce0dcc393a91e : (jls_282ce0dcc393a91e = jr_lit("Failed to insert ")))); jn_t9 = jm_getId_0(DownloadItemsRequestHelper__uget_downloadableItem(this)); jr_concat(jn_t8, jn_t9) }; jn_t11 = jr_str((jls_9e77d674d4f5a496 != 0L ? jls_9e77d674d4f5a496 : (jls_9e77d674d4f5a496 = jr_lit(" into downloaditems table")))); jr_concat(jn_t10, jn_t11) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t12 = LogConfigTypes__sget_LOGGING(); jn_t13 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t12, jn_t13) } != 0L)) {
+                    { jn_t14 = DownloadItemsRequestHelper__uget_logUtil(this); jn_t15 = jgetf_EXCEPTION(DownloadItemsRequestHelper__uget_commonStrings(this)); jn_t16 = jr_str((jls_2733835eeadabf89 != 0L ? jls_2733835eeadabf89 : (jls_2733835eeadabf89 = jr_lit("inserts()")))); jm_put_4__hSOSU(jn_t14, jn_t15, this, jn_t16, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadItemsRequestHelper__m_delete_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_success = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    while (jn_flow == 0) {
+        { jn_t0 = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0()); jn_t1 = jm_getId_0(DownloadItemsRequestHelper__uget_downloadableItem(this)); jm_delete_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_success = jr_str((jls_bbddf890e8faad16 != 0L ? jls_bbddf890e8faad16 : (jls_bbddf890e8faad16 = jr_lit("Successfully deleted"))));
+            if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+                { jn_t4 = DownloadItemsRequestHelper__uget_logUtil(this); jn_t5 = jr_str((jls_2cdcb087b4234a6f != 0L ? jls_2cdcb087b4234a6f : (jls_2cdcb087b4234a6f = jr_lit("delete()")))); jm_putF_3__hSOS(jn_t4, l_success, this, jn_t5) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_27e80095059c94de != 0L ? jls_27e80095059c94de : (jls_27e80095059c94de = jr_lit("Failed to delete"))));
+            if (({ jn_t6 = LogConfigTypes__sget_LOGGING(); jn_t7 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t6, jn_t7) } != 0L)) {
+                { jn_t8 = DownloadItemsRequestHelper__uget_logUtil(this); jn_t9 = jgetf_EXCEPTION(DownloadItemsRequestHelper__uget_commonStrings(this)); jn_t10 = jr_str((jls_2cdcb087b4234a6f != 0L ? jls_2cdcb087b4234a6f : (jls_2cdcb087b4234a6f = jr_lit("delete()")))); jm_put_4__hSOSU(jn_t8, jn_t9, this, jn_t10, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DownloadItemsRequestHelper__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_success = 0L;
+    var l_values = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_e = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_error = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    while (jn_flow == 0) {
+        l_success = jr_str((jls_471580be098d822e != 0L ? jls_471580be098d822e : (jls_471580be098d822e = jr_lit("Update Successful"))));
+        l_values = jm_toHashMap_0(DownloadItemsRequestHelper__uget_downloadableItem(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_update_1__hO(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0()), l_values);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t4 = DownloadItemsRequestHelper__uget_logUtil(this); jn_t5 = jr_concat({ jn_t2 = jm_getId_0(DownloadItemsRequestHelper__uget_downloadableItem(this)); jn_t3 = jgetf_SPACE(CommonSeps__s_getInstance_0()); jr_concat(jn_t2, jn_t3) }, l_success); jn_t6 = jr_str((jls_d78faedf1d868d3a != 0L ? jls_d78faedf1d868d3a : (jls_d78faedf1d868d3a = jr_lit("update()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = { jn_t7 = jr_str((jls_6367705c52509cc7 != 0L ? jls_6367705c52509cc7 : (jls_6367705c52509cc7 = jr_lit("Failed to update: ")))); jn_t8 = jm_getId_0(DownloadItemsRequestHelper__uget_downloadableItem(this)); jr_concat(jn_t7, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t9 = LogConfigTypes__sget_LOGGING(); jn_t10 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t9, jn_t10) } != 0L)) {
+                    { jn_t11 = DownloadItemsRequestHelper__uget_logUtil(this); jn_t12 = jgetf_EXCEPTION(DownloadItemsRequestHelper__uget_commonStrings(this)); jn_t13 = jr_str((jls_d78faedf1d868d3a != 0L ? jls_d78faedf1d868d3a : (jls_d78faedf1d868d3a = jr_lit("update()")))); jm_put_4__hSOSU(jn_t11, jn_t12, this, jn_t13, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

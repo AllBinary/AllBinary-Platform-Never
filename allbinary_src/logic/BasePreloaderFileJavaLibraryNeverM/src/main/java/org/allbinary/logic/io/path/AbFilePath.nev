@@ -1,0 +1,111 @@
+# jpackage org.allbinary.logic.io.path
+# jclass AbFilePath extends AbPath
+var AbFilePath__sinit = 0L;
+func AbFilePath__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFilePath__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFilePath__sinit = 1L;
+        AbPath__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFilePath__initFields(this: long) -> long {
+    0L
+};
+func AbFilePath__init_1(this: long, p_aPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_aPath = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_pathData = 0L;
+    var l_abPathUtil = 0L;
+    l_aPath = p_aPath;
+    { jn_t0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t1 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); AbPath__init_2(this, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFilePath__initFields(this);
+        l_pathData = AbPathData__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_abPathUtil = PathUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AbFilePath__uset_schema(this, jm_getSchema_1__hS(this, l_aPath));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setName_1__hS(this, jm_getNameFromPath_1__hS(l_pathData, l_aPath));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setPath_1__hS(this, jm_adjust_1__hU(l_abPathUtil, jm_getPathFromPath_1__hS(this, jm_toString_0(jm_removeNameFromPath_1__hS(l_abPathUtil, l_aPath)))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFilePath__new_1(p_aPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFilePath__clinit();
+    this = jnew(jcid_AbFilePath, jsize_AbFilePath);
+    AbFilePath__init_1(this, p_aPath);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

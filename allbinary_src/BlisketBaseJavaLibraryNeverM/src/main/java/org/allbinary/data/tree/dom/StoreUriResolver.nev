@@ -1,0 +1,332 @@
+# jpackage org.allbinary.data.tree.dom
+# jclass StoreUriResolver extends Object implements URIResolver
+# jfield StoreUriResolver logUtil uriResolverStrings basicURIResolver parentTransformInfoInterface
+var StoreUriResolver__sinit = 0L;
+func StoreUriResolver__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreUriResolver__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreUriResolver__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreUriResolver__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StoreUriResolver__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreUriResolver__uset_uriResolverStrings(this, URIResolverStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreUriResolver__init_2(this: long, p_parentTransformInfoInterface: long, p_basicURIResolver: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_parentTransformInfoInterface = 0L;
+    var l_basicURIResolver = 0L;
+    l_parentTransformInfoInterface = p_parentTransformInfoInterface;
+    l_basicURIResolver = p_basicURIResolver;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreUriResolver__initFields(this);
+        StoreUriResolver__uset_parentTransformInfoInterface(this, l_parentTransformInfoInterface);
+        StoreUriResolver__uset_basicURIResolver(this, l_basicURIResolver);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreUriResolver__new_2(p_parentTransformInfoInterface: long, p_basicURIResolver: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreUriResolver__clinit();
+    this = jnew(jcid_StoreUriResolver, jsize_StoreUriResolver);
+    StoreUriResolver__init_2(this, p_parentTransformInfoInterface, p_basicURIResolver);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreUriResolver__m_resolve_2__pSS(this: long, p_href: long, p_base: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_href = 0L;
+    var l_base = 0L;
+    var l_stringBuffer = 0L;
+    var l_transformInfoHttpStoreInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_fileAbPath = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_e = 0L;
+    var l_e_d1 = 0L;
+    l_href = p_href;
+    l_base = p_base;
+    while (jn_flow == 0) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_transformInfoHttpStoreInterface = StoreUriResolver__uget_parentTransformInfoInterface(this);
+            jm_append_1__hS({ jn_t4 = { jn_t2 = { jn_t0 = jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()); jn_t1 = jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_getStoreName_0(l_transformInfoHttpStoreInterface); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()); jm_append_1__hS(jn_t4, jn_t5) }, l_href);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_fileAbPath = AbFilePath__new_1(jm_toString_0(l_stringBuffer));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t6 = LogConfigTypes__sget_LOGGING(); jn_t7 = jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t6, jn_t7) } != 0L)) {
+                jm_delete_2__hII(l_stringBuffer, 0L, jm_length_0(l_stringBuffer));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(StoreUriResolver__uget_uriResolverStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, l_href);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_BASE(StoreUriResolver__uget_uriResolverStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, l_base);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(StoreUriResolver__uget_uriResolverStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_NOTE(StoreUriResolver__uget_uriResolverStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(StoreUriResolver__uget_uriResolverStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(StoreUriResolver__uget_uriResolverStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jm_getExtension_0(StoreUriResolver__uget_basicURIResolver(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t8 = StoreUriResolver__uget_logUtil(this); jn_t9 = jm_toString_0(l_stringBuffer); jn_t10 = jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this)); jm_putF_3__hSOS(jn_t8, jn_t9, this, jn_t10) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = StreamSource__new_1(jm_getInputStream_1__hO({ jn_t11 = jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()); jn_t12 = jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()); CryptFileReader__new_2(jn_t11, jn_t12) }, l_fileAbPath));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_TransformerException))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            jthrow(TransformerException__new_1(l_e_d1));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreUriResolver__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    while (jn_flow == 0) {
+        jn_ret = { jn_t2 = { jn_t0 = URLGLOBALS__s_getMainPath_0(); jn_t1 = jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()); jr_concat(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_026f61bdde357023 != 0L ? jls_026f61bdde357023 : (jls_026f61bdde357023 = jr_lit("{Store Name if Any}/{import url}")))); jr_concat(jn_t2, jn_t3) };
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jn_ret = jr_str((jls_50239409443987fc != 0L ? jls_50239409443987fc : (jls_50239409443987fc = jr_lit("StoreUriResolver - Does not work without webapp path should be changed"))));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

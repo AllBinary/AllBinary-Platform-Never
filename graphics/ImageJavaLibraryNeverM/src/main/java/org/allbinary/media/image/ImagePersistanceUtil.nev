@@ -1,0 +1,484 @@
+# jpackage org.allbinary.media.image
+# jclass ImagePersistanceUtil extends Object
+# jfield ImagePersistanceUtil logUtil commonStrings
+var ImagePersistanceUtil__sinit = 0L;
+var ImagePersistanceUtil__sv_instance = 0L;
+func ImagePersistanceUtil__sget_instance() -> long {
+    ImagePersistanceUtil__clinit();
+    ImagePersistanceUtil__sv_instance
+};
+func ImagePersistanceUtil__sset_instance(v: long) -> long {
+    ImagePersistanceUtil__clinit();
+    ImagePersistanceUtil__sv_instance = v;
+    v
+};
+func ImagePersistanceUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImagePersistanceUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImagePersistanceUtil__sinit = 1L;
+        Object__clinit();
+        ImagePersistanceUtil__sv_instance = ImagePersistanceUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImagePersistanceUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImagePersistanceUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImagePersistanceUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImagePersistanceUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ImagePersistanceUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImagePersistanceUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImagePersistanceUtil__clinit();
+    this = jnew(jcid_ImagePersistanceUtil, jsize_ImagePersistanceUtil);
+    ImagePersistanceUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImagePersistanceUtil__s_getInstance_0() -> long {
+    ImagePersistanceUtil__clinit();
+    ImagePersistanceUtil__sget_instance()
+};
+func ImagePersistanceUtil__m_saveWithBatik_2__pOO(this: long, p_file: long, p_bufferedImage: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var l_bufferedImage = 0L;
+    var l_batikPNGImageWriter = 0L;
+    var l_fileOutputStream = 0L;
+    var jsave_N69321 = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_file = p_file;
+    l_bufferedImage = p_bufferedImage;
+    l_batikPNGImageWriter = PNGImageWriter__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_fileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO(l_file);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            jm_writeImage_2__hOO(l_batikPNGImageWriter, l_bufferedImage, l_fileOutputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        jsave_N69321 = jexc;
+        jexc = 0L;
+        jm_flush_0(l_fileOutputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N69321;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = ImagePersistanceUtil__uget_logUtil(this); jn_t3 = { jn_t0 = jr_str((jls_bf368f64b7d9b799 != 0L ? jls_bf368f64b7d9b799 : (jls_bf368f64b7d9b799 = jr_lit("Wrote Image: ")))); jn_t1 = jm_getAbsolutePath_0(l_file); jr_concat(jn_t0, jn_t1) }; jn_t4 = jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImagePersistanceUtil__m_saveWithImageIO_2__pSO(this: long, p_filePath: long, p_bufferedImage: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePath = 0L;
+    var l_bufferedImage = 0L;
+    l_filePath = p_filePath;
+    l_bufferedImage = p_bufferedImage;
+    jm_saveWithImageIO_2__hOO(this, File__new_1(l_filePath), l_bufferedImage);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImagePersistanceUtil__m_saveWithImageIO_2__pOO(this: long, p_file: long, p_bufferedImage: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var l_bufferedImage = 0L;
+    var l_writer = 0L;
+    var l_ios = 0L;
+    var l_iter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_iwp = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_e = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jsave_N69786 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_e_d1 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var l_e2 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    l_file = p_file;
+    l_bufferedImage = p_bufferedImage;
+    l_writer = 0L;
+    l_ios = 0L;
+    while (jn_flow == 0) {
+        l_iter = ImageIO__s_getImageWritersByFormatName_1__hS(jr_str((jls_ed63963ee5f09121 != 0L ? jls_ed63963ee5f09121 : (jls_ed63963ee5f09121 = jr_lit("jpeg")))));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(jm_hasNext_0(l_iter)) != 0L)) {
+                { jn_t0 = ImagePersistanceUtil__uget_logUtil(this); jn_t1 = jr_str((jls_1b053fa4584d3885 != 0L ? jls_1b053fa4584d3885 : (jls_1b053fa4584d3885 = jr_lit("Unable to save image to jpeg file type.")))); jn_t2 = jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_writer = jm_next_0(l_iter);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_ios = ImageIO__s_createImageOutputStream_1__hO(l_file);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setOutput_1__hO(l_writer, l_ios);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_iwp = jm_getDefaultWriteParam_0(l_writer);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setCompressionMode_1__hU(l_iwp, ImageWriteParam__sget_MODE_EXPLICIT());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setCompressionQuality_1__hD(l_iwp, jd(0.95d));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_write_3__hNOO(l_writer, 0L, IIOImage__new_3(l_bufferedImage, 0L, 0L), l_iwp);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t5 = ImagePersistanceUtil__uget_logUtil(this); jn_t6 = { jn_t3 = jr_str((jls_bf368f64b7d9b799 != 0L ? jls_bf368f64b7d9b799 : (jls_bf368f64b7d9b799 = jr_lit("Wrote Image: ")))); jn_t4 = jm_getAbsolutePath_0(l_file); jr_concat(jn_t3, jn_t4) }; jn_t7 = jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t5, jn_t6, this, jn_t7) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t8 = ImagePersistanceUtil__uget_logUtil(this); jn_t9 = jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this)); jn_t10 = jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t8, jn_t9, this, jn_t10, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N69786 = jexc;
+        jexc = 0L;
+        while (jn_flow == 0) {
+            if ((l_ios != 0L)) {
+                jm_flush_0(l_ios);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    while (jn_flow == 0) {
+                        if ((l_ios != 0L)) {
+                            { jn_t11 = ImagePersistanceUtil__uget_logUtil(this); jn_t12 = jm_toString_0(l_ios); jn_t13 = jgetf_CLOSE(ImagePersistanceUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t11, jn_t12, l_ios, jn_t13) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_close_0(l_ios);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 2) {
+                        jn_flow = 0;
+                        0
+                    };
+                    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                        l_e_d1 = jexc;
+                        jexc = 0L;
+                        { jn_t14 = ImagePersistanceUtil__uget_logUtil(this); jn_t15 = jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this)); jn_t16 = jgetf_CLOSE(ImagePersistanceUtil__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t14, jn_t15, l_ios, jn_t16, l_e_d1) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_writer != 0L)) {
+                    jm_dispose_0(l_writer);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_IOException))) {
+            l_e2 = jexc;
+            jexc = 0L;
+            { jn_t17 = ImagePersistanceUtil__uget_logUtil(this); jn_t18 = jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings(this)); jn_t19 = jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t17, jn_t18, this, jn_t19, l_e2) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N69786;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

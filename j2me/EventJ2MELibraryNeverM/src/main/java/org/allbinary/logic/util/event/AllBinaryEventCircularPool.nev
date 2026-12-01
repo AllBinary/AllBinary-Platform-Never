@@ -1,0 +1,146 @@
+# jpackage org.allbinary.logic.util.event
+# jclass AllBinaryEventCircularPool extends BaseCircularPool
+var AllBinaryEventCircularPool__sinit = 0L;
+func AllBinaryEventCircularPool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryEventCircularPool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryEventCircularPool__sinit = 1L;
+        BaseCircularPool__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryEventCircularPool__initFields(this: long) -> long {
+    0L
+};
+func AllBinaryEventCircularPool__init_1(this: long, p_max: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_max = 0L;
+    l_max = p_max;
+    BaseCircularPool__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryEventCircularPool__initFields(this);
+        AllBinaryEventCircularPool__uset_OBJECT_ARRAY(this, jr_newArray(l_max));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryEventCircularPool__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(l_max));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryEventCircularPool__new_1(p_max: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryEventCircularPool__clinit();
+    this = jnew(jcid_AllBinaryEventCircularPool, jsize_AllBinaryEventCircularPool);
+    AllBinaryEventCircularPool__init_1(this, p_max);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO(this: long, p_allBinaryEventObjectFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryEventObjectFactoryInterface = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N66453 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_allBinaryEventObjectFactoryInterface = p_allBinaryEventObjectFactoryInterface;
+    jm_setIndex_1__hI(AllBinaryEventCircularPool__uget_circularIndexUtil(this), 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_getSize_0(AllBinaryEventCircularPool__uget_circularIndexUtil(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N66453 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N66453)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N66453 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = AllBinaryEventCircularPool__uget_OBJECT_ARRAY(this); jn_t1 = jm_getInstance_0(l_allBinaryEventObjectFactoryInterface); jr_aset(jn_t0, l_index, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

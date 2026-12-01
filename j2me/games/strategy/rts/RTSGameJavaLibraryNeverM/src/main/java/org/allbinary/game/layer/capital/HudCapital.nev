@@ -1,0 +1,121 @@
+# jpackage org.allbinary.game.layer.capital
+# jclass HudCapital extends Capital
+# jfield HudCapital capitalGraphic
+var HudCapital__sinit = 0L;
+func HudCapital__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HudCapital__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HudCapital__sinit = 1L;
+        Capital__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudCapital__initFields(this: long) -> long {
+    0L
+};
+func HudCapital__init_1(this: long, p_moneyGraphic: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_moneyGraphic = 0L;
+    l_moneyGraphic = p_moneyGraphic;
+    Capital__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HudCapital__initFields(this);
+        HudCapital__uset_capitalGraphic(this, l_moneyGraphic);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudCapital__new_1(p_moneyGraphic: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HudCapital__clinit();
+    this = jnew(jcid_HudCapital, jsize_HudCapital);
+    HudCapital__init_1(this, p_moneyGraphic);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudCapital__m_removeMoney_1__pI(this: long, p_points: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    l_points = p_points;
+    Capital__m_removeMoney_1__hI(this, l_points);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_reduce_1__hI(HudCapital__uget_capitalGraphic(this), l_points);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudCapital__m_getTotalMoney_0(this: long) -> long {
+    jm_get_0(HudCapital__uget_capitalGraphic(this))
+};
+func HudCapital__m_addMoney_1__pI(this: long, p_points: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    l_points = p_points;
+    Capital__m_addMoney_1__hI(this, l_points);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hI(HudCapital__uget_capitalGraphic(this), l_points);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

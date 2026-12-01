@@ -1,0 +1,212 @@
+# jpackage org.allbinary.game.layer
+# jclass RTSLayerCompositePaintable extends Paintable
+# jfield RTSLayerCompositePaintable upgradeCost downGradeCost UPGRADE DOWNGRADE upgradableRTSLayerHudPaintable
+var RTSLayerCompositePaintable__sinit = 0L;
+func RTSLayerCompositePaintable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RTSLayerCompositePaintable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerCompositePaintable__sinit = 1L;
+        Paintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerCompositePaintable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RTSLayerCompositePaintable__uset_upgradeCost(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerCompositePaintable__uset_downGradeCost(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerCompositePaintable__uset_UPGRADE(this, jr_str((jls_b12bde3ad01551c0 != 0L ? jls_b12bde3ad01551c0 : (jls_b12bde3ad01551c0 = jr_lit("Up: $")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerCompositePaintable__uset_DOWNGRADE(this, jr_str((jls_28e53791d57d7554 != 0L ? jls_28e53791d57d7554 : (jls_28e53791d57d7554 = jr_lit("Down: $-")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerCompositePaintable__init_1(this: long, p_upgradableRTSLayerHudPaintable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_upgradableRTSLayerHudPaintable = 0L;
+    l_upgradableRTSLayerHudPaintable = p_upgradableRTSLayerHudPaintable;
+    Paintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerCompositePaintable__initFields(this);
+        RTSLayerCompositePaintable__uset_upgradableRTSLayerHudPaintable(this, l_upgradableRTSLayerHudPaintable);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerCompositePaintable__new_1(p_upgradableRTSLayerHudPaintable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RTSLayerCompositePaintable__clinit();
+    this = jnew(jcid_RTSLayerCompositePaintable, jsize_RTSLayerCompositePaintable);
+    RTSLayerCompositePaintable__init_1(this, p_upgradableRTSLayerHudPaintable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerCompositePaintable__m_update_1__pO(this: long, p_rtsLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_rtsLayer = p_rtsLayer;
+    if ((jm_isUpgradeable_0(l_rtsLayer) != 0L)) {
+        jm_setUpgradeCost_1__hS(this, jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = RTSLayerCompositePaintable__uget_UPGRADE(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = (((jm_getUpgradeCost_0(l_rtsLayer) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_appendint_1__hU(jn_t2, jn_t3) }));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jm_setUpgradeCost_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isDowngradeable_0(l_rtsLayer) != 0L)) {
+            jm_setDownGradeCost_1__hS(this, jm_toString_0({ jn_t6 = { jn_t4 = StringMaker__new_0(); jn_t5 = RTSLayerCompositePaintable__uget_DOWNGRADE(this); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = jm_getDowngradeCost_0(l_rtsLayer); jm_appendint_1__hI(jn_t6, jn_t7) }));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setDownGradeCost_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerCompositePaintable__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_graphics = p_graphics;
+    { jn_t0 = jm_getDownGradeCost_0(this); jn_t1 = jgetf_textX(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)); jn_t2 = jgetf_costY1(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)); jm_drawString_4__hOIII(l_graphics, jn_t0, jn_t1, jn_t2, 0L) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = jm_getUpgradeCost_0(this); jn_t4 = jgetf_textX(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)); jn_t5 = jgetf_costY(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)); jm_drawString_4__hOIII(l_graphics, jn_t3, jn_t4, jn_t5, 0L) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerCompositePaintable__m_setUpgradeCost_1__pS(this: long, p_upgradeCost: long) -> long {
+    var l_upgradeCost = 0L;
+    l_upgradeCost = p_upgradeCost;
+    RTSLayerCompositePaintable__uset_upgradeCost(this, l_upgradeCost);
+    0L
+};
+func RTSLayerCompositePaintable__m_getUpgradeCost_0(this: long) -> long {
+    RTSLayerCompositePaintable__uget_upgradeCost(this)
+};
+func RTSLayerCompositePaintable__m_setDownGradeCost_1__pS(this: long, p_downGradeCost: long) -> long {
+    var l_downGradeCost = 0L;
+    l_downGradeCost = p_downGradeCost;
+    RTSLayerCompositePaintable__uset_downGradeCost(this, l_downGradeCost);
+    0L
+};
+func RTSLayerCompositePaintable__m_getDownGradeCost_0(this: long) -> long {
+    RTSLayerCompositePaintable__uget_downGradeCost(this)
+};
+

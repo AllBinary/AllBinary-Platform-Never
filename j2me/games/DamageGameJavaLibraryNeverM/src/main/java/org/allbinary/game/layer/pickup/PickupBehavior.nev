@@ -1,0 +1,549 @@
+# jpackage org.allbinary.game.layer.pickup
+# jclass PickupBehavior extends Object implements PickupBehaviorInterface
+# jfield PickupBehavior logUtil countedIndex ownerLayerInterface
+var PickupBehavior__sinit = 0L;
+var PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = 0L;
+func PickupBehavior__sget_NULL_PICKUP_BEHAVIOR() -> long {
+    PickupBehavior__clinit();
+    PickupBehavior__sv_NULL_PICKUP_BEHAVIOR
+};
+func PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(v: long) -> long {
+    PickupBehavior__clinit();
+    PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = v;
+    v
+};
+func PickupBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PickupBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PickupBehavior__sinit = 1L;
+        Object__clinit();
+        PickupBehavior__sv_NULL_PICKUP_BEHAVIOR = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PickupBehavior__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__s_getNullInstance_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PickupBehavior__clinit();
+    if ((PickupBehavior__sget_NULL_PICKUP_BEHAVIOR() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(PickupBehavior__new_2(CollidableCompositeLayer__s_getNullInstance_0(), 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = PickupBehavior__sget_NULL_PICKUP_BEHAVIOR();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__init_2(this: long, p_ownerLayerInterface: long, p_countedIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_countedIndex = 0L;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_countedIndex = p_countedIndex;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PickupBehavior__initFields(this);
+        PickupBehavior__uset_ownerLayerInterface(this, l_ownerLayerInterface);
+        PickupBehavior__uset_countedIndex(this, l_countedIndex);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__new_2(p_ownerLayerInterface: long, p_countedIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PickupBehavior__clinit();
+    this = jnew(jcid_PickupBehavior, jsize_PickupBehavior);
+    PickupBehavior__init_2(this, p_ownerLayerInterface, p_countedIndex);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_doPickup_1__pO(this: long, p_pickupProcessorInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pickupProcessorInterface = 0L;
+    var l_healthInterfaceCompositeInterface = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_pickupProcessorInterface = p_pickupProcessorInterface;
+    while (jn_flow == 0) {
+        l_healthInterfaceCompositeInterface = PickupBehavior__uget_ownerLayerInterface(this);
+        if ((jm_isAlive_0(jm_getHealthInterface_0(l_healthInterfaceCompositeInterface)) != 0L)) {
+            jm_process_1__hO(l_pickupProcessorInterface, PickupBehavior__uget_ownerLayerInterface(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = PickupBehavior__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jn_t2 = jr_str((jls_56d2fe914a56bdfd != 0L ? jls_56d2fe914a56bdfd : (jls_56d2fe914a56bdfd = jr_lit("doPickup")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_doPickupLayer_1__pO(this: long, p_pickupLayerInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pickupLayerInterface = 0L;
+    var l_pickedUpLayerInterfaceFactoryInterface = 0L;
+    var l_pickedUpLayerType = 0L;
+    var l_pickedUpLayerTypeFactory = 0L;
+    var l_collidableDestroyableDamageableLayer = 0L;
+    var l_pickupProcessorInterface = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_pickupLayerInterface = p_pickupLayerInterface;
+    while (jn_flow == 0) {
+        l_pickedUpLayerInterfaceFactoryInterface = jm_getPickedUpLayerInterfaceFactoryInterface_0(l_pickupLayerInterface);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_pickedUpLayerType = jm_getPickedUpLayerType_0(l_pickedUpLayerInterfaceFactoryInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_pickedUpLayerTypeFactory = PickedUpLayerTypeFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (((((l_pickedUpLayerType == jgetf_BEAM(l_pickedUpLayerTypeFactory)) || (l_pickedUpLayerType == jgetf_MINE(l_pickedUpLayerTypeFactory))) || (l_pickedUpLayerType == jgetf_PROJECTILE(l_pickedUpLayerTypeFactory))) || (l_pickedUpLayerType == jgetf_ENHANCEMENT(l_pickedUpLayerTypeFactory)))) {
+                jm_add_1__hO(this, l_pickedUpLayerInterfaceFactoryInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else if ((jm_getPickedUpLayerType_0(l_pickedUpLayerInterfaceFactoryInterface) == jgetf_PART(l_pickedUpLayerTypeFactory))) {
+                l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
+                jm_addPart_1__hO(l_collidableDestroyableDamageableLayer, l_pickedUpLayerInterfaceFactoryInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else if ((l_pickedUpLayerType == jgetf_NONE(l_pickedUpLayerTypeFactory))) {
+                0
+            } else {
+                l_pickupProcessorInterface = l_pickedUpLayerInterfaceFactoryInterface;
+                jm_doPickup_1__hO(this, l_pickupProcessorInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setPickedUp_0(l_pickupLayerInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jr_str((jls_56d2fe914a56bdfd != 0L ? jls_56d2fe914a56bdfd : (jls_56d2fe914a56bdfd = jr_lit("doPickup")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_add_1__pO(this: long, p_countedPickedUpLayerInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_countedPickedUpLayerInterfaceFactoryInterface = 0L;
+    var l_partIndex = 0L;
+    l_countedPickedUpLayerInterfaceFactoryInterface = p_countedPickedUpLayerInterfaceFactoryInterface;
+    l_partIndex = ((((jm_getId_0(l_countedPickedUpLayerInterfaceFactoryInterface) + PickupBehavior__uget_countedIndex(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addAt_2__hOI(this, l_countedPickedUpLayerInterfaceFactoryInterface, l_partIndex);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_addAt_2__pOI(this: long, p_countedPickedUpLayerInterfaceFactoryInterface: long, p_partIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_countedPickedUpLayerInterfaceFactoryInterface = 0L;
+    var l_partIndex = 0L;
+    var l_collidableDestroyableDamageableLayer = 0L;
+    var l_countedLayerInterfaceFactory = 0L;
+    l_countedPickedUpLayerInterfaceFactoryInterface = p_countedPickedUpLayerInterfaceFactoryInterface;
+    l_partIndex = p_partIndex;
+    l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
+    l_countedLayerInterfaceFactory = jr_aget(jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer), l_partIndex);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setTotal_1__hI(l_countedLayerInterfaceFactory, ((((jm_getTotal_0(l_countedLayerInterfaceFactory) + jm_getTotal_0(l_countedPickedUpLayerInterfaceFactoryInterface)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA(this: long, p_pickedUpLayerTypeArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pickedUpLayerTypeArray = 0L;
+    var l_collidableDestroyableDamageableLayer = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_nextCountedLayerInterfaceFactory = 0L;
+    var l_countedPickedUpLayerInterfaceFactory = 0L;
+    var l_index = 0L;
+    var jfirst_N74677 = false;
+    var l_index2 = 0L;
+    var jfirst_N74775 = false;
+    l_pickedUpLayerTypeArray = p_pickedUpLayerTypeArray;
+    l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
+    l_partInterfaceArray = jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_nextCountedLayerInterfaceFactory = 0L;
+        l_countedPickedUpLayerInterfaceFactory = 0L;
+        l_index = PickupBehavior__uget_countedIndex(this);
+        jfirst_N74677 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N74677)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N74677 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextCountedLayerInterfaceFactory = jr_aget(jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_countedPickedUpLayerInterfaceFactory = jm_getCountedPickedUpLayerInterfaceFactory_0(l_nextCountedLayerInterfaceFactory);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index2 = jr_alen(l_pickedUpLayerTypeArray);
+                jfirst_N74775 = true;
+                while (jn_flow == 0) {
+                    jfirst_N74775 = false;
+                    if ((!((l_index2 = (((l_index2 - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_getPickedUpLayerType_0(l_countedPickedUpLayerInterfaceFactory) == jr_aget(l_pickedUpLayerTypeArray, l_index2))) {
+                            if ((jm_getTotal_0(l_nextCountedLayerInterfaceFactory) > 0L)) {
+                                jn_ret = l_nextCountedLayerInterfaceFactory;
+                                jn_flow = 1;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI(this: long, p_slotIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_slotIndex = 0L;
+    var l_currentSlot = 0L;
+    var l_collidableDestroyableDamageableLayer = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_nextCountedLayerInterfaceFactory = 0L;
+    var l_index = 0L;
+    var jfirst_N75310 = false;
+    l_slotIndex = p_slotIndex;
+    l_currentSlot = 0L;
+    l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
+    l_partInterfaceArray = jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_nextCountedLayerInterfaceFactory = 0L;
+        l_index = PickupBehavior__uget_countedIndex(this);
+        jfirst_N75310 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N75310)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N75310 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextCountedLayerInterfaceFactory = jr_aget(jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_getTotal_0(l_nextCountedLayerInterfaceFactory) > 0L)) {
+                    if ((l_currentSlot == l_slotIndex)) {
+                        jn_ret = l_nextCountedLayerInterfaceFactory;
+                        jn_flow = 1;
+                        0
+                    } else {
+                        l_currentSlot = ((((l_currentSlot + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = CountedLayerInterfaceFactoryPart__sget_NULL_COUNTED_LAYER_INTERFACE_FACTORY();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PickupBehavior__m_getCountedIndex_0(this: long) -> long {
+    PickupBehavior__uget_countedIndex(this)
+};
+

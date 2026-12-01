@@ -1,0 +1,145 @@
+# jpackage org.allbinary.media.graphics.geography.map
+# jclass ColorFromEventUtil extends Object
+# jfield ColorFromEventUtil YELLOW COLOR_INT
+var ColorFromEventUtil__sinit = 0L;
+var ColorFromEventUtil__sv_instance = 0L;
+func ColorFromEventUtil__sget_instance() -> long {
+    ColorFromEventUtil__clinit();
+    ColorFromEventUtil__sv_instance
+};
+func ColorFromEventUtil__sset_instance(v: long) -> long {
+    ColorFromEventUtil__clinit();
+    ColorFromEventUtil__sv_instance = v;
+    v
+};
+func ColorFromEventUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ColorFromEventUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ColorFromEventUtil__sinit = 1L;
+        Object__clinit();
+        ColorFromEventUtil__sv_instance = ColorFromEventUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFromEventUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ColorFromEventUtil__uset_YELLOW(this, jgetf_YELLOW(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ColorFromEventUtil__uset_COLOR_INT(this, jm_intValue_0(ColorFromEventUtil__uget_YELLOW(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFromEventUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ColorFromEventUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFromEventUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ColorFromEventUtil__clinit();
+    this = jnew(jcid_ColorFromEventUtil, jsize_ColorFromEventUtil);
+    ColorFromEventUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFromEventUtil__s_getInstance_0() -> long {
+    ColorFromEventUtil__clinit();
+    ColorFromEventUtil__sget_instance()
+};
+func ColorFromEventUtil__m_getForegroundColor_1__pO(this: long, p_gameCanvasInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameCanvasInterface = 0L;
+    var l_color = 0L;
+    var l_geographicMapCompositeInterface = 0L;
+    var l_geographicMapInterface = 0L;
+    var l_foregroundBasicColor = 0L;
+    l_gameCanvasInterface = p_gameCanvasInterface;
+    l_color = ColorFromEventUtil__uget_YELLOW(this);
+    l_geographicMapCompositeInterface = jm_getLayerManager_0(l_gameCanvasInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_geographicMapInterface != 0L)) {
+            l_foregroundBasicColor = jm_getForegroundBasicColor_0(l_geographicMapInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_color = l_foregroundBasicColor;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_color;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

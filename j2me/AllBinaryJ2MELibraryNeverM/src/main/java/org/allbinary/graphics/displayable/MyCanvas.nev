@@ -1,0 +1,622 @@
+# jpackage org.allbinary.graphics.displayable
+# jclass MyCanvas extends Canvas implements DisplayableInterface MyCommandInterface
+# jfield MyCanvas logUtil commonStrings canvasStrings stringUtil displayInfo name childNameList commandStack commandListener paused touchME
+var MyCanvas__sinit = 0L;
+func MyCanvas__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MyCanvas__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__sinit = 1L;
+        Canvas__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MyCanvas__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_canvasStrings(this, CanvasStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_stringUtil(this, StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_displayInfo(this, DisplayInfoSingleton__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_commandListener(this, NullCommandListener__sget_NULL_COMMAND_LISTENER());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_touchME(this, TouchJ2ME__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__init_2(this: long, p_name: long, p_childNameList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var l_childNameList = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_name = p_name;
+    l_childNameList = p_childNameList;
+    Canvas__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__initFields(this);
+        { jn_t0 = MyCanvas__uget_logUtil(this); jn_t1 = jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this)); jn_t2 = jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = MyCanvas__uget_displayInfo(this); jn_t4 = jgetf_CONSTRUCTOR(MyCanvas__uget_canvasStrings(this)); jm_update_2__hOS(jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_name(this, l_name);
+        MyCanvas__uset_childNameList(this, l_childNameList);
+        MyCanvas__uset_commandStack(this, jm_createStack_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__new_2(p_name: long, p_childNameList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MyCanvas__clinit();
+    this = jnew(jcid_MyCanvas, jsize_MyCanvas);
+    MyCanvas__init_2(this, p_name, p_childNameList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_getWidth_0(this: long) -> long {
+    Canvas__m_getWidth_0(this)
+};
+func MyCanvas__m_getHeight_0(this: long) -> long {
+    Canvas__m_getHeight_0(this)
+};
+func MyCanvas__m_setFullScreenMode_1__pZ(this: long, p_mode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_mode = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_mode = p_mode;
+    Canvas__m_setFullScreenMode_1__hZ(this, l_mode);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = MyCanvas__uget_displayInfo(this); jn_t1 = jgetf_SET_FULL_SCREEN_MODE(MyCanvas__uget_canvasStrings(this)); jm_update_2__hOS(jn_t0, this, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_sizeChanged_2__pII(this: long, p_w: long, p_h: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_w = 0L;
+    var l_h = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_w = p_w;
+    l_h = p_h;
+    { jn_t0 = MyCanvas__uget_displayInfo(this); jn_t1 = jgetf_SIZE_CHANGED(MyCanvas__uget_canvasStrings(this)); jm_update_2__hOS(jn_t0, this, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_getCommandStack_0(this: long) -> long {
+    MyCanvas__uget_commandStack(this)
+};
+func MyCanvas__m_isCommand_1__pO(this: long, p_command: long) -> long {
+    var l_command = 0L;
+    l_command = p_command;
+    jm_contains_1__hO(MyCanvas__uget_commandStack(this), l_command)
+};
+func MyCanvas__m_addCommand_1__pO(this: long, p_command: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_command = 0L;
+    l_command = p_command;
+    if ((jnot(jm_contains_1__hO(MyCanvas__uget_commandStack(this), l_command)) != 0L)) {
+        jm_push_1__hO(MyCanvas__uget_commandStack(this), l_command);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            Canvas__m_addCommand_1__hO(this, l_command);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_removeCommand_1__pO(this: long, p_command: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_command = 0L;
+    l_command = p_command;
+    jm_removeElement_1__hO(MyCanvas__uget_commandStack(this), l_command);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Canvas__m_removeCommand_1__hO(this, l_command);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_removeAllCommands_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N80596 = false;
+    l_size = jm_size_0(MyCanvas__uget_commandStack(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N80596 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N80596)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N80596 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                Canvas__m_removeCommand_1__hO(this, jm_pop_0(MyCanvas__uget_commandStack(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_setCommandListener_1__pO(this: long, p_l: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_l = 0L;
+    l_l = p_l;
+    Canvas__m_setCommandListener_1__hO(this, l_l);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MyCanvas__uset_commandListener(this, l_l);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_getCustomCommandListener_0(this: long) -> long {
+    MyCanvas__uget_commandListener(this)
+};
+func MyCanvas__m_isPaused_0(this: long) -> long {
+    MyCanvas__uget_paused(this)
+};
+func MyCanvas__m_removePauseCommand_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_removeCommand_1__hU(this, jgetf_PAUSE_COMMAND(MyCommandsFactory__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_pause_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    { jn_t0 = MyCanvas__uget_logUtil(this); jn_t1 = jgetf_START(MyCanvas__uget_commonStrings(this)); jn_t2 = jgetf_PAUSE(MyCanvas__uget_canvasStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_removePauseCommand_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addCommand_1__hU(this, jgetf_RESUME_COMMAND(MyCommandsFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setPaused_1__hZ(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_unPause_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    { jn_t0 = MyCanvas__uget_logUtil(this); jn_t1 = jgetf_START(MyCanvas__uget_commonStrings(this)); jn_t2 = jgetf_UN_PAUSE(MyCanvas__uget_canvasStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_removeCommand_1__hU(this, jgetf_RESUME_COMMAND(MyCommandsFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addCommand_1__hU(this, jgetf_PAUSE_COMMAND(MyCommandsFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setPaused_1__hZ(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_process_0(MyCanvas__uget_displayInfo(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    0L
+};
+func MyCanvas__m_draw_1__pO(this: long, p_graphics: long) -> long {
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    0L
+};
+func MyCanvas__m_hasChild_1__pO(this: long, p_displayable: long) -> long {
+    var l_displayable = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_displayable = p_displayable;
+    { jn_t0 = MyCanvas__uget_childNameList(this); jn_t1 = jgetf_name(l_displayable); jm_contains_1__hS(jn_t0, jn_t1) }
+};
+func MyCanvas__m_destroy_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    { jn_t0 = MyCanvas__uget_logUtil(this); jn_t1 = jr_str((jls_0defa2768ecaa8e5 != 0L ? jls_0defa2768ecaa8e5 : (jls_0defa2768ecaa8e5 = jr_lit("Destroyed MyCanvas")))); jn_t2 = jr_str((jls_0656e70f09089229 != 0L ? jls_0656e70f09089229 : (jls_0656e70f09089229 = jr_lit("destroy")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_setPaused_1__pZ(this: long, p_isPaused: long) -> long {
+    var l_isPaused = 0L;
+    l_isPaused = p_isPaused;
+    MyCanvas__uset_paused(this, l_isPaused);
+    0L
+};
+func MyCanvas__m_keyPressedByDevice_2__pII(this: long, p_keyCode: long, p_deviceId: long) -> long {
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    0L
+};
+func MyCanvas__m_keyRepeatedByDevice_2__pII(this: long, p_keyCode: long, p_deviceId: long) -> long {
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    0L
+};
+func MyCanvas__m_keyReleasedByDevice_2__pII(this: long, p_keyCode: long, p_deviceId: long) -> long {
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    0L
+};
+func MyCanvas__m_pointerDragged_2__pII(this: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    jm_pointerDragged_2__hII(MyCanvas__uget_touchME(this), l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_pointerPressed_2__pII(this: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    jm_pointerPressed_2__hII(MyCanvas__uget_touchME(this), l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_pointerReleased_2__pII(this: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    jm_pointerReleased_2__hII(MyCanvas__uget_touchME(this), l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MyCanvas__m_nextSong_3__pOII(this: long, p_nextSongSound: long, p_leftVolume: long, p_rightVolume: long) -> long {
+    var l_nextSongSound = 0L;
+    var l_leftVolume = 0L;
+    var l_rightVolume = 0L;
+    l_nextSongSound = p_nextSongSound;
+    l_leftVolume = p_leftVolume;
+    l_rightVolume = p_rightVolume;
+    0L
+};
+

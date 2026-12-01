@@ -1,0 +1,169 @@
+# jpackage org.allbinary.logic.io
+# jclass AbFileOutputStream extends OutputStream
+# jfield AbFileOutputStream fileOutputStream
+var AbFileOutputStream__sinit = 0L;
+func AbFileOutputStream__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFileOutputStream__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileOutputStream__sinit = 1L;
+        OutputStream__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__initFields(this: long) -> long {
+    0L
+};
+func AbFileOutputStream__s_createFromAbFile_1__pO(p_file: long) -> long {
+    var l_file = 0L;
+    AbFileOutputStream__clinit();
+    l_file = p_file;
+    AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO(l_file)))
+};
+func AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file: long, p_append: long) -> long {
+    var l_file = 0L;
+    var l_append = 0L;
+    AbFileOutputStream__clinit();
+    l_file = p_file;
+    l_append = p_append;
+    AbFileOutputStream__new_1(FileOutputStream__new_1(jm_getPath_0(l_file)))
+};
+func AbFileOutputStream__s_createFromFilePath_1__pS(p_name: long) -> long {
+    var l_name = 0L;
+    AbFileOutputStream__clinit();
+    l_name = p_name;
+    AbFileOutputStream__new_1(FileOutputStream__new_1(l_name))
+};
+func AbFileOutputStream__s_createFromFilePathAppend_2__pSZ(p_name: long, p_append: long) -> long {
+    var l_name = 0L;
+    var l_append = 0L;
+    AbFileOutputStream__clinit();
+    l_name = p_name;
+    l_append = p_append;
+    AbFileOutputStream__new_1(FileOutputStream__new_1(l_name))
+};
+func AbFileOutputStream__init_1(this: long, p_fileOutputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileOutputStream = 0L;
+    l_fileOutputStream = p_fileOutputStream;
+    OutputStream__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFileOutputStream__initFields(this);
+        AbFileOutputStream__uset_fileOutputStream(this, l_fileOutputStream);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__new_1(p_fileOutputStream: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFileOutputStream__clinit();
+    this = jnew(jcid_AbFileOutputStream, jsize_AbFileOutputStream);
+    AbFileOutputStream__init_1(this, p_fileOutputStream);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_close_0(AbFileOutputStream__uget_fileOutputStream(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__m_getChannel_0(this: long) -> long {
+    jm_getChannel_0(AbFileOutputStream__uget_fileOutputStream(this))
+};
+func AbFileOutputStream__m_write_1__pA(this: long, p_buffer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_buffer = 0L;
+    l_buffer = p_buffer;
+    jm_write_1__hA(AbFileOutputStream__uget_fileOutputStream(this), l_buffer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__m_write_3__pAII(this: long, p_buffer: long, p_offset: long, p_count: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_buffer = 0L;
+    var l_offset = 0L;
+    var l_count = 0L;
+    l_buffer = p_buffer;
+    l_offset = p_offset;
+    l_count = p_count;
+    jm_write_3__hAII(AbFileOutputStream__uget_fileOutputStream(this), l_buffer, l_offset, l_count);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFileOutputStream__m_write_1__pI(this: long, p_b: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_b = 0L;
+    l_b = p_b;
+    jm_write_1__hI(AbFileOutputStream__uget_fileOutputStream(this), l_b);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

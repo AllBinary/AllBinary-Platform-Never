@@ -1,0 +1,185 @@
+# jpackage org.allbinary.logic.util.cache
+# jclass AbstractArrayListPool extends Object implements PoolInterface
+# jfield AbstractArrayListPool commonStrings buffers cacheableInterfaceFactoryInterface
+var AbstractArrayListPool__sinit = 0L;
+func AbstractArrayListPool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbstractArrayListPool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbstractArrayListPool__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbstractArrayListPool__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbstractArrayListPool__uset_buffers(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__init_1(this: long, p_cacheableInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cacheableInterfaceFactoryInterface = 0L;
+    l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbstractArrayListPool__initFields(this);
+        AbstractArrayListPool__uset_cacheableInterfaceFactoryInterface(this, l_cacheableInterfaceFactoryInterface);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__new_1(p_cacheableInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbstractArrayListPool__clinit();
+    this = jnew(jcid_AbstractArrayListPool, jsize_AbstractArrayListPool);
+    AbstractArrayListPool__init_1(this, p_cacheableInterfaceFactoryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__m_clear_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__m_remove_1__pO(this: long, p_key: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_key = 0L;
+    l_key = p_key;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__m_add_1__pO(this: long, p_cacheableInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cacheableInterface = 0L;
+    l_cacheableInterface = p_cacheableInterface;
+    jm_add_1__hO(AbstractArrayListPool__uget_buffers(this), l_cacheableInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractArrayListPool__m_addArray_1__pA(this: long, p_cacheableInterfaces: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cacheableInterfaces = 0L;
+    var l_index = 0L;
+    var jfirst_N67341 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_cacheableInterfaces = p_cacheableInterfaces;
+    l_index = 0L;
+    jfirst_N67341 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N67341)) {
+            l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N67341 = false;
+        if ((!(l_index < jr_alen(l_cacheableInterfaces)))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = AbstractArrayListPool__uget_buffers(this); jn_t1 = jr_aget(l_cacheableInterfaces, l_index); jm_add_1__hO(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

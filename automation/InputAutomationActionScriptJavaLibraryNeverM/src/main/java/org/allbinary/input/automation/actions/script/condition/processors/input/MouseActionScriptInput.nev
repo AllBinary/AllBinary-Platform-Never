@@ -1,0 +1,677 @@
+# jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+# jclass MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface
+# jfield MouseActionScriptInput logUtil point buttons mouseActionScriptInputJPanel
+var MouseActionScriptInput__sinit = 0L;
+var MouseActionScriptInput__sv_NAME = 0L;
+func MouseActionScriptInput__sget_NAME() -> long {
+    MouseActionScriptInput__clinit();
+    MouseActionScriptInput__sv_NAME
+};
+func MouseActionScriptInput__sset_NAME(v: long) -> long {
+    MouseActionScriptInput__clinit();
+    MouseActionScriptInput__sv_NAME = v;
+    v
+};
+func MouseActionScriptInput__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MouseActionScriptInput__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MouseActionScriptInput__sinit = 1L;
+        BasicProfileActionScriptInput__clinit();
+        MouseActionScriptInput__sv_NAME = jr_str((jls_afd03d8bdd63d2ff != 0L ? jls_afd03d8bdd63d2ff : (jls_afd03d8bdd63d2ff = jr_lit("Mouse"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MouseActionScriptInput__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__init_1(this: long, p_node: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_node = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_actionNode = 0L;
+    var l_nodeList = 0L;
+    var l_index = 0L;
+    var jfirst_N70923 = false;
+    var l_childNode = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_buttons = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var l_mouseXNode = 0L;
+    var l_mouseXString = 0L;
+    var l_mouseXInteger = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_mouseYNode = 0L;
+    var l_mouseYString = 0L;
+    var l_mouseYInteger = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var l_newPoint = 0L;
+    l_node = p_node;
+    BasicProfileActionScriptInput__init_2(this, MouseActionScriptInput__uget_NAME(this), l_node);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MouseActionScriptInput__initFields(this);
+        { jn_t0 = MouseActionScriptInput__uget_logUtil(this); jn_t1 = jgetf_START(MouseActionScriptInput__uget_commonStrings(this)); jn_t2 = jgetf_CONSTRUCTOR(MouseActionScriptInput__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MouseActionScriptInput__uset_point(this, Point__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_actionNode = { jn_t3 = MouseActionScriptInputData__sget_NAME(); jn_t4 = jm_getChildNodes_0(l_node); DomSearchHelper__s_getNode_2__hSU(jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_actionNode != 0L)) {
+            l_nodeList = jm_getChildNodes_0(l_actionNode);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = 0L;
+                jfirst_N70923 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N70923)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N70923 = false;
+                    if ((!(l_index < jm_getLength_0(l_nodeList)))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_childNode = jm_item_1__hI(l_nodeList, l_index);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if (({ jn_t5 = jm_getNodeName_0(l_childNode); jn_t6 = MouseActionScriptInputData__sget_BUTTONS(); jm_compareTo_1__hS(jn_t5, jn_t6) } == 0L)) {
+                            l_buttons = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_setButtonClicks_1__hI(this, jm_intValue_0(Integer__s_valueOfString_1(l_buttons)));
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        } else if (({ jn_t7 = jm_getNodeName_0(l_childNode); jn_t8 = MouseActionScriptInputData__sget_MOVE(); jm_compareTo_1__hS(jn_t7, jn_t8) } == 0L)) {
+                            l_mouseXNode = { jn_t9 = MouseActionScriptInputData__sget_MOVE_X(); jn_t10 = jm_getChildNodes_0(l_childNode); DomSearchHelper__s_getNode_2__hSU(jn_t9, jn_t10) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_mouseXString = DomNodeHelper__s_getTextNodeValue_1__hO(l_mouseXNode);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_mouseXInteger = Integer__s_valueOfString_1(l_mouseXString);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_mouseYNode = { jn_t11 = MouseActionScriptInputData__sget_MOVE_Y(); jn_t12 = jm_getChildNodes_0(l_childNode); DomSearchHelper__s_getNode_2__hSU(jn_t11, jn_t12) };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_mouseYString = DomNodeHelper__s_getTextNodeValue_1__hO(l_mouseYNode);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_mouseYInteger = Integer__s_valueOfString_1(l_mouseYString);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_newPoint = { jn_t13 = jm_intValue_0(l_mouseXInteger); jn_t14 = jm_intValue_0(l_mouseYInteger); Point__new_2(jn_t13, jn_t14) };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_setPoint_1__hO(this, l_newPoint);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        } else {
+                            jthrow(Exception__new_1(jr_str((jls_fd1264e1516d8df7 != 0L ? jls_fd1264e1516d8df7 : (jls_fd1264e1516d8df7 = jr_lit("Action Script Input Unknown Node"))))));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_4ac79f982665d067 != 0L ? jls_4ac79f982665d067 : (jls_4ac79f982665d067 = jr_lit("Action Script Input Node Null"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setAllowsChildren_1__hZ(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MouseActionScriptInput__uset_mouseActionScriptInputJPanel(this, MouseActionScriptInputJPanel__new_1(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__new_1(p_node: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MouseActionScriptInput__clinit();
+    this = jnew(jcid_MouseActionScriptInput, jsize_MouseActionScriptInput);
+    MouseActionScriptInput__init_1(this, p_node);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicProfileActionScriptInput__init_1(this, MouseActionScriptInput__uget_NAME(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MouseActionScriptInput__initFields(this);
+        MouseActionScriptInput__uset_point(this, Point__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setAllowsChildren_1__hZ(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MouseActionScriptInput__uset_mouseActionScriptInputJPanel(this, MouseActionScriptInputJPanel__new_1(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MouseActionScriptInput__clinit();
+    this = jnew(jcid_MouseActionScriptInput, jsize_MouseActionScriptInput);
+    MouseActionScriptInput__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__m_setPoint_1__pO(this: long, p_point: long) -> long {
+    var l_point = 0L;
+    l_point = p_point;
+    MouseActionScriptInput__uset_point(this, l_point);
+    0L
+};
+func MouseActionScriptInput__m_getPoint_0(this: long) -> long {
+    MouseActionScriptInput__uget_point(this)
+};
+func MouseActionScriptInput__m_getButtonClicks_0(this: long) -> long {
+    MouseActionScriptInput__uget_buttons(this)
+};
+func MouseActionScriptInput__m_setButtonClicks_1__pI(this: long, p_buttons: long) -> long {
+    var l_buttons = 0L;
+    l_buttons = p_buttons;
+    MouseActionScriptInput__uset_buttons(this, l_buttons);
+    0L
+};
+func MouseActionScriptInput__m_showDialog_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_setVisible_1__hZ(jm_getMouseActionJDialog_0(MouseActionScriptInput__uget_mouseActionScriptInputJPanel(this)), 1L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__m_toHashMap_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = MouseActionScriptInputData__sget_BUTTONS(); jn_t1 = jr_strOfLong(jm_getButtonClicks_0(this)); jm_put_2__hSS(l_hashMap, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = MouseActionScriptInput__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_6ff09e76d414ab62 != 0L ? jls_6ff09e76d414ab62 : (jls_6ff09e76d414ab62 = jr_lit("HashMap: ")))); jn_t3 = jm_toString_0(l_hashMap); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_2227c1d7d8f8ba97 != 0L ? jls_2227c1d7d8f8ba97 : (jls_2227c1d7d8f8ba97 = jr_lit("toHashMap()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_node = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_mouseNode = 0L;
+    var l_hashMap = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_document = p_document;
+    l_node = BasicProfileActionScriptInput__m_toXmlNode_1__hO(this, l_document);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_mouseNode = { jn_t0 = MouseActionScriptInputData__sget_NAME(); jn_t1 = jm_toHashMap_0(this); ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendChild_1__hO(l_node, l_mouseNode);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = MouseActionScriptInputData__sget_MOVE_X(); jn_t3 = jr_strOfLong(jgetf_x(jm_getPoint_0(this))); jm_put_2__hSS(l_hashMap, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = MouseActionScriptInputData__sget_MOVE_Y(); jn_t5 = jr_strOfLong(jgetf_y(jm_getPoint_0(this))); jm_put_2__hSS(l_hashMap, jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendChild_1__hU(l_mouseNode, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, MouseActionScriptInputData__sget_MOVE(), l_hashMap));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_node;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__m_process_1__pO(this: long, p_frame: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_frame = 0L;
+    l_frame = p_frame;
+    MouseInputAutomationProcessor__s_process_1__hO(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MouseActionScriptInput__m_log_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_buttonStringBuffer = 0L;
+    var l_booleanFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    l_buttonStringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_buttonStringBuffer, jr_str((jls_89d24b6a9f4d2f35 != 0L ? jls_89d24b6a9f4d2f35 : (jls_89d24b6a9f4d2f35 = jr_lit("1: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_booleanFactory = BooleanFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jm_getButtonClicks_0(this) &&& InputEvent__sget_BUTTON1_MASK()) != 0L)) {
+            jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_buttonStringBuffer, jr_str((jls_b7f262b3078b6fe2 != 0L ? jls_b7f262b3078b6fe2 : (jls_b7f262b3078b6fe2 = jr_lit(" 2: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jm_getButtonClicks_0(this) &&& InputEvent__sget_BUTTON2_MASK()) != 0L)) {
+            jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_buttonStringBuffer, jr_str((jls_fd0c89f612c0600f != 0L ? jls_fd0c89f612c0600f : (jls_fd0c89f612c0600f = jr_lit(" 3: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jm_getButtonClicks_0(this) &&& InputEvent__sget_BUTTON3_MASK()) != 0L)) {
+            jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t10 = MouseActionScriptInput__uget_logUtil(this); jn_t11 = { jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = jr_str((jls_82255d1b6c01fb2c != 0L ? jls_82255d1b6c01fb2c : (jls_82255d1b6c01fb2c = jr_lit("Input Type: ")))); jn_t1 = jm_getName_0(jm_getInputRobotInterface_0(this)); jr_concat(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_06bad45790feaa37 != 0L ? jls_06bad45790feaa37 : (jls_06bad45790feaa37 = jr_lit(" Point: ")))); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_strOf(jm_getPoint_0(this)); jr_concat(jn_t4, jn_t5) }; jn_t7 = jr_str((jls_378d0d89eab1cf03 != 0L ? jls_378d0d89eab1cf03 : (jls_378d0d89eab1cf03 = jr_lit(" Buttons Clicked: ")))); jr_concat(jn_t6, jn_t7) }; jn_t9 = jm_toString_0(l_buttonStringBuffer); jr_concat(jn_t8, jn_t9) }; jn_t12 = jr_str((jls_3e3803838728137a != 0L ? jls_3e3803838728137a : (jls_3e3803838728137a = jr_lit("log")))); jm_putF_3__hSOS(jn_t10, jn_t11, this, jn_t12) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

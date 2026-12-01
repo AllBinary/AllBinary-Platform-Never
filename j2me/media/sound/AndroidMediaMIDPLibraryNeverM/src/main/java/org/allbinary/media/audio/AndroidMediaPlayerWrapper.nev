@@ -1,0 +1,620 @@
+# jpackage org.allbinary.media.audio
+# jclass AndroidMediaPlayerWrapper extends BasicPlayer
+# jfield AndroidMediaPlayerWrapper logUtil mediaPlayer
+var AndroidMediaPlayerWrapper__sinit = 0L;
+var AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = 0L;
+func AndroidMediaPlayerWrapper__sget_NULL_ANDROID_MEDIA_PLAYER_WRAPPER() -> long {
+    AndroidMediaPlayerWrapper__clinit();
+    AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER
+};
+func AndroidMediaPlayerWrapper__sset_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(v: long) -> long {
+    AndroidMediaPlayerWrapper__clinit();
+    AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = v;
+    v
+};
+func AndroidMediaPlayerWrapper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AndroidMediaPlayerWrapper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidMediaPlayerWrapper__sinit = 1L;
+        BasicPlayer__clinit();
+        AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER = AndroidMediaPlayerWrapper__s_createPlayerWrapper_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidMediaPlayerWrapper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidMediaPlayerWrapper__uset_mediaPlayer(this, NullAndroidCanvas__sget_NULL_MEDIA_PLAYER());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__s_createPlayerWrapper_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    AndroidMediaPlayerWrapper__clinit();
+    while (jn_flow == 0) {
+        jn_ret = AndroidMediaPlayerWrapper__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(RuntimeException__new_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__init_1(this: long, p_resource: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resource = 0L;
+    var l_resourceUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_mediaPlayer = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_e = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    l_resource = p_resource;
+    BasicPlayer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidMediaPlayerWrapper__initFields(this);
+        while (jn_flow == 0) {
+            if ((l_resource == jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))) {
+                0
+            } else {
+                l_resourceUtil = ResourceUtil__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_mediaPlayer = { jn_t0 = jm_getContext_0(l_resourceUtil); jn_t1 = jm_intValue_0(jm_getResourceId_1__hS(l_resourceUtil, l_resource)); MediaPlayer__s_create_2__hUI(jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((l_mediaPlayer == 0L)) {
+                        jthrow(Exception__new_1(jm_toString_0({ jn_t6 = { jn_t4 = jm_append_1__hS({ jn_t2 = StringMaker__new_0(); jn_t3 = jr_str((jls_e2acbcfc9e1f2bbd != 0L ? jls_e2acbcfc9e1f2bbd : (jls_e2acbcfc9e1f2bbd = jr_lit("Failed to create media player for: ")))); jm_append_1__hS(jn_t2, jn_t3) }, l_resource); jn_t5 = jr_str((jls_94a28469f136ea05 != 0L ? jls_94a28469f136ea05 : (jls_94a28469f136ea05 = jr_lit(" with id: ")))); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = jm_toString_0(jm_getResourceId_1__hS(l_resourceUtil, l_resource)); jm_append_1__hS(jn_t6, jn_t7) })));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_setMediaPlayer_1__hO(this, l_mediaPlayer);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_setLooping_1__hZ(AndroidMediaPlayerWrapper__uget_mediaPlayer(this), 0L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t8 = AndroidMediaPlayerWrapper__uget_logUtil(this); jn_t9 = jr_concat(jgetf_EXCEPTION_LABEL(AndroidMediaPlayerWrapper__uget_commonStrings(this)), l_resource); jn_t10 = jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t8, jn_t9, this, jn_t10, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__new_1(p_resource: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AndroidMediaPlayerWrapper__clinit();
+    this = jnew(jcid_AndroidMediaPlayerWrapper, jsize_AndroidMediaPlayerWrapper);
+    AndroidMediaPlayerWrapper__init_1(this, p_resource);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_setLoopCount_1__pI(this: long, p_count: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_count = 0L;
+    l_count = p_count;
+    BasicPlayer__m_setLoopCount_1__hI(this, l_count);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((AndroidMediaPlayerWrapper__uget_mediaPlayer(this) != NullAndroidCanvas__sget_NULL_MEDIA_PLAYER()) && (AndroidMediaPlayerWrapper__uget_mediaPlayer(this) != 0L))) {
+            if ((l_count == 0L)) {
+                jm_setLooping_1__hZ(AndroidMediaPlayerWrapper__uget_mediaPlayer(this), 0L);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            } else {
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerListener = 0L;
+    l_playerListener = p_playerListener;
+    BasicPlayer__m_addPlayerListener_1__hO(this, l_playerListener);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerListener = 0L;
+    l_playerListener = p_playerListener;
+    BasicPlayer__m_removePlayerListener_1__hO(this, l_playerListener);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_getState_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this)) != 0L)) {
+        jn_ret = Player__sget_STARTED();
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = Player__sget_PREFETCHED();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_release_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            AndroidMediaPlayerWrapper__uset_mediaPlayer(this, NullAndroidCanvas__sget_NULL_MEDIA_PLAYER());
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = AndroidMediaPlayerWrapper__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jn_t2 = jgetf_CLOSE(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        if ((jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this)) != 0L)) {
+            jm_pause_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_seekTo_1__hI(AndroidMediaPlayerWrapper__uget_mediaPlayer(this), 0L);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_start_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            BasicPlayer__m_start_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = AndroidMediaPlayerWrapper__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jn_t2 = jgetf_START_METHOD_NAME(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_stop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_stop_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_prepare_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            BasicPlayer__m_stop_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = AndroidMediaPlayerWrapper__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jn_t2 = jr_str((jls_acf2527e1d2145bb != 0L ? jls_acf2527e1d2145bb : (jls_acf2527e1d2145bb = jr_lit("stop")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_update_1__pS(this: long, p_event: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_event = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N75437 = false;
+    var l_listener = 0L;
+    l_event = p_event;
+    { jn_t0 = AndroidMediaPlayerWrapper__uget_logUtil(this); jn_t1 = jr_concat(jr_str((jls_027cb8d2fb48c483 != 0L ? jls_027cb8d2fb48c483 : (jls_027cb8d2fb48c483 = jr_lit("LineEvent: ")))), l_event); jn_t2 = jgetf_UPDATE(AndroidMediaPlayerWrapper__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(AndroidMediaPlayerWrapper__uget_listenersList(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N75437 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N75437)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N75437 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_listener = jr_aget(jgetf_objectArray(AndroidMediaPlayerWrapper__uget_listenersList(this)), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_playerUpdate_3__hOSU(l_listener, this, l_event, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_setVolume_2__pII(this: long, p_leftVolume: long, p_rightVolume: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_leftVolume = 0L;
+    var l_rightVolume = 0L;
+    l_leftVolume = p_leftVolume;
+    l_rightVolume = p_rightVolume;
+    jm_setVolume_2__hDD(AndroidMediaPlayerWrapper__uget_mediaPlayer(this), jd2f(jd(jn_ddiv(jf(jd2f(jl2d(l_leftVolume))), jf(jd(100.0d))))), jd2f(jd(jn_ddiv(jf(jd2f(jl2d(l_rightVolume))), jf(jd(100.0d))))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidMediaPlayerWrapper__m_getDuration_0(this: long) -> long {
+    jm_getDuration_0(AndroidMediaPlayerWrapper__uget_mediaPlayer(this))
+};
+func AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO(this: long, p_mediaPlayer: long) -> long {
+    var l_mediaPlayer = 0L;
+    l_mediaPlayer = p_mediaPlayer;
+    AndroidMediaPlayerWrapper__uset_mediaPlayer(this, l_mediaPlayer);
+    0L
+};
+func AndroidMediaPlayerWrapper__m_getMediaPlayer_0(this: long) -> long {
+    AndroidMediaPlayerWrapper__uget_mediaPlayer(this)
+};
+

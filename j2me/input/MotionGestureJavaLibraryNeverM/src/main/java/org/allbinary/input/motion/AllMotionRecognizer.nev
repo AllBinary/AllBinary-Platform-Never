@@ -1,0 +1,424 @@
+# jpackage org.allbinary.input.motion
+# jclass AllMotionRecognizer extends MotionRecognizer
+# jfield AllMotionRecognizer logUtil motionGestureRecognizer touchButtonProcessing touchButtonRecognizer id lastX lastY
+var AllMotionRecognizer__sinit = 0L;
+var AllMotionRecognizer__sv_index = 0L;
+func AllMotionRecognizer__sget_index() -> long {
+    AllMotionRecognizer__clinit();
+    AllMotionRecognizer__sv_index
+};
+func AllMotionRecognizer__sset_index(v: long) -> long {
+    AllMotionRecognizer__clinit();
+    AllMotionRecognizer__sv_index = v;
+    v
+};
+var AllMotionRecognizer__sv_pointCircularPool = 0L;
+func AllMotionRecognizer__sget_pointCircularPool() -> long {
+    AllMotionRecognizer__clinit();
+    AllMotionRecognizer__sv_pointCircularPool
+};
+func AllMotionRecognizer__sset_pointCircularPool(v: long) -> long {
+    AllMotionRecognizer__clinit();
+    AllMotionRecognizer__sv_pointCircularPool = v;
+    v
+};
+func AllMotionRecognizer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllMotionRecognizer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllMotionRecognizer__sinit = 1L;
+        MotionRecognizer__clinit();
+        AllMotionRecognizer__sv_index = 0L;
+        AllMotionRecognizer__sv_pointCircularPool = GPointCircularPool__new_1(40L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllMotionRecognizer__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllMotionRecognizer__uset_touchButtonProcessing(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MotionRecognizer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllMotionRecognizer__initFields(this);
+        AllMotionRecognizer__uset_id(this, ((((AllMotionRecognizer__sset_index(((((AllMotionRecognizer__sget_index() + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        AllMotionRecognizer__uset_motionGestureRecognizer(this, MotionGestureRecognizer__new_1(AllMotionRecognizer__uget_id(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllMotionRecognizer__uset_touchButtonRecognizer(this, TouchButtonRecognizer__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllMotionRecognizer__clinit();
+    this = jnew(jcid_AllMotionRecognizer, jsize_AllMotionRecognizer);
+    AllMotionRecognizer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__m_processStartMotionEvent_4__pIIII(this: long, p_x: long, p_y: long, p_deviceId: long, p_modifiers: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_deviceId = 0L;
+    var l_modifiers = 0L;
+    var l_point = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_deviceId = p_deviceId;
+    l_modifiers = p_modifiers;
+    if ((jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId) != 0L)) {
+        AllMotionRecognizer__uset_touchButtonProcessing(this, 1L);
+        0
+    };
+    if ((jnot(AllMotionRecognizer__uget_touchButtonProcessing(this)) != 0L)) {
+        l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setX_1__hI(l_point, l_x);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setY_1__hI(l_point, l_y);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_processPressedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__m_processEndMotionEvent_4__pIIII(this: long, p_x: long, p_y: long, p_deviceId: long, p_modifiers: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_deviceId = 0L;
+    var l_modifiers = 0L;
+    var l_point = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_deviceId = p_deviceId;
+    l_modifiers = p_modifiers;
+    if ((jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId) != 0L)) {
+        0
+    };
+    if ((jnot(AllMotionRecognizer__uget_touchButtonProcessing(this)) != 0L)) {
+        l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setX_1__hI(l_point, l_x);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setY_1__hI(l_point, l_y);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_processReleasedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((AllMotionRecognizer__uget_touchButtonProcessing(this) != 0L)) {
+            AllMotionRecognizer__uset_touchButtonProcessing(this, 0L);
+            0
+        };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII(this: long, p_x: long, p_y: long, p_deviceId: long, p_modifiers: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_deviceId = 0L;
+    var l_modifiers = 0L;
+    var l_point = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_deviceId = p_deviceId;
+    l_modifiers = p_modifiers;
+    if ((AllMotionRecognizer__uget_touchButtonProcessing(this) != 0L)) {
+        jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this), l_x, l_y, l_deviceId);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(AllMotionRecognizer__uget_touchButtonProcessing(this)) != 0L)) {
+            l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setX_1__hI(l_point, l_x);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setY_1__hI(l_point, l_y);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_processDraggedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII(this: long, p_x: long, p_y: long, p_deviceId: long, p_modifiers: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_deviceId = 0L;
+    var l_modifiers = 0L;
+    var l_point = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_deviceId = p_deviceId;
+    l_modifiers = p_modifiers;
+    if (((l_x != AllMotionRecognizer__uget_lastX(this)) || (l_y != AllMotionRecognizer__uget_lastY(this)))) {
+        AllMotionRecognizer__uset_lastX(this, l_x);
+        AllMotionRecognizer__uset_lastY(this, l_y);
+        l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setX_1__hI(l_point, l_x);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setY_1__hI(l_point, l_y);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_processMovedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII(this: long, p_x: long, p_y: long, p_deviceId: long, p_modifiers: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_deviceId = 0L;
+    var l_modifiers = 0L;
+    var l_point = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_deviceId = p_deviceId;
+    l_modifiers = p_modifiers;
+    l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setX_1__hI(l_point, l_x);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setY_1__hI(l_point, l_y);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_processScrolledMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this), l_point, l_deviceId, l_modifiers);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRecognizer__m_getMotionGestureRecognizer_0(this: long) -> long {
+    AllMotionRecognizer__uget_motionGestureRecognizer(this)
+};
+

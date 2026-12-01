@@ -1,0 +1,327 @@
+# jpackage org.allbinary.data.tables.user.commerce.inventory.item.customs
+# jclass CustomItemsEntity extends AbSqlBean implements CustomItemsEntityInterface
+# jfield CustomItemsEntity logUtil basicItemData tableName
+var CustomItemsEntity__sinit = 0L;
+func CustomItemsEntity__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CustomItemsEntity__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CustomItemsEntity__sinit = 1L;
+        AbSqlBean__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CustomItemsEntity__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CustomItemsEntity__uset_basicItemData(this, BasicItemData__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CustomItemsEntity__uset_tableName(this, jr_str((jls_de7333fb0d6d57f6 != 0L ? jls_de7333fb0d6d57f6 : (jls_de7333fb0d6d57f6 = jr_lit("customitems")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbSqlBean__init_1(this, InventoryDbInitInfo__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CustomItemsEntity__initFields(this);
+        jm_setTableName_1__hS(this, CustomItemsEntity__uget_tableName(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CustomItemsEntity__clinit();
+    this = jnew(jcid_CustomItemsEntity, jsize_CustomItemsEntity);
+    CustomItemsEntity__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__m_insert_1__pO(this: long, p_values: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_values = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_values = p_values;
+    while (jn_flow == 0) {
+        AbSqlBean__m_insert_1__hO(this, l_values);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = CustomItemsEntity__uget_logUtil(this); jn_t3 = jgetf_SUCCESS(CustomItemsEntity__uget_commonStrings(this)); jn_t4 = CustomItemsEntity__uget_INSERT(this); jm_putF_3__hSOU(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+            { jn_t7 = CustomItemsEntity__uget_logUtil(this); jn_t8 = jgetf_FAILURE(CustomItemsEntity__uget_commonStrings(this)); jn_t9 = CustomItemsEntity__uget_INSERT(this); jm_put_4__hSOUU(jn_t7, jn_t8, this, jn_t9, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__m_delete_1__pS(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_value = p_value;
+    while (jn_flow == 0) {
+        AbSqlBean__m_deleteWhere_2__hSS(this, jgetf_ID(CustomItemsEntity__uget_basicItemData(this)), l_value);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = CustomItemsEntity__uget_logUtil(this); jn_t3 = jgetf_SUCCESS(CustomItemsEntity__uget_commonStrings(this)); jn_t4 = jgetf_delete(CustomItemsEntity__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t5 = LogConfigTypes__sget_LOGGING(); jn_t6 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t5, jn_t6) } != 0L)) {
+            { jn_t7 = CustomItemsEntity__uget_logUtil(this); jn_t8 = jgetf_FAILURE(CustomItemsEntity__uget_commonStrings(this)); jn_t9 = jgetf_delete(CustomItemsEntity__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t7, jn_t8, this, jn_t9, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__m_createTableStatement_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    var jn_t25 = 0L;
+    var jn_t26 = 0L;
+    var jn_t27 = 0L;
+    var jn_t28 = 0L;
+    var jn_t29 = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t28 = { jn_t26 = { jn_t24 = { jn_t22 = { jn_t20 = { jn_t18 = { jn_t16 = { jn_t14 = { jn_t12 = { jn_t10 = { jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(CustomItemsEntity__uget_sqlStrings(this))); jn_t1 = CustomItemsEntity__uget_tableName(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jgetf_START(CustomItemsEntity__uget_sqlStrings(this)); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = jgetf_ID(CustomItemsEntity__uget_basicItemData(this)); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(CustomItemsEntity__uget_sqlTypeStrings(this)); jm_append_1__hS(jn_t6, jn_t7) }; jn_t9 = DynamicObjectData__sget_NAME(); jm_append_1__hS(jn_t8, jn_t9) }; jn_t11 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(CustomItemsEntity__uget_sqlTypeStrings(this)); jm_append_1__hS(jn_t10, jn_t11) }; jn_t13 = CustomItemData__sget_PACKAGE(); jm_append_1__hS(jn_t12, jn_t13) }; jn_t15 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(CustomItemsEntity__uget_sqlTypeStrings(this)); jm_append_1__hS(jn_t14, jn_t15) }; jn_t17 = jgetf_TIMECREATED(EntryData__s_getInstance_0()); jm_append_1__hS(jn_t16, jn_t17) }; jn_t19 = jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(CustomItemsEntity__uget_sqlTypeStrings(this)); jm_append_1__hS(jn_t18, jn_t19) }; jn_t21 = jgetf_LASTMODIFIED(EntryData__s_getInstance_0()); jm_append_1__hS(jn_t20, jn_t21) }; jn_t23 = jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(CustomItemsEntity__uget_sqlTypeStrings(this)); jm_append_1__hS(jn_t22, jn_t23) }; jn_t25 = jgetf_PRIMARY_KEY(CustomItemsEntity__uget_sqlStrings(this)); jm_append_1__hS(jn_t24, jn_t25) }; jn_t27 = jgetf_ID(CustomItemsEntity__uget_basicItemData(this)); jm_append_1__hS(jn_t26, jn_t27) }; jn_t29 = jgetf_END(CustomItemsEntity__uget_sqlStrings(this)); jm_append_1__hS(jn_t28, jn_t29) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__m_createTable_0(this: long) -> long {
+    AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+};
+func CustomItemsEntity__m_update_1__pO(this: long, p_updatedValues: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_updatedValues = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_updatedValues = p_updatedValues;
+    { jn_t0 = jgetf_ID(CustomItemsEntity__uget_basicItemData(this)); jn_t1 = jm_get_1__hS(l_updatedValues, jgetf_ID(CustomItemsEntity__uget_basicItemData(this))); AbSqlBean__m_updateWhere_3__hSOO(this, jn_t0, jn_t1, l_updatedValues) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CustomItemsEntity__m_dropTable_0(this: long) -> long {
+    AbSqlBean__m_dropTable_0(this)
+};
+

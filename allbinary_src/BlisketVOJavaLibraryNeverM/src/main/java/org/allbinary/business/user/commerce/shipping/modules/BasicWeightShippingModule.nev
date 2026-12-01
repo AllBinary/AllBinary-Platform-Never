@@ -1,0 +1,154 @@
+# jpackage org.allbinary.business.user.commerce.shipping.modules
+# jclass BasicWeightShippingModule extends Object implements ShippingInterface
+# jfield BasicWeightShippingModule commonStrings name description
+var BasicWeightShippingModule__sinit = 0L;
+func BasicWeightShippingModule__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicWeightShippingModule__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicWeightShippingModule__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicWeightShippingModule__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicWeightShippingModule__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicWeightShippingModule__uset_name(this, jr_str((jls_4e3de07541f223e9 != 0L ? jls_4e3de07541f223e9 : (jls_4e3de07541f223e9 = jr_lit("Basic Shipping (5 to 7 working days)")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicWeightShippingModule__uset_description(this, jr_str((jls_12546628b72c95f4 != 0L ? jls_12546628b72c95f4 : (jls_12546628b72c95f4 = jr_lit("We will soon provide a variety of shipping methods.")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicWeightShippingModule__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicWeightShippingModule__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicWeightShippingModule__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicWeightShippingModule__clinit();
+    this = jnew(jcid_BasicWeightShippingModule, jsize_BasicWeightShippingModule);
+    BasicWeightShippingModule__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicWeightShippingModule__m_getCost_1__pO(this: long, p_order: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_order = 0L;
+    var l_basket = 0L;
+    var l_money = 0L;
+    l_order = p_order;
+    l_basket = jm_getBasket_0(l_order);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_money = Money__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hS(l_money, jm_getTotalWeight_0(l_basket));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_multiply_1__hI(l_money, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hS(l_money, jr_str((jls_f6518f351c6d9dcc != 0L ? jls_f6518f351c6d9dcc : (jls_f6518f351c6d9dcc = jr_lit("3.50")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_money;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicWeightShippingModule__m_getDescription_0(this: long) -> long {
+    BasicWeightShippingModule__uget_description(this)
+};
+func BasicWeightShippingModule__m_getName_0(this: long) -> long {
+    BasicWeightShippingModule__uget_name(this)
+};
+

@@ -1,0 +1,1110 @@
+# jpackage org.allbinary.game.displayable.canvas
+# jclass GameCommandCanvas extends MyCanvas implements MenuListener DisplayChangeEventListener UpdateMyFontInterface
+# jfield GameCommandCanvas repaintProcessor gameInputStrings foregroundBasicColor backgroundBasicColor inputToGameKeyMapping gameKeyFactory gameKeyEventFactory downGameKeyEventHandler upGameKeyEventHandler repaintBehavior updateMyFontProcessor myFontProcessor foregroundColor backgroundColor menuInputProcessor menuPaintable menuForm isSingleKeyRepeatableProcessing fontHeight
+var GameCommandCanvas__sinit = 0L;
+var GameCommandCanvas__sv_id = 0L;
+func GameCommandCanvas__sget_id() -> long {
+    GameCommandCanvas__clinit();
+    GameCommandCanvas__sv_id
+};
+func GameCommandCanvas__sset_id(v: long) -> long {
+    GameCommandCanvas__clinit();
+    GameCommandCanvas__sv_id = v;
+    v
+};
+func GameCommandCanvas__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GameCommandCanvas__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__sinit = 1L;
+        MyCanvas__clinit();
+        GameCommandCanvas__sv_id = 0L;
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    GameCommandCanvas__uset_repaintProcessor(this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_gameInputStrings(this, GameInputStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_inputToGameKeyMapping(this, jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_gameKeyFactory(this, GameKeyFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_gameKeyEventFactory(this, GameKeyEventFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_downGameKeyEventHandler(this, DownGameKeyEventHandler__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_upGameKeyEventHandler(this, UpGameKeyEventHandler__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_updateMyFontProcessor(this, UpdateMyFontProcessor__new_1(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_myFontProcessor(this, GameCommandCanvas__uget_updateMyFontProcessor(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_menuInputProcessor(this, NoMenuInputProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_menuPaintable(this, NullPaintable__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_menuForm(this, PaintableForm__s_getNullPaintableForm_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_isSingleKeyRepeatableProcessing(this, { jn_t0 = Features__s_getInstance_0(); jn_t1 = jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_fontHeight(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__init_4(this: long, p_cmdListener: long, p_name: long, p_backgroundBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cmdListener = 0L;
+    var l_name = 0L;
+    var l_backgroundBasicColor = 0L;
+    var l_foregroundBasicColor = 0L;
+    var l_e = 0L;
+    l_cmdListener = p_cmdListener;
+    l_name = p_name;
+    l_backgroundBasicColor = p_backgroundBasicColor;
+    l_foregroundBasicColor = p_foregroundBasicColor;
+    MyCanvas__init_2(this, l_name, jgetf_EMPTY_CHILD_NAME_LIST(CanvasStrings__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__initFields(this);
+        GameCommandCanvas__uset_repaintBehavior(this, RepaintBehavior__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_foregroundBasicColor(this, l_foregroundBasicColor);
+        GameCommandCanvas__uset_backgroundBasicColor(this, l_backgroundBasicColor);
+        GameCommandCanvas__uset_foregroundColor(this, jm_intValue_0(GameCommandCanvas__uget_foregroundBasicColor(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_backgroundColor(this, jm_intValue_0(GameCommandCanvas__uget_backgroundBasicColor(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_initCommands_1__hO(this, l_cmdListener);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_cmdListener != NullCommandListener__sget_NULL_COMMAND_LISTENER())) {
+            while (jn_flow == 0) {
+                jm_initMenu_0(this);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_process_0(GameCommandCanvas__uget_repaintProcessor(this));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                l_e = jexc;
+                jexc = 0L;
+                jthrow(RuntimeException__new_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__new_4(p_cmdListener: long, p_name: long, p_backgroundBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameCommandCanvas__clinit();
+    this = jnew(jcid_GameCommandCanvas, jsize_GameCommandCanvas);
+    GameCommandCanvas__init_4(this, p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_rectangle = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var l_e = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    l_graphics = p_graphics;
+    while (jn_flow == 0) {
+        l_font = jm_getFont_0(l_graphics);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t10 = GameCommandCanvas__uget_logUtil(this); jn_t11 = jm_toString_0({ jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jgetf_FD_WIDTH(GameCommandCanvas__uget_canvasStrings(this)); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = MyFontProcessor__s_defaultCharWidth_1__hO(l_font); jm_appendint_1__hI(jn_t4, jn_t5) }; jn_t7 = jgetf_FD_HEIGHT(GameCommandCanvas__uget_canvasStrings(this)); jm_append_1__hS(jn_t6, jn_t7) }; jn_t9 = jm_getHeight_0(l_font); jm_appendint_1__hI(jn_t8, jn_t9) }); jn_t12 = jgetf_UPDATE_MEASUREMENT(GameCommandCanvas__uget_canvasStrings(this)); jm_putF_3__hSOS(jn_t10, jn_t11, this, jn_t12) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            GameCommandCanvas__uset_fontHeight(this, jm_getHeight_0(l_font));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_rectangle = jm_createRectangle_1__hI(this, jm_size_0(GameCommandCanvas__uget_menuForm(this)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t13 = GameCommandCanvas__uget_menuForm(this); jn_t14 = jgetf_VERTICAL_CENTER_FORM(FormTypeFactory__s_getInstance_0()); jm_init_2__hOU(jn_t13, l_rectangle, jn_t14) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_update_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t15 = GameCommandCanvas__uget_logUtil(this); jn_t16 = jgetf_EXCEPTION(GameCommandCanvas__uget_commonStrings(this)); jn_t17 = jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)); jm_put_4__hSOSU(jn_t15, jn_t16, this, jn_t17, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_onEvent_1__pO(this: long, p_eventObject: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_eventObject = 0L;
+    l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_onDisplayChangeEvent_1__pO(this: long, p_displayChangeEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayChangeEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_displayChangeEvent = p_displayChangeEvent;
+    { jn_t4 = GameCommandCanvas__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_0(DisplayInfoSingleton__s_getInstance_0()); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_myFontProcessor(this, GameCommandCanvas__uget_updateMyFontProcessor(this));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_initCommands_1__pO(this: long, p_cmdListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cmdListener = 0L;
+    l_cmdListener = p_cmdListener;
+    jm_removeAllCommands_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setCommandListener_1__hO(this, l_cmdListener);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_initMenu_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_form = 0L;
+    l_form = jm_createForm_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameCommandCanvas__uset_menuForm(this, l_form);
+        if ((l_form != ScrollSelectionFormNoneFactory__s_getInstance_0())) {
+            jm_setMenuInputProcessor_1__hO(this, ImmediateCommandFormInputProcessor__new_4(BasicArrayListD__new_0(), (-1L), this, l_form));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                GameCommandCanvas__uset_menuPaintable(this, FormPaintable__new_1(l_form));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_onChangeRepaint_1__hO(GameCommandCanvas__uget_repaintBehavior(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_createForm_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_items = 0L;
+    var l_rectangle = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_items = { jn_t0 = CommandTextItemArrayFactory__new_1(AllCommandsVisitor__new_0()); jn_t1 = jm_getCommandStack_0(this); jn_t2 = GameCommandCanvas__uget_backgroundBasicColor(this); jn_t3 = GameCommandCanvas__uget_foregroundBasicColor(this); jm_getInstance_3__hUOO(jn_t0, jn_t1, jn_t2, jn_t3) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_rectangle = jm_createRectangle_1__hI(this, jr_alen(l_items));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = { jn_t4 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t5 = jgetf_VERTICAL_CENTER_FORM(FormTypeFactory__s_getInstance_0()); jn_t6 = GameCommandCanvas__uget_backgroundBasicColor(this); jn_t7 = GameCommandCanvas__uget_foregroundBasicColor(this); CommandCurrentSelectionFormFactory__s_getInstance_8__hSAOUIZOO(jn_t4, l_items, l_rectangle, jn_t5, 15L, 0L, jn_t6, jn_t7) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_createRectangle_1__pI(this: long, p_size: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_height = 0L;
+    var l_startY = 0L;
+    var l_pointFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_rectangle = 0L;
+    l_size = p_size;
+    l_height = ((((l_size * GameCommandCanvas__uget_fontHeight(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    l_startY = ((((jidiv(((((jm_getLastHeight_0(GameCommandCanvas__uget_displayInfo(this)) * 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 3L) - l_height) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_pointFactory = PointFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_rectangle = { jn_t0 = jm_createXY_2__hII(l_pointFactory, 30L, l_startY); jn_t1 = ((((jm_getLastWidth_0(GameCommandCanvas__uget_displayInfo(this)) - 30L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); Rectangle__new_3(jn_t0, jn_t1, l_startY) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_rectangle;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_open_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    { jn_t0 = GameCommandCanvas__uget_logUtil(this); jn_t1 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)); jn_t2 = jr_str((jls_f5e5c4e542dd41ff != 0L ? jls_f5e5c4e542dd41ff : (jls_f5e5c4e542dd41ff = jr_lit("open")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = BasicMotionGesturesHandler__s_getInstance_0(); jn_t4 = jm_getMenuInputProcessor_0(this); jm_addListenerInterface_1__hO(jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t5 = GameKeyEventHandler__s_getInstance_0(); jn_t6 = jm_getMenuInputProcessor_0(this); jm_addListener_1__hO(jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addListenerInterface_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    { jn_t0 = GameCommandCanvas__uget_logUtil(this); jn_t1 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)); jn_t2 = jgetf_CLOSE(GameCommandCanvas__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = BasicMotionGesturesHandler__s_getInstance_0(); jn_t4 = jm_getMenuInputProcessor_0(this); jm_removeListener_1__hO(jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t5 = GameKeyEventHandler__s_getInstance_0(); jn_t6 = jm_getMenuInputProcessor_0(this); jm_removeListener_1__hO(jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_removeListener_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_process_0(GameCommandCanvas__uget_repaintProcessor(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_getSourceId_0(this: long) -> long {
+    GameCommandCanvas__sget_id()
+};
+func GameCommandCanvas__m_keyPressed_1__pI(this: long, p_keyCode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    l_keyCode = p_keyCode;
+    jm_keyPressedByDevice_2__hII(this, l_keyCode, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_keyReleased_1__pI(this: long, p_keyCode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    l_keyCode = p_keyCode;
+    jm_keyReleasedByDevice_2__hII(this, l_keyCode, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_keyRepeated_1__pI(this: long, p_keyCode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    l_keyCode = p_keyCode;
+    jm_keyRepeatedByDevice_2__hII(this, l_keyCode, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_keyPressedByDevice_2__pII(this: long, p_keyCode: long, p_deviceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    { jn_t2 = GameCommandCanvas__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_SPACE(CommonSeps__s_getInstance_0()); jm_append_1__hS(jn_t0, jn_t1) }, l_keyCode)); jn_t4 = jgetf_KEY_PRESSED(GameCommandCanvas__uget_gameInputStrings(this)); jm_putF_3__hSOU(jn_t2, jn_t3, this, jn_t4) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_addGameKeyEvent_3__hIIZ(this, l_keyCode, 0L, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_keyReleasedByDevice_2__pII(this: long, p_keyCode: long, p_deviceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    jm_removeGameKeyEvent_3__hIIZ(this, l_keyCode, l_deviceId, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_keyRepeatedByDevice_2__pII(this: long, p_keyCode: long, p_deviceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    if ((GameCommandCanvas__uget_isSingleKeyRepeatableProcessing(this) != 0L)) {
+        jm_addGameKeyEvent_3__hIIZ(this, l_keyCode, l_deviceId, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_addGameKeyEvent_3__pIIZ(this: long, p_keyCode: long, p_deviceId: long, p_repeated: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    var l_repeated = 0L;
+    var l_gameKey = 0L;
+    var l_gameKeyEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    l_repeated = p_repeated;
+    while (jn_flow == 0) {
+        l_gameKey = jm_getInstanceForCanvas_2__hOI(GameCommandCanvas__uget_inputToGameKeyMapping(this), this, l_keyCode);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_gameKey != jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory(this)))) {
+                l_gameKeyEvent = jm_getInstanceForInput_2__hOO(GameCommandCanvas__uget_gameKeyEventFactory(this), this, l_gameKey);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_fireEvent_1__hO(GameCommandCanvas__uget_downGameKeyEventHandler(this), l_gameKeyEvent);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_downGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                { jn_t2 = GameCommandCanvas__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }, l_keyCode)); jn_t4 = jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t5 = GameCommandCanvas__uget_logUtil(this); jn_t6 = jr_str((jls_8a81bd90a530932d != 0L ? jls_8a81bd90a530932d : (jls_8a81bd90a530932d = jr_lit("Key Event Error")))); jn_t7 = jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)); jm_put_4__hSOSU(jn_t5, jn_t6, this, jn_t7, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ(this: long, p_keyCode: long, p_deviceId: long, p_repeated: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_deviceId = 0L;
+    var l_repeated = 0L;
+    var l_gameKey = 0L;
+    var l_gameKeyEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_e = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_keyCode = p_keyCode;
+    l_deviceId = p_deviceId;
+    l_repeated = p_repeated;
+    while (jn_flow == 0) {
+        l_gameKey = jm_getInstanceForCanvas_2__hOI(GameCommandCanvas__uget_inputToGameKeyMapping(this), this, l_keyCode);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_gameKey != jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory(this)))) {
+                l_gameKeyEvent = jm_getInstanceForInput_2__hOO(GameCommandCanvas__uget_gameKeyEventFactory(this), this, l_gameKey);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_fireEvent_1__hO(GameCommandCanvas__uget_upGameKeyEventHandler(this), l_gameKeyEvent);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_upGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                { jn_t2 = GameCommandCanvas__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }, l_keyCode)); jn_t4 = jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t5 = GameCommandCanvas__uget_logUtil(this); jn_t6 = jr_str((jls_8a81bd90a530932d != 0L ? jls_8a81bd90a530932d : (jls_8a81bd90a530932d = jr_lit("Key Event Error")))); jn_t7 = jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)); jm_put_4__hSOSU(jn_t5, jn_t6, this, jn_t7, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    jm_process_1__hO(GameCommandCanvas__uget_myFontProcessor(this), l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_paint_1__hO(GameCommandCanvas__uget_menuPaintable(this), l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_repaint_1__hO(GameCommandCanvas__uget_repaintBehavior(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameCommandCanvas__m_setMenuInputProcessor_1__pO(this: long, p_menuInputProcessor: long) -> long {
+    var l_menuInputProcessor = 0L;
+    l_menuInputProcessor = p_menuInputProcessor;
+    GameCommandCanvas__uset_menuInputProcessor(this, l_menuInputProcessor);
+    0L
+};
+func GameCommandCanvas__m_getMenuInputProcessor_0(this: long) -> long {
+    GameCommandCanvas__uget_menuInputProcessor(this)
+};
+

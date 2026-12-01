@@ -1,0 +1,119 @@
+# jpackage views.admin.payment.gateway
+# jclass PaymentGatewayViewAbstract extends TransformInfoHttpComposite
+# jfield PaymentGatewayViewAbstract paymentGatewayPrimaryKey
+var PaymentGatewayViewAbstract__sinit = 0L;
+func PaymentGatewayViewAbstract__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PaymentGatewayViewAbstract__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PaymentGatewayViewAbstract__sinit = 1L;
+        TransformInfoHttpComposite__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentGatewayViewAbstract__initFields(this: long) -> long {
+    0L
+};
+func PaymentGatewayViewAbstract__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    TransformInfoHttpComposite__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PaymentGatewayViewAbstract__initFields(this);
+        jm_getFormData_1__hO(this, jm_getRequest_0(jm_getPageContext_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentGatewayViewAbstract__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PaymentGatewayViewAbstract__clinit();
+    this = jnew(jcid_PaymentGatewayViewAbstract, jsize_PaymentGatewayViewAbstract);
+    PaymentGatewayViewAbstract__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentGatewayViewAbstract__m_getFormData_1__pO(this: long, p_request: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_request = 0L;
+    var l_storeName = 0L;
+    var l_gatewayName = 0L;
+    l_request = p_request;
+    l_storeName = jm_getStoreName_0(jm_getWeblisketSession_0(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_gatewayName = jm_getParameter_1__hS(l_request, jm_toString_0(PaymentGatewayData__sget_NAME()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setPaymentGatewayPrimaryKey_1__hO(this, PaymentGatewayPrimaryKey__new_2(l_storeName, l_gatewayName));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PaymentGatewayViewAbstract__m_getPaymentGatewayPrimaryKey_0(this: long) -> long {
+    PaymentGatewayViewAbstract__uget_paymentGatewayPrimaryKey(this)
+};
+func PaymentGatewayViewAbstract__m_setPaymentGatewayPrimaryKey_1__pO(this: long, p_paymentGatewayPrimaryKey: long) -> long {
+    var l_paymentGatewayPrimaryKey = 0L;
+    l_paymentGatewayPrimaryKey = p_paymentGatewayPrimaryKey;
+    PaymentGatewayViewAbstract__uset_paymentGatewayPrimaryKey(this, l_paymentGatewayPrimaryKey);
+    0L
+};
+

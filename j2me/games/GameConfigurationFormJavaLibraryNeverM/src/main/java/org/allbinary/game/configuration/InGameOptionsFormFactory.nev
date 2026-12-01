@@ -1,0 +1,196 @@
+# jpackage org.allbinary.game.configuration
+# jclass InGameOptionsFormFactory extends Object
+# jfield InGameOptionsFormFactory logUtil SINGLETON
+var InGameOptionsFormFactory__sinit = 0L;
+var InGameOptionsFormFactory__sv_instance = 0L;
+func InGameOptionsFormFactory__sget_instance() -> long {
+    InGameOptionsFormFactory__clinit();
+    InGameOptionsFormFactory__sv_instance
+};
+func InGameOptionsFormFactory__sset_instance(v: long) -> long {
+    InGameOptionsFormFactory__clinit();
+    InGameOptionsFormFactory__sv_instance = v;
+    v
+};
+func InGameOptionsFormFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InGameOptionsFormFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InGameOptionsFormFactory__sinit = 1L;
+        Object__clinit();
+        InGameOptionsFormFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameOptionsFormFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    InGameOptionsFormFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InGameOptionsFormFactory__uset_SINGLETON(this, CommandForm__s_getNullCommandForm_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameOptionsFormFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = InGameOptionsFormFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameOptionsFormFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InGameOptionsFormFactory__clinit();
+    this = jnew(jcid_InGameOptionsFormFactory, jsize_InGameOptionsFormFactory);
+    InGameOptionsFormFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameOptionsFormFactory__s_getInstance_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    InGameOptionsFormFactory__clinit();
+    if ((InGameOptionsFormFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        InGameOptionsFormFactory__sset_instance(InGameOptionsFormFactory__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = InGameOptionsFormFactory__sget_instance();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameOptionsFormFactory__m_init_5__pOOSOO(this: long, p_commandListener: long, p_initInterface: long, p_title: long, p_backgrounBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_commandListener = 0L;
+    var l_initInterface = 0L;
+    var l_title = 0L;
+    var l_backgrounBasicColor = 0L;
+    var l_foregroundBasicColor = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_commandListener = p_commandListener;
+    l_initInterface = p_initInterface;
+    l_title = p_title;
+    l_backgrounBasicColor = p_backgrounBasicColor;
+    l_foregroundBasicColor = p_foregroundBasicColor;
+    while (jn_flow == 0) {
+        if ((InGameOptionsFormFactory__uget_SINGLETON(this) == CommandForm__s_getNullCommandForm_0())) {
+            jm_init_0(l_initInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                InGameOptionsFormFactory__uset_SINGLETON(this, InGameOptionsForm__new_4(l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = InGameOptionsFormFactory__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jn_t2 = jgetf_INIT(l_commonStrings); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameOptionsFormFactory__m_get_0(this: long) -> long {
+    InGameOptionsFormFactory__uget_SINGLETON(this)
+};
+

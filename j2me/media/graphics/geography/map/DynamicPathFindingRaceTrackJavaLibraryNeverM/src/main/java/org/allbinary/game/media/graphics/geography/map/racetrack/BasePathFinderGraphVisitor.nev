@@ -1,0 +1,225 @@
+# jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+# jclass BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase
+# jfield BasePathFinderGraphVisitor geographicMapInterface edgeMinimum minPathWeight maxPathWeight
+var BasePathFinderGraphVisitor__sinit = 0L;
+func BasePathFinderGraphVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasePathFinderGraphVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasePathFinderGraphVisitor__sinit = 1L;
+        PathFinderGraphVisitorBase__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasePathFinderGraphVisitor__initFields(this: long) -> long {
+    0L
+};
+func BasePathFinderGraphVisitor__init_4(this: long, p_geographicMapInterface: long, p_edgeMinimum: long, p_minPathWeight: long, p_maxPathWeight: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_geographicMapInterface = 0L;
+    var l_edgeMinimum = 0L;
+    var l_minPathWeight = 0L;
+    var l_maxPathWeight = 0L;
+    l_geographicMapInterface = p_geographicMapInterface;
+    l_edgeMinimum = p_edgeMinimum;
+    l_minPathWeight = p_minPathWeight;
+    l_maxPathWeight = p_maxPathWeight;
+    PathFinderGraphVisitorBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasePathFinderGraphVisitor__initFields(this);
+        BasePathFinderGraphVisitor__uset_geographicMapInterface(this, l_geographicMapInterface);
+        BasePathFinderGraphVisitor__uset_edgeMinimum(this, l_edgeMinimum);
+        BasePathFinderGraphVisitor__uset_minPathWeight(this, l_minPathWeight);
+        BasePathFinderGraphVisitor__uset_maxPathWeight(this, l_maxPathWeight);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasePathFinderGraphVisitor__new_4(p_geographicMapInterface: long, p_edgeMinimum: long, p_minPathWeight: long, p_maxPathWeight: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasePathFinderGraphVisitor__clinit();
+    this = jnew(jcid_BasePathFinderGraphVisitor, jsize_BasePathFinderGraphVisitor);
+    BasePathFinderGraphVisitor__init_4(this, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasePathFinderGraphVisitor__m_visit_3__pOOO(this: long, p_graph: long, p_startPathFindingNodeList: long, p_endPathFindingNodeList: long) -> long {
+    var l_graph = 0L;
+    var l_startPathFindingNodeList = 0L;
+    var l_endPathFindingNodeList = 0L;
+    l_graph = p_graph;
+    l_startPathFindingNodeList = p_startPathFindingNodeList;
+    l_endPathFindingNodeList = p_endPathFindingNodeList;
+    0L
+};
+func BasePathFinderGraphVisitor__m_fixPath_3__pOOO(this: long, p_startPathFindingNodeList: long, p_endPathFindingNodeList: long, p_pathList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_startPathFindingNodeList = 0L;
+    var l_endPathFindingNodeList = 0L;
+    var l_pathList = 0L;
+    var l_index = 0L;
+    var jfirst_N69098 = false;
+    var l_startPathFindingNode = 0L;
+    l_startPathFindingNodeList = p_startPathFindingNodeList;
+    l_endPathFindingNodeList = p_endPathFindingNodeList;
+    l_pathList = p_pathList;
+    l_index = ((((jm_size_0(l_startPathFindingNodeList) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    jfirst_N69098 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N69098)) {
+            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N69098 = false;
+        if ((!(l_index >= 0L))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_startPathFindingNode = jm_get_1__hI(l_startPathFindingNodeList, l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_remove_1__hU(l_pathList, jgetf_geographicMapCellPosition(l_startPathFindingNode));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_addAt_2__hIU(l_pathList, 0L, jgetf_geographicMapCellPosition(l_startPathFindingNode));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasePathFinderGraphVisitor__m_isValid_1__pO(this: long, p_graphPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphPath = 0L;
+    l_graphPath = p_graphPath;
+    if ((((jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this)) && (jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this))) && (jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this)))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasePathFinderGraphVisitor__m_getInvalidReason_1__pO(this: long, p_graphPath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphPath = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_graphPath = p_graphPath;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this))) {
+            jm_append_1__hS(l_stringBuffer, { jn_t0 = jr_str((jls_fe606a0c3322b79c != 0L ? jls_fe606a0c3322b79c : (jls_fe606a0c3322b79c = jr_lit("Ignoring Small: ")))); jn_t1 = jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath))); jr_concat(jn_t0, jn_t1) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this))) {
+            jm_append_1__hS(l_stringBuffer, { jn_t2 = jr_str((jls_fb667c1f150cb7ec != 0L ? jls_fb667c1f150cb7ec : (jls_fb667c1f150cb7ec = jr_lit(" Low Weighted Path: ")))); jn_t3 = jr_strOfLong(jm_getWeight_0(l_graphPath)); jr_concat(jn_t2, jn_t3) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this))) {
+            jm_append_1__hS(l_stringBuffer, { jn_t4 = jr_str((jls_6e9a662c762cf020 != 0L ? jls_6e9a662c762cf020 : (jls_6e9a662c762cf020 = jr_lit(" To High Weighted Path: ")))); jn_t5 = jr_strOfLong(jm_getWeight_0(l_graphPath)); jr_concat(jn_t4, jn_t5) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

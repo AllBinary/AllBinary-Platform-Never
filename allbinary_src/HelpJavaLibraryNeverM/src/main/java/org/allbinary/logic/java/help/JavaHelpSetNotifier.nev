@@ -1,0 +1,172 @@
+# jpackage org.allbinary.logic.java.help
+# jclass JavaHelpSetNotifier extends Object
+var JavaHelpSetNotifier__sinit = 0L;
+var JavaHelpSetNotifier__sv_vector = 0L;
+func JavaHelpSetNotifier__sget_vector() -> long {
+    JavaHelpSetNotifier__clinit();
+    JavaHelpSetNotifier__sv_vector
+};
+func JavaHelpSetNotifier__sset_vector(v: long) -> long {
+    JavaHelpSetNotifier__clinit();
+    JavaHelpSetNotifier__sv_vector = v;
+    v
+};
+func JavaHelpSetNotifier__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((JavaHelpSetNotifier__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        JavaHelpSetNotifier__sinit = 1L;
+        Object__clinit();
+        JavaHelpSetNotifier__sv_vector = BasicArrayListD__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JavaHelpSetNotifier__initFields(this: long) -> long {
+    0L
+};
+func JavaHelpSetNotifier__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        JavaHelpSetNotifier__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JavaHelpSetNotifier__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    JavaHelpSetNotifier__clinit();
+    this = jnew(jcid_JavaHelpSetNotifier, jsize_JavaHelpSetNotifier);
+    JavaHelpSetNotifier__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JavaHelpSetNotifier__s_get_0() -> long {
+    JavaHelpSetNotifier__clinit();
+    JavaHelpSetNotifier__sget_vector()
+};
+func JavaHelpSetNotifier__s_isNotified_1__pO(p_helpSet: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_helpSet = 0L;
+    var l_isNotified = 0L;
+    var l_url = 0L;
+    var l_size = 0L;
+    var l_urlArray = 0L;
+    var l_i = 0L;
+    var jfirst_N67186 = false;
+    var l_nextURL = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    JavaHelpSetNotifier__clinit();
+    l_helpSet = p_helpSet;
+    l_isNotified = 0L;
+    l_url = jm_getHelpSetURL_0(l_helpSet);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(JavaHelpSetNotifier__sget_vector());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_urlArray = jm_toArray_0(JavaHelpSetNotifier__sget_vector());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = 0L;
+        jfirst_N67186 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67186)) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67186 = false;
+            if ((!(l_i < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextURL = jr_aget(l_urlArray, l_i);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t0 = jm_toString_0(l_url); jn_t1 = jm_toString_0(l_nextURL); jm_compareTo_1__hS(jn_t0, jn_t1) } == 0L)) {
+                    l_isNotified = 1L;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hO(JavaHelpSetNotifier__sget_vector(), l_url);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_isNotified;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

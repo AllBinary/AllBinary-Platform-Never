@@ -1,0 +1,104 @@
+# jpackage org.allbinary.game.ag.ai.tactical
+# jclass BasicRandomAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+var BasicRandomAIFactory__sinit = 0L;
+func BasicRandomAIFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicRandomAIFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicRandomAIFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAIFactory__initFields(this: long) -> long {
+    0L
+};
+func BasicRandomAIFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BasicRandomAIFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAIFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicRandomAIFactory__clinit();
+    this = jnew(jcid_BasicRandomAIFactory, jsize_BasicRandomAIFactory);
+    BasicRandomAIFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAIFactory__m_getInstance_3__pOOO(this: long, p_hashtable: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashtable = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    var l_visitor = 0L;
+    var l_inputProbability = 0L;
+    l_hashtable = p_hashtable;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    l_visitor = jm_get_1__hO(l_hashtable, BasicAI__sget_AI_VISITOR());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_visitor == 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_3f569b7d78ae0a92 != 0L ? jls_3f569b7d78ae0a92 : (jls_3f569b7d78ae0a92 = jr_lit("No Visitor Provided"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputProbability = jm_get_1__hO(l_hashtable, InputProbability__sget_INPUT_PROBABILITY());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BasicRandomAI__new_4(l_ownerLayerInterface, l_gameInput, l_inputProbability, l_visitor);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,354 @@
+# jpackage org.allbinary.animation
+# jclass VectorBaseRotationAnimation extends RotationAnimation implements VectorAnimationInterface
+# jfield VectorBaseRotationAnimation currentPoints
+var VectorBaseRotationAnimation__sinit = 0L;
+func VectorBaseRotationAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VectorBaseRotationAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorBaseRotationAnimation__sinit = 1L;
+        RotationAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    VectorBaseRotationAnimation__uset_currentPoints(this, jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__init_4(this: long, p_angleInfo: long, p_currentPoints: long, p_basicColor: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angleInfo = 0L;
+    var l_currentPoints = 0L;
+    var l_basicColor = 0L;
+    var l_animationBehavior = 0L;
+    l_angleInfo = p_angleInfo;
+    l_currentPoints = p_currentPoints;
+    l_basicColor = p_basicColor;
+    l_animationBehavior = p_animationBehavior;
+    RotationAnimation__init_3(this, l_angleInfo, CircularIndexUtil__s_createInstance_1__hI(jidiv(360L, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(l_angleInfo)))), l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorBaseRotationAnimation__initFields(this);
+        jm_setPoints_1__hA(this, l_currentPoints);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setBasicColorP_1__hO(this, l_basicColor);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__new_4(p_angleInfo: long, p_currentPoints: long, p_basicColor: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VectorBaseRotationAnimation__clinit();
+    this = jnew(jcid_VectorBaseRotationAnimation, jsize_VectorBaseRotationAnimation);
+    VectorBaseRotationAnimation__init_4(this, p_angleInfo, p_currentPoints, p_basicColor, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__m_getAnimationSize_0(this: long) -> long {
+    jm_getSize_0(this)
+};
+func VectorBaseRotationAnimation__m_getFrame_0(this: long) -> long {
+    jm_getIndex_0(VectorBaseRotationAnimation__uget_circularIndexUtil(this))
+};
+func VectorBaseRotationAnimation__m_setFrame_1__pI(this: long, p_index: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    l_index = p_index;
+    jm_setIndex_1__hI(VectorBaseRotationAnimation__uget_circularIndexUtil(this), l_index);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__m_nextFrame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_next_0(VectorBaseRotationAnimation__uget_circularIndexUtil(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__m_previousFrame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_previous_0(VectorBaseRotationAnimation__uget_circularIndexUtil(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__m_getSize_0(this: long) -> long {
+    jr_alen(VectorBaseRotationAnimation__uget_currentPoints(this))
+};
+func VectorBaseRotationAnimation__m_setSequence_1__pA(this: long, p_sequence: long) -> long {
+    var l_sequence = 0L;
+    l_sequence = p_sequence;
+    0L
+};
+func VectorBaseRotationAnimation__m_getSequence_0(this: long) -> long {
+    PrimitiveIntUtil__s_getArrayInstance_0()
+};
+func VectorBaseRotationAnimation__m_paintXY_3__pOII(this: long, p_graphics: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_nextPointX = 0L;
+    var l_nextPointY = 0L;
+    var l_nextPoint = 0L;
+    var l_point = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_currentPointsFrame = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_e = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    l_graphics = p_graphics;
+    l_x = p_x;
+    l_y = p_y;
+    { jn_t0 = VectorBaseRotationAnimation__uget_basicSetColorUtil(this); jn_t1 = VectorBaseRotationAnimation__uget_basicColor(this); jm_setBasicColorP_2__hOU(jn_t0, l_graphics, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_nextPointX = 0L;
+            l_nextPointY = 0L;
+            l_nextPoint = 0L;
+            l_point = 0L;
+            l_currentPointsFrame = { jn_t2 = VectorBaseRotationAnimation__uget_currentPoints(this); jn_t3 = jm_getIndex_0(VectorBaseRotationAnimation__uget_circularIndexUtil(this)); jr_aget(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = jr_alen(l_currentPointsFrame);
+                l_index = ((((l_size - 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                while (jn_flow == 0 && ((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L)) {
+                    l_nextPoint = jr_aget(l_currentPointsFrame, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_point = jr_aget(l_currentPointsFrame, ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_nextPointX = jr_aget(l_nextPoint, 0L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_nextPointY = jr_aget(l_nextPoint, 1L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_nextPointX != 1000L)) {
+                            { jn_t4 = ((((jr_aget(l_point, 0L) + l_x) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t5 = ((((jr_aget(l_point, 1L) + l_y) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t6 = ((((l_nextPointX + l_x) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t7 = ((((l_nextPointY + l_y) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_drawLine_4__hIIII(l_graphics, jn_t4, jn_t5, jn_t6, jn_t7) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        } else {
+                            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t8 = VectorBaseRotationAnimation__uget_logUtil(this); jn_t9 = jgetf_EXCEPTION(VectorBaseRotationAnimation__uget_commonStrings(this)); jn_t10 = jr_str((jls_01a1ec2a22943a7d != 0L ? jls_01a1ec2a22943a7d : (jls_01a1ec2a22943a7d = jr_lit("paintVectors")))); jm_put_4__hSOSU(jn_t8, jn_t9, this, jn_t10, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__m_getPoints_1__pI(this: long, p_frame: long) -> long {
+    var l_frame = 0L;
+    l_frame = p_frame;
+    jr_aget(VectorBaseRotationAnimation__uget_currentPoints(this), l_frame)
+};
+func VectorBaseRotationAnimation__m_setPoints_1__pA(this: long, p_currentPoints: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentPoints = 0L;
+    l_currentPoints = p_currentPoints;
+    VectorBaseRotationAnimation__uset_currentPoints(this, l_currentPoints);
+    VectorBaseRotationAnimation__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(VectorBaseRotationAnimation__uget_currentPoints(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorBaseRotationAnimation__m_getBasicColorP_0(this: long) -> long {
+    RotationAnimation__m_getBasicColorP_0(this)
+};
+func VectorBaseRotationAnimation__m_setBasicColorP_1__pO(this: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicColor = 0L;
+    l_basicColor = p_basicColor;
+    RotationAnimation__m_setBasicColorP_1__hO(this, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

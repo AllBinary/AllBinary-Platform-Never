@@ -1,0 +1,208 @@
+# jpackage org.allbinary.logic.io.file.directory
+# jclass SubDirectory extends Object
+# jfield SubDirectory directory
+var SubDirectory__sinit = 0L;
+var SubDirectory__sv_instance = 0L;
+func SubDirectory__sget_instance() -> long {
+    SubDirectory__clinit();
+    SubDirectory__sv_instance
+};
+func SubDirectory__sset_instance(v: long) -> long {
+    SubDirectory__clinit();
+    SubDirectory__sv_instance = v;
+    v
+};
+func SubDirectory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SubDirectory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SubDirectory__sinit = 1L;
+        Object__clinit();
+        SubDirectory__sv_instance = SubDirectory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SubDirectory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    SubDirectory__uset_directory(this, Directory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SubDirectory__s_getInstance_0() -> long {
+    SubDirectory__clinit();
+    SubDirectory__sget_instance()
+};
+func SubDirectory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SubDirectory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SubDirectory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SubDirectory__clinit();
+    this = jnew(jcid_SubDirectory, jsize_SubDirectory);
+    SubDirectory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SubDirectory__m_search_2__pOO(this: long, p_fileFilter: long, p_file: long) -> long {
+    var l_fileFilter = 0L;
+    var l_file = 0L;
+    l_fileFilter = p_fileFilter;
+    l_file = p_file;
+    jm_search_3__hOOZ(SubDirectory__uget_directory(this), l_fileFilter, l_file, 1L)
+};
+func SubDirectory__m_search_1__pO(this: long, p_file: long) -> long {
+    var l_file = 0L;
+    l_file = p_file;
+    jm_search_2__hOZ(SubDirectory__uget_directory(this), l_file, 1L)
+};
+func SubDirectory__m_search_2__pSO(this: long, p_searchValue: long, p_file: long) -> long {
+    var l_searchValue = 0L;
+    var l_file = 0L;
+    l_searchValue = p_searchValue;
+    l_file = p_file;
+    jm_search_3__hSOZ(SubDirectory__uget_directory(this), l_searchValue, l_file, 1L)
+};
+func SubDirectory__m_search_2__pIO(this: long, p_level: long, p_file: long) -> long {
+    var l_level = 0L;
+    var l_file = 0L;
+    l_level = p_level;
+    l_file = p_file;
+    jm_search_3__hIOZ(SubDirectory__uget_directory(this), l_level, l_file, 1L)
+};
+func SubDirectory__s_toString_1__pO(p_files: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_files = 0L;
+    var l_stringBuffer = 0L;
+    var l_NEW_LINE = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N68567 = false;
+    var l_file = 0L;
+    SubDirectory__clinit();
+    l_files = p_files;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_NEW_LINE = jgetf_NEW_LINE(CommonSeps__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_files);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N68567 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68567)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68567 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_file = jm_get_1__hI(l_files, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_NEW_LINE);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

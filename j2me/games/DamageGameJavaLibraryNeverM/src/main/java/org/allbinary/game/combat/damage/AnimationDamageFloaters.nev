@@ -1,0 +1,326 @@
+# jpackage org.allbinary.game.combat.damage
+# jclass AnimationDamageFloaters extends DamageFloaters
+# jfield AnimationDamageFloaters logUtil layerInterface animationInterfaceArray circularIndexUtil dx dy
+var AnimationDamageFloaters__sinit = 0L;
+func AnimationDamageFloaters__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AnimationDamageFloaters__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AnimationDamageFloaters__sinit = 1L;
+        DamageFloaters__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AnimationDamageFloaters__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AnimationDamageFloaters__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AnimationDamageFloaters__init_4(this: long, p_layerInterface: long, p_animationInterfaceArray: long, p_dx: long, p_dy: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    var l_animationInterfaceArray = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    var l_index = 0L;
+    var jfirst_N71420 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_layerInterface = p_layerInterface;
+    l_animationInterfaceArray = p_animationInterfaceArray;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    DamageFloaters__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AnimationDamageFloaters__initFields(this);
+        AnimationDamageFloaters__uset_animationInterfaceArray(this, l_animationInterfaceArray);
+        l_index = ((((jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N71420 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71420)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71420 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index); jn_t1 = ((((jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_setFrame_1__hI(jn_t0, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AnimationDamageFloaters__uset_layerInterface(this, l_layerInterface);
+        AnimationDamageFloaters__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AnimationDamageFloaters__uset_dx(this, l_dx);
+        AnimationDamageFloaters__uset_dy(this, l_dy);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AnimationDamageFloaters__new_4(p_layerInterface: long, p_animationInterfaceArray: long, p_dx: long, p_dy: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AnimationDamageFloaters__clinit();
+    this = jnew(jcid_AnimationDamageFloaters, jsize_AnimationDamageFloaters);
+    AnimationDamageFloaters__init_4(this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AnimationDamageFloaters__m_add_1__pI(this: long, p_damage: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_damage = 0L;
+    var l_i = 0L;
+    l_damage = p_damage;
+    l_i = jm_getIndex_0(AnimationDamageFloaters__uget_circularIndexUtil(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_i), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_next_0(AnimationDamageFloaters__uget_circularIndexUtil(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AnimationDamageFloaters__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_viewPosition = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_index = 0L;
+    var jfirst_N72148 = false;
+    var l_animationInterface = 0L;
+    var l_delta = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var l_canvasStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_graphics = p_graphics;
+    while (jn_flow == 0) {
+        l_viewPosition = jm_getViewPosition_0(AnimationDamageFloaters__uget_layerInterface(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_x = jm_getX_0(l_viewPosition);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_y = jm_getY_0(l_viewPosition);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_index = 0L;
+            jfirst_N72148 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N72148)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N72148 = false;
+                if ((!(l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this))))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_animationInterface = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jm_getFrame_0(l_animationInterface) < ((((jm_getAnimationSize_0(l_animationInterface) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+                        l_delta = ((((jm_getFrame_0(l_animationInterface) * 20L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            { jn_t0 = ((((l_x + AnimationDamageFloaters__uget_dx(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = ((((((((l_y - l_delta) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + AnimationDamageFloaters__uget_dy(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_paintXY_3__hOII(l_animationInterface, l_graphics, jn_t0, jn_t1) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_nextFrame_0(l_animationInterface);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_canvasStrings = CanvasStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = AnimationDamageFloaters__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jgetf_PAINT(l_canvasStrings); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

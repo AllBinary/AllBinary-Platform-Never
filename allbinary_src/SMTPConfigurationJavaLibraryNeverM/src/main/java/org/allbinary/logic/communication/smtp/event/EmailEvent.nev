@@ -1,0 +1,154 @@
+# jpackage org.allbinary.logic.communication.smtp.event
+# jclass EmailEvent extends EventObject
+# jfield EmailEvent emailInfo userEmailEventNameData attempts
+var EmailEvent__sinit = 0L;
+func EmailEvent__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EmailEvent__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmailEvent__sinit = 1L;
+        EventObject__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailEvent__initFields(this: long) -> long {
+    0L
+};
+func EmailEvent__init_4(this: long, p_emailEventHandler: long, p_userEmailEventNameData: long, p_emailInfo: long, p_attempts: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailEventHandler = 0L;
+    var l_userEmailEventNameData = 0L;
+    var l_emailInfo = 0L;
+    var l_attempts = 0L;
+    l_emailEventHandler = p_emailEventHandler;
+    l_userEmailEventNameData = p_userEmailEventNameData;
+    l_emailInfo = p_emailInfo;
+    l_attempts = p_attempts;
+    EventObject__init_1(this, l_emailEventHandler);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmailEvent__initFields(this);
+        EmailEvent__uset_userEmailEventNameData(this, l_userEmailEventNameData);
+        EmailEvent__uset_emailInfo(this, l_emailInfo);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailEvent__new_4(p_emailEventHandler: long, p_userEmailEventNameData: long, p_emailInfo: long, p_attempts: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EmailEvent__clinit();
+    this = jnew(jcid_EmailEvent, jsize_EmailEvent);
+    EmailEvent__init_4(this, p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailEvent__m_getEmailInfo_0(this: long) -> long {
+    EmailEvent__uget_emailInfo(this)
+};
+func EmailEvent__m_getAttempts_0(this: long) -> long {
+    EmailEvent__uget_attempts(this)
+};
+func EmailEvent__m_setAttempts_1__pI(this: long, p_attempts: long) -> long {
+    var l_attempts = 0L;
+    l_attempts = p_attempts;
+    EmailEvent__uset_attempts(this, l_attempts);
+    0L
+};
+func EmailEvent__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_7486f90c08ac118a != 0L ? jls_7486f90c08ac118a : (jls_7486f90c08ac118a = jr_lit("EmailEvent Log: ~000A")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_72f608b03544c9b3 != 0L ? jls_72f608b03544c9b3 : (jls_72f608b03544c9b3 = jr_lit("Event Name: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_toString_0(EmailEvent__uget_userEmailEventNameData(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getEmailInfo_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_715853932b245d5c != 0L ? jls_715853932b245d5c : (jls_715853932b245d5c = jr_lit("~000ANumber of Attempts: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getAttempts_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

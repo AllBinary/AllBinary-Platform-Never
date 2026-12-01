@@ -1,0 +1,252 @@
+# jpackage org.allbinary.logic.java.jar
+# jclass JarUtil extends Object
+# jfield JarUtil jarURL
+var JarUtil__sinit = 0L;
+func JarUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((JarUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        JarUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JarUtil__initFields(this: long) -> long {
+    0L
+};
+func JarUtil__init_1(this: long, p_jarURL: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_jarURL = 0L;
+    l_jarURL = p_jarURL;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        JarUtil__initFields(this);
+        JarUtil__uset_jarURL(this, l_jarURL);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JarUtil__new_1(p_jarURL: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    JarUtil__clinit();
+    this = jnew(jcid_JarUtil, jsize_JarUtil);
+    JarUtil__init_1(this, p_jarURL);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JarUtil__m_show_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cache = 0L;
+    var l_conn = 0L;
+    var l_jis = 0L;
+    var l_entry = 0L;
+    var l_offset = 0L;
+    var l_i = 0L;
+    var l_newcache = 0L;
+    var l_tmp = 0L;
+    var l_ex = 0L;
+    l_cache = jr_newArray(1024L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_conn = jm_openConnection_0(JarUtil__uget_jarURL(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_jis = JarInputStream__new_1(jm_getInputStream_0(l_conn));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                while (jn_flow == 0 && (1L != 0L)) {
+                    l_entry = jm_getNextJarEntry_0(l_jis);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_entry != 0L)) {
+                            if ((jnot(jm_isDirectory_0(l_entry)) != 0L)) {
+                                l_offset = 0L;
+                                l_i = 0L;
+                                while (jn_flow == 0 && ((l_i = jm_read_3__hAII(l_jis, l_cache, l_offset, ((((jr_alen(l_cache) - l_offset) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) != (-1L))) {
+                                    l_offset = ((((l_offset + l_i) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                                    if ((l_offset >= jr_alen(l_cache))) {
+                                        l_newcache = jr_newArray(((((jr_alen(l_cache) + 1024L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            jr_arraycopy(l_cache, 0L, l_newcache, 0L, jr_alen(l_cache));
+                                            if ((jexc != 0L)) {
+                                                jn_flow = 2;
+                                                0
+                                            };
+                                            0
+                                        };
+                                        if (jn_flow == 0) {
+                                            l_cache = l_newcache;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 2) {
+                                    jn_flow = 0;
+                                    0
+                                };
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    l_tmp = jr_newArray(l_offset);
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jr_arraycopy(l_cache, 0L, l_tmp, 0L, l_offset);
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    jr_println(jm_getName_0(l_entry));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        } else {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_IOException))) {
+            l_ex = jexc;
+            jexc = 0L;
+            jr_eprintln(jr_strOf(l_ex));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_printStackTrace_0(l_ex);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func JarUtil__s_main_1__pA(p_args: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_args = 0L;
+    JarUtil__clinit();
+    l_args = p_args;
+    jm_show_0(JarUtil__new_1(URL__new_1(jr_str((jls_76cbf767b8085ab6 != 0L ? jls_76cbf767b8085ab6 : (jls_76cbf767b8085ab6 = jr_lit("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")))))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

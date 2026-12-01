@@ -1,0 +1,221 @@
+# jpackage org.allbinary.media.image
+# jclass ImageArrayRotationUtil extends Object
+# jfield ImageArrayRotationUtil logUtil commonStrings TOTAL_ANGLE
+var ImageArrayRotationUtil__sinit = 0L;
+var ImageArrayRotationUtil__sv_instance = 0L;
+func ImageArrayRotationUtil__sget_instance() -> long {
+    ImageArrayRotationUtil__clinit();
+    ImageArrayRotationUtil__sv_instance
+};
+func ImageArrayRotationUtil__sset_instance(v: long) -> long {
+    ImageArrayRotationUtil__clinit();
+    ImageArrayRotationUtil__sv_instance = v;
+    v
+};
+func ImageArrayRotationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageArrayRotationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArrayRotationUtil__sinit = 1L;
+        Object__clinit();
+        ImageArrayRotationUtil__sv_instance = ImageArrayRotationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImageArrayRotationUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArrayRotationUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArrayRotationUtil__uset_TOTAL_ANGLE(this, jr_str((jls_f5b96b4d2f973b8f != 0L ? jls_f5b96b4d2f973b8f : (jls_f5b96b4d2f973b8f = jr_lit("totalAngle: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ImageArrayRotationUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageArrayRotationUtil__clinit();
+    this = jnew(jcid_ImageArrayRotationUtil, jsize_ImageArrayRotationUtil);
+    ImageArrayRotationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationUtil__s_getInstance_0() -> long {
+    ImageArrayRotationUtil__clinit();
+    ImageArrayRotationUtil__sget_instance()
+};
+func ImageArrayRotationUtil__m_process_3__pOSO(this: long, p_imageProcessorInput: long, p_input: long, p_visitor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_input = 0L;
+    var l_visitor = 0L;
+    var l_totalAngle = 0L;
+    var l_generatedBufferedImage = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_index = 0L;
+    var jfirst_N68476 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_imageProcessorInput = p_imageProcessorInput;
+    l_input = p_input;
+    l_visitor = p_visitor;
+    l_totalAngle = 0L;
+    if ((l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this)))) {
+        l_totalAngle = Integer__s_valueOf_1__hI((-90L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else if ((l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this)))) {
+        l_totalAngle = Integer__s_valueOf_1__hI(90L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        l_totalAngle = Integer__s_valueOfString_1(l_input);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_generatedBufferedImage = 0L;
+        l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N68476 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68476)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68476 = false;
+            if ((!(l_index < jr_alen(l_bufferedImageArray)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = ImageArrayRotationUtil__uget_logUtil(this); jn_t3 = { jn_t0 = ImageArrayRotationUtil__uget_TOTAL_ANGLE(this); jn_t1 = jr_strOf(l_totalAngle); jr_concat(jn_t0, jn_t1) }; jn_t4 = jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_generatedBufferedImage = { jn_t5 = ImageJ2SERotationUtil__s_getInstance_0(); jn_t6 = jr_aget(l_bufferedImageArray, l_index); jn_t7 = jm_intValue_0(l_totalAngle); jm_getRotatedImage_2__hOI(jn_t5, jn_t6, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_visit_3__hOSI(l_visitor, l_generatedBufferedImage, l_input, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

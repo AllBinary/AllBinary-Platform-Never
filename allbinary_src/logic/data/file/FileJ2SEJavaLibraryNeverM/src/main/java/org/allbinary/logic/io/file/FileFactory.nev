@@ -1,0 +1,112 @@
+# jpackage org.allbinary.logic.io.file
+# jclass FileFactory extends Object
+var FileFactory__sinit = 0L;
+var FileFactory__sv_instance = 0L;
+func FileFactory__sget_instance() -> long {
+    FileFactory__clinit();
+    FileFactory__sv_instance
+};
+func FileFactory__sset_instance(v: long) -> long {
+    FileFactory__clinit();
+    FileFactory__sv_instance = v;
+    v
+};
+func FileFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FileFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileFactory__sinit = 1L;
+        Object__clinit();
+        FileFactory__sv_instance = FileFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileFactory__initFields(this: long) -> long {
+    0L
+};
+func FileFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FileFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FileFactory__clinit();
+    this = jnew(jcid_FileFactory, jsize_FileFactory);
+    FileFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileFactory__s_getInstance_0() -> long {
+    FileFactory__clinit();
+    FileFactory__sget_instance()
+};
+func FileFactory__m_getInstance_1__pS(this: long, p_filePath: long) -> long {
+    var l_filePath = 0L;
+    l_filePath = p_filePath;
+    AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
+};
+func FileFactory__m_getInstance_2__pOS(this: long, p_file: long, p_childFilePath: long) -> long {
+    var l_file = 0L;
+    var l_childFilePath = 0L;
+    l_file = p_file;
+    l_childFilePath = p_childFilePath;
+    AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath)
+};
+func FileFactory__m_isFile_1__pS(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_file = 0L;
+    l_path = p_path;
+    l_file = AbFile__s_createAbFile_1__hS(l_path);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_exists_0(l_file) != 0L)) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

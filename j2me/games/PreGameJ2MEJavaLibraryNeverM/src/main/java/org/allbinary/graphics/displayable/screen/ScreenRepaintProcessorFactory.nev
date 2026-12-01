@@ -1,0 +1,91 @@
+# jpackage org.allbinary.graphics.displayable.screen
+# jclass ScreenRepaintProcessorFactory extends Object
+var ScreenRepaintProcessorFactory__sinit = 0L;
+var ScreenRepaintProcessorFactory__sv_instance = 0L;
+func ScreenRepaintProcessorFactory__sget_instance() -> long {
+    ScreenRepaintProcessorFactory__clinit();
+    ScreenRepaintProcessorFactory__sv_instance
+};
+func ScreenRepaintProcessorFactory__sset_instance(v: long) -> long {
+    ScreenRepaintProcessorFactory__clinit();
+    ScreenRepaintProcessorFactory__sv_instance = v;
+    v
+};
+func ScreenRepaintProcessorFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ScreenRepaintProcessorFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScreenRepaintProcessorFactory__sinit = 1L;
+        Object__clinit();
+        ScreenRepaintProcessorFactory__sv_instance = ScreenRepaintProcessorFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScreenRepaintProcessorFactory__initFields(this: long) -> long {
+    0L
+};
+func ScreenRepaintProcessorFactory__s_getInstance_0() -> long {
+    ScreenRepaintProcessorFactory__clinit();
+    ScreenRepaintProcessorFactory__sget_instance()
+};
+func ScreenRepaintProcessorFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScreenRepaintProcessorFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScreenRepaintProcessorFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ScreenRepaintProcessorFactory__clinit();
+    this = jnew(jcid_ScreenRepaintProcessorFactory, jsize_ScreenRepaintProcessorFactory);
+    ScreenRepaintProcessorFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScreenRepaintProcessorFactory__m_create_1__pO(this: long, p_displayable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayable = 0L;
+    l_displayable = p_displayable;
+    if ((jnot(J2MEUtil__s_isJ2ME_0()) != 0L)) {
+        jn_ret = ScreenRepaintProcessor__new_1(l_displayable);
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = Processor__s_getInstance_0();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,104 @@
+# jpackage org.allbinary.logic.io.file
+# jclass FilePathData extends Object
+# jfield FilePathData SEPARATORCHAR PATH_START
+var FilePathData__sinit = 0L;
+var FilePathData__sv_instance = 0L;
+func FilePathData__sget_instance() -> long {
+    FilePathData__clinit();
+    FilePathData__sv_instance
+};
+func FilePathData__sset_instance(v: long) -> long {
+    FilePathData__clinit();
+    FilePathData__sv_instance = v;
+    v
+};
+func FilePathData__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FilePathData__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FilePathData__sinit = 1L;
+        Object__clinit();
+        FilePathData__sv_instance = FilePathData__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FilePathData__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FilePathData__uset_SEPARATORCHAR(this, File__sget_separatorChar());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FilePathData__uset_PATH_START(this, File__sget_separator());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FilePathData__s_getInstance_0() -> long {
+    FilePathData__clinit();
+    FilePathData__sget_instance()
+};
+func FilePathData__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FilePathData__initFields(this);
+        if ((File__sget_separatorChar() == 92L)) {
+            FilePathData__uset_PATH_START(this, { jn_t0 = File__sget_separator(); jn_t1 = File__sget_separator(); jr_concat(jn_t0, jn_t1) });
+            0
+        };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FilePathData__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FilePathData__clinit();
+    this = jnew(jcid_FilePathData, jsize_FilePathData);
+    FilePathData__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

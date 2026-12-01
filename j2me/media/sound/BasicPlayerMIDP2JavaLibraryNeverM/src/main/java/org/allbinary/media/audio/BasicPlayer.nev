@@ -1,0 +1,242 @@
+# jpackage org.allbinary.media.audio
+# jclass BasicPlayer extends Object implements Player TimeBaseInterface Controllable2
+# jfield BasicPlayer listenersList timeBase stateP loopCountP
+var BasicPlayer__sinit = 0L;
+var BasicPlayer__sv_CONTROL_TYPE = 0L;
+func BasicPlayer__sget_CONTROL_TYPE() -> long {
+    BasicPlayer__clinit();
+    BasicPlayer__sv_CONTROL_TYPE
+};
+func BasicPlayer__sset_CONTROL_TYPE(v: long) -> long {
+    BasicPlayer__clinit();
+    BasicPlayer__sv_CONTROL_TYPE = v;
+    v
+};
+func BasicPlayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicPlayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicPlayer__sinit = 1L;
+        Object__clinit();
+        BasicPlayer__sv_CONTROL_TYPE = jr_str((jls_62e3e84b7c623842 != 0L ? jls_62e3e84b7c623842 : (jls_62e3e84b7c623842 = jr_lit("ToneControl"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicPlayer__uset_listenersList(this, BasicArrayListD__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicPlayer__initFields(this);
+        jm_setLoopCount_1__hI(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setState_1__hI(this, Player__sget_UNREALIZED());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicPlayer__clinit();
+    this = jnew(jcid_BasicPlayer, jsize_BasicPlayer);
+    BasicPlayer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__m_getContentType_0(this: long) -> long {
+    jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+};
+func BasicPlayer__m_getControl_1__pS(this: long, p_controlType: long) -> long {
+    var l_controlType = 0L;
+    l_controlType = p_controlType;
+    NullControl__new_0()
+};
+func BasicPlayer__m_getControls_0(this: long) -> long {
+    jr_newArray(0L)
+};
+func BasicPlayer__m_close_0(this: long) -> long {
+    0L
+};
+func BasicPlayer__m_addPlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerListener = 0L;
+    l_playerListener = p_playerListener;
+    if ((jnot(jm_contains_1__hO(BasicPlayer__uget_listenersList(this), l_playerListener)) != 0L)) {
+        jm_add_1__hO(BasicPlayer__uget_listenersList(this), l_playerListener);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__m_removePlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerListener = 0L;
+    l_playerListener = p_playerListener;
+    jm_remove_1__hO(BasicPlayer__uget_listenersList(this), l_playerListener);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__m_getState_0(this: long) -> long {
+    BasicPlayer__uget_stateP(this)
+};
+func BasicPlayer__m_setState_1__pI(this: long, p_state: long) -> long {
+    var l_state = 0L;
+    l_state = p_state;
+    BasicPlayer__uset_stateP(this, l_state);
+    0L
+};
+func BasicPlayer__m_getDuration_0(this: long) -> long {
+    0L
+};
+func BasicPlayer__m_getMediaTime_0(this: long) -> long {
+    0L
+};
+func BasicPlayer__m_getTimeBase_0(this: long) -> long {
+    BasicPlayer__uget_timeBase(this)
+};
+func BasicPlayer__m_setTimeBase_1__pO(this: long, p_timeBase: long) -> long {
+    var l_timeBase = 0L;
+    l_timeBase = p_timeBase;
+    BasicPlayer__uset_timeBase(this, l_timeBase);
+    0L
+};
+func BasicPlayer__m_deallocate_0(this: long) -> long {
+    0L
+};
+func BasicPlayer__m_prefetch_0(this: long) -> long {
+    0L
+};
+func BasicPlayer__m_realize_0(this: long) -> long {
+    0L
+};
+func BasicPlayer__m_setLoopCount_1__pI(this: long, p_count: long) -> long {
+    var l_count = 0L;
+    l_count = p_count;
+    BasicPlayer__uset_loopCountP(this, l_count);
+    0L
+};
+func BasicPlayer__m_getLoopCount_0(this: long) -> long {
+    BasicPlayer__uget_loopCountP(this)
+};
+func BasicPlayer__m_setMediaTime_1__pL(this: long, p_now: long) -> long {
+    var l_now = 0L;
+    l_now = p_now;
+    0L
+};
+func BasicPlayer__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_setState_1__hU(this, Player__sget_STARTED());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__m_stop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_setState_1__hI(this, Player__sget_PREFETCHED());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPlayer__m_setVolume_2__pII(this: long, p_leftVolume: long, p_rightVolume: long) -> long {
+    var l_leftVolume = 0L;
+    var l_rightVolume = 0L;
+    l_leftVolume = p_leftVolume;
+    l_rightVolume = p_rightVolume;
+    0L
+};
+

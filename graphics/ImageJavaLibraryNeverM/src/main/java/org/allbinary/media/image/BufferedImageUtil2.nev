@@ -1,0 +1,198 @@
+# jpackage org.allbinary.media.image
+# jclass BufferedImageUtil2 extends Object
+# jfield BufferedImageUtil2 imageUtil
+var BufferedImageUtil2__sinit = 0L;
+var BufferedImageUtil2__sv_instance = 0L;
+func BufferedImageUtil2__sget_instance() -> long {
+    BufferedImageUtil2__clinit();
+    BufferedImageUtil2__sv_instance
+};
+func BufferedImageUtil2__sset_instance(v: long) -> long {
+    BufferedImageUtil2__clinit();
+    BufferedImageUtil2__sv_instance = v;
+    v
+};
+func BufferedImageUtil2__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BufferedImageUtil2__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BufferedImageUtil2__sinit = 1L;
+        Object__clinit();
+        BufferedImageUtil2__sv_instance = BufferedImageUtil2__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedImageUtil2__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BufferedImageUtil2__uset_imageUtil(this, ImageUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedImageUtil2__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BufferedImageUtil2__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedImageUtil2__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BufferedImageUtil2__clinit();
+    this = jnew(jcid_BufferedImageUtil2, jsize_BufferedImageUtil2);
+    BufferedImageUtil2__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BufferedImageUtil2__s_getInstance_0() -> long {
+    BufferedImageUtil2__clinit();
+    BufferedImageUtil2__sget_instance()
+};
+func BufferedImageUtil2__m_createSpriteImage_1__pA(this: long, p_bufferedImageArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_columns = 0L;
+    var l_max = 0L;
+    var l_rows = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_bufferedImage = 0L;
+    var l_g = 0L;
+    var l_columnIndex = 0L;
+    var l_rowIndex = 0L;
+    var l_index = 0L;
+    var jfirst_N68820 = false;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_bufferedImageArray = p_bufferedImageArray;
+    l_columns = jr_alen(l_bufferedImageArray);
+    l_max = l_columns;
+    l_rows = 0L;
+    if ((jr_alen(l_bufferedImageArray) < l_columns)) {
+        l_columns = jr_alen(l_bufferedImageArray);
+        0
+    };
+    l_rows = jidiv(jr_alen(l_bufferedImageArray), l_columns);
+    if ((jirem(jr_alen(l_bufferedImageArray), l_columns) != 0L)) {
+        l_rows = ((((l_rows + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        0
+    };
+    l_bufferedImage = { jn_t0 = BufferedImageUtil2__uget_imageUtil(this); jn_t1 = ((((jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, 0L), 0L) * l_columns) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t2 = ((((jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, 0L), 0L) * l_rows) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_create_2__hUU(jn_t0, jn_t1, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_g = jm_createGraphics_0(l_bufferedImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_columnIndex = 0L;
+        l_rowIndex = 0L;
+        l_index = 0L;
+        jfirst_N68820 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68820)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68820 = false;
+            if ((!(l_index < jr_alen(l_bufferedImageArray)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if (((jidiv(l_index, l_max) != 0L) && (jirem(l_index, l_max) == 0L))) {
+                    l_rowIndex = ((((l_rowIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    l_columnIndex = 0L;
+                    0
+                };
+                { jn_t3 = jr_aget(l_bufferedImageArray, l_index); jn_t4 = ((((jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, l_index), 0L) * l_columnIndex) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t5 = ((((jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, l_index), 0L) * l_rowIndex) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t6 = jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, l_index), 0L); jn_t7 = jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, l_index), 0L); jm_drawImage_6__hOUUUUN(l_g, jn_t3, jn_t4, jn_t5, jn_t6, jn_t7, 0L) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_columnIndex = ((((l_columnIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_dispose_0(l_g);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_bufferedImage;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

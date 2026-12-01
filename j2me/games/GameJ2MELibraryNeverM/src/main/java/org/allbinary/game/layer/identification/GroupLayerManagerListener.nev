@@ -1,0 +1,952 @@
+# jpackage org.allbinary.game.layer.identification
+# jclass GroupLayerManagerListener extends LayerManagerEventListener
+# jfield GroupLayerManagerListener logUtil list
+var GroupLayerManagerListener__sinit = 0L;
+var GroupLayerManagerListener__sv_SINGLETON = 0L;
+func GroupLayerManagerListener__sget_SINGLETON() -> long {
+    GroupLayerManagerListener__clinit();
+    GroupLayerManagerListener__sv_SINGLETON
+};
+func GroupLayerManagerListener__sset_SINGLETON(v: long) -> long {
+    GroupLayerManagerListener__clinit();
+    GroupLayerManagerListener__sv_SINGLETON = v;
+    v
+};
+func GroupLayerManagerListener__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GroupLayerManagerListener__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GroupLayerManagerListener__sinit = 1L;
+        LayerManagerEventListener__clinit();
+        GroupLayerManagerListener__sv_SINGLETON = GroupLayerManagerListener__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GroupLayerManagerListener__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GroupLayerManagerListener__uset_list(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__s_getInstance_0() -> long {
+    GroupLayerManagerListener__clinit();
+    GroupLayerManagerListener__sget_SINGLETON()
+};
+func GroupLayerManagerListener__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LayerManagerEventListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GroupLayerManagerListener__initFields(this);
+        jm_addListener_1__hO(LayerManagerEventHandler__s_getInstance_0(), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GroupLayerManagerListener__clinit();
+    this = jnew(jcid_GroupLayerManagerListener, jsize_GroupLayerManagerListener);
+    GroupLayerManagerListener__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_clear_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupList = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N71357 = false;
+    l_groupList = 0L;
+    l_size = jm_size_0(GroupLayerManagerListener__uget_list(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N71357 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71357)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71357 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_clear_0(l_groupList);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO(this: long, p_groupInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupInterfaceCompositeInterface = 0L;
+    var l_groupInterfaceArray = 0L;
+    l_groupInterfaceCompositeInterface = p_groupInterfaceCompositeInterface;
+    l_groupInterfaceArray = jm_getGroupInterface_0(l_groupInterfaceCompositeInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getGroupSize_1__hO(this, jr_aget(l_groupInterfaceArray, 0L));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_getGroupSize_1__pO(this: long, p_groupInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupInterface = 0L;
+    var l_id = 0L;
+    l_groupInterface = p_groupInterface;
+    l_id = jm_getGroupId_0(l_groupInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getGroupSizeById_1__hI(this, l_id);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_getList_1__pO(this: long, p_groupInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupInterface = 0L;
+    var l_id = 0L;
+    l_groupInterface = p_groupInterface;
+    l_id = jm_getGroupId_0(l_groupInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getListById_1__hI(this, l_id);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_getListById_1__pI(this: long, p_groupId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupId = 0L;
+    var l_groupList = 0L;
+    l_groupId = p_groupId;
+    l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_groupId);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_groupList;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_getGroupSizeById_1__pI(this: long, p_groupId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupId = 0L;
+    var l_groupList = 0L;
+    var l_size = 0L;
+    l_groupId = p_groupId;
+    l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_groupId);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_groupList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_size;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO(this: long, p_groupInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_groupInterface = 0L;
+    var l_id = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N72390 = false;
+    var l_groupSize = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_groupInterface = p_groupInterface;
+    l_id = jm_getGroupId_0(l_groupInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(GroupLayerManagerListener__uget_list(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N72390 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N72390)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N72390 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_id != l_index)) {
+                    l_groupSize = jm_getGroupSizeById_1__hI(this, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_groupSize != 0L)) {
+                            { jn_t2 = GroupLayerManagerListener__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_7f6aa434c26fe547 != 0L ? jls_7f6aa434c26fe547 : (jls_7f6aa434c26fe547 = jr_lit("Group Size: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_groupSize)); jn_t4 = jr_str((jls_cc14bd3b76c8f7f7 != 0L ? jls_cc14bd3b76c8f7f7 : (jls_cc14bd3b76c8f7f7 = jr_lit("areAllOtherGroupsEmpty")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jn_ret = 0L;
+                                jn_flow = 1;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_isIdInList_2__pIO(this: long, p_id: long, p_excludeGroupList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_id = 0L;
+    var l_excludeGroupList = 0L;
+    var l_size = 0L;
+    var l_groupInterfaceArray = 0L;
+    var l_groupInterface = 0L;
+    var l_groupId = 0L;
+    var l_index = 0L;
+    var jfirst_N72862 = false;
+    var l_size2 = 0L;
+    var l_index2 = 0L;
+    var jfirst_N72978 = false;
+    l_id = p_id;
+    l_excludeGroupList = p_excludeGroupList;
+    l_size = jm_size_0(l_excludeGroupList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_groupInterfaceArray = 0L;
+        l_groupInterface = 0L;
+        l_groupId = 0L;
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N72862 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N72862)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N72862 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_groupInterfaceArray = jr_aget(jgetf_objectArray(l_excludeGroupList), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_size2 = jr_alen(l_groupInterfaceArray);
+                l_index2 = 0L;
+                jfirst_N72978 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N72978)) {
+                        l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N72978 = false;
+                    if ((!(l_index2 < l_size2))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_groupInterface = jr_aget(l_groupInterfaceArray, l_index2);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_groupId = jm_getGroupId_0(l_groupInterface);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_groupId == l_id)) {
+                            jn_ret = 1L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI(this: long, p_excludeGroupList: long, p_maxSize: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_excludeGroupList = 0L;
+    var l_maxSize = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N73379 = false;
+    var l_groupSize = 0L;
+    l_excludeGroupList = p_excludeGroupList;
+    l_maxSize = p_maxSize;
+    l_size = jm_size_0(GroupLayerManagerListener__uget_list(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N73379 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N73379)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N73379 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jnot(jm_isIdInList_2__hIO(this, l_index, l_excludeGroupList)) != 0L)) {
+                    l_groupSize = jm_getGroupSizeById_1__hI(this, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_groupSize >= l_maxSize)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_init_1__pI(this: long, p_total: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_total = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_total = p_total;
+    while (jn_flow == 0 && (jm_size_0(GroupLayerManagerListener__uget_list(this)) <= ((((l_total + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+        { jn_t0 = GroupLayerManagerListener__uget_list(this); jn_t1 = BasicArrayListD__new_0(); jm_add_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_onEvent_1__pO(this: long, p_eventObject: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_eventObject = 0L;
+    l_eventObject = p_eventObject;
+    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO(this: long, p_layerManagerEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerManagerEvent = 0L;
+    var l_layerInterface = 0L;
+    var l_groupInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_id = 0L;
+    var l_groupList = 0L;
+    var l_index = 0L;
+    var jfirst_N74131 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_layerManagerEvent = p_layerManagerEvent;
+    l_layerInterface = jm_getLayerInterface_0(l_layerManagerEvent);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_groupInterfaceArray = jm_getGroupInterface_0(l_layerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_groupInterfaceArray);
+        l_id = 0L;
+        l_groupList = 0L;
+        l_index = 0L;
+        jfirst_N74131 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N74131)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N74131 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_id = jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_id);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_groupList == 0L)) {
+                    { jn_t2 = GroupLayerManagerListener__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_4f858043a29902e9 != 0L ? jls_4f858043a29902e9 : (jls_4f858043a29902e9 = jr_lit("id: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_id)); jn_t4 = jr_str((jls_6c64b5b05ef0c45e != 0L ? jls_6c64b5b05ef0c45e : (jls_6c64b5b05ef0c45e = jr_lit("onCreateLayerManagerEvent")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jnot(jm_contains_1__hO(l_groupList, l_layerInterface)) != 0L)) {
+                    jm_add_1__hO(l_groupList, l_layerInterface);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else {
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO(this: long, p_layerManagerEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerManagerEvent = 0L;
+    var l_layerInterface = 0L;
+    var l_groupInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_id = 0L;
+    var l_groupList = 0L;
+    var l_index = 0L;
+    var jfirst_N74796 = false;
+    l_layerManagerEvent = p_layerManagerEvent;
+    l_layerInterface = jm_getLayerInterface_0(l_layerManagerEvent);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_groupInterfaceArray = jm_getGroupInterface_0(l_layerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_groupInterfaceArray);
+        l_id = 0L;
+        l_groupList = 0L;
+        l_index = 0L;
+        jfirst_N74796 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N74796)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N74796 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_id = jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_id);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_remove_1__hO(l_groupList, l_layerInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GroupLayerManagerListener__m_log_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var l_GROUP = 0L;
+    var l_SPACE = 0L;
+    var l_TOTAL_LABEL = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N75334 = false;
+    var l_groupList = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_GROUP = jr_str((jls_6754291d1caf16f8 != 0L ? jls_6754291d1caf16f8 : (jls_6754291d1caf16f8 = jr_lit("Group: "))));
+        l_SPACE = jgetf_SPACE(CommonSeps__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_TOTAL_LABEL = jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(GroupLayerManagerListener__uget_list(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N75334 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N75334)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N75334 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list(this)), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_GROUP);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_stringBuffer, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_SPACE);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_TOTAL_LABEL);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_groupList));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_SPACE);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = GroupLayerManagerListener__uget_logUtil(this); jn_t1 = jm_toString_0(l_stringBuffer); jn_t2 = jr_str((jls_3e3803838728137a != 0L ? jls_3e3803838728137a : (jls_3e3803838728137a = jr_lit("log")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

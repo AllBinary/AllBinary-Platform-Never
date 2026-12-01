@@ -1,0 +1,117 @@
+# jpackage org.allbinary.game.input
+# jclass AndroidGameKey extends Input
+var AndroidGameKey__sinit = 0L;
+func AndroidGameKey__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AndroidGameKey__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidGameKey__sinit = 1L;
+        Input__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidGameKey__initFields(this: long) -> long {
+    0L
+};
+func AndroidGameKey__init_2(this: long, p_keyCode: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_name = 0L;
+    var l_inputFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_keyCode = p_keyCode;
+    l_name = p_name;
+    Input__init_2(this, l_keyCode, l_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidGameKey__initFields(this);
+        l_inputFactory = InputFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jgetf_inputIntegerArray(l_inputFactory); jn_t1 = jm_getId_0(this); jr_aset(jn_t0, jn_t1, this) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidGameKey__new_2(p_keyCode: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AndroidGameKey__clinit();
+    this = jnew(jcid_AndroidGameKey, jsize_AndroidGameKey);
+    AndroidGameKey__init_2(this, p_keyCode, p_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidGameKey__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jr_str((jls_cf06e56379bbc97e != 0L ? jls_cf06e56379bbc97e : (jls_cf06e56379bbc97e = jr_lit("AndroidGameKey: ")))); jn_t1 = Input__m_toString_0(this); jr_concat(jn_t0, jn_t1) }
+};
+func AndroidGameKey__s_getString_1__pI(p_keyCode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_input = 0L;
+    AndroidGameKey__clinit();
+    l_keyCode = p_keyCode;
+    l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_input != 0L)) {
+            jn_ret = jm_getName_0(l_input);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

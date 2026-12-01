@@ -1,0 +1,93 @@
+# jpackage org.allbinary.data.tree.dom
+# jclass FileDomDataModel extends Object implements DomNodeInterface
+# jfield FileDomDataModel file
+var FileDomDataModel__sinit = 0L;
+func FileDomDataModel__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FileDomDataModel__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileDomDataModel__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileDomDataModel__initFields(this: long) -> long {
+    0L
+};
+func FileDomDataModel__init_1(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    l_file = p_file;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileDomDataModel__initFields(this);
+        FileDomDataModel__uset_file(this, l_file);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileDomDataModel__new_1(p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FileDomDataModel__clinit();
+    this = jnew(jcid_FileDomDataModel, jsize_FileDomDataModel);
+    FileDomDataModel__init_1(this, p_file);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileDomDataModel__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_tableMappingInterface = 0L;
+    var l_hashMap = 0L;
+    l_document = p_document;
+    l_tableMappingInterface = FileTableMapping__new_1(FileDomDataModel__uget_file(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_hashMap = jm_toHashMap_0(l_tableMappingInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jr_str((jls_66c3dee5ae0a97fc != 0L ? jls_66c3dee5ae0a97fc : (jls_66c3dee5ae0a97fc = jr_lit("file")))), l_hashMap);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

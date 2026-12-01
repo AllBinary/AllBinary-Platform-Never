@@ -1,0 +1,119 @@
+# jpackage org.allbinary.logic.io.file
+# jclass FilePathUtil extends Object
+var FilePathUtil__sinit = 0L;
+func FilePathUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FilePathUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FilePathUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FilePathUtil__initFields(this: long) -> long {
+    0L
+};
+func FilePathUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FilePathUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FilePathUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FilePathUtil__clinit();
+    this = jnew(jcid_FilePathUtil, jsize_FilePathUtil);
+    FilePathUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FilePathUtil__s_adjust_1__pS(p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_abPathData = 0L;
+    var l_stringValidationUtil = 0L;
+    var l_filePathData = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    FilePathUtil__clinit();
+    l_path = p_path;
+    l_abPathData = AbPathData__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_filePathData = FilePathData__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0L)) {
+            jn_ret = jgetf_PATH_START(l_filePathData);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_path = { jn_t0 = jgetf_SEPARATORCHAR(l_abPathData); jn_t1 = jgetf_SEPARATORCHAR(l_filePathData); String__m_replaceChar_2(l_path, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_path;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,131 @@
+# jpackage org.allbinary.logic.io.file.directory
+# jclass DirectoryOrIncludeFileExtensionBooleanFileVisitor extends IncludeFileExtensionsBooleanFileVisitor
+# jfield DirectoryOrIncludeFileExtensionBooleanFileVisitor includesString
+var DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit = 0L;
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit = 1L;
+        IncludeFileExtensionsBooleanFileVisitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields(this: long) -> long {
+    0L
+};
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_1(this: long, p_filterStringBasicArrayList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filterStringBasicArrayList = 0L;
+    l_filterStringBasicArrayList = p_filterStringBasicArrayList;
+    IncludeFileExtensionsBooleanFileVisitor__init_1(this, l_filterStringBasicArrayList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields(this);
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor__uset_includesString(this, 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(p_filterStringBasicArrayList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit();
+    this = jnew(jcid_DirectoryOrIncludeFileExtensionBooleanFileVisitor, jsize_DirectoryOrIncludeFileExtensionBooleanFileVisitor);
+    DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_1(this, p_filterStringBasicArrayList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_2(this: long, p_filterStringBasicArrayList: long, p_includesString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filterStringBasicArrayList = 0L;
+    var l_includesString = 0L;
+    l_filterStringBasicArrayList = p_filterStringBasicArrayList;
+    l_includesString = p_includesString;
+    IncludeFileExtensionsBooleanFileVisitor__init_1(this, l_filterStringBasicArrayList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields(this);
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor__uset_includesString(this, l_includesString);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(p_filterStringBasicArrayList: long, p_includesString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit();
+    this = jnew(jcid_DirectoryOrIncludeFileExtensionBooleanFileVisitor, jsize_DirectoryOrIncludeFileExtensionBooleanFileVisitor);
+    DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_2(this, p_filterStringBasicArrayList, p_includesString);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_file = p_file;
+    if ((jm_isDirectory_0(l_file) != 0L)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this) == 0L) || ({ jn_t0 = jm_getAbsolutePath_0(l_file); jn_t1 = DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this); jm_indexOf_1__hS(jn_t0, jn_t1) } >= 0L))) {
+            jn_ret = IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO(this, l_file);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

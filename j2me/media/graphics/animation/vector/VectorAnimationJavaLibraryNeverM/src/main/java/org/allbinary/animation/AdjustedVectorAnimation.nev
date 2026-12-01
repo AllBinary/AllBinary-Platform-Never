@@ -1,0 +1,97 @@
+# jpackage org.allbinary.animation
+# jclass AdjustedVectorAnimation extends VectorAnimation
+# jfield AdjustedVectorAnimation dx dy
+var AdjustedVectorAnimation__sinit = 0L;
+func AdjustedVectorAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AdjustedVectorAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AdjustedVectorAnimation__sinit = 1L;
+        VectorAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AdjustedVectorAnimation__initFields(this: long) -> long {
+    0L
+};
+func AdjustedVectorAnimation__init_5(this: long, p_currentPoints: long, p_basicColor: long, p_dx: long, p_dy: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentPoints = 0L;
+    var l_basicColor = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    var l_animationBehavior = 0L;
+    l_currentPoints = p_currentPoints;
+    l_basicColor = p_basicColor;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    l_animationBehavior = p_animationBehavior;
+    VectorAnimation__init_3(this, l_currentPoints, l_basicColor, l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AdjustedVectorAnimation__initFields(this);
+        AdjustedVectorAnimation__uset_dx(this, l_dx);
+        AdjustedVectorAnimation__uset_dy(this, l_dy);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AdjustedVectorAnimation__new_5(p_currentPoints: long, p_basicColor: long, p_dx: long, p_dy: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AdjustedVectorAnimation__clinit();
+    this = jnew(jcid_AdjustedVectorAnimation, jsize_AdjustedVectorAnimation);
+    AdjustedVectorAnimation__init_5(this, p_currentPoints, p_basicColor, p_dx, p_dy, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AdjustedVectorAnimation__m_paintXY_3__pOII(this: long, p_graphics: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_graphics = p_graphics;
+    l_x = p_x;
+    l_y = p_y;
+    { jn_t0 = ((((l_x + AdjustedVectorAnimation__uget_dx(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = ((((l_y + AdjustedVectorAnimation__uget_dy(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); VectorAnimation__m_paintXY_3__hOII(this, l_graphics, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

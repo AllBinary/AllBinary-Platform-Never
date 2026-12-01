@@ -1,0 +1,444 @@
+# jpackage org.allbinary.media.image
+# jclass ImageJ2SERotationUtil extends Object
+# jfield ImageJ2SERotationUtil imageUtil imageJ2SEUtil TWO_PIE
+var ImageJ2SERotationUtil__sinit = 0L;
+var ImageJ2SERotationUtil__sv_instance = 0L;
+func ImageJ2SERotationUtil__sget_instance() -> long {
+    ImageJ2SERotationUtil__clinit();
+    ImageJ2SERotationUtil__sv_instance
+};
+func ImageJ2SERotationUtil__sset_instance(v: long) -> long {
+    ImageJ2SERotationUtil__clinit();
+    ImageJ2SERotationUtil__sv_instance = v;
+    v
+};
+func ImageJ2SERotationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageJ2SERotationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageJ2SERotationUtil__sinit = 1L;
+        Object__clinit();
+        ImageJ2SERotationUtil__sv_instance = ImageJ2SERotationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImageJ2SERotationUtil__uset_imageUtil(this, ImageUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageJ2SERotationUtil__uset_imageJ2SEUtil(this, ImageJ2SEUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ImageJ2SERotationUtil__uset_TWO_PIE(this, jd((jf(jd(2.0d)) * jf(Math__sget_PI()))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__s_getInstance_0() -> long {
+    ImageJ2SERotationUtil__clinit();
+    ImageJ2SERotationUtil__sget_instance()
+};
+func ImageJ2SERotationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageJ2SERotationUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageJ2SERotationUtil__clinit();
+    this = jnew(jcid_ImageJ2SERotationUtil, jsize_ImageJ2SERotationUtil);
+    ImageJ2SERotationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__m_getRotatedImage_2__pOI(this: long, p_bufferedImage: long, p_totalAngle: long) -> long {
+    var l_bufferedImage = 0L;
+    var l_totalAngle = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_totalAngle = p_totalAngle;
+    jm_getRotatedImageRadians_2__hOD(this, l_bufferedImage, jd(jn_ddiv(jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE(this)) * jf(jl2d(l_totalAngle))))), jf(jd(360.0d)))))
+};
+func ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD(this: long, p_bufferedImage: long, p_radians: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_radians = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_newBufferedImage = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_radians = p_radians;
+    l_newBufferedImage = { jn_t0 = ImageJ2SERotationUtil__uget_imageUtil(this); jn_t1 = jm_getWidth_1__hN(l_bufferedImage, 0L); jn_t2 = jm_getHeight_1__hN(l_bufferedImage, 0L); jm_create_2__hUU(jn_t0, jn_t1, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_drawRotatedImageRadians_4__hOOUD(this, l_bufferedImage, l_newBufferedImage, jm_createGraphics_0(l_newBufferedImage), l_radians);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD(this: long, p_bufferedImage: long, p_newBufferedImage: long, p_g: long, p_radians: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_newBufferedImage = 0L;
+    var l_g = 0L;
+    var l_radians = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_newBufferedImage = p_newBufferedImage;
+    l_g = p_g;
+    l_radians = p_radians;
+    { jn_t0 = jidiv(jm_getWidth_1__hN(l_newBufferedImage, 0L), 2L); jn_t1 = jidiv(jm_getHeight_1__hN(l_newBufferedImage, 0L), 2L); jm_rotate_3__hDUU(l_g, l_radians, jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = jm_getWidth_1__hN(l_bufferedImage, 0L); jn_t3 = jm_getHeight_1__hN(l_bufferedImage, 0L); jm_drawImage_6__hOIIUUN(l_g, l_bufferedImage, 0L, 0L, jn_t2, jn_t3, 0L) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_dispose_0(l_g);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_newBufferedImage;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__m_rotateImage_3__pOOI(this: long, p_bufferedImage: long, p_newBufferedImage: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_newBufferedImage = 0L;
+    var l_totalAngle = 0L;
+    var l_g = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_newBufferedImage = p_newBufferedImage;
+    l_totalAngle = p_totalAngle;
+    l_g = jm_createGraphics_0(l_newBufferedImage);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setBackground_1__hU(l_g, jgetf_TRANSPARENT_COLOR(ImageJ2SERotationUtil__uget_imageJ2SEUtil(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jm_getWidth_0(l_newBufferedImage); jn_t1 = jm_getHeight_0(l_newBufferedImage); jm_clearRect_4__hIIII(l_g, 0L, 0L, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_drawRotatedImageRadians_4__hOOOD(this, l_bufferedImage, l_newBufferedImage, l_g, jd(jn_ddiv(jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE(this)) * jf(jl2d(l_totalAngle))))), jf(jd(360.0d)))));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI(this: long, p_bufferedImage: long, p_newBufferedImage: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_newBufferedImage = 0L;
+    var l_totalAngle = 0L;
+    var l_g = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_newBufferedImage = p_newBufferedImage;
+    l_totalAngle = p_totalAngle;
+    l_g = jm_createGraphics_0(l_newBufferedImage);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_drawRotatedImageRadians_4__hOOOD(this, l_bufferedImage, l_newBufferedImage, l_g, jd(jn_ddiv(jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE(this)) * jf(jl2d(l_totalAngle))))), jf(jd(360.0d)))));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__m_getRotatedImages_3__pOII(this: long, p_bufferedImage: long, p_numberOfFrames: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_numberOfFrames = 0L;
+    var l_totalAngle = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_arc = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N72905 = false;
+    var l_radians = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_numberOfFrames = p_numberOfFrames;
+    l_totalAngle = p_totalAngle;
+    l_bufferedImageArray = jr_newArray(l_numberOfFrames);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_arc = jd(jn_ddiv(jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE(this)) * jf(jl2d(l_totalAngle))))), jf(jd(360.0d))));
+        l_size = jr_alen(l_bufferedImageArray);
+        l_index = 0L;
+        jfirst_N72905 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N72905)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N72905 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_radians = jd((jf(jd(jn_ddiv(jf(l_arc), jf(jl2d(l_size))))) * jf(jl2d(l_index))));
+                jr_aset(l_bufferedImageArray, l_index, jm_getRotatedImageRadians_2__hOD(this, l_bufferedImage, l_radians));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_bufferedImageArray;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageJ2SERotationUtil__m_createSpriteImage_1__pA(this: long, p_bufferedImageArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_columns = 0L;
+    var l_rows = 0L;
+    var l_size = 0L;
+    var l_firstBufferedImage = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_bufferedImage = 0L;
+    var l_g = 0L;
+    var l_columnIndex = 0L;
+    var l_rowIndex = 0L;
+    var l_nextBufferedImage = 0L;
+    var l_index = 0L;
+    var jfirst_N73792 = false;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_bufferedImageArray = p_bufferedImageArray;
+    l_columns = 9L;
+    l_rows = 0L;
+    l_size = jr_alen(l_bufferedImageArray);
+    if ((l_size < l_columns)) {
+        l_columns = l_size;
+        0
+    };
+    l_rows = jidiv(l_size, l_columns);
+    if ((jirem(l_size, l_columns) != 0L)) {
+        l_rows = ((((l_rows + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        0
+    };
+    l_firstBufferedImage = jr_aget(l_bufferedImageArray, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_bufferedImage = { jn_t0 = ImageJ2SERotationUtil__uget_imageUtil(this); jn_t1 = ((((jm_getWidth_1__hN(l_firstBufferedImage, 0L) * l_columns) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t2 = ((((jm_getHeight_1__hN(l_firstBufferedImage, 0L) * l_rows) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_create_2__hUU(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_g = jm_createGraphics_0(l_bufferedImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_columnIndex = 0L;
+        l_rowIndex = 0L;
+        l_nextBufferedImage = 0L;
+        l_index = 0L;
+        jfirst_N73792 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N73792)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N73792 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if (((jidiv(l_index, 9L) != 0L) && (jirem(l_index, 9L) == 0L))) {
+                    l_rowIndex = ((((l_rowIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    l_columnIndex = 0L;
+                    0
+                };
+                l_nextBufferedImage = jr_aget(l_bufferedImageArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t3 = ((((jm_getWidth_1__hN(l_nextBufferedImage, 0L) * l_columnIndex) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t4 = ((((jm_getHeight_1__hN(l_nextBufferedImage, 0L) * l_rowIndex) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t5 = jm_getWidth_1__hN(l_nextBufferedImage, 0L); jn_t6 = jm_getHeight_1__hN(l_nextBufferedImage, 0L); jm_drawImage_6__hOUUUUN(l_g, l_nextBufferedImage, jn_t3, jn_t4, jn_t5, jn_t6, 0L) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_columnIndex = ((((l_columnIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_dispose_0(l_g);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_bufferedImage;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

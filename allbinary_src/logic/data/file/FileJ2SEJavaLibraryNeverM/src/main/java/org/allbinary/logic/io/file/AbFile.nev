@@ -1,0 +1,296 @@
+# jpackage org.allbinary.logic.io.file
+# jclass AbFile extends Object implements AbFileInterface
+# jfield AbFile file
+var AbFile__sinit = 0L;
+var AbFile__sv_NULL_FILE = 0L;
+func AbFile__sget_NULL_FILE() -> long {
+    AbFile__clinit();
+    AbFile__sv_NULL_FILE
+};
+func AbFile__sset_NULL_FILE(v: long) -> long {
+    AbFile__clinit();
+    AbFile__sv_NULL_FILE = v;
+    v
+};
+func AbFile__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbFile__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFile__sinit = 1L;
+        Object__clinit();
+        AbFile__sv_NULL_FILE = AbFile__s_createAbFileFromRawPath_1__hS(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFile__initFields(this: long) -> long {
+    0L
+};
+func AbFile__s_createAbFileWithChild_2__pOS(p_file: long, p_childPathName: long) -> long {
+    var l_file = 0L;
+    var l_childPathName = 0L;
+    AbFile__clinit();
+    l_file = p_file;
+    l_childPathName = p_childPathName;
+    AbFile__new_1(File__new_2(jm_getFile_0(l_file), l_childPathName))
+};
+func AbFile__s_createAbFile_1__pS(p_filePath: long) -> long {
+    var l_filePath = 0L;
+    AbFile__clinit();
+    l_filePath = p_filePath;
+    AbFile__new_1(File__new_1(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))))
+};
+func AbFile__s_createAbFilePathAndName_2__pSS(p_filePath: long, p_fileName: long) -> long {
+    var l_filePath = 0L;
+    var l_fileName = 0L;
+    AbFile__clinit();
+    l_filePath = p_filePath;
+    l_fileName = p_fileName;
+    AbFile__new_1(File__new_2(jm_toFileSystemString_0(AbPath__new_2(l_filePath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))), l_fileName))
+};
+func AbFile__s_createAbFileFromAbPath_1__pO(p_abPath: long) -> long {
+    var l_abPath = 0L;
+    AbFile__clinit();
+    l_abPath = p_abPath;
+    AbFile__new_1(File__new_1(jm_toFileSystemString_0(l_abPath)))
+};
+func AbFile__s_createAbFileFromRawPath_1__pS(p_filePath: long) -> long {
+    var l_filePath = 0L;
+    AbFile__clinit();
+    l_filePath = p_filePath;
+    AbFile__new_1(File__new_1(l_filePath))
+};
+func AbFile__init_1(this: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_file = 0L;
+    l_file = p_file;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbFile__initFields(this);
+        AbFile__uset_file(this, l_file);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFile__new_1(p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbFile__clinit();
+    this = jnew(jcid_AbFile, jsize_AbFile);
+    AbFile__init_1(this, p_file);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFile__m_getFile_0(this: long) -> long {
+    AbFile__uget_file(this)
+};
+func AbFile__m_getName_0(this: long) -> long {
+    jm_getName_0(AbFile__uget_file(this))
+};
+func AbFile__m_getParent_0(this: long) -> long {
+    jm_getParent_0(AbFile__uget_file(this))
+};
+func AbFile__m_getParentFile_0(this: long) -> long {
+    jm_getParentFile_0(AbFile__uget_file(this))
+};
+func AbFile__m_getPath_0(this: long) -> long {
+    jm_getPath_0(AbFile__uget_file(this))
+};
+func AbFile__m_isAbsolute_0(this: long) -> long {
+    jm_isAbsolute_0(AbFile__uget_file(this))
+};
+func AbFile__m_getAbsolutePath_0(this: long) -> long {
+    jm_getAbsolutePath_0(AbFile__uget_file(this))
+};
+func AbFile__m_getAbsoluteFile_0(this: long) -> long {
+    jm_getAbsoluteFile_0(AbFile__uget_file(this))
+};
+func AbFile__m_getCanonicalPath_0(this: long) -> long {
+    jm_getCanonicalPath_0(AbFile__uget_file(this))
+};
+func AbFile__m_getCanonicalFile_0(this: long) -> long {
+    jm_getCanonicalFile_0(AbFile__uget_file(this))
+};
+func AbFile__m_toURI_0(this: long) -> long {
+    jm_toURI_0(AbFile__uget_file(this))
+};
+func AbFile__m_canRead_0(this: long) -> long {
+    jm_canRead_0(AbFile__uget_file(this))
+};
+func AbFile__m_canWrite_0(this: long) -> long {
+    jm_canWrite_0(AbFile__uget_file(this))
+};
+func AbFile__m_exists_0(this: long) -> long {
+    jm_exists_0(AbFile__uget_file(this))
+};
+func AbFile__m_isDirectory_0(this: long) -> long {
+    jm_isDirectory_0(AbFile__uget_file(this))
+};
+func AbFile__m_isFile_0(this: long) -> long {
+    jm_isFile_0(AbFile__uget_file(this))
+};
+func AbFile__m_isHidden_0(this: long) -> long {
+    jm_isHidden_0(AbFile__uget_file(this))
+};
+func AbFile__m_lastModified_0(this: long) -> long {
+    jm_lastModified_0(AbFile__uget_file(this))
+};
+func AbFile__m_length_0(this: long) -> long {
+    jm_length_0(AbFile__uget_file(this))
+};
+func AbFile__m_createNewFile_0(this: long) -> long {
+    jm_createNewFile_0(AbFile__uget_file(this))
+};
+func AbFile__m_delete_0(this: long) -> long {
+    jm_delete_0(AbFile__uget_file(this))
+};
+func AbFile__m_deleteOnExit_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_deleteOnExit_0(AbFile__uget_file(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbFile__m_list_0(this: long) -> long {
+    jm_list_0(AbFile__uget_file(this))
+};
+func AbFile__m_listWithFilter_1__pO(this: long, p_filter: long) -> long {
+    var l_filter = 0L;
+    l_filter = p_filter;
+    jm_list_1__hO(AbFile__uget_file(this), l_filter)
+};
+func AbFile__m_listFiles_0(this: long) -> long {
+    jm_listFiles_0(AbFile__uget_file(this))
+};
+func AbFile__m_listFilesFileNameFilter_1__pO(this: long, p_filter: long) -> long {
+    var l_filter = 0L;
+    l_filter = p_filter;
+    jm_listFiles_1__hO(AbFile__uget_file(this), l_filter)
+};
+func AbFile__m_listFilesFileFilter_1__pO(this: long, p_filter: long) -> long {
+    var l_filter = 0L;
+    l_filter = p_filter;
+    jm_listFiles_1__hO(AbFile__uget_file(this), l_filter)
+};
+func AbFile__m_mkdir_0(this: long) -> long {
+    jm_mkdir_0(AbFile__uget_file(this))
+};
+func AbFile__m_mkdirs_0(this: long) -> long {
+    jm_mkdirs_0(AbFile__uget_file(this))
+};
+func AbFile__m_renameTo_1__pO(this: long, p_dest: long) -> long {
+    var l_dest = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_dest = p_dest;
+    { jn_t0 = AbFile__uget_file(this); jn_t1 = jm_getFile_0(l_dest); jm_renameTo_1__hO(jn_t0, jn_t1) }
+};
+func AbFile__m_setLastModified_1__pL(this: long, p_time: long) -> long {
+    var l_time = 0L;
+    l_time = p_time;
+    jm_setLastModified_1__hL(AbFile__uget_file(this), l_time)
+};
+func AbFile__m_setReadOnly_0(this: long) -> long {
+    jm_setReadOnly_0(AbFile__uget_file(this))
+};
+func AbFile__m_setWritable_2__pZZ(this: long, p_writable: long, p_ownerOnly: long) -> long {
+    var l_writable = 0L;
+    var l_ownerOnly = 0L;
+    l_writable = p_writable;
+    l_ownerOnly = p_ownerOnly;
+    jm_setExecutable_2__hZZ(AbFile__uget_file(this), l_writable, l_ownerOnly)
+};
+func AbFile__m_setWritable_1__pZ(this: long, p_writable: long) -> long {
+    var l_writable = 0L;
+    l_writable = p_writable;
+    jm_setWritable_1__hZ(AbFile__uget_file(this), l_writable)
+};
+func AbFile__m_setReadable_2__pZZ(this: long, p_readable: long, p_ownerOnly: long) -> long {
+    var l_readable = 0L;
+    var l_ownerOnly = 0L;
+    l_readable = p_readable;
+    l_ownerOnly = p_ownerOnly;
+    jm_setReadable_2__hZZ(AbFile__uget_file(this), l_readable, l_ownerOnly)
+};
+func AbFile__m_setReadable_1__pZ(this: long, p_readable: long) -> long {
+    var l_readable = 0L;
+    l_readable = p_readable;
+    jm_setReadable_1__hZ(AbFile__uget_file(this), l_readable)
+};
+func AbFile__m_setExecutable_2__pZZ(this: long, p_executable: long, p_ownerOnly: long) -> long {
+    var l_executable = 0L;
+    var l_ownerOnly = 0L;
+    l_executable = p_executable;
+    l_ownerOnly = p_ownerOnly;
+    jm_setExecutable_2__hZZ(AbFile__uget_file(this), l_executable, l_ownerOnly)
+};
+func AbFile__m_setExecutable_1__pZ(this: long, p_executable: long) -> long {
+    var l_executable = 0L;
+    l_executable = p_executable;
+    jm_setExecutable_1__hZ(AbFile__uget_file(this), l_executable)
+};
+func AbFile__m_canExecute_0(this: long) -> long {
+    jm_canExecute_0(AbFile__uget_file(this))
+};
+func AbFile__m_getTotalSpace_0(this: long) -> long {
+    jm_getTotalSpace_0(AbFile__uget_file(this))
+};
+func AbFile__m_getFreeSpace_0(this: long) -> long {
+    jm_getFreeSpace_0(AbFile__uget_file(this))
+};
+func AbFile__m_getUsableSpace_0(this: long) -> long {
+    jm_getUsableSpace_0(AbFile__uget_file(this))
+};
+func AbFile__m_compareTo_1__pO(this: long, p_pathname: long) -> long {
+    var l_pathname = 0L;
+    l_pathname = p_pathname;
+    jm_compareTo_1__hO(AbFile__uget_file(this), l_pathname)
+};
+func AbFile__m_equals_1__pO(this: long, p_obj: long) -> long {
+    var l_obj = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_obj = p_obj;
+    { jn_t0 = TsUtil__s_getInstance_0(); jn_t1 = AbFile__uget_file(this); jm_equalsNotstring_2__hOO(jn_t0, jn_t1, l_obj) }
+};
+func AbFile__m_hashCode_0(this: long) -> long {
+    jm_hashCode_0(AbFile__uget_file(this))
+};
+func AbFile__m_toString_0(this: long) -> long {
+    jm_toString_0(AbFile__uget_file(this))
+};
+

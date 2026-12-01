@@ -1,0 +1,176 @@
+# jpackage org.allbinary.logic.communication.smtp.event.modules.event.user
+# jclass UserEmailEventListenerModule extends Object implements UserEmailEventListenerInterface
+# jfield UserEmailEventListenerModule logUtil userInterface
+var UserEmailEventListenerModule__sinit = 0L;
+func UserEmailEventListenerModule__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((UserEmailEventListenerModule__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UserEmailEventListenerModule__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserEmailEventListenerModule__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UserEmailEventListenerModule__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserEmailEventListenerModule__init_1(this: long, p_userInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_userInterface = 0L;
+    l_userInterface = p_userInterface;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UserEmailEventListenerModule__initFields(this);
+        UserEmailEventListenerModule__uset_userInterface(this, l_userInterface);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserEmailEventListenerModule__new_1(p_userInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UserEmailEventListenerModule__clinit();
+    this = jnew(jcid_UserEmailEventListenerModule, jsize_UserEmailEventListenerModule);
+    UserEmailEventListenerModule__init_1(this, p_userInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserEmailEventListenerModule__m_onEmailSendFailure_1__pO(this: long, p_emailEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailEvent = 0L;
+    var l_to = 0L;
+    var l_email = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_emailEvent = p_emailEvent;
+    l_to = jm_getSecondaryEmail_0(UserEmailEventListenerModule__uget_userInterface(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_email = BasicEmail__new_2(jm_getEmailInfo_0(l_emailEvent), l_to);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = EmailQueueFactory__s_getInstance_0(); jn_t1 = jm_getEmail_0(l_email); jm_offer_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserEmailEventListenerModule__m_onEmailSendRequest_1__pO(this: long, p_emailEvent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailEvent = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_to = 0L;
+    var l_email = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_emailEvent = p_emailEvent;
+    if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+        { jn_t4 = UserEmailEventListenerModule__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_0c1355342572ca50 != 0L ? jls_0c1355342572ca50 : (jls_0c1355342572ca50 = jr_lit("Add Email To Que For Sending: ")))); jn_t3 = jm_toString_0(l_emailEvent); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_c94a6e54af63764e != 0L ? jls_c94a6e54af63764e : (jls_c94a6e54af63764e = jr_lit("onEmailSendRequest")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_to = jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_email = BasicEmail__new_2(jm_getEmailInfo_0(l_emailEvent), l_to);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t7 = EmailQueueFactory__s_getInstance_0(); jn_t8 = jm_getEmail_0(l_email); jm_offer_1__hO(jn_t7, jn_t8) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

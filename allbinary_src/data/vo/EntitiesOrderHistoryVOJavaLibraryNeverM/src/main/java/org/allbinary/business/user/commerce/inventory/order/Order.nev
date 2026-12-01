@@ -1,0 +1,513 @@
+# jpackage org.allbinary.business.user.commerce.inventory.order
+# jclass Order extends Object implements OrderInterface Serializable
+# jfield Order basket paymentMethod shippingType storeName special id userComment userCancelComment storeComment storeCancelComment
+var Order__sinit = 0L;
+func Order__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Order__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Order__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__initFields(this: long) -> long {
+    0L
+};
+func Order__init_1(this: long, p_basket: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basket = 0L;
+    l_basket = p_basket;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Order__initFields(this);
+        Order__uset_basket(this, l_basket);
+        Order__uset_id(this, 0L);
+        Order__uset_shippingType(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__new_1(p_basket: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Order__clinit();
+    this = jnew(jcid_Order, jsize_Order);
+    Order__init_1(this, p_basket);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__init_6(this: long, p_storeName: long, p_basket: long, p_id: long, p_shippingType: long, p_special: long, p_paymentMethod: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_storeName = 0L;
+    var l_basket = 0L;
+    var l_id = 0L;
+    var l_shippingType = 0L;
+    var l_special = 0L;
+    var l_paymentMethod = 0L;
+    l_storeName = p_storeName;
+    l_basket = p_basket;
+    l_id = p_id;
+    l_shippingType = p_shippingType;
+    l_special = p_special;
+    l_paymentMethod = p_paymentMethod;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Order__initFields(this);
+        Order__uset_storeName(this, l_storeName);
+        Order__uset_basket(this, l_basket);
+        Order__uset_id(this, l_id);
+        Order__uset_shippingType(this, l_shippingType);
+        Order__uset_special(this, l_special);
+        Order__uset_paymentMethod(this, l_paymentMethod);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__new_6(p_storeName: long, p_basket: long, p_id: long, p_shippingType: long, p_special: long, p_paymentMethod: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Order__clinit();
+    this = jnew(jcid_Order, jsize_Order);
+    Order__init_6(this, p_storeName, p_basket, p_id, p_shippingType, p_special, p_paymentMethod);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__m_isIdValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    if (((((jm_getId_0(this) == 0L) || ({ jn_t0 = jm_getId_0(this); jn_t1 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jm_compareTo_1__hS(jn_t0, jn_t1) } == 0L)) || (jm_length_0(jm_getId_0(this)) > OrderHistoryData__sget_MAXIDLEN())) || (jnot({ jn_t2 = StringValidationUtil__s_getInstance_0(); jn_t3 = jm_getId_0(this); jm_isNumber_1__hO(jn_t2, jn_t3) }) != 0L))) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__m_isValid_0(this: long) -> long {
+    1L
+};
+func Order__m_getIdValidationInfo_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_EMPTY_STRING = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((((jm_getId_0(this) == 0L) || (jm_compareTo_1__hS(jm_getId_0(this), l_EMPTY_STRING) == 0L)) || (jm_length_0(jm_getId_0(this)) > OrderHistoryData__sget_MAXIDLEN())) || (jnot({ jn_t0 = StringValidationUtil__s_getInstance_0(); jn_t1 = jm_getId_0(this); jm_isNumber_1__hO(jn_t0, jn_t1) }) != 0L))) {
+            jn_ret = { jn_t4 = { jn_t2 = jr_str((jls_5c544dde8df8955f != 0L ? jls_5c544dde8df8955f : (jls_5c544dde8df8955f = jr_lit("Please enter a valid order Id < ")))); jn_t3 = jr_strOfLong(OrderHistoryData__sget_MAXIDLEN()); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_637af6435fcc63c6 != 0L ? jls_637af6435fcc63c6 : (jls_637af6435fcc63c6 = jr_lit(" digits in length.<br>")))); jr_concat(jn_t4, jn_t5) };
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_EMPTY_STRING;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__m_setShippingMethod_1__pS(this: long, p_shippingType: long) -> long {
+    var l_shippingType = 0L;
+    l_shippingType = p_shippingType;
+    Order__uset_shippingType(this, l_shippingType);
+    0L
+};
+func Order__m_setPaymentMethod_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_paymentMethod(this, l_value);
+    0L
+};
+func Order__m_setSpecial_1__pS(this: long, p_special: long) -> long {
+    var l_special = 0L;
+    l_special = p_special;
+    Order__uset_special(this, l_special);
+    0L
+};
+func Order__m_setId_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_id(this, l_value);
+    0L
+};
+func Order__m_setStoreName_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_storeName(this, l_value);
+    0L
+};
+func Order__m_setUserComments_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_userComment(this, l_value);
+    0L
+};
+func Order__m_setUserCancelComments_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_userCancelComment(this, l_value);
+    0L
+};
+func Order__m_setStoreComments_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_storeComment(this, l_value);
+    0L
+};
+func Order__m_setStoreCancelComments_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Order__uset_storeCancelComment(this, l_value);
+    0L
+};
+func Order__m_getBasket_0(this: long) -> long {
+    Order__uget_basket(this)
+};
+func Order__m_getShippingMethod_0(this: long) -> long {
+    Order__uget_shippingType(this)
+};
+func Order__m_getPaymentMethod_0(this: long) -> long {
+    Order__uget_paymentMethod(this)
+};
+func Order__m_getSpecial_0(this: long) -> long {
+    Order__uget_special(this)
+};
+func Order__m_getId_0(this: long) -> long {
+    Order__uget_id(this)
+};
+func Order__m_getStoreName_0(this: long) -> long {
+    Order__uget_storeName(this)
+};
+func Order__m_getUserComments_0(this: long) -> long {
+    Order__uget_userComment(this)
+};
+func Order__m_getUserCancelComments_0(this: long) -> long {
+    Order__uget_userCancelComment(this)
+};
+func Order__m_getStoreComments_0(this: long) -> long {
+    Order__uget_storeComment(this)
+};
+func Order__m_getStoreCancelComments_0(this: long) -> long {
+    Order__uget_storeCancelComment(this)
+};
+func Order__m_reviewOrder_1__pS(this: long, p_paymentMethod: long) -> long {
+    var l_paymentMethod = 0L;
+    l_paymentMethod = p_paymentMethod;
+    jr_str((jls_ee7c93a1f05bf4b6 != 0L ? jls_ee7c93a1f05bf4b6 : (jls_ee7c93a1f05bf4b6 = jr_lit("Create your own Order.reviewOrder"))))
+};
+func Order__m_viewOrder_1__pS(this: long, p_paymentMethod: long) -> long {
+    var l_paymentMethod = 0L;
+    l_paymentMethod = p_paymentMethod;
+    jr_str((jls_577c37703515b34d != 0L ? jls_577c37703515b34d : (jls_577c37703515b34d = jr_lit("Create your own Order.viewOrder"))))
+};
+func Order__m_emailOrder_3__pSSO(this: long, p_userName: long, p_paymentMethod: long, p_storeFrontInterface: long) -> long {
+    var l_userName = 0L;
+    var l_paymentMethod = 0L;
+    var l_storeFrontInterface = 0L;
+    l_userName = p_userName;
+    l_paymentMethod = p_paymentMethod;
+    l_storeFrontInterface = p_storeFrontInterface;
+    jr_str((jls_6d35d489440ab04b != 0L ? jls_6d35d489440ab04b : (jls_6d35d489440ab04b = jr_lit("Create your own Order.emailOrder"))))
+};
+func Order__m_toHashMapOrder_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = PaymentData__sget_METHOD(); jn_t1 = Order__uget_paymentMethod(this); jm_put_2__hSS(l_hashMap, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = ShippingMethodData__sget_NAME(); jn_t3 = Order__uget_shippingType(this); jm_put_2__hSS(l_hashMap, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = jgetf_NAME(StoreFrontData__s_getInstance_0()); jn_t5 = Order__uget_storeName(this); jm_put_2__hSS(l_hashMap, jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t6 = jgetf_SPECIAL(EntryData__s_getInstance_0()); jn_t7 = Order__uget_special(this); jm_put_2__hSS(l_hashMap, jn_t6, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t8 = OrderData__sget_ID(); jn_t9 = Order__uget_id(this); jm_put_2__hSS(l_hashMap, jn_t8, jn_t9) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t10 = OrderData__sget_CUSTOMERCOMMENT(); jn_t11 = Order__uget_userComment(this); jm_put_2__hSS(l_hashMap, jn_t10, jn_t11) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t12 = OrderData__sget_CUSTOMERCANCELCOMMENT(); jn_t13 = Order__uget_userCancelComment(this); jm_put_2__hSS(l_hashMap, jn_t12, jn_t13) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t14 = OrderData__sget_STORECOMMENT(); jn_t15 = Order__uget_storeComment(this); jm_put_2__hSS(l_hashMap, jn_t14, jn_t15) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t16 = OrderData__sget_STORECANCELCOMMENT(); jn_t17 = Order__uget_storeCancelComment(this); jm_put_2__hSS(l_hashMap, jn_t16, jn_t17) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Order__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_hashMap = 0L;
+    var l_keySet = 0L;
+    var l_keyArray = 0L;
+    var l_size = 0L;
+    var l_node = 0L;
+    var l_i = 0L;
+    var jfirst_N73811 = false;
+    var l_name = 0L;
+    var l_value = 0L;
+    l_document = p_document;
+    l_hashMap = jm_toHashMapOrder_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_keySet = jm_keySet_0(l_hashMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_keyArray = jm_toArray_0(l_keySet);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_keyArray);
+        l_node = jm_createElement_1__hS(l_document, OrderData__sget_ORDER());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = 0L;
+        jfirst_N73811 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N73811)) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N73811 = false;
+            if ((!(l_i < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_name = jr_aget(l_keyArray, l_i);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_value = jm_get_1__hS(l_hashMap, l_name);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_value = jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), l_value);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_node;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

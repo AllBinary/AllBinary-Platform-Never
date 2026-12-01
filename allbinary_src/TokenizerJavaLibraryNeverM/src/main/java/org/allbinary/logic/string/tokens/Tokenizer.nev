@@ -1,0 +1,357 @@
+# jpackage org.allbinary.logic.string.tokens
+# jclass Tokenizer extends Object
+# jfield Tokenizer sep endSep
+var Tokenizer__sinit = 0L;
+func Tokenizer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Tokenizer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Tokenizer__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Tokenizer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Tokenizer__uset_endSep(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Tokenizer__init_1(this: long, p_sep: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_sep = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_sep = p_sep;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Tokenizer__initFields(this);
+        if (({ jn_t0 = TsUtil__s_getInstance_0(); jn_t1 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jm_compareTo_2__hSS(jn_t0, l_sep, jn_t1) } == 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_7d155861c8abef4e != 0L ? jls_7d155861c8abef4e : (jls_7d155861c8abef4e = jr_lit("Sep provided is not valid"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Tokenizer__uset_sep(this, l_sep);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Tokenizer__new_1(p_sep: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Tokenizer__clinit();
+    this = jnew(jcid_Tokenizer, jsize_Tokenizer);
+    Tokenizer__init_1(this, p_sep);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Tokenizer__m_setSep_1__pS(this: long, p_sep: long) -> long {
+    var l_sep = 0L;
+    l_sep = p_sep;
+    Tokenizer__uset_sep(this, l_sep);
+    0L
+};
+func Tokenizer__m_setEndSep_1__pS(this: long, p_endSep: long) -> long {
+    var l_endSep = 0L;
+    l_endSep = p_endSep;
+    Tokenizer__uset_endSep(this, l_endSep);
+    0L
+};
+func Tokenizer__m_getInsideSep_1__pS(this: long, p_string: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_string = 0L;
+    var l_tokenList = 0L;
+    var l_index = 0L;
+    var l_size = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_end = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_string = p_string;
+    l_tokenList = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        l_size = jm_length_0(l_string);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0 && (l_index < l_size)) {
+            l_index = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_index != (-1L))) {
+                    l_end = { jn_t0 = Tokenizer__uget_endSep(this); jn_t1 = ((((l_index + jm_length_0(Tokenizer__uget_sep(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_indexOf_2__hSI(l_string, jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_end != (-1L))) {
+                            jm_add_1__hS(l_tokenList, { jn_t2 = ((((l_index + jm_length_0(Tokenizer__uget_sep(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = ((((l_end - ((((jm_length_0(Tokenizer__uget_endSep(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_substring_2__hII(l_string, jn_t2, jn_t3) });
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_index = ((((l_end + jm_length_0(Tokenizer__uget_endSep(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        } else {
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_tokenList;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Tokenizer__m_getTokensFromString_2__pSO(this: long, p_string: long, p_tokenVector: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_string = 0L;
+    var l_tokenVector = 0L;
+    var l_index = 0L;
+    var l_end = 0L;
+    l_string = p_string;
+    l_tokenVector = p_tokenVector;
+    l_index = 0L;
+    l_end = 0L;
+    while (jn_flow == 0 && (l_index < jm_length_0(l_string))) {
+        l_end = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_end != (-1L))) {
+                jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, l_end));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_index = ((((l_end + jm_length_0(Tokenizer__uget_sep(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, jm_length_0(l_string)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_tokenVector;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Tokenizer__m_getTokens_1__pO(this: long, p_stringVector: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringVector = 0L;
+    var l_tokenHashtable = 0L;
+    var l_string = 0L;
+    var l_end = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69647 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_stringVector = p_stringVector;
+    l_tokenHashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_string = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_end = 0L;
+        l_size = jm_size_0(l_stringVector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N69647 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69647)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69647 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_string = jr_aget(jgetf_objectArray(l_stringVector), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_end = jm_indexOf_1__hS(l_string, Tokenizer__uget_sep(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_end >= 0L)) {
+                    { jn_t0 = jm_substring_2__hII(l_string, 0L, l_end); jn_t1 = jm_substring_2__hII(l_string, ((((l_end + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), jm_length_0(l_string)); jm_put_2__hSS(l_tokenHashtable, jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_tokenHashtable;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

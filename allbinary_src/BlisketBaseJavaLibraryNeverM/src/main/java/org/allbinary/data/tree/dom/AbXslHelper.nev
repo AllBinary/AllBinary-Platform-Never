@@ -1,0 +1,151 @@
+# jpackage org.allbinary.data.tree.dom
+# jclass AbXslHelper extends Object
+var AbXslHelper__sinit = 0L;
+var AbXslHelper__sv_instance = 0L;
+func AbXslHelper__sget_instance() -> long {
+    AbXslHelper__clinit();
+    AbXslHelper__sv_instance
+};
+func AbXslHelper__sset_instance(v: long) -> long {
+    AbXslHelper__clinit();
+    AbXslHelper__sv_instance = v;
+    v
+};
+func AbXslHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbXslHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbXslHelper__sinit = 1L;
+        Object__clinit();
+        AbXslHelper__sv_instance = AbXslHelper__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbXslHelper__initFields(this: long) -> long {
+    0L
+};
+func AbXslHelper__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AbXslHelper__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbXslHelper__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbXslHelper__clinit();
+    this = jnew(jcid_AbXslHelper, jsize_AbXslHelper);
+    AbXslHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbXslHelper__s_getInstance_0() -> long {
+    AbXslHelper__clinit();
+    AbXslHelper__sget_instance()
+};
+func AbXslHelper__m_translate_2__pOO(this: long, p_xslFile: long, p_xmlFile: long) -> long {
+    var l_xslFile = 0L;
+    var l_xmlFile = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_xslFile = p_xslFile;
+    l_xmlFile = p_xmlFile;
+    { jn_t0 = jm_getAbsolutePath_0(l_xslFile); jn_t1 = jm_getAbsolutePath_0(l_xmlFile); jm_translate_2__hSS(this, jn_t0, jn_t1) }
+};
+func AbXslHelper__m_translate_2__pOO(this: long, p_xslPath: long, p_xmlPath: long) -> long {
+    var l_xslPath = 0L;
+    var l_xmlPath = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_xslPath = p_xslPath;
+    l_xmlPath = p_xmlPath;
+    { jn_t0 = jm_getPath_0(l_xslPath); jn_t1 = jm_getPath_0(l_xmlPath); jm_translate_2__hSS(this, jn_t0, jn_t1) }
+};
+func AbXslHelper__m_translate_2__pSS(this: long, p_xsltFilePath: long, p_xmlFilePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_xsltFilePath = 0L;
+    var l_xmlFilePath = 0L;
+    var l_outputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    l_xsltFilePath = p_xsltFilePath;
+    l_xmlFilePath = p_xmlFilePath;
+    while (jn_flow == 0) {
+        l_outputStream = ByteArrayOutputStream__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_toString_0({ jn_t0 = XslHelper__s_getInstance_0(); jn_t1 = StreamSource__new_1(l_xsltFilePath); jn_t2 = StreamSource__new_1(l_xmlFilePath); jn_t3 = StreamResult__new_1(l_outputStream); jm_translate_3__hOOO(jn_t0, jn_t1, jn_t2, jn_t3) });
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

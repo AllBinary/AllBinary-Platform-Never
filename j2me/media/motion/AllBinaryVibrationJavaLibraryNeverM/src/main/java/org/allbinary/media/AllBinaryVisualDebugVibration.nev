@@ -1,0 +1,192 @@
+# jpackage org.allbinary.media
+# jclass AllBinaryVisualDebugVibration extends AllBinaryVibrationME implements UpdateMyFontInterface
+# jfield AllBinaryVisualDebugVibration displayInfoSingleton timeDelayHelper VIBRATING myFontProcessor anchor width
+var AllBinaryVisualDebugVibration__sinit = 0L;
+func AllBinaryVisualDebugVibration__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryVisualDebugVibration__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__sinit = 1L;
+        AllBinaryVibrationME__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVisualDebugVibration__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllBinaryVisualDebugVibration__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__uset_timeDelayHelper(this, TimeDelayHelper__new_1(Integer__sget_MAX_VALUE()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__uset_VIBRATING(this, jr_str((jls_4392115e90960d2d != 0L ? jls_4392115e90960d2d : (jls_4392115e90960d2d = jr_lit("Vibrating")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__uset_anchor(this, Anchor__sget_TOP_LEFT());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVisualDebugVibration__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllBinaryVibrationME__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AllBinaryVisualDebugVibration__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVisualDebugVibration__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryVisualDebugVibration__clinit();
+    this = jnew(jcid_AllBinaryVisualDebugVibration, jsize_AllBinaryVisualDebugVibration);
+    AllBinaryVisualDebugVibration__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__uset_width(this, jm_stringWidth_1__hS(l_font, AllBinaryVisualDebugVibration__uget_VIBRATING(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVisualDebugVibration__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVisualDebugVibration__m_vibrate_3__pIII(this: long, p_duration: long, p_type: long, p_volume: long) -> long {
+    var l_duration = 0L;
+    var l_type = 0L;
+    var l_volume = 0L;
+    l_duration = p_duration;
+    l_type = p_type;
+    l_volume = p_volume;
+    jsetf_delay(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this), l_duration);
+    0L
+};
+func AllBinaryVisualDebugVibration__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_graphics = p_graphics;
+    if ((jm_isTimeTNT_0(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this)) != 0L)) {
+        { jn_t0 = AllBinaryVisualDebugVibration__uget_timeDelayHelper(this); jn_t1 = Integer__sget_MAX_VALUE(); jsetf_delay(jn_t0, jn_t1) };
+        jm_process_1__hO(AllBinaryVisualDebugVibration__uget_myFontProcessor(this), l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = AllBinaryVisualDebugVibration__uget_VIBRATING(this); jn_t3 = ((((jm_getLastHalfWidth_0(AllBinaryVisualDebugVibration__uget_displayInfoSingleton(this)) - jishr(AllBinaryVisualDebugVibration__uget_width(this), 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t4 = AllBinaryVisualDebugVibration__uget_anchor(this); jm_drawString_4__hSIII(l_graphics, jn_t2, jn_t3, 0L, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

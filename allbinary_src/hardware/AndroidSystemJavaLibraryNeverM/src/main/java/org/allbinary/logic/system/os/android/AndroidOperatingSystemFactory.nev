@@ -1,0 +1,208 @@
+# jpackage org.allbinary.logic.system.os.android
+# jclass AndroidOperatingSystemFactory extends Object
+# jfield AndroidOperatingSystemFactory logUtil tsUtil
+var AndroidOperatingSystemFactory__sinit = 0L;
+var AndroidOperatingSystemFactory__sv_instance = 0L;
+func AndroidOperatingSystemFactory__sget_instance() -> long {
+    AndroidOperatingSystemFactory__clinit();
+    AndroidOperatingSystemFactory__sv_instance
+};
+func AndroidOperatingSystemFactory__sset_instance(v: long) -> long {
+    AndroidOperatingSystemFactory__clinit();
+    AndroidOperatingSystemFactory__sv_instance = v;
+    v
+};
+func AndroidOperatingSystemFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AndroidOperatingSystemFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidOperatingSystemFactory__sinit = 1L;
+        Object__clinit();
+        AndroidOperatingSystemFactory__sv_instance = AndroidOperatingSystemFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidOperatingSystemFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidOperatingSystemFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidOperatingSystemFactory__uset_tsUtil(this, TsUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidOperatingSystemFactory__s_getInstance_0() -> long {
+    AndroidOperatingSystemFactory__clinit();
+    AndroidOperatingSystemFactory__sget_instance()
+};
+func AndroidOperatingSystemFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidOperatingSystemFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidOperatingSystemFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AndroidOperatingSystemFactory__clinit();
+    this = jnew(jcid_AndroidOperatingSystemFactory, jsize_AndroidOperatingSystemFactory);
+    AndroidOperatingSystemFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_GenericOperatingSystem = 0L;
+    var l_systemProperties = 0L;
+    var l_osName = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        l_GenericOperatingSystem = 0L;
+        l_systemProperties = SystemProperties__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_osName = jm_getName_0(l_systemProperties);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t0 = AndroidOperatingSystemFactory__uget_tsUtil(this); jn_t1 = jgetf_ANDROID(OperatingSystems__s_getInstance_0()); jm_compareTo_2__hSS(jn_t0, l_osName, jn_t1) } == 0L)) {
+                l_GenericOperatingSystem = AndroidOS__new_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else {
+                if ((jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0()) != 0L)) {
+                    l_GenericOperatingSystem = AndroidOS__new_0();
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else {
+                    jthrow(Exception__new_1(jr_concat(jr_str((jls_e6eb82607ed90f13 != 0L ? jls_e6eb82607ed90f13 : (jls_e6eb82607ed90f13 = jr_lit("Specific Android OS Not Supported: ")))), l_osName)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_GenericOperatingSystem;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = AndroidOperatingSystemFactory__uget_logUtil(this); jn_t3 = jr_str((jls_6d9a1ba89d107648 != 0L ? jls_6d9a1ba89d107648 : (jls_6d9a1ba89d107648 = jr_lit("Failed to get OperatingSystem returning NoOperatingSystem")))); jn_t4 = jgetf_GET_INSTANCE(l_commonStrings); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = NoOperatingSystem__sget_NO_OPERATING_SYSTEM();
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

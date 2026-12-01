@@ -1,0 +1,284 @@
+# jpackage org.allbinary.input.automation.module.game
+# jclass HitPointGameObject extends MeteredGameObject implements HitPointGameObjectInterface
+# jfield HitPointGameObject damaged closeDeath HP_LABEL IS_DAMAGED_LABEL IS_CLOSE_DEATH_LABEL
+var HitPointGameObject__sinit = 0L;
+func HitPointGameObject__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HitPointGameObject__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HitPointGameObject__sinit = 1L;
+        MeteredGameObject__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HitPointGameObject__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HitPointGameObject__uset_damaged(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HitPointGameObject__uset_closeDeath(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HitPointGameObject__uset_HP_LABEL(this, jr_str((jls_e891db4f6dc90f0b != 0L ? jls_e891db4f6dc90f0b : (jls_e891db4f6dc90f0b = jr_lit("HP: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HitPointGameObject__uset_IS_DAMAGED_LABEL(this, jr_str((jls_abc4e29b99f8ae62 != 0L ? jls_abc4e29b99f8ae62 : (jls_abc4e29b99f8ae62 = jr_lit("isDamaged: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HitPointGameObject__uset_IS_CLOSE_DEATH_LABEL(this, jr_str((jls_d9521740249d6f5b != 0L ? jls_d9521740249d6f5b : (jls_d9521740249d6f5b = jr_lit("isCloseDeath: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HitPointGameObject__init_4(this: long, p_bufferedImage: long, p_minX: long, p_maxX: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_minX = 0L;
+    var l_maxX = 0L;
+    var l_y = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_minX = p_minX;
+    l_maxX = p_maxX;
+    l_y = p_y;
+    MeteredGameObject__init_4(this, l_bufferedImage, l_minX, l_maxX, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HitPointGameObject__initFields(this);
+        if ((jf(jm_doubleValue_0({ jn_t0 = jm_getRatios_0(this); jn_t1 = ((((jr_alen(l_bufferedImage) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aget(jn_t0, jn_t1) })) < jf(jd(1.0d)))) {
+            jm_setDamaged_1__hZ(this, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setDamaged_1__hZ(this, 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jf(jm_doubleValue_0({ jn_t2 = jm_getRatios_0(this); jn_t3 = ((((jr_alen(l_bufferedImage) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aget(jn_t2, jn_t3) })) > jf(jd(0.25d)))) {
+            HitPointGameObject__uset_closeDeath(this, 0L);
+            0
+        } else {
+            HitPointGameObject__uset_closeDeath(this, 1L);
+            0
+        };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HitPointGameObject__new_4(p_bufferedImage: long, p_minX: long, p_maxX: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HitPointGameObject__clinit();
+    this = jnew(jcid_HitPointGameObject, jsize_HitPointGameObject);
+    HitPointGameObject__init_4(this, p_bufferedImage, p_minX, p_maxX, p_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HitPointGameObject__m_isMoreThan_1__pD(this: long, p_aFloat: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_aFloat = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_aFloat = p_aFloat;
+    if ((jf(jm_doubleValue_0({ jn_t0 = jm_getRatios_0(this); jn_t1 = ((((jr_alen(jm_getRatios_0(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aget(jn_t0, jn_t1) })) > jf(l_aFloat))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HitPointGameObject__m_isCloseDeath_0(this: long) -> long {
+    HitPointGameObject__uget_closeDeath(this)
+};
+func HitPointGameObject__m_setCloseDeath_1__pZ(this: long, p_closeDeath: long) -> long {
+    var l_closeDeath = 0L;
+    l_closeDeath = p_closeDeath;
+    HitPointGameObject__uset_closeDeath(this, l_closeDeath);
+    0L
+};
+func HitPointGameObject__m_isDamaged_0(this: long) -> long {
+    HitPointGameObject__uget_damaged(this)
+};
+func HitPointGameObject__m_setDamaged_1__pZ(this: long, p_damaged: long) -> long {
+    var l_damaged = 0L;
+    l_damaged = p_damaged;
+    HitPointGameObject__uset_damaged(this, l_damaged);
+    0L
+};
+func HitPointGameObject__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_commonSeps = 0L;
+    var l_stringBuffer = 0L;
+    l_commonSeps = CommonSeps__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_HP_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, MeteredGameObject__m_toString_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_IS_DAMAGED_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendboolean_1__hZ(l_stringBuffer, jm_isDamaged_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_IS_CLOSE_DEATH_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendboolean_1__hZ(l_stringBuffer, jm_isCloseDeath_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

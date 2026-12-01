@@ -1,0 +1,202 @@
+# jpackage org.allbinary.game.paint
+# jclass FullScreenPaintable extends Paintable implements UpdateMyFontInterface
+# jfield FullScreenPaintable displayInfo myFontProcessor FULLSCREEN_TEXT anchor Y beginWidth
+var FullScreenPaintable__sinit = 0L;
+func FullScreenPaintable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FullScreenPaintable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__sinit = 1L;
+        Paintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenPaintable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FullScreenPaintable__uset_displayInfo(this, DisplayInfoSingleton__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__uset_FULLSCREEN_TEXT(this, jr_str((jls_0aa92d72af3d1de3 != 0L ? jls_0aa92d72af3d1de3 : (jls_0aa92d72af3d1de3 = jr_lit("F11 - Toggle Fullscreen")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__uset_anchor(this, Anchor__sget_TOP_LEFT());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenPaintable__s_getInstance_0() -> long {
+    FullScreenPaintable__clinit();
+    FullScreenPaintable__new_0()
+};
+func FullScreenPaintable__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Paintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenPaintable__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FullScreenPaintable__clinit();
+    this = jnew(jcid_FullScreenPaintable, jsize_FullScreenPaintable);
+    FullScreenPaintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenPaintable__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__uset_Y(this, ((((4L * jm_getHeight_0(l_font)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__uset_beginWidth(this, jishr(jm_stringWidth_1__hS(l_font, FullScreenPaintable__uget_FULLSCREEN_TEXT(this)), 1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        FullScreenPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FullScreenPaintable__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_halfWidth = 0L;
+    var l_height = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_graphics = p_graphics;
+    jm_process_1__hO(FullScreenPaintable__uget_myFontProcessor(this), l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_halfWidth = jm_getLastHalfWidth_0(FullScreenPaintable__uget_displayInfo(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_height = jm_getLastHeight_0(FullScreenPaintable__uget_displayInfo(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = FullScreenPaintable__uget_FULLSCREEN_TEXT(this); jn_t1 = ((((l_halfWidth - FullScreenPaintable__uget_beginWidth(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t2 = ((((l_height - FullScreenPaintable__uget_Y(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = FullScreenPaintable__uget_anchor(this); jm_drawString_4__hSIII(l_graphics, jn_t0, jn_t1, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

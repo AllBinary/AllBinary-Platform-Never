@@ -1,0 +1,157 @@
+# jpackage org.allbinary.business.category.store.theme
+# jclass StoreThemeCategoryView extends CategoryView implements DomNodeInterface
+var StoreThemeCategoryView__sinit = 0L;
+func StoreThemeCategoryView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreThemeCategoryView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreThemeCategoryView__sinit = 1L;
+        CategoryView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreThemeCategoryView__initFields(this: long) -> long {
+    0L
+};
+func StoreThemeCategoryView__init_1(this: long, p_categoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_categoryInterface = 0L;
+    l_categoryInterface = p_categoryInterface;
+    CategoryView__init_1(this, l_categoryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreThemeCategoryView__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreThemeCategoryView__new_1(p_categoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreThemeCategoryView__clinit();
+    this = jnew(jcid_StoreThemeCategoryView, jsize_StoreThemeCategoryView);
+    StoreThemeCategoryView__init_1(this, p_categoryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreThemeCategoryView__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_node = 0L;
+    var l_storeThemeCategoryInterface = 0L;
+    var l_themeValidationArray = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N68743 = false;
+    var l_themeValidation = 0L;
+    l_document = p_document;
+    l_node = CategoryView__m_toXmlNode_1__hO(this, l_document);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_storeThemeCategoryInterface = jm_getCategoryInterface_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_themeValidationArray = jm_toArray_0(jm_getThemes_0(l_storeThemeCategoryInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Arrays__s_sort_2__hAO(l_themeValidationArray, ThemeComparator__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_themeValidationArray);
+        l_index = 0L;
+        jfirst_N68743 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68743)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68743 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_themeValidation = jr_aget(l_themeValidationArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_themeValidation, l_document));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_node;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

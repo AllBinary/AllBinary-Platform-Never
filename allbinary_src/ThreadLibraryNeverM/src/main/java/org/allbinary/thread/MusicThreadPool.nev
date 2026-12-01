@@ -1,0 +1,171 @@
+# jpackage org.allbinary.thread
+# jclass MusicThreadPool extends ThreadPool
+var MusicThreadPool__sinit = 0L;
+var MusicThreadPool__sv_THREAD_POOL = 0L;
+func MusicThreadPool__sget_THREAD_POOL() -> long {
+    MusicThreadPool__clinit();
+    MusicThreadPool__sv_THREAD_POOL
+};
+func MusicThreadPool__sset_THREAD_POOL(v: long) -> long {
+    MusicThreadPool__clinit();
+    MusicThreadPool__sv_THREAD_POOL = v;
+    v
+};
+func MusicThreadPool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((MusicThreadPool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MusicThreadPool__sinit = 1L;
+        ThreadPool__clinit();
+        MusicThreadPool__sv_THREAD_POOL = { jn_t0 = jr_str((jls_287de171581c6f50 != 0L ? jls_287de171581c6f50 : (jls_287de171581c6f50 = jr_lit("Music")))); jn_t1 = ThreadPool__sget_NORMAL_PRIORITY(); ThreadPool__new_3(jn_t0, 2L, jn_t1) };
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MusicThreadPool__initFields(this: long) -> long {
+    0L
+};
+func MusicThreadPool__s_getInstance_0() -> long {
+    MusicThreadPool__clinit();
+    MusicThreadPool__sget_THREAD_POOL()
+};
+func MusicThreadPool__init_3(this: long, p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_poolName = 0L;
+    var l_numThreads = 0L;
+    var l_priority = 0L;
+    l_poolName = p_poolName;
+    l_numThreads = p_numThreads;
+    l_priority = p_priority;
+    ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MusicThreadPool__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MusicThreadPool__new_3(p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MusicThreadPool__clinit();
+    this = jnew(jcid_MusicThreadPool, jsize_MusicThreadPool);
+    MusicThreadPool__init_3(this, p_poolName, p_numThreads, p_priority);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MusicThreadPool__m_runTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_task = p_task;
+    { jn_t4 = MusicThreadPool__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = System__s_currentTimeMillis_0(); jm_appendlong_1__hL(jn_t2, jn_t3) }); jn_t6 = jgetf_ADD_TASK(MusicThreadPool__uget_threadPoolStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__m_runTask_1__hO(this, l_task);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MusicThreadPool__m_startTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_task = p_task;
+    { jn_t6 = MusicThreadPool__uget_logUtil(this); jn_t7 = jm_toString_0({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_START_TASK(MusicThreadPool__uget_threadPoolStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = System__s_currentTimeMillis_0(); jm_appendlong_1__hL(jn_t4, jn_t5) }); jn_t8 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MusicThreadPool__m_completedTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_task = p_task;
+    { jn_t6 = MusicThreadPool__uget_logUtil(this); jn_t7 = jm_toString_0({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_COMPLETE_TASK(MusicThreadPool__uget_threadPoolStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = System__s_currentTimeMillis_0(); jm_appendlong_1__hL(jn_t4, jn_t5) }); jn_t8 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

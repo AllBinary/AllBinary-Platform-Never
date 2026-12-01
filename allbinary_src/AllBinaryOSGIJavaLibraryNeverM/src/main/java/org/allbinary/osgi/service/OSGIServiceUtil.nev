@@ -1,0 +1,197 @@
+# jpackage org.allbinary.osgi.service
+# jclass OSGIServiceUtil extends Object
+# jfield OSGIServiceUtil logUtil
+var OSGIServiceUtil__sinit = 0L;
+var OSGIServiceUtil__sv_instance = 0L;
+func OSGIServiceUtil__sget_instance() -> long {
+    OSGIServiceUtil__clinit();
+    OSGIServiceUtil__sv_instance
+};
+func OSGIServiceUtil__sset_instance(v: long) -> long {
+    OSGIServiceUtil__clinit();
+    OSGIServiceUtil__sv_instance = v;
+    v
+};
+func OSGIServiceUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OSGIServiceUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OSGIServiceUtil__sinit = 1L;
+        Object__clinit();
+        OSGIServiceUtil__sv_instance = OSGIServiceUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIServiceUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OSGIServiceUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIServiceUtil__s_getInstance_0() -> long {
+    OSGIServiceUtil__clinit();
+    OSGIServiceUtil__sget_instance()
+};
+func OSGIServiceUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OSGIServiceUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIServiceUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OSGIServiceUtil__clinit();
+    this = jnew(jcid_OSGIServiceUtil, jsize_OSGIServiceUtil);
+    OSGIServiceUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OSGIServiceUtil__m_getServicesObjectVector_2__pOA(this: long, p_bundleContext: long, p_serviceReferences: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bundleContext = 0L;
+    var l_serviceReferences = 0L;
+    var l_vector = 0L;
+    var l_size = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_index = 0L;
+    var jfirst_N68816 = false;
+    var l_serviceReference = 0L;
+    var l_osgiServiceInterface = 0L;
+    l_bundleContext = p_bundleContext;
+    l_serviceReferences = p_serviceReferences;
+    l_vector = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_serviceReferences != 0L)) {
+            l_size = jr_alen(l_serviceReferences);
+            { jn_t2 = OSGIServiceUtil__uget_logUtil(this); jn_t3 = { jn_t0 = jr_str((jls_0b35054ca624430e != 0L ? jls_0b35054ca624430e : (jls_0b35054ca624430e = jr_lit("Service References: ")))); jn_t1 = jr_strOfLong(l_size); jr_concat(jn_t0, jn_t1) }; jn_t4 = jr_str((jls_900992e029dbcd5c != 0L ? jls_900992e029dbcd5c : (jls_900992e029dbcd5c = jr_lit("getServicesObjectVector")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = 0L;
+                jfirst_N68816 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N68816)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N68816 = false;
+                    if ((!(l_index < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_serviceReference = jr_aget(l_serviceReferences, l_index);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_serviceReference != 0L)) {
+                            l_osgiServiceInterface = jm_getService_1__hO(l_bundleContext, l_serviceReference);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                if ((l_osgiServiceInterface == 0L)) {
+                                    jthrow(Exception__new_1(jr_str((jls_29fe38e86efdb59e != 0L ? jls_29fe38e86efdb59e : (jls_29fe38e86efdb59e = jr_lit("No Service For Reference"))))));
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_add_1__hO(l_vector, l_osgiServiceInterface);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_vector;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,329 @@
+# jpackage org.allbinary.business.user.username
+# jclass UserName extends Object
+# jfield UserName logUtil userName
+var UserName__sinit = 0L;
+var UserName__sv_instance = 0L;
+func UserName__sget_instance() -> long {
+    UserName__clinit();
+    UserName__sv_instance
+};
+func UserName__sset_instance(v: long) -> long {
+    UserName__clinit();
+    UserName__sv_instance = v;
+    v
+};
+func UserName__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((UserName__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UserName__sinit = 1L;
+        Object__clinit();
+        UserName__sv_instance = UserName__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UserName__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__s_getInstance_0() -> long {
+    UserName__clinit();
+    UserName__sget_instance()
+};
+func UserName__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UserName__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UserName__clinit();
+    this = jnew(jcid_UserName, jsize_UserName);
+    UserName__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__init_1(this: long, p_hashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    l_hashMap = p_hashMap;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UserName__initFields(this);
+        UserName__uset_userName(this, jm_get_1__hS(l_hashMap, UserData__sget_USERNAME()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__new_1(p_hashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UserName__clinit();
+    this = jnew(jcid_UserName, jsize_UserName);
+    UserName__init_1(this, p_hashMap);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = jm_isValid_1__hS(this, UserName__uget_userName(this));
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = UserName__uget_logUtil(this); jn_t3 = jr_str((jls_b3a54eb2924813c6 != 0L ? jls_b3a54eb2924813c6 : (jls_b3a54eb2924813c6 = jr_lit("Failed to validate form")))); jn_t4 = jr_str((jls_a9f58e394b2bc925 != 0L ? jls_a9f58e394b2bc925 : (jls_a9f58e394b2bc925 = jr_lit("isUserNameValid()")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__m_get_0(this: long) -> long {
+    UserName__uget_userName(this)
+};
+func UserName__m_isValid_1__pS(this: long, p_aUserName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_aUserName = 0L;
+    var l_commonStrings = 0L;
+    var l_booleanFactory = 0L;
+    var l_valid = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_e = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    l_aUserName = p_aUserName;
+    l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_booleanFactory = BooleanFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_valid = jgetf_TRUE(l_booleanFactory);
+                if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                    { jn_t2 = UserName__uget_logUtil(this); jn_t3 = jr_concat(jr_str((jls_af0023a116ac845e != 0L ? jls_af0023a116ac845e : (jls_af0023a116ac845e = jr_lit("UserName: ")))), l_aUserName); jn_t4 = jgetf_IS_VALID(l_commonStrings); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jnot({ jn_t5 = StringValidationUtil__s_getInstance_0(); jn_t6 = UserData__sget_MAXLEN(); jm_isValidRequired_3__hSII(jn_t5, l_aUserName, 5L, jn_t6) }) != 0L)) {
+                    if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                        { jn_t9 = UserName__uget_logUtil(this); jn_t10 = jr_str((jls_0172e85356f3735b != 0L ? jls_0172e85356f3735b : (jls_0172e85356f3735b = jr_lit("UserName is invalid")))); jn_t11 = jgetf_IS_VALID(l_commonStrings); jm_putF_3__hSOS(jn_t9, jn_t10, this, jn_t11) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_valid = jgetf_FALSE(l_booleanFactory);
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_valid;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t12 = LogConfigTypes__sget_LOGGING(); jn_t13 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t12, jn_t13) } != 0L)) {
+                { jn_t14 = UserName__uget_logUtil(this); jn_t15 = jr_str((jls_b3a54eb2924813c6 != 0L ? jls_b3a54eb2924813c6 : (jls_b3a54eb2924813c6 = jr_lit("Failed to validate form")))); jn_t16 = jgetf_IS_VALID(l_commonStrings); jm_put_4__hSOSU(jn_t14, jn_t15, this, jn_t16, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UserName__s_getValidationInfo_1__pS(p_aUserName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_aUserName = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    UserName__clinit();
+    l_aUserName = p_aUserName;
+    if ((jnot({ jn_t0 = StringValidationUtil__s_getInstance_0(); jn_t1 = UserData__sget_MAXLEN(); jm_isValidRequired_3__hSII(jn_t0, l_aUserName, 5L, jn_t1) }) != 0L)) {
+        jn_ret = jr_str((jls_77e4e5b14630d92e != 0L ? jls_77e4e5b14630d92e : (jls_77e4e5b14630d92e = jr_lit("Please enter a User Name with more than 5 characters.<br/>"))));
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

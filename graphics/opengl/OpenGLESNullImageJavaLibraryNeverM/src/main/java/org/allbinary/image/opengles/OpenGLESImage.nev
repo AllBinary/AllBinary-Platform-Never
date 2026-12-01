@@ -1,0 +1,211 @@
+# jpackage org.allbinary.image.opengles
+# jclass OpenGLESImage extends Image implements OpenGLSurfaceChangedInterface
+# jfield OpenGLESImage commonStrings textureFactory openGLBitmap openGLESImageProperties imageProcessor openGLESImageTranslate
+var OpenGLESImage__sinit = 0L;
+var OpenGLESImage__sv_NULL_OPENGL_IMAGE = 0L;
+func OpenGLESImage__sget_NULL_OPENGL_IMAGE() -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE
+};
+func OpenGLESImage__sset_NULL_OPENGL_IMAGE(v: long) -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_NULL_OPENGL_IMAGE = v;
+    v
+};
+var OpenGLESImage__sv_texture2dList = 0L;
+func OpenGLESImage__sget_texture2dList() -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_texture2dList
+};
+func OpenGLESImage__sset_texture2dList(v: long) -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_texture2dList = v;
+    v
+};
+var OpenGLESImage__sv_TYPE = 0L;
+func OpenGLESImage__sget_TYPE() -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_TYPE
+};
+func OpenGLESImage__sset_TYPE(v: long) -> long {
+    OpenGLESImage__clinit();
+    OpenGLESImage__sv_TYPE = v;
+    v
+};
+func OpenGLESImage__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    if ((OpenGLESImage__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__sinit = 1L;
+        Image__clinit();
+        OpenGLESImage__sv_NULL_OPENGL_IMAGE = { jn_t0 = NullImage__sget_NULL_IMAGE(); jn_t1 = PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(); jn_t2 = PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY(); OpenGLESImage__new_3(jn_t0, jn_t1, jn_t2) };
+        OpenGLESImage__sv_texture2dList = BasicArrayListD__new_0();
+        OpenGLESImage__sv_TYPE = 4L;
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OpenGLESImage__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_openGLESImageProperties(this, OpenGLESImageProperties__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_imageProcessor(this, OpenGLESImageProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_openGLESImageTranslate(this, OpenGLESImageTranslate__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__init_3(this: long, p_image: long, p_bitmapFactory: long, p_textureFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_image = 0L;
+    var l_bitmapFactory = 0L;
+    var l_textureFactory = 0L;
+    l_image = p_image;
+    l_bitmapFactory = p_bitmapFactory;
+    l_textureFactory = p_textureFactory;
+    Image__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__initFields(this);
+        OpenGLESImage__uset_openGLBitmap(this, jm_createBitmap_1__hO(l_bitmapFactory, l_image));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OpenGLESImage__uset_textureFactory(this, l_textureFactory);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__new_3(p_image: long, p_bitmapFactory: long, p_textureFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OpenGLESImage__clinit();
+    this = jnew(jcid_OpenGLESImage, jsize_OpenGLESImage);
+    OpenGLESImage__init_3(this, p_image, p_bitmapFactory, p_textureFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__m_set_1__pO(this: long, p_gl: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gl = 0L;
+    l_gl = p_gl;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OpenGLESImage__m_initTexture_1__pO(this: long, p_gl: long) -> long {
+    var l_gl = 0L;
+    l_gl = p_gl;
+    0L
+};
+func OpenGLESImage__m_drawRegion_9__pOIDDDDIII(this: long, p_gl: long, p_viewHeight: long, p_x_src: long, p_y_src: long, p_width: long, p_height: long, p_x: long, p_y: long, p_z: long) -> long {
+    var l_gl = 0L;
+    var l_viewHeight = 0L;
+    var l_x_src = 0L;
+    var l_y_src = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    l_gl = p_gl;
+    l_viewHeight = p_viewHeight;
+    l_x_src = p_x_src;
+    l_y_src = p_y_src;
+    l_width = p_width;
+    l_height = p_height;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    0L
+};
+func OpenGLESImage__m_draw_4__pOIII(this: long, p_gl: long, p_x: long, p_y: long, p_z: long) -> long {
+    var l_gl = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    l_gl = p_gl;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    0L
+};
+func OpenGLESImage__m_getType_0(this: long) -> long {
+    OpenGLESImage__sget_TYPE()
+};
+

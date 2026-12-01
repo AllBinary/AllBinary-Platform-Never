@@ -1,0 +1,438 @@
+# jpackage org.allbinary.game.input
+# jclass LocalPlayerInputIdFactory extends Object
+# jfield LocalPlayerInputIdFactory logUtil MAX_NUMBER_OF_PLAYERS MAX_FAST_DEVICEID deviceIdToplayerId playerIdToDeviceId playersInPlay totalDevicesMapped
+var LocalPlayerInputIdFactory__sinit = 0L;
+var LocalPlayerInputIdFactory__sv_instance = 0L;
+func LocalPlayerInputIdFactory__sget_instance() -> long {
+    LocalPlayerInputIdFactory__clinit();
+    LocalPlayerInputIdFactory__sv_instance
+};
+func LocalPlayerInputIdFactory__sset_instance(v: long) -> long {
+    LocalPlayerInputIdFactory__clinit();
+    LocalPlayerInputIdFactory__sv_instance = v;
+    v
+};
+func LocalPlayerInputIdFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LocalPlayerInputIdFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__sinit = 1L;
+        Object__clinit();
+        LocalPlayerInputIdFactory__sv_instance = LocalPlayerInputIdFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LocalPlayerInputIdFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_MAX_NUMBER_OF_PLAYERS(this, 6L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_MAX_FAST_DEVICEID(this, 65L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_deviceIdToplayerId(this, jr_newArray(LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_playerIdToDeviceId(this, jr_newArray(LocalPlayerInputIdFactory__uget_MAX_NUMBER_OF_PLAYERS(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_playersInPlay(this, jr_newArray(LocalPlayerInputIdFactory__uget_MAX_NUMBER_OF_PLAYERS(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_totalDevicesMapped(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    var jfirst_N67697 = false;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__initFields(this);
+        l_index = ((((jr_alen(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N67697 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67697)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67697 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_index, (-1L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LocalPlayerInputIdFactory__clinit();
+    this = jnew(jcid_LocalPlayerInputIdFactory, jsize_LocalPlayerInputIdFactory);
+    LocalPlayerInputIdFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__s_getInstance_0() -> long {
+    LocalPlayerInputIdFactory__clinit();
+    LocalPlayerInputIdFactory__sget_instance()
+};
+func LocalPlayerInputIdFactory__m_getDeviceId_1__pI(this: long, p_playerInputId: long) -> long {
+    var l_playerInputId = 0L;
+    l_playerInputId = p_playerInputId;
+    jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_playerInputId)
+};
+func LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: long, p_deviceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_deviceId = 0L;
+    var l_index = 0L;
+    var l_playerInputId = 0L;
+    var jfirst_N68032 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    l_deviceId = p_deviceId;
+    l_index = 0L;
+    if ((l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
+        l_playerInputId = jr_aget(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_deviceId);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_playerInputId != (-1L))) {
+                jn_ret = l_playerInputId;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    } else {
+        l_index = ((((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N68032 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68032)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68032 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index) == l_deviceId)) {
+                    jn_ret = l_index;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this);
+        if ((l_deviceId < LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID(this))) {
+            jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this), l_deviceId, l_index);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            { jn_t4 = LocalPlayerInputIdFactory__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_c090e42e32710244 != 0L ? jls_c090e42e32710244 : (jls_c090e42e32710244 = jr_lit("Added DeviceId: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_deviceId); jn_t3 = jr_str((jls_a0ddd274c678f3d1 != 0L ? jls_a0ddd274c678f3d1 : (jls_a0ddd274c678f3d1 = jr_lit(" beyond fast Id list")))); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_b00b00fa8b3be289 != 0L ? jls_b00b00fa8b3be289 : (jls_b00b00fa8b3be289 = jr_lit("getPlayerForDevice")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(LocalPlayerInputIdFactory__uget_playerIdToDeviceId(this), l_index, l_deviceId);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t7 = AnalogLocationInputFactory__s_getInstance_0(); jn_t8 = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this); jm_addPlayer_1__hI(jn_t7, jn_t8) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LocalPlayerInputIdFactory__uset_totalDevicesMapped(this, ((((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        { jn_t17 = LocalPlayerInputIdFactory__uget_logUtil(this); jn_t18 = jm_toString_0({ jn_t15 = { jn_t13 = jm_appendint_1__hI({ jn_t11 = jm_appendint_1__hI({ jn_t9 = StringMaker__new_0(); jn_t10 = jr_str((jls_c090e42e32710244 != 0L ? jls_c090e42e32710244 : (jls_c090e42e32710244 = jr_lit("Added DeviceId: ")))); jm_append_1__hS(jn_t9, jn_t10) }, l_deviceId); jn_t12 = jr_str((jls_36e68a94daa0e357 != 0L ? jls_36e68a94daa0e357 : (jls_36e68a94daa0e357 = jr_lit(" at: ")))); jm_append_1__hS(jn_t11, jn_t12) }, l_index); jn_t14 = jr_str((jls_39f47bc7a8cf13b2 != 0L ? jls_39f47bc7a8cf13b2 : (jls_39f47bc7a8cf13b2 = jr_lit(" Total: ")))); jm_append_1__hS(jn_t13, jn_t14) }; jn_t16 = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this); jm_appendint_1__hI(jn_t15, jn_t16) }); jn_t19 = jr_str((jls_b00b00fa8b3be289 != 0L ? jls_b00b00fa8b3be289 : (jls_b00b00fa8b3be289 = jr_lit("getPlayerForDevice")))); jm_putF_3__hSOS(jn_t17, jn_t18, this, jn_t19) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_index;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__m_getTotalDevicesInPlay_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_total = 0L;
+    var l_index = 0L;
+    var jfirst_N68841 = false;
+    l_total = 0L;
+    l_index = ((((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    jfirst_N68841 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N68841)) {
+            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N68841 = false;
+        if ((!(l_index >= 0L))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_index) == 1L)) {
+                l_total = ((((l_total + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_total;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__m_isPlayerInPlay_1__pI(this: long, p_playerInputId: long) -> long {
+    var l_playerInputId = 0L;
+    l_playerInputId = p_playerInputId;
+    jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_playerInputId)
+};
+func LocalPlayerInputIdFactory__m_setPlayerInPlay_1__pI(this: long, p_playerInputId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerInputId = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_playerInputId = p_playerInputId;
+    { jn_t2 = LocalPlayerInputIdFactory__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_6cd4b4f8858bed97 != 0L ? jls_6cd4b4f8858bed97 : (jls_6cd4b4f8858bed97 = jr_lit("Setting PlayerInPlay with playerInputId: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_playerInputId)); jn_t4 = jr_str((jls_a2d0259752a9b980 != 0L ? jls_a2d0259752a9b980 : (jls_a2d0259752a9b980 = jr_lit("setPlayerInPlay")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_playerInputId, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__m_setPlayerOutOfPlay_1__pI(this: long, p_playerInputId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_playerInputId = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_playerInputId = p_playerInputId;
+    { jn_t2 = LocalPlayerInputIdFactory__uget_logUtil(this); jn_t3 = jm_toString_0(jm_appendint_1__hI({ jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_981b11d8f28961d2 != 0L ? jls_981b11d8f28961d2 : (jls_981b11d8f28961d2 = jr_lit("Setting PlayerOutOfPlay with playerInputId: ")))); jm_append_1__hS(jn_t0, jn_t1) }, l_playerInputId)); jn_t4 = jr_str((jls_0aa1e299f17d9ce2 != 0L ? jls_0aa1e299f17d9ce2 : (jls_0aa1e299f17d9ce2 = jr_lit("setPlayerOutOfPlay")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(LocalPlayerInputIdFactory__uget_playersInPlay(this), l_playerInputId, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LocalPlayerInputIdFactory__m_getPlayersInPlay_0(this: long) -> long {
+    LocalPlayerInputIdFactory__uget_playersInPlay(this)
+};
+

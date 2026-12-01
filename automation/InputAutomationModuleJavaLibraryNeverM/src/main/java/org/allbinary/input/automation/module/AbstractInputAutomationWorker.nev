@@ -1,0 +1,403 @@
+# jpackage org.allbinary.input.automation.module
+# jclass AbstractInputAutomationWorker extends Object implements RunnableInterface
+# jfield AbstractInputAutomationWorker logUtil commonStrings index running inputAutomationActionInterface captureWorkerInterface imageComparisonWorker motionRectanglesWorker captureThread
+var AbstractInputAutomationWorker__sinit = 0L;
+func AbstractInputAutomationWorker__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbstractInputAutomationWorker__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbstractInputAutomationWorker__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbstractInputAutomationWorker__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbstractInputAutomationWorker__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__init_1(this: long, p_inputAutomationActionInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputAutomationActionInterface = 0L;
+    l_inputAutomationActionInterface = p_inputAutomationActionInterface;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbstractInputAutomationWorker__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__new_1(p_inputAutomationActionInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbstractInputAutomationWorker__clinit();
+    this = jnew(jcid_AbstractInputAutomationWorker, jsize_AbstractInputAutomationWorker);
+    AbstractInputAutomationWorker__init_1(this, p_inputAutomationActionInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_setThread_1__pO(this: long, p_thread: long) -> long {
+    var l_thread = 0L;
+    l_thread = p_thread;
+    0L
+};
+func AbstractInputAutomationWorker__m_isRunning_0(this: long) -> long {
+    AbstractInputAutomationWorker__uget_running(this)
+};
+func AbstractInputAutomationWorker__m_setRunning_1__pZ(this: long, p_running: long) -> long {
+    var l_running = 0L;
+    l_running = p_running;
+    AbstractInputAutomationWorker__uset_running(this, l_running);
+    0L
+};
+func AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if (((AbstractInputAutomationWorker__uget_captureThread(this) != 0L) && ((((jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread(this)) != 0L) || (jm_isRunning_0(jm_getCaptureWorker_0(this)) != 0L)) || (jm_isRunning_0(jm_getMotionRectanglesWorker_0(this)) != 0L)) || (jm_isRunning_0(jm_getImageComparisonWorker_0(this)) != 0L)))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_startDataWorkers_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    if ((jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this)) != 0L)) {
+        AbstractInputAutomationWorker__uset_captureThread(this, Thread__new_1(jm_getCaptureWorker_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = AbstractInputAutomationWorker__uget_logUtil(this); jn_t3 = { jn_t0 = jr_str((jls_13bb711725384b75 != 0L ? jls_13bb711725384b75 : (jls_13bb711725384b75 = jr_lit("Starting CaptureWorkers - Need more images - Thread State: ")))); jn_t1 = jm_toString_0(jm_getState_0(AbstractInputAutomationWorker__uget_captureThread(this))); jr_concat(jn_t0, jn_t1) }; jn_t4 = jr_str((jls_b194dbe00c006b71 != 0L ? jls_b194dbe00c006b71 : (jls_b194dbe00c006b71 = jr_lit("startCaptureWorkers")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_start_0(AbstractInputAutomationWorker__uget_captureThread(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_waitForDataWorkers_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0 && (AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this) != 0L)) {
+        { jn_t0 = AbstractInputAutomationWorker__uget_logUtil(this); jn_t1 = jr_str((jls_64b1aceb6f60ad1b != 0L ? jls_64b1aceb6f60ad1b : (jls_64b1aceb6f60ad1b = jr_lit("Waiting")))); jn_t2 = jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            Thread__s_sleep_1__hI(250L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_stopDataWorkers_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_setRunning_1__hZ(jm_getCaptureWorker_0(this), 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jthrow(RuntimeException__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_timeHelper = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var l_e = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    while (jn_flow == 0) {
+        { jn_t0 = AbstractInputAutomationWorker__uget_logUtil(this); jn_t1 = jgetf_START(AbstractInputAutomationWorker__uget_commonStrings(this)); jn_t2 = jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setRunning_1__hZ(this, 1L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_timeHelper = TimeDelayHelper__new_1(1000L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            while (jn_flow == 0 && (jm_isRunning_0(this) != 0L)) {
+                jm_setStartTimeTNT_0(l_timeHelper);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_process_0(this);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    AbstractInputAutomationWorker__uset_index(this, jladd(AbstractInputAutomationWorker__uget_index(this), 1L));
+                    { jn_t9 = AbstractInputAutomationWorker__uget_logUtil(this); jn_t10 = { jn_t7 = { jn_t5 = { jn_t3 = jgetf_ELAPSED(CommonLabels__s_getInstance_0()); jn_t4 = jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)); jr_concat(jn_t3, jn_t4) }; jn_t6 = jr_str((jls_cac6a86b1f9bf8da != 0L ? jls_cac6a86b1f9bf8da : (jls_cac6a86b1f9bf8da = jr_lit(" Index: ")))); jr_concat(jn_t5, jn_t6) }; jn_t8 = jr_strOfLong(AbstractInputAutomationWorker__uget_index(this)); jr_concat(jn_t7, jn_t8) }; jn_t11 = jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t9, jn_t10, this, jn_t11) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_stopDataWorkers_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_waitForDataWorkers_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t12 = AbstractInputAutomationWorker__uget_logUtil(this); jn_t13 = jgetf_END(AbstractInputAutomationWorker__uget_commonStrings(this)); jn_t14 = jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t12, jn_t13, this, jn_t14) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t15 = AbstractInputAutomationWorker__uget_logUtil(this); jn_t16 = jgetf_EXCEPTION(AbstractInputAutomationWorker__uget_commonStrings(this)); jn_t17 = jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t15, jn_t16, this, jn_t17, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0(this: long) -> long {
+    AbstractInputAutomationWorker__uget_inputAutomationActionInterface(this)
+};
+func AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO(this: long, p_inputAutomationActionInterface: long) -> long {
+    var l_inputAutomationActionInterface = 0L;
+    l_inputAutomationActionInterface = p_inputAutomationActionInterface;
+    AbstractInputAutomationWorker__uset_inputAutomationActionInterface(this, l_inputAutomationActionInterface);
+    0L
+};
+func AbstractInputAutomationWorker__m_getCaptureWorker_0(this: long) -> long {
+    AbstractInputAutomationWorker__uget_captureWorkerInterface(this)
+};
+func AbstractInputAutomationWorker__m_setCaptureWorker_1__pO(this: long, p_captureWorkerInterface: long) -> long {
+    var l_captureWorkerInterface = 0L;
+    l_captureWorkerInterface = p_captureWorkerInterface;
+    AbstractInputAutomationWorker__uset_captureWorkerInterface(this, l_captureWorkerInterface);
+    0L
+};
+func AbstractInputAutomationWorker__m_getImageComparisonWorker_0(this: long) -> long {
+    AbstractInputAutomationWorker__uget_imageComparisonWorker(this)
+};
+func AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO(this: long, p_imageComparisonWorker: long) -> long {
+    var l_imageComparisonWorker = 0L;
+    l_imageComparisonWorker = p_imageComparisonWorker;
+    AbstractInputAutomationWorker__uset_imageComparisonWorker(this, l_imageComparisonWorker);
+    0L
+};
+func AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0(this: long) -> long {
+    AbstractInputAutomationWorker__uget_motionRectanglesWorker(this)
+};
+func AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO(this: long, p_motionRectanglesWorker: long) -> long {
+    var l_motionRectanglesWorker = 0L;
+    l_motionRectanglesWorker = p_motionRectanglesWorker;
+    AbstractInputAutomationWorker__uset_motionRectanglesWorker(this, l_motionRectanglesWorker);
+    0L
+};
+

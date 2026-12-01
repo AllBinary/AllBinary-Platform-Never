@@ -1,0 +1,153 @@
+# jpackage org.allbinary.game.displayable.canvas
+# jclass PreGameSelectorPaintable extends InitUpdatePaintable
+# jfield PreGameSelectorPaintable title canvasDrawLineString preGameScrollSelectionForm
+var PreGameSelectorPaintable__sinit = 0L;
+func PreGameSelectorPaintable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PreGameSelectorPaintable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PreGameSelectorPaintable__sinit = 1L;
+        InitUpdatePaintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PreGameSelectorPaintable__initFields(this: long) -> long {
+    0L
+};
+func PreGameSelectorPaintable__init_2(this: long, p_title: long, p_preGameScrollSelectionForm: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_title = 0L;
+    var l_preGameScrollSelectionForm = 0L;
+    var l_displayInfo = 0L;
+    l_title = p_title;
+    l_preGameScrollSelectionForm = p_preGameScrollSelectionForm;
+    InitUpdatePaintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PreGameSelectorPaintable__initFields(this);
+        PreGameSelectorPaintable__uset_title(this, l_title);
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PreGameSelectorPaintable__uset_canvasDrawLineString(this, CanvasDrawLineString__new_2(jm_getLastHalfWidth_0(l_displayInfo), 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PreGameSelectorPaintable__uset_preGameScrollSelectionForm(this, l_preGameScrollSelectionForm);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PreGameSelectorPaintable__new_2(p_title: long, p_preGameScrollSelectionForm: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PreGameSelectorPaintable__clinit();
+    this = jnew(jcid_PreGameSelectorPaintable, jsize_PreGameSelectorPaintable);
+    PreGameSelectorPaintable__init_2(this, p_title, p_preGameScrollSelectionForm);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PreGameSelectorPaintable__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayInfo = 0L;
+    l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PreGameSelectorPaintable__uset_canvasDrawLineString(this, CanvasDrawLineString__new_2(jm_getLastHalfWidth_0(l_displayInfo), 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PreGameSelectorPaintable__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_graphics = p_graphics;
+    jm_setColor_1__hI(l_graphics, jm_intValue_0(jgetf_WHITE(BasicColorFactory__s_getInstance_0())));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = PreGameSelectorPaintable__uget_canvasDrawLineString(this); jn_t1 = PreGameSelectorPaintable__uget_title(this); jm_paint_3__hOSI(jn_t0, l_graphics, jn_t1, 0L) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_paint_1__hO(jm_getPreGameSelectionForm_0(this), l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PreGameSelectorPaintable__m_getPreGameSelectionForm_0(this: long) -> long {
+    PreGameSelectorPaintable__uget_preGameScrollSelectionForm(this)
+};
+

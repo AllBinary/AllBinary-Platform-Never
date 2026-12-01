@@ -1,0 +1,393 @@
+# jpackage org.allbinary.logic.system.security.licensing.client
+# jclass XmlRpcAbeLicenseRetrievalClient extends XmlRpcAbeClient
+# jfield XmlRpcAbeLicenseRetrievalClient logUtil
+var XmlRpcAbeLicenseRetrievalClient__sinit = 0L;
+func XmlRpcAbeLicenseRetrievalClient__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((XmlRpcAbeLicenseRetrievalClient__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XmlRpcAbeLicenseRetrievalClient__sinit = 1L;
+        XmlRpcAbeClient__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlRpcAbeLicenseRetrievalClient__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    XmlRpcAbeLicenseRetrievalClient__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlRpcAbeLicenseRetrievalClient__init_1(this: long, p_clientInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_clientInfo = 0L;
+    l_clientInfo = p_clientInfo;
+    XmlRpcAbeClient__init_2(this, l_clientInfo, jr_str((jls_764525358b16d6f2 != 0L ? jls_764525358b16d6f2 : (jls_764525358b16d6f2 = jr_lit("LicServ.getLicense")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XmlRpcAbeLicenseRetrievalClient__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlRpcAbeLicenseRetrievalClient__new_1(p_clientInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    XmlRpcAbeLicenseRetrievalClient__clinit();
+    this = jnew(jcid_XmlRpcAbeLicenseRetrievalClient, jsize_XmlRpcAbeLicenseRetrievalClient);
+    XmlRpcAbeLicenseRetrievalClient__init_1(this, p_clientInfo);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO(this: long, p_anyType: long, p_cryptInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    var l_cryptInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_server = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_param = 0L;
+    var l_xmlRpcClient = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_hashtable = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_result = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var l_resultHashtable = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var l_abeLicenseInterface = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    var jn_t25 = 0L;
+    var jn_t26 = 0L;
+    var l_e = 0L;
+    var jn_t27 = 0L;
+    var jn_t28 = 0L;
+    var jn_t29 = 0L;
+    var jn_t30 = 0L;
+    var jn_t31 = 0L;
+    var jn_t32 = 0L;
+    var jn_t33 = 0L;
+    var jn_t34 = 0L;
+    var jn_t35 = 0L;
+    var jn_t36 = 0L;
+    var l_e_d1 = 0L;
+    var jn_t37 = 0L;
+    var jn_t38 = 0L;
+    var jn_t39 = 0L;
+    var l_e_d2 = 0L;
+    var jn_t40 = 0L;
+    var jn_t41 = 0L;
+    var jn_t42 = 0L;
+    l_anyType = p_anyType;
+    l_cryptInterface = p_cryptInterface;
+    while (jn_flow == 0) {
+        l_server = { jn_t0 = XmlRpcAbeLicenseRetrievalClient__u_getClientInfo_0(this); jn_t1 = jm_getServer_0(this); jm_getLicenseServer_1__hI(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_stringBuffer = StringMaker__new_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hU(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_TRYING(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_appendint_1__hI(l_stringBuffer, jm_getServer_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hU(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_SEP(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, l_server);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t4 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t5 = { jn_t2 = jgetf_START_LABEL(CommonLabels__s_getInstance_0()); jn_t3 = jm_toString_0(l_stringBuffer); jr_concat(jn_t2, jn_t3) }; jn_t6 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_param = BasicArrayListD__new_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_xmlRpcClient = XmlRpcClient__new_1(l_server);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setClient_1__hO(this, l_xmlRpcClient);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t7 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t8 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jn_t7, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_hashtable = jm_toHashtable_0(jm_getClientInfo_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t11 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t12 = { jn_t9 = jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_CLIENT_INFO(this)); jn_t10 = jm_toString_0(l_hashtable); jr_concat(jn_t9, jn_t10) }; jn_t13 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hO(l_param, l_hashtable);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_result = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t16 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t17 = { jn_t14 = jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_RESULT(this)); jn_t15 = jm_toString_0(l_result); jr_concat(jn_t14, jn_t15) }; jn_t18 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t16, jn_t17, this, jn_t18) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_resultHashtable = l_result;
+            if ((jnot(AbeClientLicense__s_hasRequiredKeys_1__hO(l_resultHashtable)) != 0L)) {
+                { jn_t19 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t20 = XmlRpcAbeLicenseRetrievalClient__uget_INVALID(this); jn_t21 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_putF_3__hUOS(jn_t19, jn_t20, this, jn_t21) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = jm_tryAnother_1__hO(this, l_anyType);
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_abeLicenseInterface = AbeClientLicense__new_1(l_resultHashtable);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t24 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t25 = { jn_t22 = jgetf_END(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jn_t23 = jm_toString_0(l_stringBuffer); jr_concat(jn_t22, jn_t23) }; jn_t26 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t24, jn_t25, this, jn_t26) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            XmlRpcAbeLicenseRetrievalClient__uset_isOnline(this, 1L);
+            jn_ret = l_abeLicenseInterface;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_IOException))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t27 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t28 = XmlRpcAbeLicenseRetrievalClient__uget_EXCEPTION_IN_CLIENT(this); jn_t29 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_put_4__hUOSU(jn_t27, jn_t28, this, jn_t29, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t32 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t33 = { jn_t30 = jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_TRYING_OTHER_SERVERS(this)); jn_t31 = jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e); jr_concat(jn_t30, jn_t31) }; jn_t34 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t32, jn_t33, this, jn_t34) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jnot({ jn_t35 = jm_getMessage_0(l_e); jn_t36 = XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED(this); jm_startsWith_1__hU(jn_t35, jn_t36) }) != 0L)) {
+                    jn_ret = jm_tryAnother_1__hO(this, l_anyType);
+                    jn_flow = 1;
+                    0
+                } else {
+                    XmlRpcAbeLicenseRetrievalClient__uset_isOnline(this, 0L);
+                    jthrow(Exception__new_1(XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED_MSG(this)));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_XmlRpcException))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            { jn_t37 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t38 = XmlRpcAbeLicenseRetrievalClient__uget_SERVER_REPORTED_ERROR(this); jn_t39 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_put_4__hUOSU(jn_t37, jn_t38, this, jn_t39, l_e_d1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_tryAnother_1__hO(this, l_anyType);
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d2 = jexc;
+            jexc = 0L;
+            { jn_t40 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this); jn_t41 = XmlRpcAbeLicenseRetrievalClient__uget_UNKNOWN_ERROR(this); jn_t42 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)); jm_put_4__hUOSU(jn_t40, jn_t41, this, jn_t42, l_e_d2) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_tryAnother_1__hO(this, l_anyType);
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

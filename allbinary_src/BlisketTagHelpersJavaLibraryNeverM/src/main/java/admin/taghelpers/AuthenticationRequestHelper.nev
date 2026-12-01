@@ -1,0 +1,920 @@
+# jpackage admin.taghelpers
+# jclass AuthenticationRequestHelper extends TagHelper
+# jfield AuthenticationRequestHelper logUtil abeClientInformation weblisketSession request
+var AuthenticationRequestHelper__sinit = 0L;
+func AuthenticationRequestHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AuthenticationRequestHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationRequestHelper__sinit = 1L;
+        TagHelper__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AuthenticationRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationRequestHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__init_2(this: long, p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_pageContext = 0L;
+    l_hashMap = p_hashMap;
+    l_pageContext = p_pageContext;
+    TagHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationRequestHelper__initFields(this);
+        AuthenticationRequestHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_pageContext));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__new_2(p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AuthenticationRequestHelper__clinit();
+    this = jnew(jcid_AuthenticationRequestHelper, jsize_AuthenticationRequestHelper);
+    AuthenticationRequestHelper__init_2(this, p_hashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__init_b_2(this: long, p_hashMap: long, p_httpServletRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_httpServletRequest = 0L;
+    l_hashMap = p_hashMap;
+    l_httpServletRequest = p_httpServletRequest;
+    TagHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationRequestHelper__initFields(this);
+        AuthenticationRequestHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_httpServletRequest));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AuthenticationRequestHelper__uset_request(this, l_httpServletRequest);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__new_b_2(p_hashMap: long, p_httpServletRequest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AuthenticationRequestHelper__clinit();
+    this = jnew(jcid_AuthenticationRequestHelper, jsize_AuthenticationRequestHelper);
+    AuthenticationRequestHelper__init_b_2(this, p_hashMap, p_httpServletRequest);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__m_generateNewPassword_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_startIndex = 0L;
+    if (((AuthenticationRequestHelper__uget_weblisketSession(this) != 0L) && (jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this)) != 0L))) {
+        l_startIndex = jm_length_0(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_startIndex >= 8L)) {
+                jn_ret = jm_substring_1__hI(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this)), ((((l_startIndex - 8L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                jn_flow = 1;
+                0
+            } else {
+                jthrow(Exception__new_1(jr_str((jls_d6d5716e3e6dd7d5 != 0L ? jls_d6d5716e3e6dd7d5 : (jls_d6d5716e3e6dd7d5 = jr_lit("Error Generating New Password"))))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    } else {
+        jthrow(Exception__new_1(jr_str((jls_13c75351f751d173 != 0L ? jls_13c75351f751d173 : (jls_13c75351f751d173 = jr_lit("No Session Available For Generating New Password"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__m_newPassword_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_userName = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_email = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_userEntityInterface = 0L;
+    var l_userInterface = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_newPassword = 0L;
+    var l_newPasswordHashMap = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var l_e = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    while (jn_flow == 0) {
+        l_userName = { jn_t0 = AuthenticationRequestHelper__uget_request(this); jn_t1 = WeblisketSessionData__sget_REMOVABLEUSERNAME(); jm_getParameter_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_email = { jn_t2 = AuthenticationRequestHelper__uget_request(this); jn_t3 = UserData__sget_MAINEMAIL(); jm_getParameter_1__hS(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t4 = LogConfigTypes__sget_LOGGING(); jn_t5 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t4, jn_t5) } != 0L)) {
+                { jn_t6 = AuthenticationRequestHelper__uget_logUtil(this); jn_t7 = jr_concat(jr_str((jls_1bb7ad5a99526491 != 0L ? jls_1bb7ad5a99526491 : (jls_1bb7ad5a99526491 = jr_lit("Generating New Password For: ")))), l_userName); jn_t8 = jr_str((jls_1d36c2775c066f4f != 0L ? jls_1d36c2775c066f4f : (jls_1d36c2775c066f4f = jr_lit("newPassword()")))); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userEntityInterface = UserEntityFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_compareTo_1__hS(jm_getMainEmail_0(l_userInterface), l_email) != 0L)) {
+                if (((jm_getSecondaryEmail_0(l_userInterface) != 0L) && (jm_compareTo_1__hS(jm_getSecondaryEmail_0(l_userInterface), l_email) != 0L))) {
+                    if (({ jn_t9 = LogConfigTypes__sget_LOGGING(); jn_t10 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t9, jn_t10) } != 0L)) {
+                        { jn_t11 = AuthenticationRequestHelper__uget_logUtil(this); jn_t12 = jr_str((jls_aac3bc5aad8ea3a6 != 0L ? jls_aac3bc5aad8ea3a6 : (jls_aac3bc5aad8ea3a6 = jr_lit("Requested Email Is Not In User Profile")))); jn_t13 = jr_str((jls_1d36c2775c066f4f != 0L ? jls_1d36c2775c066f4f : (jls_1d36c2775c066f4f = jr_lit("newPassword()")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_newPassword = jm_generateNewPassword_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setPassword_1__hS(l_userInterface, l_newPassword);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_newPasswordHashMap = jm_toPasswordHashMap_0(l_userInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_update_2__hSO(UserEntityFactory__s_getInstance_0(), l_userName, l_newPasswordHashMap);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_process_0(NewPasswordEmail__new_3(AuthenticationRequestHelper__uget_abeClientInformation(this), l_userInterface, l_newPassword));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t14 = LogConfigTypes__sget_LOGGING(); jn_t15 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t14, jn_t15) } != 0L)) {
+                { jn_t16 = AuthenticationRequestHelper__uget_logUtil(this); jn_t17 = jr_concat(jr_str((jls_df009035938caef0 != 0L ? jls_df009035938caef0 : (jls_df009035938caef0 = jr_lit("Generated New Password For: ")))), l_userName); jn_t18 = jr_str((jls_1d36c2775c066f4f != 0L ? jls_1d36c2775c066f4f : (jls_1d36c2775c066f4f = jr_lit("newPassword()")))); jm_putF_3__hSOS(jn_t16, jn_t17, this, jn_t18) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t19 = LogConfigTypes__sget_LOGGING(); jn_t20 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t19, jn_t20) } != 0L)) {
+                { jn_t21 = AuthenticationRequestHelper__uget_logUtil(this); jn_t22 = jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this)); jn_t23 = jr_str((jls_1d36c2775c066f4f != 0L ? jls_1d36c2775c066f4f : (jls_1d36c2775c066f4f = jr_lit("newPassword()")))); jm_put_4__hSOSU(jn_t21, jn_t22, this, jn_t23, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__m_changePassword_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_userName = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_passwordString = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_newPassword = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_newReenteredPassword = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_password = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var l_sessionPassword = 0L;
+    var l_userEntityInterface = 0L;
+    var l_userInterface = 0L;
+    var l_login = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    var jn_t25 = 0L;
+    var jn_t26 = 0L;
+    var jn_t27 = 0L;
+    var l_newPasswordHashMap = 0L;
+    var jn_t28 = 0L;
+    var jn_t29 = 0L;
+    var jn_t30 = 0L;
+    var jn_t31 = 0L;
+    var jn_t32 = 0L;
+    var l_e = 0L;
+    var jn_t33 = 0L;
+    var jn_t34 = 0L;
+    var jn_t35 = 0L;
+    var jn_t36 = 0L;
+    var jn_t37 = 0L;
+    while (jn_flow == 0) {
+        l_userName = { jn_t0 = AuthenticationRequestHelper__uget_request(this); jn_t1 = WeblisketSessionData__sget_REMOVABLEUSERNAME(); jm_getParameter_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_passwordString = { jn_t2 = AuthenticationRequestHelper__uget_request(this); jn_t3 = WeblisketSessionData__sget_REMOVABLEPASSWORD(); jm_getParameter_1__hS(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_newPassword = { jn_t4 = AuthenticationRequestHelper__uget_request(this); jn_t5 = WeblisketSessionData__sget_REMOVABLENEWPASSWORD(); jm_getParameter_1__hS(jn_t4, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_newReenteredPassword = { jn_t6 = AuthenticationRequestHelper__uget_request(this); jn_t7 = WeblisketSessionData__sget_REMOVABLEREENTERNEWPASSWORD(); jm_getParameter_1__hS(jn_t6, jn_t7) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t8 = LogConfigTypes__sget_LOGGING(); jn_t9 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t8, jn_t9) } != 0L)) {
+                { jn_t10 = AuthenticationRequestHelper__uget_logUtil(this); jn_t11 = jr_concat(jr_str((jls_0a57b4696d1a2930 != 0L ? jls_0a57b4696d1a2930 : (jls_0a57b4696d1a2930 = jr_lit("Changing Password For User: ")))), l_userName); jn_t12 = jr_str((jls_75c6780ddc5d7c72 != 0L ? jls_75c6780ddc5d7c72 : (jls_75c6780ddc5d7c72 = jr_lit("changePassword()")))); jm_putF_3__hSOS(jn_t10, jn_t11, this, jn_t12) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_password = Password__new_1(l_newPassword);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(jm_booleanValue_0(jm_isValid_0(l_password))) != 0L)) {
+                if (({ jn_t13 = LogConfigTypes__sget_LOGGING(); jn_t14 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t13, jn_t14) } != 0L)) {
+                    { jn_t15 = AuthenticationRequestHelper__uget_logUtil(this); jn_t16 = jr_str((jls_b69ec89e8d0c1127 != 0L ? jls_b69ec89e8d0c1127 : (jls_b69ec89e8d0c1127 = jr_lit("New Password Is Not Valid")))); jn_t17 = jr_str((jls_75c6780ddc5d7c72 != 0L ? jls_75c6780ddc5d7c72 : (jls_75c6780ddc5d7c72 = jr_lit("changePassword()")))); jm_putF_3__hSOS(jn_t15, jn_t16, this, jn_t17) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0L)) {
+                if (({ jn_t18 = LogConfigTypes__sget_LOGGING(); jn_t19 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t18, jn_t19) } != 0L)) {
+                    { jn_t20 = AuthenticationRequestHelper__uget_logUtil(this); jn_t21 = jr_str((jls_39ec7cb736e6de5e != 0L ? jls_39ec7cb736e6de5e : (jls_39ec7cb736e6de5e = jr_lit("New Password Fields Do Not Match")))); jn_t22 = jr_str((jls_75c6780ddc5d7c72 != 0L ? jls_75c6780ddc5d7c72 : (jls_75c6780ddc5d7c72 = jr_lit("changePassword()")))); jm_putF_3__hSOS(jn_t20, jn_t21, this, jn_t22) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_sessionPassword = jm_getPassword_0(AuthenticationRequestHelper__uget_weblisketSession(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userEntityInterface = UserEntityFactory__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_login = jm_login_2__hSS(l_userEntityInterface, l_userName, l_passwordString);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0L)) {
+                if (({ jn_t23 = LogConfigTypes__sget_LOGGING(); jn_t24 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t23, jn_t24) } != 0L)) {
+                    { jn_t25 = AuthenticationRequestHelper__uget_logUtil(this); jn_t26 = jr_str((jls_f41fcd4a9905ae90 != 0L ? jls_f41fcd4a9905ae90 : (jls_f41fcd4a9905ae90 = jr_lit("Authentication Successful")))); jn_t27 = jr_str((jls_75c6780ddc5d7c72 != 0L ? jls_75c6780ddc5d7c72 : (jls_75c6780ddc5d7c72 = jr_lit("changePassword()")))); jm_putF_3__hSOS(jn_t25, jn_t26, this, jn_t27) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_newPasswordHashMap = jm_toHashMap_1__hN(l_password, 0L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_update_2__hSO(UserEntityFactory__s_getInstance_0(), l_userName, l_newPasswordHashMap);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_process_0(NewPasswordEmail__new_3(AuthenticationRequestHelper__uget_abeClientInformation(this), l_userInterface, l_newPassword));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 1L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t28 = LogConfigTypes__sget_LOGGING(); jn_t29 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t28, jn_t29) } != 0L)) {
+                { jn_t30 = AuthenticationRequestHelper__uget_logUtil(this); jn_t31 = jr_str((jls_c415979acd165ace != 0L ? jls_c415979acd165ace : (jls_c415979acd165ace = jr_lit("Authentication Failed")))); jn_t32 = jr_str((jls_75c6780ddc5d7c72 != 0L ? jls_75c6780ddc5d7c72 : (jls_75c6780ddc5d7c72 = jr_lit("changePassword()")))); jm_putF_3__hSOS(jn_t30, jn_t31, this, jn_t32) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t33 = LogConfigTypes__sget_LOGGING(); jn_t34 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t33, jn_t34) } != 0L)) {
+                { jn_t35 = AuthenticationRequestHelper__uget_logUtil(this); jn_t36 = jr_str((jls_c415979acd165ace != 0L ? jls_c415979acd165ace : (jls_c415979acd165ace = jr_lit("Authentication Failed")))); jn_t37 = jr_str((jls_75c6780ddc5d7c72 != 0L ? jls_75c6780ddc5d7c72 : (jls_75c6780ddc5d7c72 = jr_lit("changePassword()")))); jm_put_4__hSOSU(jn_t35, jn_t36, this, jn_t37, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AuthenticationRequestHelper__m_isRoleValid_3__pSSO(this: long, p_userName: long, p_password: long, p_roles: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_userName = 0L;
+    var l_password = 0L;
+    var l_roles = 0L;
+    var l_userEntityInterface = 0L;
+    var l_userInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var l_basicUserRoleArray = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N76388 = false;
+    var l_nextRole = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var l_e = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    l_userName = p_userName;
+    l_password = p_password;
+    l_roles = p_roles;
+    while (jn_flow == 0) {
+        l_userEntityInterface = UserEntityFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_getRole_0(l_userInterface) == 0L)) {
+                if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                    { jn_t8 = AuthenticationRequestHelper__uget_logUtil(this); jn_t9 = { jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_8302d4d5a36b6fbe != 0L ? jls_8302d4d5a36b6fbe : (jls_8302d4d5a36b6fbe = jr_lit("Role is null: ")))); jn_t3 = jr_strOf(jm_getRole_0(l_userInterface)); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_b1eacec125e055fd != 0L ? jls_b1eacec125e055fd : (jls_b1eacec125e055fd = jr_lit(" Valid Roles: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_toString_0(l_roles); jr_concat(jn_t6, jn_t7) }; jn_t10 = jr_str((jls_dadb4b893dffed18 != 0L ? jls_dadb4b893dffed18 : (jls_dadb4b893dffed18 = jr_lit("isRoleValid()")))); jm_putF_3__hSOS(jn_t8, jn_t9, this, jn_t10) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_basicUserRoleArray = jm_toArray_0(l_roles);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_size = jr_alen(l_basicUserRoleArray);
+            l_index = 0L;
+            jfirst_N76388 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N76388)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N76388 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_nextRole = jr_aget(l_basicUserRoleArray, l_index);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jm_equals_1__hO(jm_getBasicUserRole_0(jm_getRole_0(l_userInterface)), l_nextRole) != 0L)) {
+                        jm_validateSession_1__hO(l_userInterface, AuthenticationRequestHelper__uget_weblisketSession(this));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            { jn_t11 = AuthenticationRequestHelper__uget_request(this); jn_t12 = WeblisketSessionData__sget_REMOVABLEUSERNAME(); jm_removeAttribute_1__hS(jn_t11, jn_t12) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            { jn_t13 = AuthenticationRequestHelper__uget_request(this); jn_t14 = WeblisketSessionData__sget_REMOVABLEPASSWORD(); jm_removeAttribute_1__hS(jn_t13, jn_t14) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jn_ret = 1L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t15 = LogConfigTypes__sget_LOGGING(); jn_t16 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t15, jn_t16) } != 0L)) {
+                l_stringBuffer = StringMaker__new_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jr_str((jls_dcd4a497430b6a75 != 0L ? jls_dcd4a497430b6a75 : (jls_dcd4a497430b6a75 = jr_lit("Role is not valid: ")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getRole_0(l_userInterface)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jr_str((jls_b1eacec125e055fd != 0L ? jls_b1eacec125e055fd : (jls_b1eacec125e055fd = jr_lit(" Valid Roles: ")))));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_append_1__hS(l_stringBuffer, jm_toString_0(l_roles));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t17 = AuthenticationRequestHelper__uget_logUtil(this); jn_t18 = jm_toString_0(l_stringBuffer); jn_t19 = jr_str((jls_dadb4b893dffed18 != 0L ? jls_dadb4b893dffed18 : (jls_dadb4b893dffed18 = jr_lit("isRoleValid()")))); jm_putF_3__hSOS(jn_t17, jn_t18, this, jn_t19) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t20 = LogConfigTypes__sget_LOGGING(); jn_t21 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t20, jn_t21) } != 0L)) {
+                { jn_t22 = AuthenticationRequestHelper__uget_logUtil(this); jn_t23 = jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this)); jn_t24 = jr_str((jls_dadb4b893dffed18 != 0L ? jls_dadb4b893dffed18 : (jls_dadb4b893dffed18 = jr_lit("isRoleValid()")))); jm_put_4__hSOSU(jn_t22, jn_t23, this, jn_t24, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

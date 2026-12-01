@@ -1,0 +1,174 @@
+# jpackage org.allbinary.debug
+# jclass AndroidDebug extends Object implements DebugInterface
+# jfield AndroidDebug startTime running bufferSize
+var AndroidDebug__sinit = 0L;
+func AndroidDebug__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AndroidDebug__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidDebug__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidDebug__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidDebug__uset_startTime(this, Long__sget_MAX_VALUE());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidDebug__uset_running(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidDebug__uset_bufferSize(this, (((((((32768L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) * 1024L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidDebug__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AndroidDebug__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidDebug__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AndroidDebug__clinit();
+    this = jnew(jcid_AndroidDebug, jsize_AndroidDebug);
+    AndroidDebug__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidDebug__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    jm_setStartTime_1__hL(this, System__s_currentTimeMillis_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jr_str((jls_45c225f54a23aa9c != 0L ? jls_45c225f54a23aa9c : (jls_45c225f54a23aa9c = jr_lit("trace")))); jn_t1 = AndroidDebug__uget_bufferSize(this); Debug__s_startMethodTracing_2__hSI(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setRunning_1__hZ(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidDebug__m_stop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidDebug__uset_startTime(this, Long__sget_MAX_VALUE());
+    Debug__s_stopMethodTracing_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setRunning_1__hZ(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidDebug__m_getMaxTime_0(this: long) -> long {
+    120000L
+};
+func AndroidDebug__m_setStartTime_1__pL(this: long, p_startTime: long) -> long {
+    var l_startTime = 0L;
+    l_startTime = p_startTime;
+    AndroidDebug__uset_startTime(this, l_startTime);
+    0L
+};
+func AndroidDebug__m_getStartTime_0(this: long) -> long {
+    AndroidDebug__uget_startTime(this)
+};
+func AndroidDebug__m_setRunning_1__pZ(this: long, p_running: long) -> long {
+    var l_running = 0L;
+    l_running = p_running;
+    AndroidDebug__uset_running(this, l_running);
+    0L
+};
+func AndroidDebug__m_isRunning_0(this: long) -> long {
+    AndroidDebug__uget_running(this)
+};
+

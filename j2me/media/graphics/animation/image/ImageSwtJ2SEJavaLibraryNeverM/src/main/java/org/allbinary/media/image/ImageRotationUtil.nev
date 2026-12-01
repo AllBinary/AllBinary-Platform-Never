@@ -1,0 +1,218 @@
+# jpackage org.allbinary.media.image
+# jclass ImageRotationUtil extends Object
+# jfield ImageRotationUtil imageSwtRotationUtil features
+var ImageRotationUtil__sinit = 0L;
+var ImageRotationUtil__sv_instance = 0L;
+func ImageRotationUtil__sget_instance() -> long {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance
+};
+func ImageRotationUtil__sset_instance(v: long) -> long {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance = v;
+    v
+};
+func ImageRotationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageRotationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageRotationUtil__sinit = 1L;
+        Object__clinit();
+        ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImageRotationUtil__uset_imageSwtRotationUtil(this, ImageSwtRotationUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageRotationUtil__uset_features(this, Features__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__s_getInstance_0() -> long {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sget_instance()
+};
+func ImageRotationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageRotationUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageRotationUtil__clinit();
+    this = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil);
+    ImageRotationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_rotateImage_3__pOOI(this: long, p_originalImage: long, p_image: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImage = 0L;
+    var l_image = 0L;
+    var l_totalAngle = 0L;
+    var l_originalImage2 = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_openGLESImage = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var l_originalSwtImage = 0L;
+    var l_gc = 0L;
+    var l_copySwtImage = 0L;
+    var l_swtImage = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    l_originalImage = p_originalImage;
+    l_image = p_image;
+    l_totalAngle = p_totalAngle;
+    l_originalImage2 = l_originalImage;
+    if (({ jn_t0 = ImageRotationUtil__uget_features(this); jn_t1 = jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
+        if ((jm_getType_0(l_image) >= OpenGLESImage__sget_TYPE())) {
+            l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO(l_image);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jsetf_angle(jgetf_openGLESImageProperties(l_openGLESImage), l_totalAngle);
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            { jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_f3abebaca153fe67 != 0L ? jls_f3abebaca153fe67 : (jls_f3abebaca153fe67 = jr_lit("OpenGL but image is: ")))); jn_t3 = jr_strOf(l_image); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_1f92afe85033093d != 0L ? jls_1f92afe85033093d : (jls_1f92afe85033093d = jr_lit(" type: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jr_strOfLong(jm_getType_0(l_image)); jr_concat(jn_t6, jn_t7) }; jn_t9 = jr_str((jls_44cac55efad907d0 != 0L ? jls_44cac55efad907d0 : (jls_44cac55efad907d0 = jr_lit("rotateImage")))); PreLogUtil__s_put_3__hSOS(jn_t8, this, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_originalSwtImage = jm_getImage_0(l_originalImage2);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_gc = 0L;
+        l_copySwtImage = 0L;
+        if ((jm_isMutable_0(l_image) != 0L)) {
+            l_swtImage = l_image;
+            l_copySwtImage = jm_getImage_0(l_swtImage);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_gc = jm_getGc_0(l_swtImage);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_rotateImage_4__hOOOI(ImageRotationUtil__uget_imageSwtRotationUtil(this), l_originalSwtImage, l_copySwtImage, l_gc, l_totalAngle);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            { jn_t12 = { jn_t10 = jr_str((jls_3558216cec2c7f0c != 0L ? jls_3558216cec2c7f0c : (jls_3558216cec2c7f0c = jr_lit("No rotation for: ")))); jn_t11 = jm_toString_0(l_image); jr_concat(jn_t10, jn_t11) }; jn_t13 = jr_str((jls_44cac55efad907d0 != 0L ? jls_44cac55efad907d0 : (jls_44cac55efad907d0 = jr_lit("rotateImage")))); PreLogUtil__s_put_3__hSOS(jn_t12, this, jn_t13) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_createRotatedImage_2__pOI(this: long, p_originalImage: long, p_rotationInDegrees: long) -> long {
+    var l_originalImage = 0L;
+    var l_rotationInDegrees = 0L;
+    l_originalImage = p_originalImage;
+    l_rotationInDegrees = p_rotationInDegrees;
+    l_originalImage
+};
+

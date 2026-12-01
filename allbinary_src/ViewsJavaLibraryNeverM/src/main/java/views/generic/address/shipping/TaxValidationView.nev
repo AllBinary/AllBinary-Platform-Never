@@ -1,0 +1,172 @@
+# jpackage views.generic.address.shipping
+# jclass TaxValidationView extends ShippingAddressView implements ValidationComponentInterface
+var TaxValidationView__sinit = 0L;
+func TaxValidationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TaxValidationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TaxValidationView__sinit = 1L;
+        ShippingAddressView__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TaxValidationView__initFields(this: long) -> long {
+    0L
+};
+func TaxValidationView__init_1(this: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_transformInfoInterface = 0L;
+    l_transformInfoInterface = p_transformInfoInterface;
+    ShippingAddressView__init_1(this, l_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TaxValidationView__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TaxValidationView__new_1(p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TaxValidationView__clinit();
+    this = jnew(jcid_TaxValidationView, jsize_TaxValidationView);
+    TaxValidationView__init_1(this, p_transformInfoInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TaxValidationView__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_billingAddressesEntity = 0L;
+    var l_streetAddressList = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N72579 = false;
+    var l_aStreetAddress = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_streetAddressList = jm_get_0(l_billingAddressesEntity);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_streetAddressList == 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_streetAddressList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N72579 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N72579)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N72579 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_aStreetAddress = jm_get_1__hI(l_streetAddressList, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t0 = jm_getName_0(l_aStreetAddress); jn_t1 = ShippingAddressData__sget_TAX(); jm_compareTo_1__hS(jn_t0, jn_t1) } == 0L)) {
+                    TaxValidationView__uset_streetAddress(this, l_aStreetAddress);
+                    jn_ret = 1L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TaxValidationView__m_validationInfo_0(this: long) -> long {
+    jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+};
+func TaxValidationView__m_toValidationInfoDoc_0(this: long) -> long {
+    0L
+};
+func TaxValidationView__m_toValidationInfoNode_1__pO(this: long, p_document: long) -> long {
+    var l_document = 0L;
+    l_document = p_document;
+    0L
+};
+func TaxValidationView__m_getTransformInfoInterface_0(this: long) -> long {
+    ShippingAddressView__m_getTransformInfoInterface_0(this)
+};
+

@@ -1,0 +1,220 @@
+# jpackage org.allbinary.graphics.canvas.transition.progress
+# jclass LazyProgressCanvas extends ProgressCanvas
+var LazyProgressCanvas__sinit = 0L;
+func LazyProgressCanvas__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LazyProgressCanvas__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LazyProgressCanvas__sinit = 1L;
+        ProgressCanvas__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__initFields(this: long) -> long {
+    0L
+};
+func LazyProgressCanvas__init_3(this: long, p_title: long, p_backgroundBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_title = 0L;
+    var l_backgroundBasicColor = 0L;
+    var l_foregroundBasicColor = 0L;
+    l_title = p_title;
+    l_backgroundBasicColor = p_backgroundBasicColor;
+    l_foregroundBasicColor = p_foregroundBasicColor;
+    ProgressCanvas__init_3(this, l_title, l_backgroundBasicColor, l_foregroundBasicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LazyProgressCanvas__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__new_3(p_title: long, p_backgroundBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LazyProgressCanvas__clinit();
+    this = jnew(jcid_LazyProgressCanvas, jsize_LazyProgressCanvas);
+    LazyProgressCanvas__init_3(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ProgressCanvas__m_start_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LazyProgressCanvas__uset_hasPainted(this, 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__m_end_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_e = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    while (jn_flow == 0) {
+        { jn_t0 = LazyProgressCanvas__uget_logUtil(this); jn_t1 = jgetf_START(LazyProgressCanvas__uget_commonStrings(this)); jn_t2 = jgetf_END_METHOD_NAME(LazyProgressCanvas__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_endActual_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LazyProgressCanvas__uset_paintable(this, LazyProgressCanvas__uget_GAUGE_PAINTABLE(this));
+            jm_runTask_0(ImageCacheFactory__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_progressEnded_0(ImageCacheFactory__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t3 = LazyProgressCanvas__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(LazyProgressCanvas__uget_commonStrings(this)); jn_t5 = jgetf_END_METHOD_NAME(LazyProgressCanvas__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t3, jn_t4, this, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__m_inGame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LazyProgressCanvas__uset_inGameProcessor(this, Processor__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__m_endFromInitialLazyLoadingComplete_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ProgressCanvas__m_endFromInitialLazyLoadingComplete_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LazyProgressCanvas__uset_paintable(this, NullPaintable__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyProgressCanvas__m_endIfPaintedSinceStart_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if (((LazyProgressCanvas__uget_paintable(this) == LazyProgressCanvas__uget_GAUGE_PAINTABLE(this)) && (LazyProgressCanvas__uget_hasPainted(this) != 0L))) {
+        jm_endFromInitialLazyLoadingComplete_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

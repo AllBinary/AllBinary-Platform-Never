@@ -1,0 +1,466 @@
+# jpackage org.allbinary.logic.math
+# jclass BasicDecimal extends Object
+# jfield BasicDecimal units scaled factor factorValue
+var BasicDecimal__sinit = 0L;
+var BasicDecimal__sv_ZERO_BIGDECIMAL = 0L;
+func BasicDecimal__sget_ZERO_BIGDECIMAL() -> long {
+    BasicDecimal__clinit();
+    BasicDecimal__sv_ZERO_BIGDECIMAL
+};
+func BasicDecimal__sset_ZERO_BIGDECIMAL(v: long) -> long {
+    BasicDecimal__clinit();
+    BasicDecimal__sv_ZERO_BIGDECIMAL = v;
+    v
+};
+func BasicDecimal__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicDecimal__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicDecimal__sinit = 1L;
+        Object__clinit();
+        BasicDecimal__sv_ZERO_BIGDECIMAL = BasicDecimal__new_1(0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicDecimal__uset_factor(this, jgetf_DEFAULT_SCALE_FACTOR(ScaleFactorFactory__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicDecimal__uset_factorValue(this, jgetf_DEFAULT_SCALE_VALUE(ScaleFactorFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__s_createBigDecimal_1__pO(p_bigDecimal: long) -> long {
+    var l_bigDecimal = 0L;
+    BasicDecimal__clinit();
+    l_bigDecimal = p_bigDecimal;
+    BasicDecimal__new_1(jm_getUnscaled_0(l_bigDecimal))
+};
+func BasicDecimal__init_1(this: long, p_units: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_units = 0L;
+    l_units = p_units;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicDecimal__initFields(this);
+        BasicDecimal__uset_units(this, l_units);
+        jm_updateScaled_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__new_1(p_units: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicDecimal__clinit();
+    this = jnew(jcid_BasicDecimal, jsize_BasicDecimal);
+    BasicDecimal__init_1(this, p_units);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_setint_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, l_value);
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_setlong_1__pL(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, l_value);
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_set_1__pO(this: long, p_bigDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bigDecimal = 0L;
+    l_bigDecimal = p_bigDecimal;
+    BasicDecimal__uset_units(this, jm_getUnscaled_0(l_bigDecimal));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateScaled_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_addint_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_addlong_1__pL(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_add_1__pO(this: long, p_bigDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bigDecimal = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_bigDecimal = p_bigDecimal;
+    BasicDecimal__uset_units(this, { jn_t0 = BasicDecimal__uget_units(this); jn_t1 = jm_getUnscaled_0(l_bigDecimal); jladd(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateScaled_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_subtractint_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_subtractlong_1__pL(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_subtract_1__pO(this: long, p_bigDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bigDecimal = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_bigDecimal = p_bigDecimal;
+    BasicDecimal__uset_units(this, { jn_t0 = BasicDecimal__uget_units(this); jn_t1 = jm_getUnscaled_0(l_bigDecimal); jlsub(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateScaled_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_multiplyint_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_multiplylong_1__pL(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_multiply_1__pO(this: long, p_bigDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bigDecimal = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_bigDecimal = p_bigDecimal;
+    BasicDecimal__uset_units(this, { jn_t0 = BasicDecimal__uget_units(this); jn_t1 = jm_getUnscaled_0(l_bigDecimal); jlmul(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateScaled_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_divideint_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_dividelong_1__pL(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    l_value = p_value;
+    BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value));
+    jm_updateScaled_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_divide_1__pO(this: long, p_bigDecimal: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bigDecimal = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_bigDecimal = p_bigDecimal;
+    BasicDecimal__uset_units(this, { jn_t0 = BasicDecimal__uget_units(this); jn_t1 = jm_getUnscaled_0(l_bigDecimal); jldiv(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateScaled_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicDecimal__m_getUnscaled_0(this: long) -> long {
+    BasicDecimal__uget_units(this)
+};
+func BasicDecimal__m_updateScaled_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    BasicDecimal__uset_scaled(this, ((({ jn_t0 = BasicDecimal__uget_units(this); jn_t1 = BasicDecimal__uget_factorValue(this); jldiv(jn_t0, jn_t1) } &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    0L
+};
+func BasicDecimal__m_getScaled_0(this: long) -> long {
+    BasicDecimal__uget_scaled(this)
+};
+func BasicDecimal__m_toString_0(this: long) -> long {
+    jr_strOfLong(BasicDecimal__uget_units(this))
+};
+func BasicDecimal__m_getScaledFactor_0(this: long) -> long {
+    BasicDecimal__uget_factor(this)
+};
+func BasicDecimal__m_getScaledFactorValue_0(this: long) -> long {
+    BasicDecimal__uget_factorValue(this)
+};
+

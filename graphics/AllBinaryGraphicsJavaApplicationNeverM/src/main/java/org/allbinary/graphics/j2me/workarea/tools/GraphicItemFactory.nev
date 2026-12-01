@@ -1,0 +1,210 @@
+# jpackage org.allbinary.graphics.j2me.workarea.tools
+# jclass GraphicItemFactory extends Object
+# jfield GraphicItemFactory graphicItems DEFAULT
+var GraphicItemFactory__sinit = 0L;
+var GraphicItemFactory__sv_instance = 0L;
+func GraphicItemFactory__sget_instance() -> long {
+    GraphicItemFactory__clinit();
+    GraphicItemFactory__sv_instance
+};
+func GraphicItemFactory__sset_instance(v: long) -> long {
+    GraphicItemFactory__clinit();
+    GraphicItemFactory__sv_instance = v;
+    v
+};
+func GraphicItemFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GraphicItemFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicItemFactory__sinit = 1L;
+        Object__clinit();
+        GraphicItemFactory__sv_instance = GraphicItemFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicItemFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GraphicItemFactory__uset_DEFAULT(this, SelectionToolFactory__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicItemFactory__s_getInstance_0() -> long {
+    GraphicItemFactory__clinit();
+    GraphicItemFactory__sget_instance()
+};
+func GraphicItemFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicItemFactory__initFields(this);
+        GraphicItemFactory__uset_graphicItems(this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = GraphicItemFactory__uget_graphicItems(this); jn_t1 = LinesGraphicItem__s_getStaticName_0(); jn_t2 = LinesGraphicItemFactory__new_0(); jm_put_2__hSO(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicItemFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GraphicItemFactory__clinit();
+    this = jnew(jcid_GraphicItemFactory, jsize_GraphicItemFactory);
+    GraphicItemFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicItemFactory__m_getInstance_1__pS(this: long, p_itemName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_itemName = 0L;
+    var l_graphicsItemInterfaceFactoryInterface = 0L;
+    l_itemName = p_itemName;
+    l_graphicsItemInterfaceFactoryInterface = jm_get_1__hS(GraphicItemFactory__uget_graphicItems(this), l_itemName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_graphicsItemInterfaceFactoryInterface == 0L)) {
+            l_graphicsItemInterfaceFactoryInterface = GraphicItemFactory__uget_DEFAULT(this);
+            0
+        };
+        jn_ret = l_graphicsItemInterfaceFactoryInterface;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicItemFactory__m_getInstance_1__pO(this: long, p_graphicItemNodeList: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphicItemNodeList = 0L;
+    var l_numberOfItems = 0L;
+    var l_graphicItemHashMap = 0L;
+    var l_index = 0L;
+    var jfirst_N69971 = false;
+    var l_graphicItem = 0L;
+    l_graphicItemNodeList = p_graphicItemNodeList;
+    l_numberOfItems = jm_size_0(l_graphicItemNodeList);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_graphicItemHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT()) != 0L)) {
+            0
+        };
+        l_index = 0L;
+        jfirst_N69971 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69971)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69971 = false;
+            if ((!(l_index < l_numberOfItems))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_graphicItem = GraphicItemBuilder__s_getInstance_1__hO(jm_get_1__hI(l_graphicItemNodeList, l_index));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_put_2__hUO(l_graphicItemHashMap, jm_getTreeNode_0(l_graphicItem), l_graphicItem);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_graphicItemHashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

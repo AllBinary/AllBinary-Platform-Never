@@ -1,0 +1,220 @@
+# jpackage org.allbinary.animation.image
+# jclass ImageArraySpecialAnimation extends ImageArrayAnimation implements SpecialAnimationInterface
+# jfield ImageArraySpecialAnimation timeDelayHelper loopCount loopCountTotal
+var ImageArraySpecialAnimation__sinit = 0L;
+func ImageArraySpecialAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageArraySpecialAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArraySpecialAnimation__sinit = 1L;
+        ImageArrayAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImageArraySpecialAnimation__uset_timeDelayHelper(this, TimeDelayHelper__new_1(270L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArraySpecialAnimation__uset_loopCount(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArraySpecialAnimation__uset_loopCountTotal(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__init_2(this: long, p_imageArray: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageArray = 0L;
+    var l_animationBehavior = 0L;
+    l_imageArray = p_imageArray;
+    l_animationBehavior = p_animationBehavior;
+    ImageArrayAnimation__init_2(this, l_imageArray, l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArraySpecialAnimation__initFields(this);
+        jm_reset_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__new_2(p_imageArray: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageArraySpecialAnimation__clinit();
+    this = jnew(jcid_ImageArraySpecialAnimation, jsize_ImageArraySpecialAnimation);
+    ImageArraySpecialAnimation__init_2(this, p_imageArray, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__m_getLoopCount_0(this: long) -> long {
+    ImageArraySpecialAnimation__uget_loopCount(this)
+};
+func ImageArraySpecialAnimation__m_setLastFrame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = ImageArraySpecialAnimation__uget_circularIndexUtil(this); jn_t1 = ((((jm_getSize_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_setIndex_1__hI(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__m_reset_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_setFrame_1__hI(this, ((((jm_getSize_0(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArraySpecialAnimation__uset_loopCount(this, 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__m_nextFrame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((jm_getFrame_0(this) > 0L)) {
+        if (({ jn_t0 = ImageArraySpecialAnimation__uget_timeDelayHelper(this); jn_t1 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()); jm_isTime_1__hL(jn_t0, jn_t1) } != 0L)) {
+            jm_previousFrame_0(this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_getFrame_0(this) == 0L)) {
+                    ImageArraySpecialAnimation__uset_loopCount(this, ((((ImageArraySpecialAnimation__uget_loopCount(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__m_isComplete_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if (((ImageArraySpecialAnimation__uget_loopCount(this) < ImageArraySpecialAnimation__uget_loopCountTotal(this)) || (jm_getFrame_0(this) != 0L))) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArraySpecialAnimation__m_paintXY_3__pOII(this: long, p_graphics: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_graphics = p_graphics;
+    l_x = p_x;
+    l_y = p_y;
+    l_x = ((((jm_getLastHalfWidth_0(DisplayInfoSingleton__s_getInstance_0()) - jishr(jm_getWidth_0(jm_getImage_1__hI(this, jm_getIndex_0(ImageArraySpecialAnimation__uget_circularIndexUtil(this)))), 1L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_y = 5L;
+        ImageArrayAnimation__m_paintXY_3__hOII(this, l_graphics, l_x, l_y);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

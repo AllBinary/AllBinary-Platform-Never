@@ -1,0 +1,189 @@
+# jpackage org.allbinary.game.layer.hud.basic
+# jclass PositionWidget extends BasicHud
+# jfield PositionWidget position positionString
+var PositionWidget__sinit = 0L;
+func PositionWidget__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PositionWidget__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PositionWidget__sinit = 1L;
+        BasicHud__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PositionWidget__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PositionWidget__uset_positionString(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PositionWidget__init_4(this: long, p_position: long, p_location: long, p_direction: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_position = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_basicColor = 0L;
+    l_position = p_position;
+    l_location = p_location;
+    l_direction = p_direction;
+    l_basicColor = p_basicColor;
+    BasicHud__init_4(this, l_location, l_direction, 2L, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PositionWidget__initFields(this);
+        PositionWidget__uset_updateMaxHeight(this, 10L);
+        PositionWidget__uset_updateMaxWidth(this, 40L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PositionWidget__new_4(p_position: long, p_location: long, p_direction: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PositionWidget__clinit();
+    this = jnew(jcid_PositionWidget, jsize_PositionWidget);
+    PositionWidget__init_4(this, p_position, p_location, p_direction, p_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PositionWidget__m_get_0(this: long) -> long {
+    PositionWidget__uget_position(this)
+};
+func PositionWidget__m_set_1__pI(this: long, p_position: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_position = 0L;
+    l_position = p_position;
+    PositionWidget__uset_position(this, l_position);
+    PositionWidget__uset_positionString(this, PositionWidget__s_toString_1__hI(jm_get_0(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PositionWidget__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    BasicHud__m_paintString_2__hOS(this, l_graphics, PositionWidget__uget_positionString(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PositionWidget__s_toString_1__pI(p_position: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_position = 0L;
+    var l_stringBuffer = 0L;
+    PositionWidget__clinit();
+    l_position = p_position;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_strOfLong(l_position));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_position == 1L)) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_afd137e2783f2846 != 0L ? jls_afd137e2783f2846 : (jls_afd137e2783f2846 = jr_lit("st")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((l_position == 2L)) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_5bad73cdaf74c942 != 0L ? jls_5bad73cdaf74c942 : (jls_5bad73cdaf74c942 = jr_lit("nd")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((l_position == 3L)) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_bcca6a760386b1cd != 0L ? jls_bcca6a760386b1cd : (jls_bcca6a760386b1cd = jr_lit("rd")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_30392c9afda5fe94 != 0L ? jls_30392c9afda5fe94 : (jls_30392c9afda5fe94 = jr_lit("th")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

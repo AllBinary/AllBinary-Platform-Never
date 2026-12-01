@@ -1,0 +1,118 @@
+# jpackage org.allbinary.game.input
+# jclass PCGameKey extends Input
+var PCGameKey__sinit = 0L;
+func PCGameKey__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PCGameKey__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCGameKey__sinit = 1L;
+        Input__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCGameKey__initFields(this: long) -> long {
+    0L
+};
+func PCGameKey__init_2(this: long, p_keyCode: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_name = 0L;
+    var l_id = 0L;
+    l_keyCode = p_keyCode;
+    l_name = p_name;
+    Input__init_2(this, l_keyCode, l_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PCGameKey__initFields(this);
+        l_id = jm_getId_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_id >= 0L)) {
+            jm_add_2__hIO(InputFactory__s_getInstance_0(), l_id, this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCGameKey__new_2(p_keyCode: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PCGameKey__clinit();
+    this = jnew(jcid_PCGameKey, jsize_PCGameKey);
+    PCGameKey__init_2(this, p_keyCode, p_name);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PCGameKey__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jr_str((jls_4249dbb3891cd8b2 != 0L ? jls_4249dbb3891cd8b2 : (jls_4249dbb3891cd8b2 = jr_lit("PCGameKey: ")))); jn_t1 = Input__m_toString_0(this); jr_concat(jn_t0, jn_t1) }
+};
+func PCGameKey__s_getString_1__pI(p_keyCode: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyCode = 0L;
+    var l_input = 0L;
+    PCGameKey__clinit();
+    l_keyCode = p_keyCode;
+    l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_input != 0L)) {
+            jn_ret = jm_getName_0(l_input);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

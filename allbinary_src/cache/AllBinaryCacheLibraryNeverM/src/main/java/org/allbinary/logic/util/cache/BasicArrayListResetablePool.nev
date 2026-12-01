@@ -1,0 +1,91 @@
+# jpackage org.allbinary.logic.util.cache
+# jclass BasicArrayListResetablePool extends AbstractArrayListPool
+var BasicArrayListResetablePool__sinit = 0L;
+func BasicArrayListResetablePool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicArrayListResetablePool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicArrayListResetablePool__sinit = 1L;
+        AbstractArrayListPool__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicArrayListResetablePool__initFields(this: long) -> long {
+    0L
+};
+func BasicArrayListResetablePool__init_1(this: long, p_cacheableInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cacheableInterfaceFactoryInterface = 0L;
+    l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface;
+    AbstractArrayListPool__init_1(this, l_cacheableInterfaceFactoryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicArrayListResetablePool__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicArrayListResetablePool__new_1(p_cacheableInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicArrayListResetablePool__clinit();
+    this = jnew(jcid_BasicArrayListResetablePool, jsize_BasicArrayListResetablePool);
+    BasicArrayListResetablePool__init_1(this, p_cacheableInterfaceFactoryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicArrayListResetablePool__m_clear_0(this: long) -> long {
+    0L
+};
+func BasicArrayListResetablePool__m_remove_1__pO(this: long, p_key: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_key = 0L;
+    var l_size = 0L;
+    l_key = p_key;
+    l_size = jm_size_0(BasicArrayListResetablePool__uget_buffers(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_size > 0L)) {
+            jn_ret = jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers(this), ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jm_getInstance_1__hO(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface(this), l_key);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,259 @@
+# jpackage org.allbinary.logic.system.security.licensing.client
+# jclass AbeLicenseClient extends Object
+# jfield AbeLicenseClient logUtil commonStrings MINSERVERS
+var AbeLicenseClient__sinit = 0L;
+func AbeLicenseClient__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbeLicenseClient__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbeLicenseClient__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeLicenseClient__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbeLicenseClient__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbeLicenseClient__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AbeLicenseClient__uset_MINSERVERS(this, 3L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeLicenseClient__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbeLicenseClient__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeLicenseClient__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbeLicenseClient__clinit();
+    this = jnew(jcid_AbeLicenseClient, jsize_AbeLicenseClient);
+    AbeLicenseClient__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbeLicenseClient__m_get_1__pO(this: long, p_abeClientInformation: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_xmlRpcAbeLicenseClient = 0L;
+    var l_abeLicenseInterface = 0L;
+    var l_licenseId = 0L;
+    var l_servers = 0L;
+    var l_isNewLicenseId = 0L;
+    var l_isBetterServerList = 0L;
+    var l_stringValidationUtil = 0L;
+    var l_initInfo = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    while (jn_flow == 0) {
+        { jn_t0 = AbeLicenseClient__uget_logUtil(this); jn_t1 = jgetf_START(AbeLicenseClient__uget_commonStrings(this)); jn_t2 = jgetf_GET(AbeLicenseClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient__new_1(l_abeClientInformation);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_abeLicenseInterface = jm_get_1__hN(l_xmlRpcAbeLicenseClient, 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_licenseId = jm_getLicenseId_0(l_abeLicenseInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_servers = jm_getServers_0(l_abeLicenseInterface);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_isNewLicenseId = 0L;
+            l_isBetterServerList = 0L;
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (((jm_isEmpty_1__hS(l_stringValidationUtil, jm_getLicenseId_0(l_abeClientInformation)) != 0L) && (jnot(jm_isSameId_1__hS(l_abeClientInformation, l_licenseId)) != 0L))) {
+                l_isNewLicenseId = 1L;
+                0
+            };
+            if (((jm_size_0(l_servers) >= AbeLicenseClient__uget_MINSERVERS(this)) && (jm_isLargerOrDifferentServerList_1__hO(l_abeClientInformation, l_servers) != 0L))) {
+                l_isBetterServerList = 1L;
+                0
+            };
+            if (((l_isBetterServerList != 0L) || (l_isNewLicenseId != 0L))) {
+                l_initInfo = jm_read_0(LicenseInitInfoUtil__s_getInstance_0());
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_setLicenseId_1__hS(l_initInfo, l_licenseId);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_setServerList_1__hO(l_initInfo, l_servers);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_write_1__hO(LicenseInitInfoUtil__s_getInstance_0(), l_initInfo);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_init_0(l_abeClientInformation);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t3 = AbeLicenseClient__uget_logUtil(this); jn_t4 = jgetf_END(AbeLicenseClient__uget_commonStrings(this)); jn_t5 = jgetf_GET(AbeLicenseClient__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t3, jn_t4, this, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_abeLicenseInterface;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

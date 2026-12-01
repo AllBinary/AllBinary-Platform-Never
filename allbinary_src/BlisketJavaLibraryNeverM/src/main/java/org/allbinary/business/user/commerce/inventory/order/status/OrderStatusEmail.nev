@@ -1,0 +1,464 @@
+# jpackage org.allbinary.business.user.commerce.inventory.order.status
+# jclass OrderStatusEmail extends Object
+# jfield OrderStatusEmail logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
+var OrderStatusEmail__sinit = 0L;
+func OrderStatusEmail__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OrderStatusEmail__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderStatusEmail__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderStatusEmail__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OrderStatusEmail__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderStatusEmail__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderStatusEmail__init_2(this: long, p_abeClientInformation: long, p_orderHistory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_orderHistory = 0L;
+    var l_storeName = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_orderHistory = p_orderHistory;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderStatusEmail__initFields(this);
+        OrderStatusEmail__uset_abeClientInformation(this, l_abeClientInformation);
+        OrderStatusEmail__uset_orderHistory(this, l_orderHistory);
+        l_storeName = jm_getStoreName_0(l_orderHistory);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OrderStatusEmail__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        OrderStatusEmail__uset_user(this, { jn_t0 = UserEntityFactory__s_getInstance_0(); jn_t1 = jm_getUserName_0(l_orderHistory); jm_getUser_1__hS(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderStatusEmail__new_2(p_abeClientInformation: long, p_orderHistory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OrderStatusEmail__clinit();
+    this = jnew(jcid_OrderStatusEmail, jsize_OrderStatusEmail);
+    OrderStatusEmail__init_2(this, p_abeClientInformation, p_orderHistory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderStatusEmail__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_notifyStoreAdmin_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_notifyUser_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderStatusEmail__m_notifyStoreAdmin_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_adminEmailSubject = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var l_adminEmailTextBody = 0L;
+    var l_adminBasicEmailInfo = 0L;
+    var l_storeAdminBasicEmailInfo = 0L;
+    var l_storeAdminEmailInfo = 0L;
+    var l_adminEmailInfo = 0L;
+    var l_userEmailEventNameData = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var l_adminUserEmailEventHandler = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var l_storeAdminUserEmailEventHandler = 0L;
+    var l_e = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    var jn_t23 = 0L;
+    var jn_t24 = 0L;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t2 = OrderStatusEmail__uget_logUtil(this); jn_t3 = jr_str((jls_db63f495cf2014c9 != 0L ? jls_db63f495cf2014c9 : (jls_db63f495cf2014c9 = jr_lit("Order Email")))); jn_t4 = jr_str((jls_1bce0df2271ad467 != 0L ? jls_1bce0df2271ad467 : (jls_1bce0df2271ad467 = jr_lit("emailStoreAdmin")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminEmailSubject = { jn_t7 = { jn_t5 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t6 = jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)); jr_concat(jn_t5, jn_t6) }; jn_t8 = jr_str((jls_991f9d6b676813d1 != 0L ? jls_991f9d6b676813d1 : (jls_991f9d6b676813d1 = jr_lit(" Attempt")))); jr_concat(jn_t7, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminEmailTextBody = { jn_t13 = { jn_t11 = { jn_t9 = jr_str((jls_b89d54193a7ed3ae != 0L ? jls_b89d54193a7ed3ae : (jls_b89d54193a7ed3ae = jr_lit("Order attempt: ")))); jn_t10 = jm_getId_0(OrderStatusEmail__uget_orderHistory(this)); jr_concat(jn_t9, jn_t10) }; jn_t12 = jr_str((jls_bcfcb831bdeaa9e0 != 0L ? jls_bcfcb831bdeaa9e0 : (jls_bcfcb831bdeaa9e0 = jr_lit(" Preprocessing by: ")))); jr_concat(jn_t11, jn_t12) }; jn_t14 = jm_getUserName_0(OrderStatusEmail__uget_user(this)); jr_concat(jn_t13, jn_t14) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminBasicEmailInfo = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeAdminBasicEmailInfo = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_adminEmailSubject, l_adminEmailTextBody);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeAdminEmailInfo = EmailInfo__new_1(l_storeAdminBasicEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminEmailInfo = EmailInfo__new_1(l_adminBasicEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userEmailEventNameData = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminUserEmailEventHandler = { jn_t15 = AdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t16 = OrderStatusEmail__uget_abeClientInformation(this); jm_getInstance_2__hOO(jn_t15, jn_t16, l_userEmailEventNameData) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeAdminUserEmailEventHandler = { jn_t17 = StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t18 = OrderStatusEmail__uget_abeClientInformation(this); jn_t19 = OrderStatusEmail__uget_storeFrontInterface(this); jm_getInstance_3__hOOO(jn_t17, l_userEmailEventNameData, jn_t18, jn_t19) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_receiveEmailInfo_2__hOO(l_storeAdminUserEmailEventHandler, l_userEmailEventNameData, l_storeAdminEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_receiveEmailInfo_2__hOO(l_adminUserEmailEventHandler, l_userEmailEventNameData, l_adminEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t20 = LogConfigTypes__sget_LOGGING(); jn_t21 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t20, jn_t21) } != 0L)) {
+            { jn_t22 = OrderStatusEmail__uget_logUtil(this); jn_t23 = jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)); jn_t24 = jr_str((jls_40d46e1a286dc80e != 0L ? jls_40d46e1a286dc80e : (jls_40d46e1a286dc80e = jr_lit("emailAdmin")))); jm_put_4__hUOSU(jn_t22, jn_t23, this, jn_t24, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderStatusEmail__m_notifyUser_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_subject = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var l_textBody = 0L;
+    var l_basicEmailInfo = 0L;
+    var l_emailInfo = 0L;
+    var l_userEmailEventNameData = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var l_userEmailEventHandler = 0L;
+    var l_e = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    var jn_t22 = 0L;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t2 = OrderStatusEmail__uget_logUtil(this); jn_t3 = jr_str((jls_b8f404594bf540b0 != 0L ? jls_b8f404594bf540b0 : (jls_b8f404594bf540b0 = jr_lit("Email User")))); jn_t4 = jr_str((jls_d7e048651ca6b161 != 0L ? jls_d7e048651ca6b161 : (jls_d7e048651ca6b161 = jr_lit("notifyUser()")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_subject = { jn_t7 = { jn_t5 = jr_str((jls_543c65e52c3e2083 != 0L ? jls_543c65e52c3e2083 : (jls_543c65e52c3e2083 = jr_lit("Order ")))); jn_t6 = jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)); jr_concat(jn_t5, jn_t6) }; jn_t8 = jr_str((jls_991f9d6b676813d1 != 0L ? jls_991f9d6b676813d1 : (jls_991f9d6b676813d1 = jr_lit(" Attempt")))); jr_concat(jn_t7, jn_t8) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_textBody = { jn_t13 = { jn_t11 = { jn_t9 = jr_str((jls_b89d54193a7ed3ae != 0L ? jls_b89d54193a7ed3ae : (jls_b89d54193a7ed3ae = jr_lit("Order attempt: ")))); jn_t10 = jm_getId_0(OrderStatusEmail__uget_orderHistory(this)); jr_concat(jn_t9, jn_t10) }; jn_t12 = jr_str((jls_bcfcb831bdeaa9e0 != 0L ? jls_bcfcb831bdeaa9e0 : (jls_bcfcb831bdeaa9e0 = jr_lit(" Preprocessing by: ")))); jr_concat(jn_t11, jn_t12) }; jn_t14 = jm_getUserName_0(OrderStatusEmail__uget_user(this)); jr_concat(jn_t13, jn_t14) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_basicEmailInfo = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_subject, l_textBody);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_emailInfo = EmailInfo__new_1(l_basicEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userEmailEventNameData = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_userEmailEventHandler = { jn_t15 = UserEmailEventHandlerSingletons__s_getInstance_0(); jn_t16 = OrderStatusEmail__uget_abeClientInformation(this); jn_t17 = OrderStatusEmail__uget_user(this); jm_getInstance_3__hOOO(jn_t15, jn_t16, l_userEmailEventNameData, jn_t17) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_receiveEmailInfo_2__hOO(l_userEmailEventHandler, l_userEmailEventNameData, l_emailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t18 = LogConfigTypes__sget_LOGGING(); jn_t19 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t18, jn_t19) } != 0L)) {
+            { jn_t20 = OrderStatusEmail__uget_logUtil(this); jn_t21 = jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)); jn_t22 = jr_str((jls_cc3b4ba62bc18da0 != 0L ? jls_cc3b4ba62bc18da0 : (jls_cc3b4ba62bc18da0 = jr_lit("notifyUser")))); jm_put_4__hUOSU(jn_t20, jn_t21, this, jn_t22, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

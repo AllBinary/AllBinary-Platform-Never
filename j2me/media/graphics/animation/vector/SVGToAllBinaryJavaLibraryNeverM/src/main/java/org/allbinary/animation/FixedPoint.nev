@@ -1,0 +1,117 @@
+# jpackage org.allbinary.animation
+# jclass FixedPoint extends Object
+# jfield FixedPoint ONE
+var FixedPoint__sinit = 0L;
+var FixedPoint__sv_instance = 0L;
+func FixedPoint__sget_instance() -> long {
+    FixedPoint__clinit();
+    FixedPoint__sv_instance
+};
+func FixedPoint__sset_instance(v: long) -> long {
+    FixedPoint__clinit();
+    FixedPoint__sv_instance = v;
+    v
+};
+func FixedPoint__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FixedPoint__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FixedPoint__sinit = 1L;
+        Object__clinit();
+        FixedPoint__sv_instance = FixedPoint__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FixedPoint__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FixedPoint__uset_ONE(this, jishl(1L, 16L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FixedPoint__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FixedPoint__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FixedPoint__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FixedPoint__clinit();
+    this = jnew(jcid_FixedPoint, jsize_FixedPoint);
+    FixedPoint__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FixedPoint__s_getInstance_0() -> long {
+    FixedPoint__clinit();
+    FixedPoint__sget_instance()
+};
+func FixedPoint__m_toFixed_1__pD(this: long, p_val: long) -> long {
+    var l_val = 0L;
+    l_val = p_val;
+    jr_d2i(jd((jf(l_val) * jf(jd(65536.0d)))))
+};
+func FixedPoint__m_toFixed_1__pD(this: long, p_val: long) -> long {
+    var l_val = 0L;
+    l_val = p_val;
+    jr_d2i(jd2f(jd((jf(l_val) * jf(jd(65536.0d))))))
+};
+func FixedPoint__m_mul_2__pII(this: long, p_a: long, p_b: long) -> long {
+    var l_a = 0L;
+    var l_b = 0L;
+    l_a = p_a;
+    l_b = p_b;
+    (((jlshr(jlmul(l_a, l_b), 16L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func FixedPoint__m_div_2__pII(this: long, p_a: long, p_b: long) -> long {
+    var l_a = 0L;
+    var l_b = 0L;
+    l_a = p_a;
+    l_b = p_b;
+    (((jldiv(jlshl(l_a, 16L), l_b) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func FixedPoint__m_toInt_1__pI(this: long, p_fixed: long) -> long {
+    var l_fixed = 0L;
+    l_fixed = p_fixed;
+    jishr(l_fixed, 16L)
+};
+

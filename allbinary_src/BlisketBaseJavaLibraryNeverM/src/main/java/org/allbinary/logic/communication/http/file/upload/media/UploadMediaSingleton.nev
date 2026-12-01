@@ -1,0 +1,472 @@
+# jpackage org.allbinary.logic.communication.http.file.upload.media
+# jclass UploadMediaSingleton extends Object
+# jfield UploadMediaSingleton logUtil commonStrings readerFileTypesHashMap writerFileTypesHashMap
+var UploadMediaSingleton__sinit = 0L;
+var UploadMediaSingleton__sv_uploadMedia = 0L;
+func UploadMediaSingleton__sget_uploadMedia() -> long {
+    UploadMediaSingleton__clinit();
+    UploadMediaSingleton__sv_uploadMedia
+};
+func UploadMediaSingleton__sset_uploadMedia(v: long) -> long {
+    UploadMediaSingleton__clinit();
+    UploadMediaSingleton__sv_uploadMedia = v;
+    v
+};
+func UploadMediaSingleton__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((UploadMediaSingleton__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UploadMediaSingleton__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UploadMediaSingleton__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UploadMediaSingleton__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UploadMediaSingleton__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UploadMediaSingleton__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_set = 0L;
+    var l_mediaDataNameArray = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N70017 = false;
+    var l_mediaDataName = 0L;
+    var l_mediaData = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_mediaIOUtil = 0L;
+    var l_RESIZABLE_MEDIA = 0L;
+    var l_readerFileTypes = 0L;
+    var l_index_d1 = 0L;
+    var jfirst_N70423 = false;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_writerFileTypes = 0L;
+    var l_index_d2 = 0L;
+    var jfirst_N70611 = false;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UploadMediaSingleton__initFields(this);
+        UploadMediaSingleton__uset_readerFileTypesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        UploadMediaSingleton__uset_writerFileTypesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_hashMap = MediaData__s_toHashMap_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_set = jm_keySet_0(l_hashMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_mediaDataNameArray = jm_toArray_0(l_set);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_mediaDataNameArray);
+        l_index = 0L;
+        jfirst_N70017 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70017)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70017 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_mediaDataName = jr_aget(l_mediaDataNameArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_mediaData = jm_get_1__hS(l_hashMap, l_mediaDataName);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = UploadMediaSingleton__uget_readerFileTypesHashMap(this); jn_t1 = jm_getName_0(l_mediaData); jn_t2 = jm_getType_0(l_mediaData); jm_put_2__hSS(jn_t0, jn_t1, jn_t2) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_mediaIOUtil = MediaIOUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_RESIZABLE_MEDIA = jgetf_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_readerFileTypes = jm_getReaderFormatNames_0(l_mediaIOUtil);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index_d1 = 0L;
+        jfirst_N70423 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70423)) {
+                l_index_d1 = ((((l_index_d1 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70423 = false;
+            if ((!(l_index_d1 < jr_alen(l_readerFileTypes)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t3 = UploadMediaSingleton__uget_readerFileTypesHashMap(this); jn_t4 = jr_aget(l_readerFileTypes, l_index_d1); jm_put_2__hSS(jn_t3, jn_t4, l_RESIZABLE_MEDIA) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_writerFileTypes = jm_getWriterFormatNames_0(l_mediaIOUtil);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index_d2 = 0L;
+        jfirst_N70611 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70611)) {
+                l_index_d2 = ((((l_index_d2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70611 = false;
+            if ((!(l_index_d2 < jr_alen(l_writerFileTypes)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t5 = UploadMediaSingleton__uget_writerFileTypesHashMap(this); jn_t6 = jr_aget(l_writerFileTypes, l_index_d2); jm_put_2__hSS(jn_t5, jn_t6, l_RESIZABLE_MEDIA) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+            l_stringBuffer = StringMaker__new_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_d12d3e7ac24a7af7 != 0L ? jls_d12d3e7ac24a7af7 : (jls_d12d3e7ac24a7af7 = jr_lit("Supported Media Readers: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(UploadMediaSingleton__uget_readerFileTypesHashMap(this)));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_5d634e4002e66393 != 0L ? jls_5d634e4002e66393 : (jls_5d634e4002e66393 = jr_lit(" Writers: ")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(UploadMediaSingleton__uget_writerFileTypesHashMap(this)));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t9 = UploadMediaSingleton__uget_logUtil(this); jn_t10 = jm_toString_0(l_stringBuffer); jn_t11 = jgetf_CONSTRUCTOR(UploadMediaSingleton__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t9, jn_t10, this, jn_t11) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UploadMediaSingleton__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UploadMediaSingleton__clinit();
+    this = jnew(jcid_UploadMediaSingleton, jsize_UploadMediaSingleton);
+    UploadMediaSingleton__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UploadMediaSingleton__s_getInstance_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UploadMediaSingleton__clinit();
+    if ((UploadMediaSingleton__sget_uploadMedia() == 0L)) {
+        UploadMediaSingleton__sset_uploadMedia(UploadMediaSingleton__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = UploadMediaSingleton__sget_uploadMedia();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UploadMediaSingleton__m_isReaderSupported_1__pS(this: long, p_mediaFileType: long) -> long {
+    var l_mediaFileType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType)
+};
+func UploadMediaSingleton__m_isWriterSupported_1__pS(this: long, p_mediaFileType: long) -> long {
+    var l_mediaFileType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    jm_containsKey_1__hS(UploadMediaSingleton__uget_readerFileTypesHashMap(this), l_mediaFileType)
+};
+func UploadMediaSingleton__m_isSupported_1__pS(this: long, p_mediaFileType: long) -> long {
+    var l_mediaFileType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    (((jm_isReaderSupported_1__hS(this, l_mediaFileType) != 0L) && (jm_isWriterSupported_1__hS(this, l_mediaFileType) != 0L)) ? 1L : 0L)
+};
+func UploadMediaSingleton__m_isMedia_2__pSS(this: long, p_mediaFileType: long, p_aMediaType: long) -> long {
+    var l_mediaFileType = 0L;
+    var l_aMediaType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    l_aMediaType = p_aMediaType;
+    (((jm_isReaderMedia_2__hSS(this, l_mediaFileType, l_aMediaType) != 0L) && (jm_isWriterMedia_2__hSS(this, l_mediaFileType, l_aMediaType) != 0L)) ? 1L : 0L)
+};
+func UploadMediaSingleton__m_isReaderMedia_2__pSS(this: long, p_mediaFileType: long, p_aMediaType: long) -> long {
+    var l_mediaFileType = 0L;
+    var l_aMediaType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    l_aMediaType = p_aMediaType;
+    jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this))
+};
+func UploadMediaSingleton__m_isWriterMedia_2__pSS(this: long, p_mediaFileType: long, p_aMediaType: long) -> long {
+    var l_mediaFileType = 0L;
+    var l_aMediaType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    l_aMediaType = p_aMediaType;
+    jm_isMedia_3__hSSO(this, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this))
+};
+func UploadMediaSingleton__m_isMedia_3__pSSO(this: long, p_mediaFileType: long, p_aMediaType: long, p_hashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_mediaFileType = 0L;
+    var l_aMediaType = 0L;
+    var l_hashMap = 0L;
+    var l_mediaType = 0L;
+    l_mediaFileType = p_mediaFileType;
+    l_aMediaType = p_aMediaType;
+    l_hashMap = p_hashMap;
+    if ((jm_containsKey_1__hS(l_hashMap, l_mediaFileType) != 0L)) {
+        l_mediaType = jm_get_1__hS(l_hashMap, l_mediaFileType);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_compareTo_1__hS(l_mediaType, l_aMediaType) == 0L)) {
+                jn_ret = 1L;
+                jn_flow = 1;
+                0
+            } else {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

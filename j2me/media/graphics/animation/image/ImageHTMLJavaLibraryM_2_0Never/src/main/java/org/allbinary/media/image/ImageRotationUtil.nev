@@ -1,0 +1,368 @@
+# jpackage org.allbinary.media.image
+# jclass ImageRotationUtil extends Object
+# jfield ImageRotationUtil playnUtil
+var ImageRotationUtil__sinit = 0L;
+var ImageRotationUtil__sv_instance = 0L;
+func ImageRotationUtil__sget_instance() -> long {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance
+};
+func ImageRotationUtil__sset_instance(v: long) -> long {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sv_instance = v;
+    v
+};
+func ImageRotationUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageRotationUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageRotationUtil__sinit = 1L;
+        Object__clinit();
+        ImageRotationUtil__sv_instance = ImageRotationUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ImageRotationUtil__uset_playnUtil(this, HTMLPlaynUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__s_getInstance_0() -> long {
+    ImageRotationUtil__clinit();
+    ImageRotationUtil__sget_instance()
+};
+func ImageRotationUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageRotationUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageRotationUtil__clinit();
+    this = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil);
+    ImageRotationUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_rotateImage_3__pOOI(this: long, p_originalImage: long, p_image: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImage = 0L;
+    var l_image = 0L;
+    var l_totalAngle = 0L;
+    var l_htmlImage = 0L;
+    var l_canvasImage = 0L;
+    var l_canvas = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_image2 = 0L;
+    l_originalImage = p_originalImage;
+    l_image = p_image;
+    l_totalAngle = p_totalAngle;
+    if ((jm_isMutable_0(l_image) != 0L)) {
+        l_htmlImage = l_image;
+        l_canvasImage = jm_getImage_0(l_htmlImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_canvas = jm_getCanvas_1__hO(ImageRotationUtil__uget_playnUtil(this), l_canvasImage);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_save_0(l_canvas);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_clear_0(l_canvas);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = jidiv(jm_getWidth_0(l_originalImage), 2L); jn_t1 = jidiv(jm_getHeight_0(l_originalImage), 2L); jm_translate_2__hII(l_canvas, jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_image2 = jm_rotateImageCanvasSurface_4__hOOOI(this, l_originalImage, l_image, l_canvas, l_totalAngle);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_drawImage_3__hOOO(this, l_originalImage, l_image, l_canvas);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_restore_0(l_canvas);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_image2;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI(this: long, p_originalImage: long, p_image: long, p_canvasSurface: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImage = 0L;
+    var l_image = 0L;
+    var l_canvasSurface = 0L;
+    var l_totalAngle = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_originalImage = p_originalImage;
+    l_image = p_image;
+    l_canvasSurface = p_canvasSurface;
+    l_totalAngle = p_totalAngle;
+    if ((jm_isMutable_0(l_image) != 0L)) {
+        { jn_t0 = jidiv(((((0L - jm_getWidth_0(l_originalImage)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 2L); jn_t1 = jidiv(((((0L - jm_getHeight_0(l_originalImage)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 2L); jm_translate_2__hII(l_canvasSurface, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_clear_0(l_canvasSurface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = jidiv(jm_getWidth_0(l_originalImage), 2L); jn_t3 = jidiv(jm_getHeight_0(l_originalImage), 2L); jm_translate_2__hII(l_canvasSurface, jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_rotateImageCanvasSurface_4__hOOOI(this, l_originalImage, l_image, l_canvasSurface, l_totalAngle);
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI(this: long, p_originalImage: long, p_image: long, p_canvasSurface: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImage = 0L;
+    var l_image = 0L;
+    var l_canvasSurface = 0L;
+    var l_totalAngle = 0L;
+    l_originalImage = p_originalImage;
+    l_image = p_image;
+    l_canvasSurface = p_canvasSurface;
+    l_totalAngle = p_totalAngle;
+    if ((jm_isMutable_0(l_image) != 0L)) {
+        jm_rotate_1__hD(l_canvasSurface, jd2f(Math__s_toRadians_1(jl2d(l_totalAngle))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_image;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_drawImage_3__pOOO(this: long, p_originalImage: long, p_image: long, p_canvasSurface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImage = 0L;
+    var l_image = 0L;
+    var l_canvasSurface = 0L;
+    var l_originalPlayNImage = 0L;
+    var l_originalHTMLImage = 0L;
+    var l_originalHTMLImage_d1 = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_originalImage = p_originalImage;
+    l_image = p_image;
+    l_canvasSurface = p_canvasSurface;
+    l_originalPlayNImage = 0L;
+    if ((jm_isMutable_0(l_originalImage) != 0L)) {
+        l_originalHTMLImage = l_originalImage;
+        l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        l_originalHTMLImage_d1 = l_originalImage;
+        l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage_d1);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jidiv(((((0L - jm_getWidth_0(l_originalImage)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 2L); jn_t1 = jidiv(((((0L - jm_getHeight_0(l_originalImage)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 2L); jm_draw_3__hOII(l_canvasSurface, l_originalPlayNImage, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageRotationUtil__m_createRotatedImage_2__pOI(this: long, p_originalImage: long, p_rotationInDegrees: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_originalImage = 0L;
+    var l_rotationInDegrees = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_image = 0L;
+    var l_rotatedImage = 0L;
+    l_originalImage = p_originalImage;
+    l_rotationInDegrees = p_rotationInDegrees;
+    l_image = { jn_t0 = ImageCreationUtil__s_getInstance_0(); jn_t1 = jm_getWidth_0(l_originalImage); jn_t2 = jm_getHeight_0(l_originalImage); jm_createImageWH_2__hII(jn_t0, jn_t1, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_rotatedImage = jm_rotateImage_3__hOOI(this, l_originalImage, l_image, l_rotationInDegrees);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_rotatedImage == 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_38980d18760919f6 != 0L ? jls_38980d18760919f6 : (jls_38980d18760919f6 = jr_lit("Not Mutable"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_rotatedImage;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

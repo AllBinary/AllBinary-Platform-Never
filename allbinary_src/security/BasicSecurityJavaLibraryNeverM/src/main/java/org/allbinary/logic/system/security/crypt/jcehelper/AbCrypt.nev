@@ -1,0 +1,326 @@
+# jpackage org.allbinary.logic.system.security.crypt.jcehelper
+# jclass AbCrypt extends Object implements CryptInterface
+# jfield AbCrypt tsUtil secretComposite algorithm
+var AbCrypt__sinit = 0L;
+func AbCrypt__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbCrypt__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbCrypt__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbCrypt__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbCrypt__uset_tsUtil(this, TsUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbCrypt__uset_secretComposite(this, BaseSecretComposite__sget_NULL_SECRET_COMPOSITE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbCrypt__init_1(this: long, p_algorithm: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_algorithm = 0L;
+    l_algorithm = p_algorithm;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbCrypt__initFields(this);
+        AbCrypt__uset_algorithm(this, l_algorithm);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbCrypt__new_1(p_algorithm: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbCrypt__clinit();
+    this = jnew(jcid_AbCrypt, jsize_AbCrypt);
+    AbCrypt__init_1(this, p_algorithm);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbCrypt__m_init_1__pS(this: long, p_keyAsString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyAsString = 0L;
+    var l_commonStrings = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_key = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_keySpec = 0L;
+    var l_keyFactory = 0L;
+    var l_secretKey = 0L;
+    var l_cipher = 0L;
+    var l_e_d1 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_keyAsString = p_keyAsString;
+    l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            while (jn_flow == 0) {
+                Security__s_addProvider_1__hO(BouncyCastleProvider__new_0());
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                l_e = jexc;
+                jexc = 0L;
+                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jgetf_INIT(l_commonStrings); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_key = jm_getByteArray_1__hS(AbCrypt__uget_tsUtil(this), l_keyAsString);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_keySpec = { jn_t2 = KeySpecFactory__s_getInstance_0(); jn_t3 = AbCrypt__uget_algorithm(this); jm_getInstance_2__hSA(jn_t2, jn_t3, l_key) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_keyFactory = SecretKeyFactory__s_getInstance_1__hS(AbCrypt__uget_algorithm(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_secretKey = jm_generateSecret_1__hO(l_keyFactory, l_keySpec);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_cipher = Cipher__s_getInstance_1__hS(AbCrypt__uget_algorithm(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                AbCrypt__uset_secretComposite(this, SecretComposite__new_3(l_secretKey, l_cipher, l_key));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            { jn_t4 = jr_str((jls_7f0a1f995658d4cd != 0L ? jls_7f0a1f995658d4cd : (jls_7f0a1f995658d4cd = jr_lit("init Failed")))); jn_t5 = jgetf_INIT(l_commonStrings); PreLogUtil__s_putOE_4__hSOSU(jn_t4, this, jn_t5, l_e_d1) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_array = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_array = p_array;
+    while (jn_flow == 0) {
+        jn_ret = jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jr_str((jls_87ce4a7785c63ecd != 0L ? jls_87ce4a7785c63ecd : (jls_87ce4a7785c63ecd = jr_lit("Encrypt Failed")))); jn_t1 = jr_str((jls_0d1b768d90cdccb4 != 0L ? jls_0d1b768d90cdccb4 : (jls_0d1b768d90cdccb4 = jr_lit("encrypt")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_array = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_array = p_array;
+    while (jn_flow == 0) {
+        jn_ret = jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jr_str((jls_ae56f168e158f6ce != 0L ? jls_ae56f168e158f6ce : (jls_ae56f168e158f6ce = jr_lit("decrypt Failed")))); jn_t1 = jr_str((jls_292094bb01bc874b != 0L ? jls_292094bb01bc874b : (jls_292094bb01bc874b = jr_lit("decrypt")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,326 @@
+# jpackage views.business.context.modules.storefront.customizer
+# jclass StoreCustomizerComponentUtil extends Object
+# jfield StoreCustomizerComponentUtil logUtil
+var StoreCustomizerComponentUtil__sinit = 0L;
+var StoreCustomizerComponentUtil__sv_instance = 0L;
+func StoreCustomizerComponentUtil__sget_instance() -> long {
+    StoreCustomizerComponentUtil__clinit();
+    StoreCustomizerComponentUtil__sv_instance
+};
+func StoreCustomizerComponentUtil__sset_instance(v: long) -> long {
+    StoreCustomizerComponentUtil__clinit();
+    StoreCustomizerComponentUtil__sv_instance = v;
+    v
+};
+func StoreCustomizerComponentUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreCustomizerComponentUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreCustomizerComponentUtil__sinit = 1L;
+        Object__clinit();
+        StoreCustomizerComponentUtil__sv_instance = StoreCustomizerComponentUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreCustomizerComponentUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StoreCustomizerComponentUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreCustomizerComponentUtil__s_getInstance_0() -> long {
+    StoreCustomizerComponentUtil__clinit();
+    StoreCustomizerComponentUtil__sget_instance()
+};
+func StoreCustomizerComponentUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreCustomizerComponentUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreCustomizerComponentUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreCustomizerComponentUtil__clinit();
+    this = jnew(jcid_StoreCustomizerComponentUtil, jsize_StoreCustomizerComponentUtil);
+    StoreCustomizerComponentUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreCustomizerComponentUtil__m_generate_2__pOO(this: long, p_abeClientInformation: long, p_transformInfoInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_transformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_customizerUtil = 0L;
+    var l_allCustomizedViews = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N70557 = false;
+    var l_nextTransformInfoInterface = 0L;
+    var l_allViewsToBeModified = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_transformInfoInterface = p_transformInfoInterface;
+    if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+        { jn_t4 = StoreCustomizerComponentUtil__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_8ead3f6f0bbabff1 != 0L ? jls_8ead3f6f0bbabff1 : (jls_8ead3f6f0bbabff1 = jr_lit("Generating Modified Views For: ")))); jn_t3 = jm_getName_0(l_transformInfoInterface); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_0b47e0461807da7d != 0L ? jls_0b47e0461807da7d : (jls_0b47e0461807da7d = jr_lit("generateModifiedViews()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_customizerUtil = CustomizerUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_allCustomizedViews = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO(l_customizerUtil, l_transformInfoInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_allCustomizedViews);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N70557 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70557)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70557 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextTransformInfoInterface = jm_get_1__hI(l_allCustomizedViews, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_allViewsToBeModified = jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO(l_customizerUtil, l_transformInfoInterface, l_nextTransformInfoInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                    { jn_t11 = StoreCustomizerComponentUtil__uget_logUtil(this); jn_t12 = { jn_t9 = jr_str((jls_7e81315e2540c9fb != 0L ? jls_7e81315e2540c9fb : (jls_7e81315e2540c9fb = jr_lit("View or component that was modified by a Customizer: ")))); jn_t10 = jm_getName_0(l_nextTransformInfoInterface); jr_concat(jn_t9, jn_t10) }; jn_t13 = jr_str((jls_0b47e0461807da7d != 0L ? jls_0b47e0461807da7d : (jls_0b47e0461807da7d = jr_lit("generateModifiedViews()")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_generate_3__hOOO(this, l_abeClientInformation, l_transformInfoInterface, l_allViewsToBeModified);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreCustomizerComponentUtil__m_generate_3__pOOO(this: long, p_abeClientInformation: long, p_transformInfoInterface: long, p_allViewsToBeModifiedVector: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_transformInfoInterface = 0L;
+    var l_allViewsToBeModifiedVector = 0L;
+    var l_customizerUtil = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N71134 = false;
+    var l_nextTransformInfoInterface = 0L;
+    var l_specifiedTransformInfoInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_transformInfoInterface = p_transformInfoInterface;
+    l_allViewsToBeModifiedVector = p_allViewsToBeModifiedVector;
+    l_customizerUtil = CustomizerUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_allViewsToBeModifiedVector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N71134 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71134)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71134 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nextTransformInfoInterface = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_specifiedTransformInfoInterface = jm_getTransformInfoInterfaceToCustomize_2__hOO(l_customizerUtil, l_transformInfoInterface, l_nextTransformInfoInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                    { jn_t4 = StoreCustomizerComponentUtil__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_c476ac4f34e28a90 != 0L ? jls_c476ac4f34e28a90 : (jls_c476ac4f34e28a90 = jr_lit("Retrieved: ")))); jn_t3 = jm_getName_0(l_specifiedTransformInfoInterface); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_0b47e0461807da7d != 0L ? jls_0b47e0461807da7d : (jls_0b47e0461807da7d = jr_lit("generateModifiedViews()")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_generate_3__hOOO(TransformGeneratorUtil__s_getInstance_0(), l_abeClientInformation, l_nextTransformInfoInterface, l_specifiedTransformInfoInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

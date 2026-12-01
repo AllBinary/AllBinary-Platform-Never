@@ -1,0 +1,136 @@
+# jpackage org.allbinary.media
+# jclass AllBinaryVibration extends AllBinaryVibrationME
+# jfield AllBinaryVibration vibrator
+var AllBinaryVibration__sinit = 0L;
+var AllBinaryVibration__sv_VIBRATION = 0L;
+func AllBinaryVibration__sget_VIBRATION() -> long {
+    AllBinaryVibration__clinit();
+    AllBinaryVibration__sv_VIBRATION
+};
+func AllBinaryVibration__sset_VIBRATION(v: long) -> long {
+    AllBinaryVibration__clinit();
+    AllBinaryVibration__sv_VIBRATION = v;
+    v
+};
+func AllBinaryVibration__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryVibration__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVibration__sinit = 1L;
+        AllBinaryVibrationME__clinit();
+        AllBinaryVibration__sv_VIBRATION = AllBinaryNoVibration__sget_NO_VIBRATION();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVibration__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    AllBinaryVibration__uset_vibrator(this, { jn_t0 = jm_getContext_0(ResourceUtil__s_getInstance_0()); jn_t1 = Context__sget_VIBRATOR_SERVICE(); jm_getSystemService_1__hU(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVibration__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllBinaryVibrationME__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryVibration__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVibration__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryVibration__clinit();
+    this = jnew(jcid_AllBinaryVibration, jsize_AllBinaryVibration);
+    AllBinaryVibration__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVibration__s_getInstance_0() -> long {
+    AllBinaryVibration__clinit();
+    AllBinaryVibration__sget_VIBRATION()
+};
+func AllBinaryVibration__s_init_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllBinaryVibration__clinit();
+    if ((jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0()))) == 0L)) {
+        AllBinaryVibration__sset_VIBRATION(AllBinaryNoVibration__sget_NO_VIBRATION());
+        0
+    } else {
+        AllBinaryVibration__sset_VIBRATION(AllBinaryVibration__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryVibration__m_vibrate_3__pIII(this: long, p_duration: long, p_type: long, p_volume: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_duration = 0L;
+    var l_type = 0L;
+    var l_volume = 0L;
+    l_duration = p_duration;
+    l_type = p_type;
+    l_volume = p_volume;
+    jm_vibrate_1__hL(AllBinaryVibration__uget_vibrator(this), l_duration);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,202 @@
+# jpackage org.allbinary.logic.system.os.linux
+# jclass LinuxOperatingSystemFactory extends Object
+# jfield LinuxOperatingSystemFactory logUtil
+var LinuxOperatingSystemFactory__sinit = 0L;
+var LinuxOperatingSystemFactory__sv_instance = 0L;
+func LinuxOperatingSystemFactory__sget_instance() -> long {
+    LinuxOperatingSystemFactory__clinit();
+    LinuxOperatingSystemFactory__sv_instance
+};
+func LinuxOperatingSystemFactory__sset_instance(v: long) -> long {
+    LinuxOperatingSystemFactory__clinit();
+    LinuxOperatingSystemFactory__sv_instance = v;
+    v
+};
+func LinuxOperatingSystemFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LinuxOperatingSystemFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxOperatingSystemFactory__sinit = 1L;
+        Object__clinit();
+        LinuxOperatingSystemFactory__sv_instance = LinuxOperatingSystemFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxOperatingSystemFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LinuxOperatingSystemFactory__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxOperatingSystemFactory__s_getInstance_0() -> long {
+    LinuxOperatingSystemFactory__clinit();
+    LinuxOperatingSystemFactory__sget_instance()
+};
+func LinuxOperatingSystemFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LinuxOperatingSystemFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxOperatingSystemFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LinuxOperatingSystemFactory__clinit();
+    this = jnew(jcid_LinuxOperatingSystemFactory, jsize_LinuxOperatingSystemFactory);
+    LinuxOperatingSystemFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_operatingSystems = 0L;
+    var l_osName = 0L;
+    var l_operatingSystemInterface = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        l_operatingSystems = OperatingSystems__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_osName = jm_getName_0(SystemProperties__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_operatingSystemInterface = 0L;
+            if ((jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0L)) {
+                l_operatingSystemInterface = LinuxOS__new_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            } else {
+                if ((jm_isUnknownSpecificOSAllowed_0(l_operatingSystems) != 0L)) {
+                    l_operatingSystemInterface = LinuxOS__new_0();
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else {
+                    jthrow(Exception__new_1(jr_concat(jr_str((jls_72c47445ced37351 != 0L ? jls_72c47445ced37351 : (jls_72c47445ced37351 = jr_lit("Specific Linux OS Not Supported: ")))), l_osName)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_operatingSystemInterface;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t2 = LinuxOperatingSystemFactory__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jgetf_GET_INSTANCE(l_commonStrings); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = NoOperatingSystem__sget_NO_OPERATING_SYSTEM();
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

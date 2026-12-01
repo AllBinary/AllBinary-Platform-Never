@@ -1,0 +1,134 @@
+# jpackage org.allbinary.business.advertisement
+# jclass BottomLimiter extends Object
+# jfield BottomLimiter bottom deltaY lower higher
+var BottomLimiter__sinit = 0L;
+var BottomLimiter__sv_instance = 0L;
+func BottomLimiter__sget_instance() -> long {
+    BottomLimiter__clinit();
+    BottomLimiter__sv_instance
+};
+func BottomLimiter__sset_instance(v: long) -> long {
+    BottomLimiter__clinit();
+    BottomLimiter__sv_instance = v;
+    v
+};
+func BottomLimiter__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BottomLimiter__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BottomLimiter__sinit = 1L;
+        Object__clinit();
+        BottomLimiter__sv_instance = BottomLimiter__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BottomLimiter__initFields(this: long) -> long {
+    0L
+};
+func BottomLimiter__s_getInstance_0() -> long {
+    BottomLimiter__clinit();
+    BottomLimiter__sget_instance()
+};
+func BottomLimiter__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BottomLimiter__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BottomLimiter__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BottomLimiter__clinit();
+    this = jnew(jcid_BottomLimiter, jsize_BottomLimiter);
+    BottomLimiter__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BottomLimiter__m_init_2__pII(this: long, p_lower: long, p_higher: long) -> long {
+    var l_lower = 0L;
+    var l_higher = 0L;
+    l_lower = p_lower;
+    l_higher = p_higher;
+    BottomLimiter__uset_lower(this, l_lower);
+    BottomLimiter__uset_higher(this, l_higher);
+    0L
+};
+func BottomLimiter__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_displayInfo = 0L;
+    var l_gameAdState = 0L;
+    l_displayInfo = DisplayInfoSingleton__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_gameAdState = jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isShowingAt_0(l_gameAdState) != 0L)) {
+            BottomLimiter__uset_deltaY(this, BottomLimiter__uget_higher(this));
+            0
+        } else {
+            BottomLimiter__uset_deltaY(this, BottomLimiter__uget_lower(this));
+            0
+        };
+        BottomLimiter__uset_bottom(this, ((((jm_getLastHeight_0(l_displayInfo) - BottomLimiter__uget_deltaY(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BottomLimiter__m_getDeltaY_0(this: long) -> long {
+    BottomLimiter__uget_deltaY(this)
+};
+func BottomLimiter__m_getBottom_0(this: long) -> long {
+    BottomLimiter__uget_bottom(this)
+};
+

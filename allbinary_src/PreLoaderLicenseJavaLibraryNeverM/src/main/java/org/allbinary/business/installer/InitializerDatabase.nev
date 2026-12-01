@@ -1,0 +1,1001 @@
+# jpackage org.allbinary.business.installer
+# jclass InitializerDatabase extends Object
+# jfield InitializerDatabase logUtil adminDbUserName adminDbPassword adminJdbcDriver adminSchema adminServer adminPort initDb
+var InitializerDatabase__sinit = 0L;
+var InitializerDatabase__sv_MAXDB = 0L;
+func InitializerDatabase__sget_MAXDB() -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MAXDB
+};
+func InitializerDatabase__sset_MAXDB(v: long) -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MAXDB = v;
+    v
+};
+var InitializerDatabase__sv_MAX = 0L;
+func InitializerDatabase__sget_MAX() -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MAX
+};
+func InitializerDatabase__sset_MAX(v: long) -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MAX = v;
+    v
+};
+var InitializerDatabase__sv_MIN = 0L;
+func InitializerDatabase__sget_MIN() -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MIN
+};
+func InitializerDatabase__sset_MIN(v: long) -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MIN = v;
+    v
+};
+var InitializerDatabase__sv_MINPASSWORD = 0L;
+func InitializerDatabase__sget_MINPASSWORD() -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MINPASSWORD
+};
+func InitializerDatabase__sset_MINPASSWORD(v: long) -> long {
+    InitializerDatabase__clinit();
+    InitializerDatabase__sv_MINPASSWORD = v;
+    v
+};
+func InitializerDatabase__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InitializerDatabase__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InitializerDatabase__sinit = 1L;
+        Object__clinit();
+        InitializerDatabase__sv_MAXDB = 30L;
+        InitializerDatabase__sv_MAX = 16L;
+        InitializerDatabase__sv_MIN = 4L;
+        InitializerDatabase__sv_MINPASSWORD = 0L;
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    InitializerDatabase__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__init_2(this: long, p_abeClientInformation: long, p_map: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_map = 0L;
+    var l_stringBuffer = 0L;
+    var l_hashMap = 0L;
+    var l_keys = 0L;
+    var l_keyArray = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N71897 = false;
+    var l_key = 0L;
+    var l_values = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_map = p_map;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InitializerDatabase__initFields(this);
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_keys = jm_keySet_0(l_map);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_keyArray = jm_toArray_0(l_keys);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_keyArray);
+        l_index = 0L;
+        jfirst_N71897 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71897)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71897 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_key = jr_aget(l_keyArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_values = jm_get_1__hS(l_map, l_key);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jr_newString1(l_key); jn_t1 = jr_newString1(jr_aget(l_values, 0L)); jm_put_2__hOO(l_hashMap, jn_t0, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_delete_2__hII(l_stringBuffer, 0L, jm_length_0(l_stringBuffer));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_2f1681196f25d29d != 0L ? jls_2f1681196f25d29d : (jls_2f1681196f25d29d = jr_lit("key: ")))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, l_key);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_str((jls_effc1bb90243c99c != 0L ? jls_effc1bb90243c99c : (jls_effc1bb90243c99c = jr_lit(" Value: ")))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jr_aget(l_values, 0L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = InitializerDatabase__uget_logUtil(this); jn_t3 = jm_toString_0(l_stringBuffer); jn_t4 = jr_str((jls_e7a64aff00574f26 != 0L ? jls_e7a64aff00574f26 : (jls_e7a64aff00574f26 = jr_lit("getFormData()")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_getFormData_2__hOO(this, l_abeClientInformation, l_hashMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__new_2(p_abeClientInformation: long, p_map: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InitializerDatabase__clinit();
+    this = jnew(jcid_InitializerDatabase, jsize_InitializerDatabase);
+    InitializerDatabase__init_2(this, p_abeClientInformation, p_map);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__init_b_2(this: long, p_abeClientInformation: long, p_initHashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_initHashMap = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_initHashMap = p_initHashMap;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InitializerDatabase__initFields(this);
+        jm_getFormData_2__hOO(this, l_abeClientInformation, l_initHashMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__new_b_2(p_abeClientInformation: long, p_initHashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InitializerDatabase__clinit();
+    this = jnew(jcid_InitializerDatabase, jsize_InitializerDatabase);
+    InitializerDatabase__init_b_2(this, p_abeClientInformation, p_initHashMap);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_getFormData_2__pOO(this: long, p_abeClientInformation: long, p_hashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_hashMap = 0L;
+    var l_initializerData = 0L;
+    var l_dbConnectionInfo = 0L;
+    var l_adminDbName = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_hashMap = p_hashMap;
+    while (jn_flow == 0) {
+        l_initializerData = InitializerData__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setAdminDbUserName_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_DBUSER(l_initializerData)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setAdminDbPassword_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_DBPASSWORD(l_initializerData)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setAdminJdbcDriver_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_ADMINJDBCDRIVER(l_initializerData)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setAdminSchema_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_ADMINSCHEMA(l_initializerData)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setAdminServer_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_ADMINSERVER(l_initializerData)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setAdminPort_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_ADMINPORT(l_initializerData)));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_dbConnectionInfo = DbConnectionInfo__new_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminDbName = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setJdbcDriver_1__hO(l_dbConnectionInfo, InitializerDatabase__u_getAdminJdbcDriver_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setName_1__hS(l_dbConnectionInfo, l_adminDbName);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setUserName_1__hO(l_dbConnectionInfo, InitializerDatabase__u_getAdminDbUserName_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setPassword_1__hO(l_dbConnectionInfo, InitializerDatabase__u_getAdminDbPassword_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setSchema_1__hO(l_dbConnectionInfo, InitializerDatabase__u_getAdminSchema_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setServer_1__hO(l_dbConnectionInfo, InitializerDatabase__u_getAdminServer_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setPort_1__hO(l_dbConnectionInfo, InitializerDatabase__u_getAdminPort_0(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            InitializerDatabase__uset_initDb(this, DynamicInitDb__new_2(l_abeClientInformation, l_dbConnectionInfo));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t0 = InitializerDatabase__uget_logUtil(this); jn_t1 = jr_str((jls_b06759645009bf31 != 0L ? jls_b06759645009bf31 : (jls_b06759645009bf31 = jr_lit("Unable to get form data")))); jn_t2 = jr_str((jls_e7a64aff00574f26 != 0L ? jls_e7a64aff00574f26 : (jls_e7a64aff00574f26 = jr_lit("getFormData()")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_isJdbcDriverValid_1__pS(this: long, p_jdbcDriverClassPathString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_jdbcDriverClassPathString = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_jdbcDriverClassPathString = p_jdbcDriverClassPathString;
+    while (jn_flow == 0) {
+        jm_newInstance_0(Class__s_forName_1__hS(l_jdbcDriverClassPathString));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t2 = InitializerDatabase__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jgetf_IS_VALID(l_commonStrings); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_isValid = 0L;
+    var l_stringValidationUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_isValid = 1L;
+    if ((jnot(jm_isJdbcDriverValid_1__hS(this, InitializerDatabase__uget_adminJdbcDriver(this))) != 0L)) {
+        l_isValid = 0L;
+        0
+    };
+    l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot({ jn_t0 = InitializerDatabase__uget_adminDbUserName(this); jn_t1 = InitializerDatabase__sget_MIN(); jn_t2 = InitializerDatabase__sget_MAX(); jm_isValidRequired_3__hSII(l_stringValidationUtil, jn_t0, jn_t1, jn_t2) }) != 0L)) {
+            l_isValid = 0L;
+            0
+        };
+        if ((jnot({ jn_t3 = InitializerDatabase__uget_adminDbPassword(this); jn_t4 = InitializerDatabase__sget_MINPASSWORD(); jn_t5 = InitializerDatabase__sget_MAX(); jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jn_t3, jn_t4, jn_t5) }) != 0L)) {
+            l_isValid = 0L;
+            0
+        };
+        jn_ret = l_isValid;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_getJdbcDriverValidationInfo_1__pS(this: long, p_jdbcDriver: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_jdbcDriver = 0L;
+    var l_stringBuffer = 0L;
+    l_jdbcDriver = p_jdbcDriver;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_5361f5ec86bfd350 != 0L ? jls_5361f5ec86bfd350 : (jls_5361f5ec86bfd350 = jr_lit("The JDBC driver (")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, l_jdbcDriver);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_90a28706560b2a2a != 0L ? jls_90a28706560b2a2a : (jls_90a28706560b2a2a = jr_lit(") you have provided is not valid.<br/>")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_getInvalidInfo_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_isValid = 0L;
+    var l_isJdbcDriversValid = 0L;
+    var l_stringBuffer = 0L;
+    var l_stringValidationUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    var jn_t21 = 0L;
+    l_isValid = 1L;
+    l_isJdbcDriversValid = 1L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(jm_isJdbcDriverValid_1__hS(this, InitializerDatabase__uget_adminJdbcDriver(this))) != 0L)) {
+            l_isJdbcDriversValid = 0L;
+            jm_append_1(l_stringBuffer, jr_strOf(jm_getJdbcDriverValidationInfo_1__hO(this, jm_getAdminJdbcDriver_0(this))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot({ jn_t0 = InitializerDatabase__uget_adminDbUserName(this); jn_t1 = InitializerDatabase__sget_MIN(); jn_t2 = InitializerDatabase__sget_MAX(); jm_isValidRequired_3__hSII(l_stringValidationUtil, jn_t0, jn_t1, jn_t2) }) != 0L)) {
+            jm_append_1__hS(l_stringBuffer, { jn_t9 = { jn_t7 = { jn_t5 = { jn_t3 = jr_str((jls_e8ac19e6210dda80 != 0L ? jls_e8ac19e6210dda80 : (jls_e8ac19e6210dda80 = jr_lit("Admin username should be < ")))); jn_t4 = jr_strOfLong(InitializerDatabase__sget_MAX()); jr_concat(jn_t3, jn_t4) }; jn_t6 = jr_str((jls_493b7ee0f1b73d16 != 0L ? jls_493b7ee0f1b73d16 : (jls_493b7ee0f1b73d16 = jr_lit(" and > ")))); jr_concat(jn_t5, jn_t6) }; jn_t8 = jr_strOfLong(InitializerDatabase__sget_MIN()); jr_concat(jn_t7, jn_t8) }; jn_t10 = jr_str((jls_bc93f849235d9c3a != 0L ? jls_bc93f849235d9c3a : (jls_bc93f849235d9c3a = jr_lit(" characters in length.<br />")))); jr_concat(jn_t9, jn_t10) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot({ jn_t11 = InitializerDatabase__uget_adminDbPassword(this); jn_t12 = InitializerDatabase__sget_MINPASSWORD(); jn_t13 = InitializerDatabase__sget_MAX(); jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jn_t11, jn_t12, jn_t13) }) != 0L)) {
+            jm_append_1__hS(l_stringBuffer, { jn_t20 = { jn_t18 = { jn_t16 = { jn_t14 = jr_str((jls_109aa420f39cf0b9 != 0L ? jls_109aa420f39cf0b9 : (jls_109aa420f39cf0b9 = jr_lit("Admin password should be < ")))); jn_t15 = jr_strOfLong(InitializerDatabase__sget_MAX()); jr_concat(jn_t14, jn_t15) }; jn_t17 = jr_str((jls_493b7ee0f1b73d16 != 0L ? jls_493b7ee0f1b73d16 : (jls_493b7ee0f1b73d16 = jr_lit(" and > ")))); jr_concat(jn_t16, jn_t17) }; jn_t19 = jr_strOfLong(InitializerDatabase__sget_MINPASSWORD()); jr_concat(jn_t18, jn_t19) }; jn_t21 = jr_str((jls_bc93f849235d9c3a != 0L ? jls_bc93f849235d9c3a : (jls_bc93f849235d9c3a = jr_lit(" characters in length.<br />")))); jr_concat(jn_t20, jn_t21) });
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(l_isJdbcDriversValid) != 0L)) {
+            jm_append_1__hS(l_stringBuffer, jm_getJdbcDriverSolutionInfo_0(InitializerData__s_getInstance_0()));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_createUsers_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_addUsers_0(InitializerDatabase__uget_initDb(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = InitializerDatabase__uget_logUtil(this); jn_t1 = jr_str((jls_f16892c2eb0d1753 != 0L ? jls_f16892c2eb0d1753 : (jls_f16892c2eb0d1753 = jr_lit("Unable to Create Users")))); jn_t2 = jr_str((jls_113753ce0c2cbff7 != 0L ? jls_113753ce0c2cbff7 : (jls_113753ce0c2cbff7 = jr_lit("createUsers()")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_createDatabases_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_addDatabases_0(InitializerDatabase__uget_initDb(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = InitializerDatabase__uget_logUtil(this); jn_t1 = jr_str((jls_d0e74ad1310336a7 != 0L ? jls_d0e74ad1310336a7 : (jls_d0e74ad1310336a7 = jr_lit("Unable to Create Databases")))); jn_t2 = jr_str((jls_5233e84613def38e != 0L ? jls_5233e84613def38e : (jls_5233e84613def38e = jr_lit("createDatabases()")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_createTables_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    while (jn_flow == 0) {
+        jm_addTables_0(InitializerDatabase__uget_initDb(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = InitializerDatabase__uget_logUtil(this); jn_t1 = jr_str((jls_bf916b5180fea379 != 0L ? jls_bf916b5180fea379 : (jls_bf916b5180fea379 = jr_lit("Unable to Create Tables")))); jn_t2 = jr_str((jls_045c8d7c099e269f != 0L ? jls_045c8d7c099e269f : (jls_045c8d7c099e269f = jr_lit("createTables()")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InitializerDatabase__m_getAdminDbUserName_0(this: long) -> long {
+    InitializerDatabase__uget_adminDbUserName(this)
+};
+func InitializerDatabase__m_setAdminDbUserName_1__pS(this: long, p_adminDbUserName: long) -> long {
+    var l_adminDbUserName = 0L;
+    l_adminDbUserName = p_adminDbUserName;
+    InitializerDatabase__uset_adminDbUserName(this, l_adminDbUserName);
+    0L
+};
+func InitializerDatabase__m_getAdminDbPassword_0(this: long) -> long {
+    InitializerDatabase__uget_adminDbPassword(this)
+};
+func InitializerDatabase__m_setAdminDbPassword_1__pS(this: long, p_adminDbPassword: long) -> long {
+    var l_adminDbPassword = 0L;
+    l_adminDbPassword = p_adminDbPassword;
+    InitializerDatabase__uset_adminDbPassword(this, l_adminDbPassword);
+    0L
+};
+func InitializerDatabase__m_getAdminJdbcDriver_0(this: long) -> long {
+    InitializerDatabase__uget_adminJdbcDriver(this)
+};
+func InitializerDatabase__m_setAdminJdbcDriver_1__pS(this: long, p_adminJdbcDriver: long) -> long {
+    var l_adminJdbcDriver = 0L;
+    l_adminJdbcDriver = p_adminJdbcDriver;
+    InitializerDatabase__uset_adminJdbcDriver(this, l_adminJdbcDriver);
+    0L
+};
+func InitializerDatabase__m_getAdminSchema_0(this: long) -> long {
+    InitializerDatabase__uget_adminSchema(this)
+};
+func InitializerDatabase__m_setAdminSchema_1__pS(this: long, p_adminSchema: long) -> long {
+    var l_adminSchema = 0L;
+    l_adminSchema = p_adminSchema;
+    InitializerDatabase__uset_adminSchema(this, l_adminSchema);
+    0L
+};
+func InitializerDatabase__m_getAdminServer_0(this: long) -> long {
+    InitializerDatabase__uget_adminServer(this)
+};
+func InitializerDatabase__m_setAdminServer_1__pS(this: long, p_adminServer: long) -> long {
+    var l_adminServer = 0L;
+    l_adminServer = p_adminServer;
+    InitializerDatabase__uset_adminServer(this, l_adminServer);
+    0L
+};
+func InitializerDatabase__m_getAdminPort_0(this: long) -> long {
+    InitializerDatabase__uget_adminPort(this)
+};
+func InitializerDatabase__m_setAdminPort_1__pS(this: long, p_adminPort: long) -> long {
+    var l_adminPort = 0L;
+    l_adminPort = p_adminPort;
+    InitializerDatabase__uset_adminPort(this, l_adminPort);
+    0L
+};
+

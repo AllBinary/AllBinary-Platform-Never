@@ -1,0 +1,328 @@
+# jpackage org.allbinary.graphics.displayable.screen
+# jclass CommandForm extends Form implements MyCommandInterface MenuListener
+# jfield CommandForm logUtil commonStrings repaintProcessor commandStack
+var CommandForm__sinit = 0L;
+var CommandForm__sv_NULL_COMMAND_FORM = 0L;
+func CommandForm__sget_NULL_COMMAND_FORM() -> long {
+    CommandForm__clinit();
+    CommandForm__sv_NULL_COMMAND_FORM
+};
+func CommandForm__sset_NULL_COMMAND_FORM(v: long) -> long {
+    CommandForm__clinit();
+    CommandForm__sv_NULL_COMMAND_FORM = v;
+    v
+};
+func CommandForm__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CommandForm__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommandForm__sinit = 1L;
+        Form__clinit();
+        CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CommandForm__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommandForm__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CommandForm__uset_repaintProcessor(this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__s_getNullCommandForm_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    CommandForm__clinit();
+    if ((CommandForm__sget_NULL_COMMAND_FORM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        CommandForm__sset_NULL_COMMAND_FORM({ jn_t0 = NullCommandListener__sget_NULL_COMMAND_LISTENER(); jn_t1 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t2 = jgetf_BLACK(BasicColorFactory__s_getInstance_0()); jn_t3 = jgetf_WHITE(BasicColorFactory__s_getInstance_0()); CommandForm__new_4(jn_t0, jn_t1, jn_t2, jn_t3) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = CommandForm__sget_NULL_COMMAND_FORM();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__init_4(this: long, p_commandListener: long, p_formTitle: long, p_backgrounBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_commandListener = 0L;
+    var l_formTitle = 0L;
+    var l_backgrounBasicColor = 0L;
+    var l_foregroundBasicColor = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_commandListener = p_commandListener;
+    l_formTitle = p_formTitle;
+    l_backgrounBasicColor = p_backgrounBasicColor;
+    l_foregroundBasicColor = p_foregroundBasicColor;
+    Form__init_1(this, l_formTitle);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommandForm__initFields(this);
+        CommandForm__uset_commandStack(this, jm_createStack_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            jm_process_0(CommandForm__uget_repaintProcessor(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = CommandForm__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(CommandForm__uget_commonStrings(this)); jn_t2 = jgetf_CONSTRUCTOR(CommandForm__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__new_4(p_commandListener: long, p_formTitle: long, p_backgrounBasicColor: long, p_foregroundBasicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CommandForm__clinit();
+    this = jnew(jcid_CommandForm, jsize_CommandForm);
+    CommandForm__init_4(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__m_initCommands_1__pO(this: long, p_cmdListener: long) -> long {
+    var l_cmdListener = 0L;
+    l_cmdListener = p_cmdListener;
+    0L
+};
+func CommandForm__m_open_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    { jn_t0 = CommandForm__uget_logUtil(this); jn_t1 = jgetf_START(CommandForm__uget_commonStrings(this)); jn_t2 = jr_str((jls_f5e5c4e542dd41ff != 0L ? jls_f5e5c4e542dd41ff : (jls_f5e5c4e542dd41ff = jr_lit("open")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    { jn_t0 = CommandForm__uget_logUtil(this); jn_t1 = jgetf_START(CommandForm__uget_commonStrings(this)); jn_t2 = jgetf_CLOSE(CommandForm__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_process_0(CommandForm__uget_repaintProcessor(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__m_getSourceId_0(this: long) -> long {
+    0L
+};
+func CommandForm__m_addCommand_1__pO(this: long, p_command: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_command = 0L;
+    l_command = p_command;
+    jm_push_1__hO(CommandForm__uget_commandStack(this), l_command);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Form__m_addCommand_1__hO(this, l_command);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandForm__m_removeAllCommands_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N77903 = false;
+    l_size = jm_size_0(CommandForm__uget_commandStack(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N77903 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N77903)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N77903 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                Form__m_removeCommand_1__hO(this, jm_pop_0(CommandForm__uget_commandStack(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

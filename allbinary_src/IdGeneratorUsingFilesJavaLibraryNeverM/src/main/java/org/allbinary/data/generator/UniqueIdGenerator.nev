@@ -1,0 +1,355 @@
+# jpackage org.allbinary.data.generator
+# jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
+# jfield UniqueIdGenerator logUtil newFile id
+var UniqueIdGenerator__sinit = 0L;
+var UniqueIdGenerator__sv_EXT = 0L;
+func UniqueIdGenerator__sget_EXT() -> long {
+    UniqueIdGenerator__clinit();
+    UniqueIdGenerator__sv_EXT
+};
+func UniqueIdGenerator__sset_EXT(v: long) -> long {
+    UniqueIdGenerator__clinit();
+    UniqueIdGenerator__sv_EXT = v;
+    v
+};
+func UniqueIdGenerator__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((UniqueIdGenerator__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UniqueIdGenerator__sinit = 1L;
+        Object__clinit();
+        UniqueIdGenerator__sv_EXT = jr_str((jls_a75bc73dbc1a64f5 != 0L ? jls_a75bc73dbc1a64f5 : (jls_a75bc73dbc1a64f5 = jr_lit(".unq"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UniqueIdGenerator__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UniqueIdGenerator__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UniqueIdGenerator__uset_id(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UniqueIdGenerator__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UniqueIdGenerator__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UniqueIdGenerator__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UniqueIdGenerator__clinit();
+    this = jnew(jcid_UniqueIdGenerator, jsize_UniqueIdGenerator);
+    UniqueIdGenerator__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UniqueIdGenerator__m_initialize_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_idData = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_value = p_value;
+    while (jn_flow == 0) {
+        jm_createNewFile_0(UniqueIdGenerator__uget_newFile(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_idData = { jn_t0 = DataOutputStreamFactory__s_getInstance_0(); jn_t1 = UniqueIdGenerator__uget_newFile(this); jm_getInstanceForAbFile_1__hO(jn_t0, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_writeLong_1__hI(l_idData, l_value);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t2 = LogConfigTypes__sget_LOGGING(); jn_t3 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t2, jn_t3) } != 0L)) {
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = UniqueIdGenerator__uget_logUtil(this); jn_t5 = jgetf_EXCEPTION(l_commonStrings); jn_t6 = jr_str((jls_3f3f4cb4cc0f02bf != 0L ? jls_3f3f4cb4cc0f02bf : (jls_3f3f4cb4cc0f02bf = jr_lit("initialize")))); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UniqueIdGenerator__m_setFile_2__pSS(this: long, p_filePathName: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePathName = 0L;
+    var l_name = 0L;
+    l_filePathName = p_filePathName;
+    l_name = p_name;
+    UniqueIdGenerator__uset_newFile(this, AbFile__s_createAbFile_1__hS(l_filePathName));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UniqueIdGenerator__m_getNext_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_idData = 0L;
+    var l_idOutData = 0L;
+    var l_idFile = 0L;
+    var l_idOutFile = 0L;
+    var l_idLong = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jsave_N73346 = 0L;
+    l_idData = 0L;
+    l_idOutData = 0L;
+    while (jn_flow == 0) {
+        l_idFile = AbFileInputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_idData = AbDataInputStream__new_1(l_idFile);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            UniqueIdGenerator__uset_id(this, jm_readLong_0(l_idData));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_idOutFile = AbFileOutputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_idOutData = AbDataOutputStream__new_1(l_idOutFile);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_writeLong_1__hL(l_idOutData, jladd(UniqueIdGenerator__uget_id(this), 1L));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_idLong = Long__new_1(UniqueIdGenerator__uget_id(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_toString_0(l_idLong);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t2 = UniqueIdGenerator__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jr_str((jls_fa202e0ef88385a6 != 0L ? jls_fa202e0ef88385a6 : (jls_fa202e0ef88385a6 = jr_lit("getNext")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jr_str((jls_56ebb9bc0f215791 != 0L ? jls_56ebb9bc0f215791 : (jls_56ebb9bc0f215791 = jr_lit("Error"))));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N73346 = jexc;
+        jexc = 0L;
+        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idData);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idOutData);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N73346;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

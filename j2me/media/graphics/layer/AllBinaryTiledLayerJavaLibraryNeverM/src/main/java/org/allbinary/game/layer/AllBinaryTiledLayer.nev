@@ -1,0 +1,504 @@
+# jpackage org.allbinary.game.layer
+# jclass AllBinaryTiledLayer extends Layer implements NamedInterface PaintableInterface
+# jfield AllBinaryTiledLayer cellWidth cellHeight halfWidth halfHeight halfCellWidth halfCellHeight dataId
+var AllBinaryTiledLayer__sinit = 0L;
+func AllBinaryTiledLayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryTiledLayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__sinit = 1L;
+        Layer__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryTiledLayer__initFields(this: long) -> long {
+    0L
+};
+func AllBinaryTiledLayer__init_5(this: long, p_dataId: long, p_width: long, p_height: long, p_cellWidth: long, p_cellHeight: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_dataId = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_cellWidth = 0L;
+    var l_cellHeight = 0L;
+    l_dataId = p_dataId;
+    l_width = p_width;
+    l_height = p_height;
+    l_cellWidth = p_cellWidth;
+    l_cellHeight = p_cellHeight;
+    Layer__init_2(this, 0L, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__initFields(this);
+        AllBinaryTiledLayer__uset_dataId(this, l_dataId);
+        jm_setLayerWidth_1__hI(this, l_width);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setLayerHeight_1__hI(this, l_height);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Layer__m_setPosition_3__hIII(this, 0L, 0L, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__uset_cellWidth(this, l_cellWidth);
+        AllBinaryTiledLayer__uset_cellHeight(this, l_cellHeight);
+        AllBinaryTiledLayer__uset_halfWidth(this, jishr(jm_getWidth_0(this), 1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__uset_halfHeight(this, jishr(jm_getHeight_0(this), 1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__uset_halfCellWidth(this, jishr(l_cellWidth, 1L));
+        AllBinaryTiledLayer__uset_halfCellHeight(this, jishr(l_cellHeight, 1L));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryTiledLayer__new_5(p_dataId: long, p_width: long, p_height: long, p_cellWidth: long, p_cellHeight: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryTiledLayer__clinit();
+    this = jnew(jcid_AllBinaryTiledLayer, jsize_AllBinaryTiledLayer);
+    AllBinaryTiledLayer__init_5(this, p_dataId, p_width, p_height, p_cellWidth, p_cellHeight);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryTiledLayer__m_setCells_1__pA(this: long, p_mapTwoDArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_mapTwoDArray = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_rows = 0L;
+    var l_columns = 0L;
+    var l_col = 0L;
+    var jfirst_N70274 = false;
+    var l_row = 0L;
+    var jfirst_N70282 = false;
+    l_mapTwoDArray = p_mapTwoDArray;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_45a6bdb4eabf161c != 0L ? jls_45a6bdb4eabf161c : (jls_45a6bdb4eabf161c = jr_lit("Start: r: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jr_alen(l_mapTwoDArray));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_b044245b824808f2 != 0L ? jls_b044245b824808f2 : (jls_b044245b824808f2 = jr_lit(" c: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jr_alen(jr_aget(l_mapTwoDArray, 0L)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_aa21828ab1d2e1ad != 0L ? jls_aa21828ab1d2e1ad : (jls_aa21828ab1d2e1ad = jr_lit(" rows: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getRows_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_a1c3cadd6154dd50 != 0L ? jls_a1c3cadd6154dd50 : (jls_a1c3cadd6154dd50 = jr_lit(" columns: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getColumns_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = AllBinaryTiledLayer__uget_logUtil(this); jn_t1 = jm_toString_0(l_stringBuffer); jn_t2 = jr_str((jls_3b0a63ff07484ab0 != 0L ? jls_3b0a63ff07484ab0 : (jls_3b0a63ff07484ab0 = jr_lit("setCells")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_rows = jm_getRows_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_columns = jm_getColumns_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_col = 0L;
+        jfirst_N70274 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70274)) {
+                l_col = ((((l_col + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70274 = false;
+            if ((!(l_col < l_columns))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_row = 0L;
+                jfirst_N70282 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N70282)) {
+                        l_row = ((((l_row + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N70282 = false;
+                    if ((!(l_row < l_rows))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_setCell_3__hIIU(this, l_col, l_row, jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryTiledLayer__m_updateCells_3__pAII(this: long, p_mapTwoDArray: long, p_fromTileId: long, p_toTileId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_mapTwoDArray = 0L;
+    var l_fromTileId = 0L;
+    var l_toTileId = 0L;
+    var l_rows = 0L;
+    var l_columns = 0L;
+    var l_col = 0L;
+    var jfirst_N70632 = false;
+    var l_row = 0L;
+    var jfirst_N70640 = false;
+    l_mapTwoDArray = p_mapTwoDArray;
+    l_fromTileId = p_fromTileId;
+    l_toTileId = p_toTileId;
+    l_rows = jm_getRows_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_columns = jm_getColumns_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_col = 0L;
+        jfirst_N70632 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70632)) {
+                l_col = ((((l_col + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70632 = false;
+            if ((!(l_col < l_columns))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_row = 0L;
+                jfirst_N70640 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N70640)) {
+                        l_row = ((((l_row + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N70640 = false;
+                    if ((!(l_row < l_rows))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_fromTileId == jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col))) {
+                            jr_aset(jr_aget(l_mapTwoDArray, l_row), l_col, l_toTileId);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                jm_setCell_3__hIIU(this, l_col, l_row, jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col));
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryTiledLayer__m_getName_0(this: long) -> long {
+    jr_classNameOf(this)
+};
+func AllBinaryTiledLayer__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    0L
+};
+func AllBinaryTiledLayer__m_paintThreed_1__pO(this: long, p_graphics: long) -> long {
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    0L
+};
+func AllBinaryTiledLayer__m_getX2_0(this: long) -> long {
+    ((((AllBinaryTiledLayer__uget_x(this) + jm_getWidth_0(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func AllBinaryTiledLayer__m_getY2_0(this: long) -> long {
+    ((((AllBinaryTiledLayer__uget_y(this) + jm_getHeight_0(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func AllBinaryTiledLayer__m_getZ2_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    ((({ jn_t0 = AllBinaryTiledLayer__uget_z(this); jn_t1 = jm_getDepth_0(this); jladd(jn_t0, jn_t1) } &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func AllBinaryTiledLayer__m_getCellWidth_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_cellWidth(this)
+};
+func AllBinaryTiledLayer__m_getCellHeight_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_cellHeight(this)
+};
+func AllBinaryTiledLayer__m_getCell_2__pII(this: long, p_col: long, p_row: long) -> long {
+    var l_col = 0L;
+    var l_row = 0L;
+    l_col = p_col;
+    l_row = p_row;
+    (-1L)
+};
+func AllBinaryTiledLayer__m_getColumns_0(this: long) -> long {
+    (-1L)
+};
+func AllBinaryTiledLayer__m_getRows_0(this: long) -> long {
+    (-1L)
+};
+func AllBinaryTiledLayer__m_setCell_3__pIII(this: long, p_col: long, p_row: long, p_tileIndex: long) -> long {
+    var l_col = 0L;
+    var l_row = 0L;
+    var l_tileIndex = 0L;
+    l_col = p_col;
+    l_row = p_row;
+    l_tileIndex = p_tileIndex;
+    0L
+};
+func AllBinaryTiledLayer__m_getHalfWidth_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_halfWidth(this)
+};
+func AllBinaryTiledLayer__m_getHalfHeight_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_halfHeight(this)
+};
+func AllBinaryTiledLayer__m_getDataId_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_dataId(this)
+};
+func AllBinaryTiledLayer__m_getHalfCellWidth_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_halfCellWidth(this)
+};
+func AllBinaryTiledLayer__m_getHalfCellHeight_0(this: long) -> long {
+    AllBinaryTiledLayer__uget_halfCellHeight(this)
+};
+func AllBinaryTiledLayer__m_isOnTileLayer_2__pII(this: long, p_column: long, p_row: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_column = 0L;
+    var l_row = 0L;
+    l_column = p_column;
+    l_row = p_row;
+    if (((((jm_getColumns_0(this) > l_column) && (jm_getRows_0(this) > l_row)) && (l_row >= 0L)) && (l_column >= 0L))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryTiledLayer__m_getAnimatedTile_1__pI(this: long, p_animationTileIndex: long) -> long {
+    var l_animationTileIndex = 0L;
+    l_animationTileIndex = p_animationTileIndex;
+    l_animationTileIndex
+};
+

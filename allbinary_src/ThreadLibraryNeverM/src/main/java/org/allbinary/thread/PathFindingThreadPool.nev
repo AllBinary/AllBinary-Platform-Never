@@ -1,0 +1,127 @@
+# jpackage org.allbinary.thread
+# jclass PathFindingThreadPool extends ThreadPool
+var PathFindingThreadPool__sinit = 0L;
+var PathFindingThreadPool__sv_instance = 0L;
+func PathFindingThreadPool__sget_instance() -> long {
+    PathFindingThreadPool__clinit();
+    PathFindingThreadPool__sv_instance
+};
+func PathFindingThreadPool__sset_instance(v: long) -> long {
+    PathFindingThreadPool__clinit();
+    PathFindingThreadPool__sv_instance = v;
+    v
+};
+func PathFindingThreadPool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PathFindingThreadPool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathFindingThreadPool__sinit = 1L;
+        ThreadPool__clinit();
+        PathFindingThreadPool__sv_instance = PathFindingThreadPool__new_3(jr_str((jls_7a7acb48b5d1024d != 0L ? jls_7a7acb48b5d1024d : (jls_7a7acb48b5d1024d = jr_lit("PathFinding")))), 1L, 1L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingThreadPool__initFields(this: long) -> long {
+    0L
+};
+func PathFindingThreadPool__s_getInstance_0() -> long {
+    PathFindingThreadPool__clinit();
+    PathFindingThreadPool__sget_instance()
+};
+func PathFindingThreadPool__init_3(this: long, p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_poolName = 0L;
+    var l_numThreads = 0L;
+    var l_priority = 0L;
+    l_poolName = p_poolName;
+    l_numThreads = p_numThreads;
+    l_priority = p_priority;
+    ThreadPool__init_3(this, l_poolName, l_numThreads, ThreadPool__sget_NORMAL_PRIORITY());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathFindingThreadPool__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingThreadPool__new_3(p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PathFindingThreadPool__clinit();
+    this = jnew(jcid_PathFindingThreadPool, jsize_PathFindingThreadPool);
+    PathFindingThreadPool__init_3(this, p_poolName, p_numThreads, p_priority);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    l_task = p_task;
+    ThreadPool__m_runTaskWithPriority_1__hO(this, l_task);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingThreadPool__m_runTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    l_task = p_task;
+    ThreadPool__m_runTask_1__hO(this, l_task);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathFindingThreadPool__m_startTask_1__pO(this: long, p_task: long) -> long {
+    var l_task = 0L;
+    l_task = p_task;
+    0L
+};
+func PathFindingThreadPool__m_completedTask_1__pO(this: long, p_task: long) -> long {
+    var l_task = 0L;
+    l_task = p_task;
+    0L
+};
+

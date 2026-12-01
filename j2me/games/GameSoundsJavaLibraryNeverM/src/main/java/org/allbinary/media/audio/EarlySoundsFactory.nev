@@ -1,0 +1,115 @@
+# jpackage org.allbinary.media.audio
+# jclass EarlySoundsFactory extends BaseSoundsFactory
+var EarlySoundsFactory__sinit = 0L;
+var EarlySoundsFactory__sv_instance = 0L;
+func EarlySoundsFactory__sget_instance() -> long {
+    EarlySoundsFactory__clinit();
+    EarlySoundsFactory__sv_instance
+};
+func EarlySoundsFactory__sset_instance(v: long) -> long {
+    EarlySoundsFactory__clinit();
+    EarlySoundsFactory__sv_instance = v;
+    v
+};
+func EarlySoundsFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EarlySoundsFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EarlySoundsFactory__sinit = 1L;
+        BaseSoundsFactory__clinit();
+        EarlySoundsFactory__sv_instance = EarlySoundsFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EarlySoundsFactory__initFields(this: long) -> long {
+    0L
+};
+func EarlySoundsFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BaseSoundsFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = EarlySoundsFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EarlySoundsFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EarlySoundsFactory__clinit();
+    this = jnew(jcid_EarlySoundsFactory, jsize_EarlySoundsFactory);
+    EarlySoundsFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EarlySoundsFactory__m_getSoundInterfaceArray_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_soundInterfaceArray = 0L;
+    var l_index = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_soundInterfaceArray = jr_newArray(2L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        { jn_t0 = ((((l_index = (((l_index + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = SelectSound__s_getInstance_0(); jr_aset(l_soundInterfaceArray, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = ((((l_index = (((l_index + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = ErrorSound__s_getInstance_0(); jr_aset(l_soundInterfaceArray, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_soundInterfaceArray;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EarlySoundsFactory__s_getInstance_0() -> long {
+    EarlySoundsFactory__clinit();
+    EarlySoundsFactory__sget_instance()
+};
+

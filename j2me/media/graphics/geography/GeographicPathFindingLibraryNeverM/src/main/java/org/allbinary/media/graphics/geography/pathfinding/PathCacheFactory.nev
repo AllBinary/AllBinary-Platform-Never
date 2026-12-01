@@ -1,0 +1,198 @@
+# jpackage org.allbinary.media.graphics.geography.pathfinding
+# jclass PathCacheFactory extends Object
+# jfield PathCacheFactory basicArrayListUtil hashtable
+var PathCacheFactory__sinit = 0L;
+var PathCacheFactory__sv_pathFactory = 0L;
+func PathCacheFactory__sget_pathFactory() -> long {
+    PathCacheFactory__clinit();
+    PathCacheFactory__sv_pathFactory
+};
+func PathCacheFactory__sset_pathFactory(v: long) -> long {
+    PathCacheFactory__clinit();
+    PathCacheFactory__sv_pathFactory = v;
+    v
+};
+func PathCacheFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PathCacheFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathCacheFactory__sinit = 1L;
+        Object__clinit();
+        PathCacheFactory__sv_pathFactory = PathCacheFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PathCacheFactory__uset_basicArrayListUtil(this, BasicArrayListUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathCacheFactory__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PathCacheFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PathCacheFactory__clinit();
+    this = jnew(jcid_PathCacheFactory, jsize_PathCacheFactory);
+    PathCacheFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__s_getInstance_0() -> long {
+    PathCacheFactory__clinit();
+    PathCacheFactory__sget_pathFactory()
+};
+func PathCacheFactory__m_getSize_0(this: long) -> long {
+    jm_size_0(PathCacheFactory__uget_hashtable(this))
+};
+func PathCacheFactory__m_add_2__pOO(this: long, p_pathId: long, p_list: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pathId = 0L;
+    var l_list = 0L;
+    l_pathId = p_pathId;
+    l_list = p_list;
+    jm_put_2__hOO(PathCacheFactory__uget_hashtable(this), l_pathId, l_list);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__m_remove_1__pO(this: long, p_pathId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pathId = 0L;
+    l_pathId = p_pathId;
+    jm_remove_1__hO(PathCacheFactory__uget_hashtable(this), l_pathId);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__m_removeAll_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_clear_0(PathCacheFactory__uget_hashtable(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(PathCacheFactory__uget_hashtable(this)) > 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_f4d48787b3b1f03b != 0L ? jls_f4d48787b3b1f03b : (jls_f4d48787b3b1f03b = jr_lit("Did not clear"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PathCacheFactory__m_getOrCreate_1__pO(this: long, p_pathIdInteger: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pathIdInteger = 0L;
+    var l_listCanBeNull = 0L;
+    l_pathIdInteger = p_pathIdInteger;
+    l_listCanBeNull = jm_get_1__hO(PathCacheFactory__uget_hashtable(this), l_pathIdInteger);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_listCanBeNull == 0L)) {
+            l_listCanBeNull = jm_getImmutableInstance_0(PathCacheFactory__uget_basicArrayListUtil(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_listCanBeNull;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

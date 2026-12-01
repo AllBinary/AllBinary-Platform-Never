@@ -1,0 +1,239 @@
+# jpackage org.allbinary.android
+# jclass AndroidServicesUtil extends Object
+# jfield AndroidServicesUtil logUtil resourceUtil SERVICE_LIMIT_MAX IS_SERVICE_RUNNING SERVICE_NOT_FOUND_RUNNING
+var AndroidServicesUtil__sinit = 0L;
+var AndroidServicesUtil__sv_instance = 0L;
+func AndroidServicesUtil__sget_instance() -> long {
+    AndroidServicesUtil__clinit();
+    AndroidServicesUtil__sv_instance
+};
+func AndroidServicesUtil__sset_instance(v: long) -> long {
+    AndroidServicesUtil__clinit();
+    AndroidServicesUtil__sv_instance = v;
+    v
+};
+func AndroidServicesUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AndroidServicesUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidServicesUtil__sinit = 1L;
+        Object__clinit();
+        AndroidServicesUtil__sv_instance = AndroidServicesUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidServicesUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidServicesUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidServicesUtil__uset_resourceUtil(this, ResourceUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidServicesUtil__uset_SERVICE_LIMIT_MAX(this, 1000L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidServicesUtil__uset_IS_SERVICE_RUNNING(this, jr_str((jls_1830a4d9f7877e46 != 0L ? jls_1830a4d9f7877e46 : (jls_1830a4d9f7877e46 = jr_lit("isServiceRunning")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AndroidServicesUtil__uset_SERVICE_NOT_FOUND_RUNNING(this, jr_str((jls_2ad5ca5f9a51d587 != 0L ? jls_2ad5ca5f9a51d587 : (jls_2ad5ca5f9a51d587 = jr_lit("Service not found Running: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidServicesUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AndroidServicesUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidServicesUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AndroidServicesUtil__clinit();
+    this = jnew(jcid_AndroidServicesUtil, jsize_AndroidServicesUtil);
+    AndroidServicesUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AndroidServicesUtil__s_getInstance_0() -> long {
+    AndroidServicesUtil__clinit();
+    AndroidServicesUtil__sget_instance()
+};
+func AndroidServicesUtil__m_isServiceRunning_1__pS(this: long, p_name: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_name = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_activityManager = 0L;
+    var l_runningServicesList = 0L;
+    var l_runningServiceInfo = 0L;
+    var l_serviceComponent = 0L;
+    var l_serviceName = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N77343 = false;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_name = p_name;
+    l_activityManager = { jn_t0 = jm_getContext_0(AndroidServicesUtil__uget_resourceUtil(this)); jn_t1 = Context__sget_ACTIVITY_SERVICE(); jm_getSystemService_1__hU(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_runningServicesList = jm_getRunningServices_1__hI(l_activityManager, AndroidServicesUtil__uget_SERVICE_LIMIT_MAX(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_runningServiceInfo = 0L;
+        l_serviceComponent = 0L;
+        l_serviceName = 0L;
+        l_size = jm_size_0(l_runningServicesList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N77343 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N77343)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N77343 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_runningServiceInfo = jm_get_1__hI(l_runningServicesList, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_serviceComponent = jgetf_service(l_runningServiceInfo);
+                l_serviceName = jm_toString_0(l_serviceComponent);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_indexOf_1__hS(l_serviceName, l_name) >= 0L)) {
+                    jn_ret = 1L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = AndroidServicesUtil__uget_logUtil(this); jn_t3 = jr_concat(AndroidServicesUtil__uget_SERVICE_NOT_FOUND_RUNNING(this), l_name); jn_t4 = AndroidServicesUtil__uget_IS_SERVICE_RUNNING(this); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

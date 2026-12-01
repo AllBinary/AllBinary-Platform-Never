@@ -1,0 +1,146 @@
+# jpackage org.allbinary.business.user.commerce.inventory.order
+# jclass OrderProcessorUtil extends Object
+# jfield OrderProcessorUtil ORDER_PROCESSED
+var OrderProcessorUtil__sinit = 0L;
+var OrderProcessorUtil__sv_instance = 0L;
+func OrderProcessorUtil__sget_instance() -> long {
+    OrderProcessorUtil__clinit();
+    OrderProcessorUtil__sv_instance
+};
+func OrderProcessorUtil__sset_instance(v: long) -> long {
+    OrderProcessorUtil__clinit();
+    OrderProcessorUtil__sv_instance = v;
+    v
+};
+func OrderProcessorUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OrderProcessorUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OrderProcessorUtil__sinit = 1L;
+        Object__clinit();
+        OrderProcessorUtil__sv_instance = OrderProcessorUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderProcessorUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    OrderProcessorUtil__uset_ORDER_PROCESSED(this, jr_str((jls_d6bbbd58f991351a != 0L ? jls_d6bbbd58f991351a : (jls_d6bbbd58f991351a = jr_lit("Order Processed")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderProcessorUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = OrderProcessorUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderProcessorUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OrderProcessorUtil__clinit();
+    this = jnew(jcid_OrderProcessorUtil, jsize_OrderProcessorUtil);
+    OrderProcessorUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OrderProcessorUtil__s_getInstance_0() -> long {
+    OrderProcessorUtil__clinit();
+    OrderProcessorUtil__sget_instance()
+};
+func OrderProcessorUtil__m_process_2__pSO(this: long, p_userName: long, p_order: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_userName = 0L;
+    var l_order = 0L;
+    var l_orderItems = 0L;
+    var l_orderHistory = 0L;
+    l_userName = p_userName;
+    l_order = p_order;
+    l_orderItems = OrderItemsEntity__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_orderHistory = OrderHistoryEntity__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setId_1__hS(l_order, jm_getNext_0(OrderIdGenerator__new_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_insert_2(l_orderItems, l_userName, jr_strOf(l_order));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_insert_2(l_orderHistory, l_userName, jr_strOf(l_order));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = OrderProcessorUtil__uget_ORDER_PROCESSED(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

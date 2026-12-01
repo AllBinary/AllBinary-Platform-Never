@@ -1,0 +1,126 @@
+# jpackage org.allbinary.android.input.motion
+# jclass AllAnalogControllerVisitor extends AnalogControllerVisitor
+var AllAnalogControllerVisitor__sinit = 0L;
+func AllAnalogControllerVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllAnalogControllerVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllAnalogControllerVisitor__sinit = 1L;
+        AnalogControllerVisitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllAnalogControllerVisitor__initFields(this: long) -> long {
+    0L
+};
+func AllAnalogControllerVisitor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AnalogControllerVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AllAnalogControllerVisitor__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllAnalogControllerVisitor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllAnalogControllerVisitor__clinit();
+    this = jnew(jcid_AllAnalogControllerVisitor, jsize_AllAnalogControllerVisitor);
+    AllAnalogControllerVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllAnalogControllerVisitor__m_process_2__pOO(this: long, p_allbinaryLayerManager: long, p_analogLocationInputProcessor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allbinaryLayerManager = 0L;
+    var l_analogLocationInputProcessor = 0L;
+    var l_analogLocationInputList = 0L;
+    var l_analogLocationInput = 0L;
+    var l_index = 0L;
+    var jfirst_N68345 = false;
+    l_allbinaryLayerManager = p_allbinaryLayerManager;
+    l_analogLocationInputProcessor = p_analogLocationInputProcessor;
+    l_analogLocationInputList = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_analogLocationInput = 0L;
+        l_index = ((((jm_size_0(l_analogLocationInputList) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N68345 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68345)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68345 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_analogLocationInput = jm_get_1__hI(l_analogLocationInputList, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

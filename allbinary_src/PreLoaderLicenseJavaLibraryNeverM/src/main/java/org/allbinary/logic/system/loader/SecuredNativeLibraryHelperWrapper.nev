@@ -1,0 +1,73 @@
+# jpackage org.allbinary.logic.system.loader
+# jclass SecuredNativeLibraryHelperWrapper extends NativeLibraryHelperWrapper
+# jfield SecuredNativeLibraryHelperWrapper securedNativeLibraryInterface
+var SecuredNativeLibraryHelperWrapper__sinit = 0L;
+func SecuredNativeLibraryHelperWrapper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SecuredNativeLibraryHelperWrapper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SecuredNativeLibraryHelperWrapper__sinit = 1L;
+        NativeLibraryHelperWrapper__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SecuredNativeLibraryHelperWrapper__initFields(this: long) -> long {
+    0L
+};
+func SecuredNativeLibraryHelperWrapper__init_1(this: long, p_securedNativeLibraryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_securedNativeLibraryInterface = 0L;
+    l_securedNativeLibraryInterface = p_securedNativeLibraryInterface;
+    NativeLibraryHelperWrapper__init_1(this, jm_getLibraryName_0(l_securedNativeLibraryInterface));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SecuredNativeLibraryHelperWrapper__initFields(this);
+        SecuredNativeLibraryHelperWrapper__uset_securedNativeLibraryInterface(this, l_securedNativeLibraryInterface);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SecuredNativeLibraryHelperWrapper__new_1(p_securedNativeLibraryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SecuredNativeLibraryHelperWrapper__clinit();
+    this = jnew(jcid_SecuredNativeLibraryHelperWrapper, jsize_SecuredNativeLibraryHelperWrapper);
+    SecuredNativeLibraryHelperWrapper__init_1(this, p_securedNativeLibraryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SecuredNativeLibraryHelperWrapper__m_unlock_1__pO(this: long, p_abeClientInformation: long) -> long {
+    var l_abeClientInformation = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    { jn_t2 = SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this); jn_t3 = { jn_t0 = AbKeys__s_getInstance_0(); jn_t1 = jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this)); jm_getKey_2__hOS(jn_t0, l_abeClientInformation, jn_t1) }; jm_unlock_1__hS(jn_t2, jn_t3) }
+};
+

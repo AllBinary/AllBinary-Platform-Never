@@ -1,0 +1,190 @@
+# jpackage org.allbinary.graphics.opengles.renderer
+# jclass EmulatorCustomRenderer extends Object
+# jfield EmulatorCustomRenderer logUtil commonStrings renderStrings
+var EmulatorCustomRenderer__sinit = 0L;
+func EmulatorCustomRenderer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EmulatorCustomRenderer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmulatorCustomRenderer__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmulatorCustomRenderer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    EmulatorCustomRenderer__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmulatorCustomRenderer__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        EmulatorCustomRenderer__uset_renderStrings(this, RendererStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmulatorCustomRenderer__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = EmulatorCustomRenderer__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmulatorCustomRenderer__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EmulatorCustomRenderer__clinit();
+    this = jnew(jcid_EmulatorCustomRenderer, jsize_EmulatorCustomRenderer);
+    EmulatorCustomRenderer__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO(this: long, p_gl: long, p_eglConfig: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gl = 0L;
+    var l_eglConfig = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_initEmulatorFactory = 0L;
+    var l_WAIT_FOR_EMULATOR = 0L;
+    var l_e = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_gl = p_gl;
+    l_eglConfig = p_eglConfig;
+    { jn_t0 = EmulatorCustomRenderer__uget_logUtil(this); jn_t1 = jgetf_START(EmulatorCustomRenderer__uget_commonStrings(this)); jn_t2 = jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_initEmulatorFactory = InitEmulatorFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(jm_isInitEmulator_0(l_initEmulatorFactory)) != 0L)) {
+            while (jn_flow == 0) {
+                l_WAIT_FOR_EMULATOR = jr_str((jls_e570d7ad4cd33fbd != 0L ? jls_e570d7ad4cd33fbd : (jls_e570d7ad4cd33fbd = jr_lit("Waiting on Emulator Initialization"))));
+                while (jn_flow == 0 && (jnot(jm_isInitEmulator_0(l_initEmulatorFactory)) != 0L)) {
+                    PreLogUtil__s_put_3__hSOS(l_WAIT_FOR_EMULATOR, this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        Thread__s_sleep_1__hI(180L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                l_e = jexc;
+                jexc = 0L;
+                { jn_t3 = EmulatorCustomRenderer__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings(this)); jn_t5 = jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)); jm_put_4__hSOSU(jn_t3, jn_t4, this, jn_t5, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

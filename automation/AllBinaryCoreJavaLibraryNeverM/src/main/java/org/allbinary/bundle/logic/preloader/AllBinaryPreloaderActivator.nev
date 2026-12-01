@@ -1,0 +1,264 @@
+# jpackage org.allbinary.bundle.logic.preloader
+# jclass AllBinaryPreloaderActivator extends Object implements BundleActivator
+# jfield AllBinaryPreloaderActivator logUtil commonStrings
+var AllBinaryPreloaderActivator__sinit = 0L;
+var AllBinaryPreloaderActivator__sv_context = 0L;
+func AllBinaryPreloaderActivator__sget_context() -> long {
+    AllBinaryPreloaderActivator__clinit();
+    AllBinaryPreloaderActivator__sv_context
+};
+func AllBinaryPreloaderActivator__sset_context(v: long) -> long {
+    AllBinaryPreloaderActivator__clinit();
+    AllBinaryPreloaderActivator__sv_context = v;
+    v
+};
+var AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME = 0L;
+func AllBinaryPreloaderActivator__sget_CRYPT_REGISTRY_NAME() -> long {
+    AllBinaryPreloaderActivator__clinit();
+    AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME
+};
+func AllBinaryPreloaderActivator__sset_CRYPT_REGISTRY_NAME(v: long) -> long {
+    AllBinaryPreloaderActivator__clinit();
+    AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME = v;
+    v
+};
+func AllBinaryPreloaderActivator__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryPreloaderActivator__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryPreloaderActivator__sinit = 1L;
+        Object__clinit();
+        AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME = jr_str((jls_345dca81968b52a3 != 0L ? jls_345dca81968b52a3 : (jls_345dca81968b52a3 = jr_lit("bundle.abcs.logic.system.loader.CryptService"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryPreloaderActivator__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllBinaryPreloaderActivator__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryPreloaderActivator__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryPreloaderActivator__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryPreloaderActivator__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryPreloaderActivator__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryPreloaderActivator__clinit();
+    this = jnew(jcid_AllBinaryPreloaderActivator, jsize_AllBinaryPreloaderActivator);
+    AllBinaryPreloaderActivator__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryPreloaderActivator__s_getBundleContext_0() -> long {
+    AllBinaryPreloaderActivator__clinit();
+    AllBinaryPreloaderActivator__sget_context()
+};
+func AllBinaryPreloaderActivator__m_start_1__pO(this: long, p_context: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_context = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_e = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_context = p_context;
+    while (jn_flow == 0) {
+        { jn_t0 = AllBinaryPreloaderActivator__uget_logUtil(this); jn_t1 = jgetf_START(AllBinaryPreloaderActivator__uget_commonStrings(this)); jn_t2 = jr_str((jls_04b78e6335d0dfb3 != 0L ? jls_04b78e6335d0dfb3 : (jls_04b78e6335d0dfb3 = jr_lit("start")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            AllBinaryPreloaderActivator__sset_context(l_context);
+            jm_registerAsService_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        { jn_t3 = AllBinaryPreloaderActivator__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(AllBinaryPreloaderActivator__uget_commonStrings(this)); jn_t5 = jr_str((jls_04b78e6335d0dfb3 != 0L ? jls_04b78e6335d0dfb3 : (jls_04b78e6335d0dfb3 = jr_lit("start")))); jm_put_4__hSOSU(jn_t3, jn_t4, this, jn_t5, l_e) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryPreloaderActivator__m_registerAsService_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_properties = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_serviceRegistration = 0L;
+    var l_serviceReference = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_properties = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_serviceRegistration = { jn_t0 = AllBinaryPreloaderActivator__sget_context(); jn_t1 = AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME(this); jn_t2 = CryptServiceFactory__new_0(); jm_registerService_3__hSOO(jn_t0, jn_t1, jn_t2, l_properties) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_serviceReference = jm_getReference_0(l_serviceRegistration);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_serviceReference = { jn_t3 = AllBinaryPreloaderActivator__sget_context(); jn_t4 = AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME(this); jm_getServiceReference_1__hS(jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_serviceReference == 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_8cba30d02b94cf80 != 0L ? jls_8cba30d02b94cf80 : (jls_8cba30d02b94cf80 = jr_lit("No Such Service Reference"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryPreloaderActivator__m_stop_1__pO(this: long, p_context: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_context = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_context = p_context;
+    { jn_t0 = AllBinaryPreloaderActivator__uget_logUtil(this); jn_t1 = jgetf_START(AllBinaryPreloaderActivator__uget_commonStrings(this)); jn_t2 = jr_str((jls_acf2527e1d2145bb != 0L ? jls_acf2527e1d2145bb : (jls_acf2527e1d2145bb = jr_lit("stop")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

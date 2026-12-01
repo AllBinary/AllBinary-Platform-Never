@@ -1,0 +1,151 @@
+# jpackage org.allbinary.animation
+# jclass VectorExplosionAnimationFactory extends Object implements ProceduralAnimationInterfaceFactoryInterface
+# jfield VectorExplosionAnimationFactory vectorExplosionGenerator basicColor animationBehaviorFactory
+var VectorExplosionAnimationFactory__sinit = 0L;
+func VectorExplosionAnimationFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VectorExplosionAnimationFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionAnimationFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionAnimationFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    VectorExplosionAnimationFactory__uset_vectorExplosionGenerator(this, VectorExplosionGenerator__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionAnimationFactory__uset_basicColor(this, jgetf_WHITE(BasicColorFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionAnimationFactory__init_2(this: long, p_basicColor: long, p_animationBehaviorFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicColor = 0L;
+    var l_animationBehaviorFactory = 0L;
+    l_basicColor = p_basicColor;
+    l_animationBehaviorFactory = p_animationBehaviorFactory;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionAnimationFactory__initFields(this);
+        VectorExplosionAnimationFactory__uset_animationBehaviorFactory(this, l_animationBehaviorFactory);
+        jm_setBasicColorP_1__hO(this, l_basicColor);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionAnimationFactory__new_2(p_basicColor: long, p_animationBehaviorFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VectorExplosionAnimationFactory__clinit();
+    this = jnew(jcid_VectorExplosionAnimationFactory, jsize_VectorExplosionAnimationFactory);
+    VectorExplosionAnimationFactory__init_2(this, p_basicColor, p_animationBehaviorFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO(this: long, p_animationInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_animationInterface = 0L;
+    var l_vectorRotationAnimationInterface = 0L;
+    var l_frame = 0L;
+    var l_framePoints = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_points = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_animationInterface = p_animationInterface;
+    l_vectorRotationAnimationInterface = l_animationInterface;
+    l_frame = jm_getFrame_0(l_vectorRotationAnimationInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_framePoints = jm_getPoints_1__hI(l_vectorRotationAnimationInterface, l_frame);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_points = { jn_t0 = VectorExplosionAnimationFactory__uget_vectorExplosionGenerator(this); jn_t1 = jgetf_ROTATION(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator(this)); jm_getInstance_3__hAIU(jn_t0, l_framePoints, 6L, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = { jn_t2 = jm_getBasicColorP_0(this); jn_t3 = jm_getOrCreateInstance_0(VectorExplosionAnimationFactory__uget_animationBehaviorFactory(this)); VectorRotationAnimation__new_3(l_points, jn_t2, jn_t3) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionAnimationFactory__m_setBasicColorP_1__pO(this: long, p_basicColor: long) -> long {
+    var l_basicColor = 0L;
+    l_basicColor = p_basicColor;
+    VectorExplosionAnimationFactory__uset_basicColor(this, l_basicColor);
+    0L
+};
+func VectorExplosionAnimationFactory__m_getBasicColorP_0(this: long) -> long {
+    VectorExplosionAnimationFactory__uget_basicColor(this)
+};
+

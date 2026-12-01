@@ -1,0 +1,161 @@
+# jpackage org.allbinary.animation.image
+# jclass ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation
+# jfield ImageArrayRotationAnimation expectedTotalFrames
+var ImageArrayRotationAnimation__sinit = 0L;
+func ImageArrayRotationAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageArrayRotationAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArrayRotationAnimation__sinit = 1L;
+        ImageArrayBaseRotationAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationAnimation__initFields(this: long) -> long {
+    0L
+};
+func ImageArrayRotationAnimation__s_createAnimation_2__pOO(p_anyType: long, p_animationBehavior: long) -> long {
+    var l_anyType = 0L;
+    var l_animationBehavior = 0L;
+    var l_imageRotationAnimationInfo = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    ImageArrayRotationAnimation__clinit();
+    l_anyType = p_anyType;
+    l_animationBehavior = p_animationBehavior;
+    l_imageRotationAnimationInfo = l_anyType;
+    { jn_t0 = jm_getImageArray_0(l_imageRotationAnimationInfo); jn_t1 = jm_getAngleInfoP_0(l_imageRotationAnimationInfo); jn_t2 = jm_getTotalAngle_0(l_imageRotationAnimationInfo); ImageArrayRotationAnimation__new_4(jn_t0, jn_t1, jn_t2, l_animationBehavior) }
+};
+func ImageArrayRotationAnimation__init_4(this: long, p_imageArray: long, p_angleInfo: long, p_totalAngle: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageArray = 0L;
+    var l_angleInfo = 0L;
+    var l_totalAngle = 0L;
+    var l_animationBehavior = 0L;
+    l_imageArray = p_imageArray;
+    l_angleInfo = p_angleInfo;
+    l_totalAngle = p_totalAngle;
+    l_animationBehavior = p_animationBehavior;
+    ImageArrayBaseRotationAnimation__init_3(this, l_imageArray, l_angleInfo, l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageArrayRotationAnimation__initFields(this);
+        jm_initImageArray_3__hAOI(this, l_imageArray, l_angleInfo, l_totalAngle);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationAnimation__new_4(p_imageArray: long, p_angleInfo: long, p_totalAngle: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageArrayRotationAnimation__clinit();
+    this = jnew(jcid_ImageArrayRotationAnimation, jsize_ImageArrayRotationAnimation);
+    ImageArrayRotationAnimation__init_4(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationAnimation__m_initImageArray_3__pAOI(this: long, p_imageArray: long, p_angleInfo: long, p_totalAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageArray = 0L;
+    var l_angleInfo = 0L;
+    var l_totalAngle = 0L;
+    l_imageArray = p_imageArray;
+    l_angleInfo = p_angleInfo;
+    l_totalAngle = p_totalAngle;
+    ImageArrayRotationAnimation__uset_expectedTotalFrames(this, jidiv(l_totalAngle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(ImageArrayRotationAnimation__uget_angleInfo(this)))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo(this), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((ImageArrayRotationAnimation__uget_expectedTotalFrames(this) != jm_getSize_0(this))) {
+            jthrow(Exception__new_1(jr_str((jls_153f42929c9ff96b != 0L ? jls_153f42929c9ff96b : (jls_153f42929c9ff96b = jr_lit("Wrong Number of Frames"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageArrayRotationAnimation__m_setImageArray_1__pA(this: long, p_imageArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageArray = 0L;
+    l_imageArray = p_imageArray;
+    ImageArrayBaseRotationAnimation__m_setImageArray_1__hA(this, l_imageArray);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo(this), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

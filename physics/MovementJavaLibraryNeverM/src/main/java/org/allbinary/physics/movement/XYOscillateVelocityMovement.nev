@@ -1,0 +1,133 @@
+# jpackage org.allbinary.physics.movement
+# jclass XYOscillateVelocityMovement extends BasicConstantVelocityMovement
+# jfield XYOscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+var XYOscillateVelocityMovement__sinit = 0L;
+func XYOscillateVelocityMovement__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((XYOscillateVelocityMovement__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XYOscillateVelocityMovement__sinit = 1L;
+        BasicConstantVelocityMovement__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XYOscillateVelocityMovement__initFields(this: long) -> long {
+    0L
+};
+func XYOscillateVelocityMovement__init_3(this: long, p_speedBasicDecimal: long, p_oscillateMin: long, p_oscillateMax: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_speedBasicDecimal = 0L;
+    var l_oscillateMin = 0L;
+    var l_oscillateMax = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_speedBasicDecimal = p_speedBasicDecimal;
+    l_oscillateMin = p_oscillateMin;
+    l_oscillateMax = p_oscillateMax;
+    BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, { jn_t0 = (((jm_getUnscaled_0(l_speedBasicDecimal) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = (((jm_getUnscaled_0(l_speedBasicDecimal) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); VelocityProperties__new_2(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        XYOscillateVelocityMovement__initFields(this);
+        XYOscillateVelocityMovement__uset_oscillateMin(this, l_oscillateMin);
+        XYOscillateVelocityMovement__uset_oscillateMax(this, l_oscillateMax);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XYOscillateVelocityMovement__new_3(p_speedBasicDecimal: long, p_oscillateMin: long, p_oscillateMax: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    XYOscillateVelocityMovement__clinit();
+    this = jnew(jcid_XYOscillateVelocityMovement, jsize_XYOscillateVelocityMovement);
+    XYOscillateVelocityMovement__init_3(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func XYOscillateVelocityMovement__m_process_1__pO(this: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layer = 0L;
+    l_layer = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(this, l_layer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((XYOscillateVelocityMovement__uget_oscillate(this) < XYOscillateVelocityMovement__uget_oscillateMin(this))) {
+            XYOscillateVelocityMovement__uset_oscillatePositive(this, 1L);
+            jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(this)), 3000L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((XYOscillateVelocityMovement__uget_oscillate(this) > XYOscillateVelocityMovement__uget_oscillateMax(this))) {
+            XYOscillateVelocityMovement__uset_oscillatePositive(this, 0L);
+            jm_subtractint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(this)), 3000L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((XYOscillateVelocityMovement__uget_oscillatePositive(this) != 0L)) {
+            XYOscillateVelocityMovement__uset_oscillate(this, ((((XYOscillateVelocityMovement__uget_oscillate(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 5000L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            XYOscillateVelocityMovement__uset_oscillate(this, ((((XYOscillateVelocityMovement__uget_oscillate(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 5000L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

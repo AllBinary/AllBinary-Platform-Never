@@ -1,0 +1,322 @@
+# jpackage org.allbinary.business.context.modules.storefront.statistics.orders.history
+# jclass StoreFrontOrdersHistoryStatistics extends Object implements StoreFrontOrdersHistoryStatisticsInterface
+# jfield StoreFrontOrdersHistoryStatistics numberOfOrdersLong subTotalMoney shippingCostMoney taxesMoney totalMoney
+var StoreFrontOrdersHistoryStatistics__sinit = 0L;
+func StoreFrontOrdersHistoryStatistics__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StoreFrontOrdersHistoryStatistics__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontOrdersHistoryStatistics__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontOrdersHistoryStatistics__initFields(this: long) -> long {
+    0L
+};
+func StoreFrontOrdersHistoryStatistics__init_1(this: long, p_storeFrontInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_storeFrontInterface = 0L;
+    var l_orderHistoryEntityInterface = 0L;
+    var l_orderHistoryInterfaceVector = 0L;
+    var l_numberOfOrders = 0L;
+    var l_orderHistoryInterface = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N71042 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_storeFrontInterface = p_storeFrontInterface;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontOrdersHistoryStatistics__initFields(this);
+        StoreFrontOrdersHistoryStatistics__uset_subTotalMoney(this, Money__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontOrdersHistoryStatistics__uset_shippingCostMoney(this, Money__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontOrdersHistoryStatistics__uset_taxesMoney(this, Money__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontOrdersHistoryStatistics__uset_totalMoney(this, Money__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_orderHistoryEntityInterface = OrderHistoryEntityFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_orderHistoryInterfaceVector = jm_getStoreOrders_1__hO(l_orderHistoryEntityInterface, l_storeFrontInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_numberOfOrders = 0L;
+        l_orderHistoryInterface = 0L;
+        l_size = jm_size_0(l_orderHistoryInterfaceVector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N71042 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71042)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71042 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_orderHistoryInterface = jm_get_1__hI(l_orderHistoryInterfaceVector, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_numberOfOrders = jladd(l_numberOfOrders, 1L);
+                { jn_t0 = StoreFrontOrdersHistoryStatistics__uget_subTotalMoney(this); jn_t1 = jm_getSubTotal_0(l_orderHistoryInterface); jm_add_1__hU(jn_t0, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = StoreFrontOrdersHistoryStatistics__uget_shippingCostMoney(this); jn_t3 = jm_getShippingCost_0(l_orderHistoryInterface); jm_add_1__hU(jn_t2, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = StoreFrontOrdersHistoryStatistics__uget_taxesMoney(this); jn_t5 = jm_getTaxes_0(l_orderHistoryInterface); jm_add_1__hU(jn_t4, jn_t5) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t6 = StoreFrontOrdersHistoryStatistics__uget_totalMoney(this); jn_t7 = jm_getTotal_0(l_orderHistoryInterface); jm_add_1__hU(jn_t6, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StoreFrontOrdersHistoryStatistics__uset_numberOfOrdersLong(this, Long__new_1(l_numberOfOrders));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontOrdersHistoryStatistics__new_1(p_storeFrontInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StoreFrontOrdersHistoryStatistics__clinit();
+    this = jnew(jcid_StoreFrontOrdersHistoryStatistics, jsize_StoreFrontOrdersHistoryStatistics);
+    StoreFrontOrdersHistoryStatistics__init_1(this, p_storeFrontInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontOrdersHistoryStatistics__m_getNumberOfOrders_0(this: long) -> long {
+    StoreFrontOrdersHistoryStatistics__uget_numberOfOrdersLong(this)
+};
+func StoreFrontOrdersHistoryStatistics__m_getSubTotal_0(this: long) -> long {
+    StoreFrontOrdersHistoryStatistics__uget_subTotalMoney(this)
+};
+func StoreFrontOrdersHistoryStatistics__m_getShippingCost_0(this: long) -> long {
+    StoreFrontOrdersHistoryStatistics__uget_shippingCostMoney(this)
+};
+func StoreFrontOrdersHistoryStatistics__m_getTaxes_0(this: long) -> long {
+    StoreFrontOrdersHistoryStatistics__uget_taxesMoney(this)
+};
+func StoreFrontOrdersHistoryStatistics__m_getTotal_0(this: long) -> long {
+    StoreFrontOrdersHistoryStatistics__uget_totalMoney(this)
+};
+func StoreFrontOrdersHistoryStatistics__m_toHashMap_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_storeFrontOrdersHistoryStatisticsData = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_storeFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jgetf_NUMBEROFORDERS(l_storeFrontOrdersHistoryStatisticsData); jn_t1 = jm_toString_0(jm_getNumberOfOrders_0(this)); jm_put_2__hSS(l_hashMap, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = jgetf_SUBTOTAL(l_storeFrontOrdersHistoryStatisticsData); jn_t3 = jm_toString_0(jm_getSubTotal_0(this)); jm_put_2__hSS(l_hashMap, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = jgetf_SHIPPINGCOST(l_storeFrontOrdersHistoryStatisticsData); jn_t5 = jm_toString_0(jm_getShippingCost_0(this)); jm_put_2__hSS(l_hashMap, jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t6 = jgetf_TAXES(l_storeFrontOrdersHistoryStatisticsData); jn_t7 = jm_toString_0(jm_getTaxes_0(this)); jm_put_2__hSS(l_hashMap, jn_t6, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t8 = jgetf_TOTAL(l_storeFrontOrdersHistoryStatisticsData); jn_t9 = jm_toString_0(jm_getTotal_0(this)); jm_put_2__hSS(l_hashMap, jn_t8, jn_t9) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StoreFrontOrdersHistoryStatistics__m_toVector_0(this: long) -> long {
+    0L
+};
+func StoreFrontOrdersHistoryStatistics__m_getKey_0(this: long) -> long {
+    0L
+};
+

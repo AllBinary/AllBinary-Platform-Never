@@ -1,0 +1,369 @@
+# jpackage org.allbinary.logic.communication.smtp.queue
+# jclass BasicEmailQueue extends BasicQueue implements EmailQueueInterface
+# jfield BasicEmailQueue logUtil
+var BasicEmailQueue__sinit = 0L;
+var BasicEmailQueue__sv_instance = 0L;
+func BasicEmailQueue__sget_instance() -> long {
+    BasicEmailQueue__clinit();
+    BasicEmailQueue__sv_instance
+};
+func BasicEmailQueue__sset_instance(v: long) -> long {
+    BasicEmailQueue__clinit();
+    BasicEmailQueue__sv_instance = v;
+    v
+};
+var BasicEmailQueue__sv_basicEmailQueue = 0L;
+func BasicEmailQueue__sget_basicEmailQueue() -> long {
+    BasicEmailQueue__clinit();
+    BasicEmailQueue__sv_basicEmailQueue
+};
+func BasicEmailQueue__sset_basicEmailQueue(v: long) -> long {
+    BasicEmailQueue__clinit();
+    BasicEmailQueue__sv_basicEmailQueue = v;
+    v
+};
+func BasicEmailQueue__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicEmailQueue__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicEmailQueue__sinit = 1L;
+        BasicQueue__clinit();
+        BasicEmailQueue__sv_instance = BasicEmailQueue__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicEmailQueue__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicQueue__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicEmailQueue__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicEmailQueue__clinit();
+    this = jnew(jcid_BasicEmailQueue, jsize_BasicEmailQueue);
+    BasicEmailQueue__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__s_getInstance_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicEmailQueue__clinit();
+    if ((BasicEmailQueue__sget_basicEmailQueue() == 0L)) {
+        BasicEmailQueue__sset_basicEmailQueue(BasicEmailQueue__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BasicEmailQueue__sget_basicEmailQueue();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__m_offer_1__pO(this: long, p_emailInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailInterface = 0L;
+    l_emailInterface = p_emailInterface;
+    jm_offer_1__hO(this, l_emailInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_post_1__hO(this, l_emailInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__m_remove_1__pO(this: long, p_emailInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailInterface = 0L;
+    l_emailInterface = p_emailInterface;
+    jm_remove_1__hO(this, l_emailInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__m_remove_0(this: long) -> long {
+    0L
+};
+func BasicEmailQueue__m_post_1__pO(this: long, p_emailInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailInterface = 0L;
+    l_emailInterface = p_emailInterface;
+    if ((jm_send_1__hO(this, l_emailInterface) != 0L)) {
+        jm_remove_1__hO(this, l_emailInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_processAllUnsent_0(this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__m_processAllUnsent_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69105 = false;
+    var l_emailInterface = 0L;
+    l_size = jm_size_0(BasicEmailQueue__uget_queueVector(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N69105 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69105)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69105 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_emailInterface = jm_get_1__hI(BasicEmailQueue__uget_queueVector(this), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_send_1__hO(this, l_emailInterface) != 0L)) {
+                    jm_remove_1__hO(this, l_emailInterface);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_processAllUnsent_0(this);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicEmailQueue__m_send_1__pO(this: long, p_emailInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var l_e = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    l_emailInterface = p_emailInterface;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t4 = BasicEmailQueue__uget_logUtil(this); jn_t5 = { jn_t2 = jr_str((jls_b76f674eb5f69149 != 0L ? jls_b76f674eb5f69149 : (jls_b76f674eb5f69149 = jr_lit("Sending: ")))); jn_t3 = jm_log_0(l_emailInterface); jr_concat(jn_t2, jn_t3) }; jn_t6 = jr_str((jls_159c0c5f1a03b3c2 != 0L ? jls_159c0c5f1a03b3c2 : (jls_159c0c5f1a03b3c2 = jr_lit("send")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            Transport__s_send_1__hU(jm_getMimeMessage_0(l_emailInterface));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t7 = LogConfigTypes__sget_LOGGING(); jn_t8 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t7, jn_t8) } != 0L)) {
+                { jn_t11 = BasicEmailQueue__uget_logUtil(this); jn_t12 = { jn_t9 = jr_str((jls_894e28835f68053f != 0L ? jls_894e28835f68053f : (jls_894e28835f68053f = jr_lit("Email Send Debug: ")))); jn_t10 = jm_getDebugInfo_0(l_emailInterface); jr_concat(jn_t9, jn_t10) }; jn_t13 = jr_str((jls_159c0c5f1a03b3c2 != 0L ? jls_159c0c5f1a03b3c2 : (jls_159c0c5f1a03b3c2 = jr_lit("send")))); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            if (({ jn_t14 = LogConfigTypes__sget_LOGGING(); jn_t15 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t14, jn_t15) } != 0L)) {
+                { jn_t18 = BasicEmailQueue__uget_logUtil(this); jn_t19 = { jn_t16 = jr_str((jls_1f03da6f9cad4557 != 0L ? jls_1f03da6f9cad4557 : (jls_1f03da6f9cad4557 = jr_lit("Failed Email Send Debug: ")))); jn_t17 = jm_getDebugInfo_0(l_emailInterface); jr_concat(jn_t16, jn_t17) }; jn_t20 = jr_str((jls_159c0c5f1a03b3c2 != 0L ? jls_159c0c5f1a03b3c2 : (jls_159c0c5f1a03b3c2 = jr_lit("send")))); jm_put_4__hSOSU(jn_t18, jn_t19, this, jn_t20, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

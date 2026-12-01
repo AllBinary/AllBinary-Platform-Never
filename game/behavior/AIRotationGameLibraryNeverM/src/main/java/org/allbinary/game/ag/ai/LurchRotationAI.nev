@@ -1,0 +1,189 @@
+# jpackage org.allbinary.game.ag.ai
+# jclass LurchRotationAI extends LurchAI
+# jfield LurchRotationAI rotationAnimationInterface
+var LurchRotationAI__sinit = 0L;
+func LurchRotationAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LurchRotationAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LurchRotationAI__sinit = 1L;
+        LurchAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LurchRotationAI__initFields(this: long) -> long {
+    0L
+};
+func LurchRotationAI__init_2(this: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    var l_rotationAnimationInterfaceCompositeInterface = 0L;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    LurchAI__init_2(this, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LurchRotationAI__initFields(this);
+        l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LurchRotationAI__uset_rotationAnimationInterface(this, jm_getRotationAnimationInterface_0(l_rotationAnimationInterfaceCompositeInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_update_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LurchRotationAI__new_2(p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LurchRotationAI__clinit();
+    this = jnew(jcid_LurchRotationAI, jsize_LurchRotationAI);
+    LurchRotationAI__init_2(this, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LurchRotationAI__m_reverse_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LurchAI__m_reverse_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_update_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LurchRotationAI__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rotationAnimationInterface = 0L;
+    var l_angleIncrementInfo = 0L;
+    var l_rotationAnimationInterfaceCompositeInterface = 0L;
+    var l_rotationAnimationInterface_d1 = 0L;
+    var l_angleIncrementInfo_d1 = 0L;
+    var l_rotationAnimationInterfaceCompositeInterface_d1 = 0L;
+    if ((LurchRotationAI__uget_currentRelativeAngle(this) == 0L)) {
+        l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface(this);
+        l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    } else if ((LurchRotationAI__uget_currentRelativeAngle(this) == 180L)) {
+        l_rotationAnimationInterface_d1 = LurchRotationAI__uget_rotationAnimationInterface(this);
+        l_angleIncrementInfo_d1 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface_d1));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_rotationAnimationInterfaceCompositeInterface_d1 = jm_getOwnerLayerInterface_0(this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface_d1, jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo_d1)));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

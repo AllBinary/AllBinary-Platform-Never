@@ -1,0 +1,530 @@
+# jpackage admin.taghelpers
+# jclass StaticPagesRequestHelper extends AbContext implements TagHelperInterface
+# jfield StaticPagesRequestHelper logUtil abeClientInformation request storeName searchParams xslFile
+var StaticPagesRequestHelper__sinit = 0L;
+func StaticPagesRequestHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StaticPagesRequestHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StaticPagesRequestHelper__sinit = 1L;
+        AbContext__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StaticPagesRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StaticPagesRequestHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__init_2(this: long, p_propertiesHashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_propertiesHashMap = 0L;
+    var l_pageContext = 0L;
+    l_propertiesHashMap = p_propertiesHashMap;
+    l_pageContext = p_pageContext;
+    AbContext__init_2(this, l_propertiesHashMap, l_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StaticPagesRequestHelper__initFields(this);
+        StaticPagesRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StaticPagesRequestHelper__uset_xslFile(this, jm_get_1__hS(l_propertiesHashMap, jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0())));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_getFormData_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__new_2(p_propertiesHashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StaticPagesRequestHelper__clinit();
+    this = jnew(jcid_StaticPagesRequestHelper, jsize_StaticPagesRequestHelper);
+    StaticPagesRequestHelper__init_2(this, p_propertiesHashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__m_getFormData_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    StaticPagesRequestHelper__uset_storeName(this, { jn_t0 = StaticPagesRequestHelper__uget_request(this); jn_t1 = jgetf_NAME(StoreFrontData__s_getInstance_0()); jm_getParameter_1__hS(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StaticPagesRequestHelper__uset_searchParams(this, SearchParams__new_1(StaticPagesRequestHelper__uget_request(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__m_email_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_storeFrontInterface = 0L;
+    var l_adminEmailSubject = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_adminEmailTextBody = 0L;
+    var l_adminBasicEmailInfo = 0L;
+    var l_storeAdminBasicEmailInfo = 0L;
+    var l_storeAdminEmailInfo = 0L;
+    var l_adminEmailInfo = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var l_adminUserEmailEventHandler = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var l_storeAdminUserEmailEventHandler = 0L;
+    var l_e = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    while (jn_flow == 0) {
+        if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t2 = StaticPagesRequestHelper__uget_logUtil(this); jn_t3 = jr_str((jls_623ede054987c6f9 != 0L ? jls_623ede054987c6f9 : (jls_623ede054987c6f9 = jr_lit("Generated Static Pages Notification Email")))); jn_t4 = jr_str((jls_9b27faf2da721467 != 0L ? jls_9b27faf2da721467 : (jls_9b27faf2da721467 = jr_lit("email")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName(this));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminEmailSubject = jr_str((jls_14f8971c6ac83540 != 0L ? jls_14f8971c6ac83540 : (jls_14f8971c6ac83540 = jr_lit("Generated Static Pages Email Notification"))));
+            l_adminEmailTextBody = { jn_t5 = jr_str((jls_89f9989b4868dc04 != 0L ? jls_89f9989b4868dc04 : (jls_89f9989b4868dc04 = jr_lit("Generated static pages for store: ")))); jn_t6 = StaticPagesRequestHelper__uget_storeName(this); jr_concat(jn_t5, jn_t6) };
+            l_adminBasicEmailInfo = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeAdminBasicEmailInfo = StoreEmailInfo__new_3(l_storeFrontInterface, l_adminEmailSubject, l_adminEmailTextBody);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeAdminEmailInfo = EmailInfo__new_1(l_storeAdminBasicEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminEmailInfo = EmailInfo__new_1(l_adminBasicEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_adminUserEmailEventHandler = { jn_t7 = AdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t8 = StaticPagesRequestHelper__uget_abeClientInformation(this); jn_t9 = UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(); jm_getInstance_2__hOU(jn_t7, jn_t8, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_storeAdminUserEmailEventHandler = { jn_t10 = StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t11 = UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(); jn_t12 = StaticPagesRequestHelper__uget_abeClientInformation(this); jm_getInstance_3__hUOO(jn_t10, jn_t11, jn_t12, l_storeFrontInterface) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_receiveEmailInfo_2__hUO(l_storeAdminUserEmailEventHandler, UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(), l_storeAdminEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_STOREGENERATINGSTATICPAGES(), l_adminEmailInfo);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        if (({ jn_t13 = LogConfigTypes__sget_LOGGING(); jn_t14 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t13, jn_t14) } != 0L)) {
+            { jn_t15 = StaticPagesRequestHelper__uget_logUtil(this); jn_t16 = jgetf_FAILURE(StaticPagesRequestHelper__uget_commonStrings(this)); jn_t17 = jr_str((jls_9b27faf2da721467 != 0L ? jls_9b27faf2da721467 : (jls_9b27faf2da721467 = jr_lit("email")))); jm_put_4__hSOSU(jn_t15, jn_t16, this, jn_t17, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__m_generateStaticPages_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_contentType = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_searchRequest = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var l_success = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    while (jn_flow == 0) {
+        l_contentType = { jn_t0 = AcceptableResponseGenerator__s_getInstance_0(); jn_t1 = StaticPagesRequestHelper__uget_request(this); jm_get_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_searchRequest = { jn_t2 = StaticPagesRequestHelper__uget_searchParams(this); jn_t3 = StaticPagesRequestHelper__uget_xslFile(this); jn_t4 = jm_getPropertiesHashMap_0(this); jn_t5 = jm_getPageContext_0(this); SearchRequest__new_6(0L, jn_t2, jn_t3, l_contentType, jn_t4, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_success = { jn_t6 = ProductListingFactory__s_getInstance_1__hO(l_searchRequest); jn_t7 = StaticPagesRequestHelper__uget_storeName(this); jm_generateAll_1__hS(jn_t6, jn_t7) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_email_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (({ jn_t8 = LogConfigTypes__sget_LOGGING(); jn_t9 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t8, jn_t9) } != 0L)) {
+                { jn_t10 = StaticPagesRequestHelper__uget_logUtil(this); jn_t11 = jr_str((jls_07f96c7e93e54729 != 0L ? jls_07f96c7e93e54729 : (jls_07f96c7e93e54729 = jr_lit("generateStaticPages()")))); jm_putF_3__hSOS(jn_t10, l_success, this, jn_t11) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_eb649248e9fa356e != 0L ? jls_eb649248e9fa356e : (jls_eb649248e9fa356e = jr_lit("Failed to generate staticpages table"))));
+            if (({ jn_t12 = LogConfigTypes__sget_LOGGING(); jn_t13 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t12, jn_t13) } != 0L)) {
+                { jn_t14 = StaticPagesRequestHelper__uget_logUtil(this); jn_t15 = jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(this)); jn_t16 = jr_str((jls_07f96c7e93e54729 != 0L ? jls_07f96c7e93e54729 : (jls_07f96c7e93e54729 = jr_lit("generateStaticPages()")))); jm_put_4__hUOSU(jn_t14, jn_t15, this, jn_t16, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StaticPagesRequestHelper__m_makePublic_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_storeFrontInterface = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_fromAbPath = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_toAbPath = 0L;
+    var l_success = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    var jn_t18 = 0L;
+    var jn_t19 = 0L;
+    var jn_t20 = 0L;
+    while (jn_flow == 0) {
+        l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_fromAbPath = { jn_t2 = { jn_t0 = jm_getTestHtmlPath_0(l_storeFrontInterface); jn_t1 = jm_getStaticPath_0(l_storeFrontInterface); jr_concat(jn_t0, jn_t1) }; jn_t3 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); AbPath__new_2(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_toAbPath = { jn_t10 = { jn_t8 = { jn_t6 = { jn_t4 = URLGLOBALS__s_getWebappPath_0(); jn_t5 = jm_getName_0(l_storeFrontInterface); jr_concat(jn_t4, jn_t5) }; jn_t7 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()); jr_concat(jn_t6, jn_t7) }; jn_t9 = jm_getStaticPath_0(l_storeFrontInterface); jr_concat(jn_t8, jn_t9) }; jn_t11 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); AbPath__new_2(jn_t10, jn_t11) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_copy_2__hOO(FileUtil__s_getInstance_0(), l_fromAbPath, l_toAbPath);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_success = jr_str((jls_cfe44e498f8f9f9b != 0L ? jls_cfe44e498f8f9f9b : (jls_cfe44e498f8f9f9b = jr_lit("Made Public"))));
+            if (({ jn_t12 = LogConfigTypes__sget_LOGGING(); jn_t13 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t12, jn_t13) } != 0L)) {
+                { jn_t14 = StaticPagesRequestHelper__uget_logUtil(this); jn_t15 = jr_str((jls_c2086836d56cc93c != 0L ? jls_c2086836d56cc93c : (jls_c2086836d56cc93c = jr_lit("makePublic()")))); jm_putF_3__hSOS(jn_t14, l_success, this, jn_t15) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_success;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_28c274ca1004a1d7 != 0L ? jls_28c274ca1004a1d7 : (jls_28c274ca1004a1d7 = jr_lit("Failed to makePublic"))));
+            if (({ jn_t16 = LogConfigTypes__sget_LOGGING(); jn_t17 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t16, jn_t17) } != 0L)) {
+                { jn_t18 = StaticPagesRequestHelper__uget_logUtil(this); jn_t19 = jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings(this)); jn_t20 = jr_str((jls_c2086836d56cc93c != 0L ? jls_c2086836d56cc93c : (jls_c2086836d56cc93c = jr_lit("makePublic()")))); jm_put_4__hUOSU(jn_t18, jn_t19, this, jn_t20, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_error;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

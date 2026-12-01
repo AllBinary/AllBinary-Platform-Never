@@ -1,0 +1,192 @@
+# jpackage org.allbinary.animation
+# jclass VectorRotationAnimation extends VectorBaseRotationAnimation
+var VectorRotationAnimation__sinit = 0L;
+func VectorRotationAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VectorRotationAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorRotationAnimation__sinit = 1L;
+        VectorBaseRotationAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__initFields(this: long) -> long {
+    0L
+};
+func VectorRotationAnimation__init_3(this: long, p_currentPoints: long, p_basicColor: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentPoints = 0L;
+    var l_basicColor = 0L;
+    var l_animationBehavior = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_currentPoints = p_currentPoints;
+    l_basicColor = p_basicColor;
+    l_animationBehavior = p_animationBehavior;
+    VectorBaseRotationAnimation__init_4(this, AngleInfo__s_getInstance_1__hI(jr_i16({ jn_t0 = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()); jn_t1 = jr_alen(l_currentPoints); jidiv(jn_t0, jn_t1) })), l_currentPoints, l_basicColor, l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorRotationAnimation__initFields(this);
+        { jn_t2 = VectorRotationAnimation__uget_angleInfo(this); jn_t3 = jm_getFrame_0(this); jm_adjustAngle_1__hI(jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__new_3(p_currentPoints: long, p_basicColor: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VectorRotationAnimation__clinit();
+    this = jnew(jcid_VectorRotationAnimation, jsize_VectorRotationAnimation);
+    VectorRotationAnimation__init_3(this, p_currentPoints, p_basicColor, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__m_setFrameByDirection_1__pO(this: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_direction = 0L;
+    var l_angle = 0L;
+    l_direction = p_direction;
+    l_angle = jm_getFrameAngle_1__hO(VectorRotationAnimation__uget_directionUtil(this), l_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_adjustFrameToAngle_1__hO(this, l_angle);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__m_setFrameToAngle_1__pO(this: long, p_angle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angle = 0L;
+    l_angle = p_angle;
+    jm_adjustFrameToAngle_1__hO(this, l_angle);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__m_setFrame_1__pI(this: long, p_index: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_index = p_index;
+    VectorBaseRotationAnimation__m_setFrame_1__hI(this, l_index);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = VectorRotationAnimation__uget_angleInfo(this); jn_t1 = jm_getFrame_0(this); jm_adjustAngle_1__hI(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__m_adjustFrame_1__pI(this: long, p_newAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_newAngle = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_newAngle = p_newAngle;
+    jm_setFrame_1__hI(this, { jn_t0 = VectorRotationAnimation__uget_frameUtil(this); jn_t1 = jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(VectorRotationAnimation__uget_angleInfo(this))); jm_getFrameForAngle_2__hII(jn_t0, l_newAngle, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorRotationAnimation__m_adjustFrameToAngle_1__pO(this: long, p_newAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_newAngle = 0L;
+    l_newAngle = p_newAngle;
+    jm_adjustFrame_1__hI(this, jm_getValue_0(l_newAngle));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

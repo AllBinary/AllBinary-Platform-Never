@@ -1,0 +1,178 @@
+# jpackage org.allbinary.graphics.displayable.screen
+# jclass WebCommandProcessor extends Object
+# jfield WebCommandProcessor logUtil aboutCommandProcessor list
+var WebCommandProcessor__sinit = 0L;
+var WebCommandProcessor__sv_instance = 0L;
+func WebCommandProcessor__sget_instance() -> long {
+    WebCommandProcessor__clinit();
+    WebCommandProcessor__sv_instance
+};
+func WebCommandProcessor__sset_instance(v: long) -> long {
+    WebCommandProcessor__clinit();
+    WebCommandProcessor__sv_instance = v;
+    v
+};
+func WebCommandProcessor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WebCommandProcessor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WebCommandProcessor__sinit = 1L;
+        Object__clinit();
+        WebCommandProcessor__sv_instance = WebCommandProcessor__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebCommandProcessor__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    WebCommandProcessor__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WebCommandProcessor__uset_aboutCommandProcessor(this, AboutCommandProcessor__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        WebCommandProcessor__uset_list(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebCommandProcessor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = WebCommandProcessor__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebCommandProcessor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WebCommandProcessor__clinit();
+    this = jnew(jcid_WebCommandProcessor, jsize_WebCommandProcessor);
+    WebCommandProcessor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebCommandProcessor__s_getInstance_0() -> long {
+    WebCommandProcessor__clinit();
+    WebCommandProcessor__sget_instance()
+};
+func WebCommandProcessor__m_process_3__pOOO(this: long, p_midletCommandListener: long, p_command: long, p_canvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_midletCommandListener = 0L;
+    var l_command = 0L;
+    var l_canvas = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_midletCommandListener = p_midletCommandListener;
+    l_command = p_command;
+    l_canvas = p_canvas;
+    while (jn_flow == 0) {
+        if (((Desktop__s_isDesktopSupported_0() != 0L) && ({ jn_t0 = Desktop__s_getDesktop_0(); jn_t1 = jgetf_BROWSE(Desktop__sget_Action()); jm_isSupported_1__hU(jn_t0, jn_t1) } != 0L))) {
+            { jn_t2 = Desktop__s_getDesktop_0(); jn_t3 = URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list(this), 0L)); jm_browse_1__hO(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+        l_e = jexc;
+        jexc = 0L;
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t4 = WebCommandProcessor__uget_logUtil(this); jn_t5 = jgetf_EXCEPTION(l_commonStrings); jn_t6 = jgetf_PROCESS(l_commonStrings); jm_put_4__hSOSU(jn_t4, jn_t5, this, jn_t6, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

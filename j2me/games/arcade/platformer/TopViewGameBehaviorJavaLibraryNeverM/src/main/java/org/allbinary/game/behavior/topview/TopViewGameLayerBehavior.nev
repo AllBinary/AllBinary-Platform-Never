@@ -1,0 +1,228 @@
+# jpackage org.allbinary.game.behavior.topview
+# jclass TopViewGameLayerBehavior extends GameLayerBehavior
+# jfield TopViewGameLayerBehavior maxGravityActionIndex isJumpAction isJumpOver isFallingWithoutJumpAttempt gravityActionIndex
+var TopViewGameLayerBehavior__sinit = 0L;
+func TopViewGameLayerBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TopViewGameLayerBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TopViewGameLayerBehavior__sinit = 1L;
+        GameLayerBehavior__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopViewGameLayerBehavior__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TopViewGameLayerBehavior__uset_isJumpAction(this, 1L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TopViewGameLayerBehavior__uset_isJumpOver(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TopViewGameLayerBehavior__uset_isFallingWithoutJumpAttempt(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TopViewGameLayerBehavior__uset_gravityActionIndex(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopViewGameLayerBehavior__init_1(this: long, p_maxGravityActionIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_maxGravityActionIndex = 0L;
+    l_maxGravityActionIndex = p_maxGravityActionIndex;
+    GameLayerBehavior__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TopViewGameLayerBehavior__initFields(this);
+        TopViewGameLayerBehavior__uset_maxGravityActionIndex(this, l_maxGravityActionIndex);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopViewGameLayerBehavior__new_1(p_maxGravityActionIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TopViewGameLayerBehavior__clinit();
+    this = jnew(jcid_TopViewGameLayerBehavior, jsize_TopViewGameLayerBehavior);
+    TopViewGameLayerBehavior__init_1(this, p_maxGravityActionIndex);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopViewGameLayerBehavior__m_gravity_0(this: long) -> long {
+    if ((TopViewGameLayerBehavior__uget_gravityActionIndex(this) == 0L)) {
+        TopViewGameLayerBehavior__uset_gravityActionIndex(this, ((((TopViewGameLayerBehavior__uget_gravityActionIndex(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        TopViewGameLayerBehavior__uset_isFallingWithoutJumpAttempt(this, 1L);
+        0
+    };
+    0L
+};
+func TopViewGameLayerBehavior__m_land_1__pO(this: long, p_velocityProperties: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_velocityProperties = 0L;
+    l_velocityProperties = p_velocityProperties;
+    jm_setint_1__hI(jm_getVelocityYBasicDecimalP_0(l_velocityProperties), 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_landReset_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopViewGameLayerBehavior__m_landReset_0(this: long) -> long {
+    TopViewGameLayerBehavior__uset_gravityActionIndex(this, 0L);
+    TopViewGameLayerBehavior__uset_isFallingWithoutJumpAttempt(this, 0L);
+    TopViewGameLayerBehavior__uset_isJumpAction(this, 1L);
+    TopViewGameLayerBehavior__uset_isJumpOver(this, 0L);
+    0L
+};
+func TopViewGameLayerBehavior__m_up_4__pOOOI(this: long, p_velocityProperties: long, p_acceleration: long, p_jumpBehavior: long, p_accelerationMultiplier: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_velocityProperties = 0L;
+    var l_acceleration = 0L;
+    var l_jumpBehavior = 0L;
+    var l_accelerationMultiplier = 0L;
+    var l_acceleration2 = 0L;
+    l_velocityProperties = p_velocityProperties;
+    l_acceleration = p_acceleration;
+    l_jumpBehavior = p_jumpBehavior;
+    l_accelerationMultiplier = p_accelerationMultiplier;
+    if ((jnot(TopViewGameLayerBehavior__uget_isJumpOver(this)) != 0L)) {
+        if ((TopViewGameLayerBehavior__uget_gravityActionIndex(this) < TopViewGameLayerBehavior__uget_maxGravityActionIndex(this))) {
+            l_acceleration2 = ((((((((0L - jm_getForward_0(l_acceleration)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) * l_accelerationMultiplier) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(l_velocityProperties), l_acceleration2);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_limitXYToForwardAndReverseMaxVelocity_0(l_velocityProperties);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                TopViewGameLayerBehavior__uset_gravityActionIndex(this, ((((TopViewGameLayerBehavior__uget_gravityActionIndex(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                0
+            };
+            0
+        } else {
+            0
+        };
+        0
+    } else {
+        0
+    };
+    if (jn_flow == 0) {
+        if ((TopViewGameLayerBehavior__uget_isJumpAction(this) != 0L)) {
+            jm_process_0(l_jumpBehavior);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                TopViewGameLayerBehavior__uset_isJumpAction(this, 0L);
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TopViewGameLayerBehavior__m_inputFrames_1__pO(this: long, p_velocityProperties: long) -> long {
+    var l_velocityProperties = 0L;
+    l_velocityProperties = p_velocityProperties;
+    if (((TopViewGameLayerBehavior__uget_gravityActionIndex(this) > 0L) && (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(l_velocityProperties)) > 0L))) {
+        TopViewGameLayerBehavior__uset_isJumpOver(this, 1L);
+        0
+    };
+    0L
+};
+

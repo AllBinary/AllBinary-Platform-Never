@@ -1,0 +1,163 @@
+# jpackage org.allbinary.game.ag.life
+# jclass HealthIncludingLifeBar extends Paintable implements HealthListenerInterface
+# jfield HealthIncludingLifeBar animationInterface life healthInterface allbinaryLayer
+var HealthIncludingLifeBar__sinit = 0L;
+func HealthIncludingLifeBar__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HealthIncludingLifeBar__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthIncludingLifeBar__sinit = 1L;
+        Paintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthIncludingLifeBar__initFields(this: long) -> long {
+    0L
+};
+func HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII(p_layerInterface: long, p_life: long, p_healthInterface: long, p_location: long, p_direction: long) -> long {
+    var l_layerInterface = 0L;
+    var l_life = 0L;
+    var l_healthInterface = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    HealthIncludingLifeBar__clinit();
+    l_layerInterface = p_layerInterface;
+    l_life = p_life;
+    l_healthInterface = p_healthInterface;
+    l_location = p_location;
+    l_direction = p_direction;
+    HealthIncludingLifeBar__new_5(l_layerInterface, l_life, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction)
+};
+func HealthIncludingLifeBar__init_5(this: long, p_layerInterface: long, p_life: long, p_healthInterface: long, p_animationInterface: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    var l_life = 0L;
+    var l_healthInterface = 0L;
+    var l_animationInterface = 0L;
+    var l_direction = 0L;
+    l_layerInterface = p_layerInterface;
+    l_life = p_life;
+    l_healthInterface = p_healthInterface;
+    l_animationInterface = p_animationInterface;
+    l_direction = p_direction;
+    Paintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthIncludingLifeBar__initFields(this);
+        HealthIncludingLifeBar__uset_allbinaryLayer(this, l_layerInterface);
+        HealthIncludingLifeBar__uset_animationInterface(this, l_animationInterface);
+        HealthIncludingLifeBar__uset_life(this, l_life);
+        HealthIncludingLifeBar__uset_healthInterface(this, l_healthInterface);
+        jm_addListener_1__hO(HealthIncludingLifeBar__uget_healthInterface(this), this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_onHealthChange_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthIncludingLifeBar__new_5(p_layerInterface: long, p_life: long, p_healthInterface: long, p_animationInterface: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HealthIncludingLifeBar__clinit();
+    this = jnew(jcid_HealthIncludingLifeBar, jsize_HealthIncludingLifeBar);
+    HealthIncludingLifeBar__init_5(this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthIncludingLifeBar__m_onHealthChange_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    { jn_t2 = HealthIncludingLifeBar__uget_animationInterface(this); jn_t3 = { jn_t0 = ((((((((jm_getHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) + ((((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) * jm_get_0(HealthIncludingLifeBar__uget_life(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) * jm_getWidth_0(HealthIncludingLifeBar__uget_allbinaryLayer(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = ((((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) + ((((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) * jm_getStartLives_0(HealthIncludingLifeBar__uget_life(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jidiv(jn_t0, jn_t1) }; jm_onHealthChange_1__hI(jn_t2, jn_t3) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthIncludingLifeBar__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface(this), l_graphics, 0L, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthIncludingLifeBar__m_paintThreed_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface(this), l_graphics, 0L, 0L, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

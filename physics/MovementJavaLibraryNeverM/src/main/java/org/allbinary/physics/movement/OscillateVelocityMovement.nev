@@ -1,0 +1,118 @@
+# jpackage org.allbinary.physics.movement
+# jclass OscillateVelocityMovement extends BasicConstantVelocityMovement
+# jfield OscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+var OscillateVelocityMovement__sinit = 0L;
+func OscillateVelocityMovement__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((OscillateVelocityMovement__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OscillateVelocityMovement__sinit = 1L;
+        BasicConstantVelocityMovement__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OscillateVelocityMovement__initFields(this: long) -> long {
+    0L
+};
+func OscillateVelocityMovement__init_3(this: long, p_speedBasicDecimal: long, p_oscillateMin: long, p_oscillateMax: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_speedBasicDecimal = 0L;
+    var l_oscillateMin = 0L;
+    var l_oscillateMax = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_speedBasicDecimal = p_speedBasicDecimal;
+    l_oscillateMin = p_oscillateMin;
+    l_oscillateMax = p_oscillateMax;
+    BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, { jn_t0 = (((jm_getUnscaled_0(l_speedBasicDecimal) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = (((jm_getUnscaled_0(l_speedBasicDecimal) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); VelocityProperties__new_2(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        OscillateVelocityMovement__initFields(this);
+        OscillateVelocityMovement__uset_oscillateMin(this, l_oscillateMin);
+        OscillateVelocityMovement__uset_oscillateMax(this, l_oscillateMax);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OscillateVelocityMovement__new_3(p_speedBasicDecimal: long, p_oscillateMin: long, p_oscillateMax: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    OscillateVelocityMovement__clinit();
+    this = jnew(jcid_OscillateVelocityMovement, jsize_OscillateVelocityMovement);
+    OscillateVelocityMovement__init_3(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func OscillateVelocityMovement__m_process_1__pO(this: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layer = 0L;
+    l_layer = p_layer;
+    BasicConstantVelocityMovement__m_process_1__hO(this, l_layer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((OscillateVelocityMovement__uget_oscillate(this) < OscillateVelocityMovement__uget_oscillateMin(this))) {
+            OscillateVelocityMovement__uset_oscillatePositive(this, 1L);
+            0
+        } else if ((OscillateVelocityMovement__uget_oscillate(this) > OscillateVelocityMovement__uget_oscillateMax(this))) {
+            OscillateVelocityMovement__uset_oscillatePositive(this, 0L);
+            0
+        };
+        if ((OscillateVelocityMovement__uget_oscillatePositive(this) != 0L)) {
+            OscillateVelocityMovement__uset_oscillate(this, ((((OscillateVelocityMovement__uget_oscillate(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            OscillateVelocityMovement__uset_oscillate(this, ((((OscillateVelocityMovement__uget_oscillate(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,101 @@
+# jpackage org.allbinary.animation
+# jclass TimedVectorAnimation extends VectorAnimation
+# jfield TimedVectorAnimation timeElapsedHelper
+var TimedVectorAnimation__sinit = 0L;
+func TimedVectorAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TimedVectorAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimedVectorAnimation__sinit = 1L;
+        VectorAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimedVectorAnimation__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TimedVectorAnimation__uset_timeElapsedHelper(this, TimeDelayHelper__new_1(200L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimedVectorAnimation__init_3(this: long, p_currentPoints: long, p_basicColor: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentPoints = 0L;
+    var l_basicColor = 0L;
+    var l_animationBehavior = 0L;
+    l_currentPoints = p_currentPoints;
+    l_basicColor = p_basicColor;
+    l_animationBehavior = p_animationBehavior;
+    VectorAnimation__init_3(this, l_currentPoints, l_basicColor, l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TimedVectorAnimation__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimedVectorAnimation__new_3(p_currentPoints: long, p_basicColor: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TimedVectorAnimation__clinit();
+    this = jnew(jcid_TimedVectorAnimation, jsize_TimedVectorAnimation);
+    TimedVectorAnimation__init_3(this, p_currentPoints, p_basicColor, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TimedVectorAnimation__m_nextFrame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if (({ jn_t0 = TimedVectorAnimation__uget_timeElapsedHelper(this); jn_t1 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()); jm_isTime_1__hL(jn_t0, jn_t1) } != 0L)) {
+        VectorAnimation__m_nextFrame_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

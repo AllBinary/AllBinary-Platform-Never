@@ -1,0 +1,201 @@
+# jpackage org.allbinary.logic.system.security.crypt.jcehelper
+# jclass KeySpecFactory extends Object
+# jfield KeySpecFactory DES DESEDE BLOWFISH
+var KeySpecFactory__sinit = 0L;
+var KeySpecFactory__sv_instance = 0L;
+func KeySpecFactory__sget_instance() -> long {
+    KeySpecFactory__clinit();
+    KeySpecFactory__sv_instance
+};
+func KeySpecFactory__sset_instance(v: long) -> long {
+    KeySpecFactory__clinit();
+    KeySpecFactory__sv_instance = v;
+    v
+};
+func KeySpecFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((KeySpecFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        KeySpecFactory__sinit = 1L;
+        Object__clinit();
+        KeySpecFactory__sv_instance = KeySpecFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func KeySpecFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    KeySpecFactory__uset_DES(this, jr_str((jls_273dbac05d238051 != 0L ? jls_273dbac05d238051 : (jls_273dbac05d238051 = jr_lit("DES")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        KeySpecFactory__uset_DESEDE(this, jr_str((jls_8159eb64bc50ed1f != 0L ? jls_8159eb64bc50ed1f : (jls_8159eb64bc50ed1f = jr_lit("DESede")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        KeySpecFactory__uset_BLOWFISH(this, jr_str((jls_b4b87db7c24b7fbd != 0L ? jls_b4b87db7c24b7fbd : (jls_b4b87db7c24b7fbd = jr_lit("Blowfish")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func KeySpecFactory__s_getInstance_0() -> long {
+    KeySpecFactory__clinit();
+    KeySpecFactory__sget_instance()
+};
+func KeySpecFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        KeySpecFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func KeySpecFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    KeySpecFactory__clinit();
+    this = jnew(jcid_KeySpecFactory, jsize_KeySpecFactory);
+    KeySpecFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func KeySpecFactory__m_getInstance_2__pSA(this: long, p_algorithm: long, p_keyData: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_algorithm = 0L;
+    var l_keyData = 0L;
+    var l_tsUtil = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_algorithm = p_algorithm;
+    l_keyData = p_keyData;
+    while (jn_flow == 0) {
+        l_tsUtil = TsUtil__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(this)) == 0L)) {
+                jn_ret = DESKeySpec__new_1(l_keyData);
+                jn_flow = 1;
+                0
+            } else if ((jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this)) == 0L)) {
+                jn_ret = DESedeKeySpec__new_1(l_keyData);
+                jn_flow = 1;
+                0
+            } else {
+                jthrow(RuntimeException__new_0());
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_flow = 2;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jgetf_GET_INSTANCE(l_commonStrings); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(RuntimeException__new_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

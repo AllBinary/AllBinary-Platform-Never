@@ -1,0 +1,296 @@
+# jpackage org.allbinary.game.ag.layer.hud.basic.level
+# jclass LevelHudWidget extends BasicHud implements PaintableInterface
+# jfield LevelHudWidget level maxlevel levelString levelNumberCharArray levelNumberTotalDigits offset primitiveLongUtil
+var LevelHudWidget__sinit = 0L;
+func LevelHudWidget__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LevelHudWidget__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__sinit = 1L;
+        BasicHud__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LevelHudWidget__uset_levelNumberCharArray(this, jgetf_NULL_CHAR_ARRAY(NullUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__s_createHud_3__pIII(p_maxlevel: long, p_location: long, p_direction: long) -> long {
+    var l_maxlevel = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    LevelHudWidget__clinit();
+    l_maxlevel = p_maxlevel;
+    l_location = p_location;
+    l_direction = p_direction;
+    LevelHudWidget__new_3(l_maxlevel, l_location, l_direction)
+};
+func LevelHudWidget__init_3(this: long, p_maxlevel: long, p_location: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_maxlevel = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_LEVEL = 0L;
+    l_maxlevel = p_maxlevel;
+    l_location = p_location;
+    l_direction = p_direction;
+    BasicHud__init_4(this, l_location, l_direction, 2L, jgetf_GREY(BasicColorFactory__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__initFields(this);
+        LevelHudWidget__uset_primitiveLongUtil(this, PrimitiveLongUtil__s_createPowerOfTen_1__hI(1000L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_LEVEL = jr_str((jls_6098eac57fed58fe != 0L ? jls_6098eac57fed58fe : (jls_6098eac57fed58fe = jr_lit("Lv "))));
+        LevelHudWidget__uset_levelString(this, jm_toCharArray_0(l_LEVEL));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__uset_maxlevel(this, l_maxlevel);
+        LevelHudWidget__uset_level(this, l_maxlevel);
+        jm_update_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__uset_updateMaxHeight(this, 14L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__new_3(p_maxlevel: long, p_location: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LevelHudWidget__clinit();
+    this = jnew(jcid_LevelHudWidget, jsize_LevelHudWidget);
+    LevelHudWidget__init_3(this, p_maxlevel, p_location, p_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__uset_updateMaxWidth(this, ((((jm_getSize_0(l_font) * 4L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__uset_offset(this, (((({ jn_t0 = LevelHudWidget__uget_levelString(this); jn_t1 = jr_alen(LevelHudWidget__uget_levelString(this)); jm_charsWidth_3__hAII(l_font, jn_t0, 0L, jn_t1) } + jm_getSize_0(l_font)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicHud__m_updateMeasurement_1__hO(this, l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    LevelHudWidget__uset_levelNumberCharArray(this, { jn_t0 = LevelHudWidget__uget_primitiveLongUtil(this); jn_t1 = LevelHudWidget__uget_level(this); jm_getCharArray_1__hI(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LevelHudWidget__uset_levelNumberTotalDigits(this, jm_getCurrentTotalDigits_0(LevelHudWidget__uget_primitiveLongUtil(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_setLevel_1__pI(this: long, p_level: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_level = 0L;
+    l_level = p_level;
+    LevelHudWidget__uset_level(this, l_level);
+    jm_update_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_nextLevel_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LevelHudWidget__uset_level(this, ((((LevelHudWidget__uget_level(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    jm_update_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_previousLevel_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LevelHudWidget__uset_level(this, ((((LevelHudWidget__uget_level(this) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((LevelHudWidget__uget_level(this) < 0L)) {
+        LevelHudWidget__uset_level(this, 0L);
+        0
+    };
+    jm_update_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_isComplete_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LevelHudWidget__uget_level(this) <= LevelHudWidget__uget_maxlevel(this))) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_graphics = p_graphics;
+    { jn_t0 = LevelHudWidget__uget_levelString(this); jn_t1 = jr_alen(LevelHudWidget__uget_levelString(this)); jn_t2 = LevelHudWidget__uget_levelNumberCharArray(this); jn_t3 = LevelHudWidget__uget_levelNumberTotalDigits(this); jn_t4 = LevelHudWidget__uget_offset(this); BasicHud__m_paintDX_8__hOAIIAIII(this, l_graphics, jn_t0, 0L, jn_t1, jn_t2, 0L, jn_t3, jn_t4) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LevelHudWidget__m_paintThreed_1__pO(this: long, p_graphics: long) -> long {
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    0L
+};
+

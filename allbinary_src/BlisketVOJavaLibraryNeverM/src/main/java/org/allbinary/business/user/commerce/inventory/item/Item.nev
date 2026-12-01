@@ -1,0 +1,397 @@
+# jpackage org.allbinary.business.user.commerce.inventory.item
+# jclass Item extends BasicItem implements OrderItemInterface
+# jfield Item group tax shippingType shippingCost shippedDate shippingAddress special
+var Item__sinit = 0L;
+func Item__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Item__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Item__sinit = 1L;
+        BasicItem__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Item__initFields(this: long) -> long {
+    0L
+};
+func Item__init_1(this: long, p_itemHashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_itemHashMap = 0L;
+    l_itemHashMap = p_itemHashMap;
+    BasicItem__init_1(this, l_itemHashMap);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Item__initFields(this);
+        jm_setData_1__hO(this, l_itemHashMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Item__new_1(p_itemHashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Item__clinit();
+    this = jnew(jcid_Item, jsize_Item);
+    Item__init_1(this, p_itemHashMap);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Item__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_EMPTY = 0L;
+    BasicItem__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Item__initFields(this);
+        l_EMPTY = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Item__uset_group(this, l_EMPTY);
+        Item__uset_tax(this, l_EMPTY);
+        Item__uset_shippingType(this, l_EMPTY);
+        Item__uset_shippingCost(this, l_EMPTY);
+        Item__uset_shippingAddress(this, StreetAddress__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Item__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Item__clinit();
+    this = jnew(jcid_Item, jsize_Item);
+    Item__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Item__m_setData_1__pO(this: long, p_itemHashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_itemHashMap = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    l_itemHashMap = p_itemHashMap;
+    Item__uset_group(this, jm_get_1__hS(l_itemHashMap, ShippingMethodData__sget_GROUP()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Item__uset_tax(this, jm_get_1__hS(l_itemHashMap, OrderHistoryData__sget_TAX()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Item__uset_shippingType(this, jm_get_1__hS(l_itemHashMap, ShippingMethodData__sget_NAME()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Item__uset_shippingCost(this, jm_get_1__hS(l_itemHashMap, ShippingMethodData__sget_COST()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Item__uset_shippedDate(this, jm_get_1__hS(l_itemHashMap, OrderHistoryData__sget_SHIPPEDDATE()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = StreetAddressData__sget_NAME(); jn_t1 = jm_get_1__hS(l_itemHashMap, ShippingAddressData__sget_NAME()); jm_put_2__hSU(l_itemHashMap, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = StreetAddressData__sget_STREET(); jn_t3 = jm_get_1__hS(l_itemHashMap, ShippingAddressData__sget_STREET()); jm_put_2__hSU(l_itemHashMap, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = StreetAddressData__sget_CITY(); jn_t5 = jm_get_1__hS(l_itemHashMap, ShippingAddressData__sget_CITY()); jm_put_2__hSU(l_itemHashMap, jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t6 = StreetAddressData__sget_STATE(); jn_t7 = jm_get_1__hS(l_itemHashMap, ShippingAddressData__sget_STATE()); jm_put_2__hSU(l_itemHashMap, jn_t6, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t8 = StreetAddressData__sget_CODE(); jn_t9 = jm_get_1__hS(l_itemHashMap, ShippingAddressData__sget_CODE()); jm_put_2__hSU(l_itemHashMap, jn_t8, jn_t9) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t10 = StreetAddressData__sget_COUNTRY(); jn_t11 = jm_get_1__hS(l_itemHashMap, ShippingAddressData__sget_COUNTRY()); jm_put_2__hSU(l_itemHashMap, jn_t10, jn_t11) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        Item__uset_shippingAddress(this, StreetAddress__new_1(l_itemHashMap));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Item__m_setGroup_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Item__uset_group(this, l_value);
+    0L
+};
+func Item__m_setTax_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Item__uset_tax(this, l_value);
+    0L
+};
+func Item__m_setShippingType_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Item__uset_shippingType(this, l_value);
+    0L
+};
+func Item__m_setShippingCost_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Item__uset_shippingCost(this, l_value);
+    0L
+};
+func Item__m_setShippingAddress_1__pO(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Item__uset_shippingAddress(this, l_value);
+    0L
+};
+func Item__m_setSpecial_1__pS(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    Item__uset_special(this, l_value);
+    0L
+};
+func Item__m_getGroup_0(this: long) -> long {
+    Item__uget_group(this)
+};
+func Item__m_getTax_0(this: long) -> long {
+    Item__uget_tax(this)
+};
+func Item__m_getShippingType_0(this: long) -> long {
+    Item__uget_shippingType(this)
+};
+func Item__m_getShippingCost_0(this: long) -> long {
+    Item__uget_shippingCost(this)
+};
+func Item__m_getShippingAddress_0(this: long) -> long {
+    Item__uget_shippingAddress(this)
+};
+func Item__m_getSpecial_0(this: long) -> long {
+    Item__uget_special(this)
+};
+func Item__m_toHashMap_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    l_hashMap = BasicItem__m_toHashMap_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = ShippingMethodData__sget_GROUP(); jn_t1 = Item__uget_group(this); jm_put_2__hSS(l_hashMap, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = OrderHistoryData__sget_TAX(); jn_t3 = Item__uget_tax(this); jm_put_2__hSS(l_hashMap, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = ShippingMethodData__sget_NAME(); jn_t5 = Item__uget_shippingType(this); jm_put_2__hSS(l_hashMap, jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t6 = ShippingMethodData__sget_COST(); jn_t7 = Item__uget_shippingCost(this); jm_put_2__hSS(l_hashMap, jn_t6, jn_t7) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t8 = OrderHistoryData__sget_SHIPPEDDATE(); jn_t9 = Item__uget_shippedDate(this); jm_put_2__hSS(l_hashMap, jn_t8, jn_t9) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t10 = jgetf_SPECIAL(EntryData__s_getInstance_0()); jn_t11 = Item__uget_special(this); jm_put_2__hSS(l_hashMap, jn_t10, jn_t11) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashMap;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

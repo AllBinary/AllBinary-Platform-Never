@@ -1,0 +1,110 @@
+# jpackage org.allbinary.time
+# jclass GameTickTimeDelayHelper extends Object
+# jfield GameTickTimeDelayHelper timeDelta startTime lastStartTime
+var GameTickTimeDelayHelper__sinit = 0L;
+func GameTickTimeDelayHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GameTickTimeDelayHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameTickTimeDelayHelper__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameTickTimeDelayHelper__initFields(this: long) -> long {
+    0L
+};
+func GameTickTimeDelayHelper__init_1(this: long, p_startTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_startTime = 0L;
+    l_startTime = p_startTime;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GameTickTimeDelayHelper__initFields(this);
+        GameTickTimeDelayHelper__uset_startTime(this, l_startTime);
+        GameTickTimeDelayHelper__uset_lastStartTime(this, 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameTickTimeDelayHelper__new_1(p_startTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GameTickTimeDelayHelper__clinit();
+    this = jnew(jcid_GameTickTimeDelayHelper, jsize_GameTickTimeDelayHelper);
+    GameTickTimeDelayHelper__init_1(this, p_startTime);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameTickTimeDelayHelper__m_setStartTime_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    GameTickTimeDelayHelper__uset_startTime(this, System__s_currentTimeMillis_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = GameTickTimeDelayHelper__uget_startTime(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameTickTimeDelayHelper__m_loop_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if ((GameTickTimeDelayHelper__uget_lastStartTime(this) == Long__sget_MIN_VALUE())) {
+        GameTickTimeDelayHelper__uset_timeDelta(this, 0L);
+        0
+    } else {
+        GameTickTimeDelayHelper__uset_timeDelta(this, { jn_t0 = System__s_currentTimeMillis_0(); jn_t1 = GameTickTimeDelayHelper__uget_lastStartTime(this); jlsub(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GameTickTimeDelayHelper__m_getTimeFromStart_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = GameTickTimeDelayHelper__uget_startTime(this); jn_t1 = GameTickTimeDelayHelper__uget_lastStartTime(this); jlsub(jn_t0, jn_t1) }
+};
+

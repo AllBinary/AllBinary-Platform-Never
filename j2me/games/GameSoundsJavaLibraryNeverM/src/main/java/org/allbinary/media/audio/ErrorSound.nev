@@ -1,0 +1,75 @@
+# jpackage org.allbinary.media.audio
+# jclass ErrorSound extends CompositeSound
+var ErrorSound__sinit = 0L;
+var ErrorSound__sv_soundInterface = 0L;
+func ErrorSound__sget_soundInterface() -> long {
+    ErrorSound__clinit();
+    ErrorSound__sv_soundInterface
+};
+func ErrorSound__sset_soundInterface(v: long) -> long {
+    ErrorSound__clinit();
+    ErrorSound__sv_soundInterface = v;
+    v
+};
+func ErrorSound__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ErrorSound__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ErrorSound__sinit = 1L;
+        CompositeSound__clinit();
+        ErrorSound__sv_soundInterface = ErrorSound__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ErrorSound__initFields(this: long) -> long {
+    0L
+};
+func ErrorSound__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CompositeSound__init_1(this, jr_str((jls_bd77aa7c2de4ddbf != 0L ? jls_bd77aa7c2de4ddbf : (jls_bd77aa7c2de4ddbf = jr_lit("resource:/wav/error.wav")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ErrorSound__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ErrorSound__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ErrorSound__clinit();
+    this = jnew(jcid_ErrorSound, jsize_ErrorSound);
+    ErrorSound__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ErrorSound__s_getInstance_0() -> long {
+    ErrorSound__clinit();
+    ErrorSound__sget_soundInterface()
+};
+

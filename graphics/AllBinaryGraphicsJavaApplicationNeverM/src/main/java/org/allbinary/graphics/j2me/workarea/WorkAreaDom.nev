@@ -1,0 +1,200 @@
+# jpackage org.allbinary.graphics.j2me.workarea
+# jclass WorkAreaDom extends Object
+# jfield WorkAreaDom name canvasNodeList
+var WorkAreaDom__sinit = 0L;
+var WorkAreaDom__sv_WORKAREA = 0L;
+func WorkAreaDom__sget_WORKAREA() -> long {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_WORKAREA
+};
+func WorkAreaDom__sset_WORKAREA(v: long) -> long {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_WORKAREA = v;
+    v
+};
+var WorkAreaDom__sv_NAME = 0L;
+func WorkAreaDom__sget_NAME() -> long {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_NAME
+};
+func WorkAreaDom__sset_NAME(v: long) -> long {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_NAME = v;
+    v
+};
+var WorkAreaDom__sv_FRAMES = 0L;
+func WorkAreaDom__sget_FRAMES() -> long {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_FRAMES
+};
+func WorkAreaDom__sset_FRAMES(v: long) -> long {
+    WorkAreaDom__clinit();
+    WorkAreaDom__sv_FRAMES = v;
+    v
+};
+func WorkAreaDom__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WorkAreaDom__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WorkAreaDom__sinit = 1L;
+        Object__clinit();
+        WorkAreaDom__sv_WORKAREA = jr_str((jls_a8197d761aa1209e != 0L ? jls_a8197d761aa1209e : (jls_a8197d761aa1209e = jr_lit("workArea"))));
+        WorkAreaDom__sv_NAME = jr_str((jls_5ff724908dda87ff != 0L ? jls_5ff724908dda87ff : (jls_5ff724908dda87ff = jr_lit("name"))));
+        WorkAreaDom__sv_FRAMES = jr_str((jls_61da8937dbefafe6 != 0L ? jls_61da8937dbefafe6 : (jls_61da8937dbefafe6 = jr_lit("frames"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkAreaDom__initFields(this: long) -> long {
+    0L
+};
+func WorkAreaDom__init_1(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_workAreaNodeList = 0L;
+    var l_numberOfworkAreas = 0L;
+    var l_numberOfNodes = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_nameNode = 0L;
+    var l_nameTextNode = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_document = p_document;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WorkAreaDom__initFields(this);
+        l_workAreaNodeList = jm_getElementsByTagName_1__hS(l_document, WorkAreaDom__uget_WORKAREA(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_workAreaNodeList != 0L)) {
+            l_numberOfworkAreas = jm_getLength_0(l_workAreaNodeList);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_numberOfworkAreas == 1L)) {
+                    l_numberOfNodes = jm_getLength_0(l_workAreaNodeList);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_nameNode = { jn_t0 = DomHelper__s_getInstance_0(); jn_t1 = WorkAreaDom__uget_NAME(this); jn_t2 = jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0L)); jm_searchNodeList_2__hSU(jn_t0, jn_t1, jn_t2) };
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_nameTextNode = jm_getFirstChild_0(l_nameNode);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        WorkAreaDom__uset_name(this, jm_getNodeValue_0(l_nameTextNode));
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                } else {
+                    jthrow(Exception__new_1({ jn_t3 = jr_str((jls_bbfb61d69b36ee36 != 0L ? jls_bbfb61d69b36ee36 : (jls_bbfb61d69b36ee36 = jr_lit("Wrong Number of WorkAreas: ")))); jn_t4 = jr_strOfLong(l_numberOfworkAreas); jr_concat(jn_t3, jn_t4) }));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                WorkAreaDom__uset_canvasNodeList(this, { jn_t5 = DomHelper__s_getInstance_0(); jn_t6 = WorkAreaDom__sget_FRAMES(); jn_t7 = jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0L)); jm_getChildrenWithoutTextNodes_2__hSU(jn_t5, jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_3f2cfd0fe720482b != 0L ? jls_3f2cfd0fe720482b : (jls_3f2cfd0fe720482b = jr_lit("workArea Node Not Found"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkAreaDom__new_1(p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WorkAreaDom__clinit();
+    this = jnew(jcid_WorkAreaDom, jsize_WorkAreaDom);
+    WorkAreaDom__init_1(this, p_document);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkAreaDom__m_getName_0(this: long) -> long {
+    WorkAreaDom__uget_name(this)
+};
+func WorkAreaDom__m_getCanvasNodes_0(this: long) -> long {
+    WorkAreaDom__uget_canvasNodeList(this)
+};
+

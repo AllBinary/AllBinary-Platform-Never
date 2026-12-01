@@ -1,0 +1,273 @@
+# jpackage org.allbinary.logic.math
+# jclass PrimitiveLongUtil extends Object
+# jfield PrimitiveLongUtil logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
+var PrimitiveLongUtil__sinit = 0L;
+func PrimitiveLongUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PrimitiveLongUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PrimitiveLongUtil__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimitiveLongUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PrimitiveLongUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PrimitiveLongUtil__uset_primitiveLongSingleton(this, PrimitiveLongSingleton__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_powerOfTen = 0L;
+    var l_primitiveLongUtil = 0L;
+    var l_logUtil = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    PrimitiveLongUtil__clinit();
+    l_powerOfTen = p_powerOfTen;
+    l_primitiveLongUtil = PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jirem(l_powerOfTen, 10L) != 0L)) {
+            l_logUtil = LogUtil__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_commonStrings = CommonStrings__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jgetf_CONSTRUCTOR(l_commonStrings); jn_t2 = Exception__new_1(jr_str((jls_d51c99b79ae7e891 != 0L ? jls_d51c99b79ae7e891 : (jls_d51c99b79ae7e891 = jr_lit("Max must be power of 10"))))); jm_put_4__hSOSO(l_logUtil, jn_t0, l_primitiveLongUtil, jn_t1, jn_t2) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_primitiveLongUtil;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimitiveLongUtil__init_2(this: long, p_powerOfTen: long, p_unused: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_powerOfTen = 0L;
+    var l_unused = 0L;
+    l_powerOfTen = p_powerOfTen;
+    l_unused = p_unused;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PrimitiveLongUtil__initFields(this);
+        PrimitiveLongUtil__uset_maxDigits(this, jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0(), l_powerOfTen));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        PrimitiveLongUtil__uset_powerOfTen(this, l_powerOfTen);
+        PrimitiveLongUtil__uset_maxValue(this, ((((((((l_powerOfTen * 10L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        PrimitiveLongUtil__uset_charArray(this, jr_newArray(PrimitiveLongUtil__uget_maxDigits(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimitiveLongUtil__new_2(p_powerOfTen: long, p_unused: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PrimitiveLongUtil__clinit();
+    this = jnew(jcid_PrimitiveLongUtil, jsize_PrimitiveLongUtil);
+    PrimitiveLongUtil__init_2(this, p_powerOfTen, p_unused);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimitiveLongUtil__m_getCharArray_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    var l_index = 0L;
+    var l_div = 0L;
+    var l_lastValue = 0L;
+    var l_digit = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_value = p_value;
+    if ((l_value < 10L)) {
+        jm_setCurrentTotalDigits_1__hI(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_value > PrimitiveLongUtil__uget_maxValue(this))) {
+            jm_setCurrentTotalDigits_1__hI(this, 3L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this));
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        l_div = PrimitiveLongUtil__uget_powerOfTen(this);
+        l_lastValue = 0L;
+        while (jn_flow == 0 && (l_div >= 1L)) {
+            l_digit = jidiv(((((l_value - l_lastValue) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_div);
+            if (((l_digit >= 0L) && (l_digit < 10L))) {
+                if (((l_digit == 0L) && (l_index == 0L))) {
+                    0
+                } else {
+                    { jn_t0 = PrimitiveLongUtil__uget_charArray(this); jn_t1 = ((((l_index = (((l_index + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t2 = jr_aget(jgetf_NUMBER_CHAR_ARRAY(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_digit); jr_aset(jn_t0, jn_t1, jn_t2) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_lastValue = ((((l_lastValue + ((((l_digit * l_div) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_div = jidiv(l_div, 10L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setCurrentTotalDigits_1__hI(this, l_index);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = PrimitiveLongUtil__uget_charArray(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PrimitiveLongUtil__m_setCurrentTotalDigits_1__pI(this: long, p_currentTotalDigits: long) -> long {
+    var l_currentTotalDigits = 0L;
+    l_currentTotalDigits = p_currentTotalDigits;
+    PrimitiveLongUtil__uset_currentTotalDigits(this, l_currentTotalDigits);
+    0L
+};
+func PrimitiveLongUtil__m_getCurrentTotalDigits_0(this: long) -> long {
+    PrimitiveLongUtil__uget_currentTotalDigits(this)
+};
+func PrimitiveLongUtil__m_getMaxDigits_0(this: long) -> long {
+    PrimitiveLongUtil__uget_maxDigits(this)
+};
+

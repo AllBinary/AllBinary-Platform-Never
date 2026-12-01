@@ -1,0 +1,244 @@
+# jpackage org.allbinary.game.ag.ai.tactical
+# jclass BasicRandomAI extends BasicAI
+# jfield BasicRandomAI i_random inputProbability visitor keyArray myRandomFactory
+var BasicRandomAI__sinit = 0L;
+func BasicRandomAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicRandomAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicRandomAI__sinit = 1L;
+        BasicAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAI__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    BasicRandomAI__uset_i_random(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicRandomAI__uset_keyArray(this, { jn_t0 = jr_newArray(7L); jr_aset(jn_t0, 0L, Canvas__sget_UP()); jr_aset(jn_t0, 1L, Canvas__sget_DOWN()); jr_aset(jn_t0, 2L, Canvas__sget_LEFT()); jr_aset(jn_t0, 3L, Canvas__sget_RIGHT()); jr_aset(jn_t0, 4L, Canvas__sget_KEY_NUM1()); jr_aset(jn_t0, 5L, Canvas__sget_KEY_NUM7()); jr_aset(jn_t0, 6L, Canvas__sget_KEY_NUM9()); jn_t0 });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicRandomAI__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAI__init_4(this: long, p_ownerLayerInterface: long, p_gameInput: long, p_inputProbability: long, p_visitor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    var l_inputProbability = 0L;
+    var l_visitor = 0L;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    l_inputProbability = p_inputProbability;
+    l_visitor = p_visitor;
+    BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicRandomAI__initFields(this);
+        BasicRandomAI__uset_inputProbability(this, l_inputProbability);
+        BasicRandomAI__uset_visitor(this, l_visitor);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAI__new_4(p_ownerLayerInterface: long, p_gameInput: long, p_inputProbability: long, p_visitor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicRandomAI__clinit();
+    this = jnew(jcid_BasicRandomAI, jsize_BasicRandomAI);
+    BasicRandomAI__init_4(this, p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicRandomAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_repeat = 0L;
+    var l_repeatLikelyhoodIntegerArray = 0L;
+    var l_likelyhoodIntegerArray = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_size = 0L;
+    var l_likelyhoodIntegerKeyArray = 0L;
+    var l_index = 0L;
+    var jfirst_N78216 = false;
+    var l_key = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    if (({ jn_t0 = jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability(this)); jn_t1 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()); jm_isTime_1__hL(jn_t0, jn_t1) } != 0L)) {
+        BasicRandomAI__uset_i_random(this, { jn_t2 = BasicRandomAI__uget_myRandomFactory(this); jn_t3 = jm_getMax_0(BasicRandomAI__uget_inputProbability(this)); jm_getAbsoluteNextInt_1__hI(jn_t2, jn_t3) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_repeat = 0L;
+            l_repeatLikelyhoodIntegerArray = jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if (((jm_getLastKey_0(this) != (-1L)) && (jm_intValue_0(jr_aget(l_repeatLikelyhoodIntegerArray, jm_getLastKey_0(this))) >= BasicRandomAI__uget_i_random(this)))) {
+                l_repeat = 1L;
+                0
+            };
+            if ((jnot(l_repeat) != 0L)) {
+                l_likelyhoodIntegerArray = jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    BasicRandomAI__uset_i_random(this, { jn_t4 = BasicRandomAI__uget_myRandomFactory(this); jn_t5 = jm_getMax_0(BasicRandomAI__uget_inputProbability(this)); jm_getAbsoluteNextInt_1__hI(jn_t4, jn_t5) });
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_size = jr_alen(BasicRandomAI__uget_keyArray(this));
+                    l_likelyhoodIntegerKeyArray = 0L;
+                    l_index = 0L;
+                    jfirst_N78216 = true;
+                    while (jn_flow == 0) {
+                        if ((!jfirst_N78216)) {
+                            l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                            0
+                        };
+                        jfirst_N78216 = false;
+                        if ((!(l_index < l_size))) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_key = jr_aget(BasicRandomAI__uget_keyArray(this), l_index);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_likelyhoodIntegerKeyArray = jr_aget(l_likelyhoodIntegerArray, l_key);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if (((jr_alen(l_likelyhoodIntegerArray) >= l_key) && (jr_aget(l_likelyhoodIntegerKeyArray, 0L) != 0L))) {
+                                if (((BasicRandomAI__uget_i_random(this) >= jm_intValue_0(jr_aget(l_likelyhoodIntegerKeyArray, 0L))) && (BasicRandomAI__uget_i_random(this) < jm_intValue_0(jr_aget(l_likelyhoodIntegerKeyArray, 1L))))) {
+                                    jm_setLastKey_1__hI(this, l_key);
+                                    if ((jexc != 0L)) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    if (jn_flow == 0) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 2) {
+                        jn_flow = 0;
+                        0
+                    };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_visit_1__hO(BasicRandomAI__uget_visitor(this), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

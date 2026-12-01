@@ -1,0 +1,219 @@
+# jpackage org.allbinary.game.behavior.topview
+# jclass NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior
+# jfield NonPlayerTopViewCharacterBehavior geographicMapBehavior CLIFF
+var NonPlayerTopViewCharacterBehavior__sinit = 0L;
+func NonPlayerTopViewCharacterBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NonPlayerTopViewCharacterBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NonPlayerTopViewCharacterBehavior__sinit = 1L;
+        TopViewCharacterBehavior__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NonPlayerTopViewCharacterBehavior__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    NonPlayerTopViewCharacterBehavior__uset_geographicMapBehavior(this, MultiGeographicMapBehavior__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NonPlayerTopViewCharacterBehavior__uset_CLIFF(this, BasicTerrainInfo__new_1(jgetf_DOWN(AngleFactory__s_getInstance_0())));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NonPlayerTopViewCharacterBehavior__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TopViewCharacterBehavior__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = NonPlayerTopViewCharacterBehavior__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NonPlayerTopViewCharacterBehavior__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NonPlayerTopViewCharacterBehavior__clinit();
+    this = jnew(jcid_NonPlayerTopViewCharacterBehavior, jsize_NonPlayerTopViewCharacterBehavior);
+    NonPlayerTopViewCharacterBehavior__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO(this: long, p_layer: long, p_direction: long, p_x: long, p_y: long, p_geographicMapInterfaceArray: long, p_geographicMapCellTypeArray: long, p_geographicMapCellPosition: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layer = 0L;
+    var l_direction = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_geographicMapCellTypeArray = 0L;
+    var l_geographicMapCellPosition = 0L;
+    var l_maxColumns = 0L;
+    var l_nextTerrainGeographicMapCellPosition = 0L;
+    var l_geographicMapCellPositionFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_hasSolidBlock = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_terrainEvent = 0L;
+    l_layer = p_layer;
+    l_direction = p_direction;
+    l_x = p_x;
+    l_y = p_y;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_geographicMapCellTypeArray = p_geographicMapCellTypeArray;
+    l_geographicMapCellPosition = p_geographicMapCellPosition;
+    l_maxColumns = jm_getColumns_0(jm_getAllBinaryTiledLayer_0(jr_aget(l_geographicMapInterfaceArray, 0L)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jm_getColumn_0(l_geographicMapCellPosition) > 0L) && (jm_getColumn_0(l_geographicMapCellPosition) < l_maxColumns))) {
+            l_nextTerrainGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION();
+            l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0L));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_direction == jgetf_LEFT(DirectionFactory__s_getInstance_0()))) {
+                    l_nextTerrainGeographicMapCellPosition = { jn_t0 = ((((jm_getColumn_0(l_geographicMapCellPosition) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = jm_getRow_0(l_geographicMapCellPosition); jm_getAt_2__hII(l_geographicMapCellPositionFactory, jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                } else if ((l_direction == jgetf_RIGHT(DirectionFactory__s_getInstance_0()))) {
+                    l_nextTerrainGeographicMapCellPosition = { jn_t2 = ((((jm_getColumn_0(l_geographicMapCellPosition) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = jm_getRow_0(l_geographicMapCellPosition); jm_getAt_2__hII(l_geographicMapCellPositionFactory, jn_t2, jn_t3) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_getCellTypeAt_3__hAAO(NonPlayerTopViewCharacterBehavior__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_nextTerrainGeographicMapCellPosition);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jnot(l_hasSolidBlock) != 0L)) {
+                    l_terrainEvent = { jn_t4 = TerrainEventCircularStaticPool__s_getInstance_0(); jn_t5 = NonPlayerTopViewCharacterBehavior__uget_CLIFF(this); jm_getNext_1__hO(jn_t4, jn_t5) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_fireEvent_1__hO(TerrainEventHandler__s_getInstance_1__hO(l_layer), l_terrainEvent);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII(this: long, p_layer: long, p_geographicMapInterfaceArray: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layer = 0L;
+    var l_geographicMapInterfaceArray = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_layer = p_layer;
+    l_geographicMapInterfaceArray = p_geographicMapInterfaceArray;
+    l_x = p_x;
+    l_y = p_y;
+    jm_moveDXY_2__hII(l_layer, l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

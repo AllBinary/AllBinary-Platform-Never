@@ -1,0 +1,467 @@
+# jpackage org.allbinary.input.automation.module.game
+# jclass MeteredGameObject extends Object implements MeteredGameObjectInterface
+# jfield MeteredGameObject ratios good dropping minX maxX y size RATIOS_LABEL IS_GOOD_LABEL IS_DROPPPING_LABEL
+var MeteredGameObject__sinit = 0L;
+func MeteredGameObject__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MeteredGameObject__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MeteredGameObject__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MeteredGameObject__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MeteredGameObject__uset_good(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MeteredGameObject__uset_dropping(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MeteredGameObject__uset_RATIOS_LABEL(this, jr_str((jls_1bc411385558b2e0 != 0L ? jls_1bc411385558b2e0 : (jls_1bc411385558b2e0 = jr_lit("Ratios: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MeteredGameObject__uset_IS_GOOD_LABEL(this, jr_str((jls_34aecab6b5578ea8 != 0L ? jls_34aecab6b5578ea8 : (jls_34aecab6b5578ea8 = jr_lit("isGood: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        MeteredGameObject__uset_IS_DROPPPING_LABEL(this, jr_str((jls_598dcc1393f51c8e != 0L ? jls_598dcc1393f51c8e : (jls_598dcc1393f51c8e = jr_lit("isDropping: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MeteredGameObject__init_4(this: long, p_bufferedImage: long, p_minX: long, p_maxX: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bufferedImage = 0L;
+    var l_minX = 0L;
+    var l_maxX = 0L;
+    var l_y = 0L;
+    var l_index = 0L;
+    var jfirst_N67251 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_nominator = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_bufferedImage = p_bufferedImage;
+    l_minX = p_minX;
+    l_maxX = p_maxX;
+    l_y = p_y;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MeteredGameObject__initFields(this);
+        jm_setRatios_1__hA(this, jr_newArray(jr_alen(l_bufferedImage)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setMinX_1__hO(this, l_minX);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setMaxX_1__hO(this, l_maxX);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setY_1__hO(this, l_y);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setSize_1__hU(this, jlsub(l_maxX, l_minX));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N67251 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67251)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67251 = false;
+            if ((!(l_index < jr_alen(l_bufferedImage)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_nominator = { jn_t0 = jr_aget(l_bufferedImage, l_index); jn_t1 = jm_getMinX_0(this); jn_t2 = jm_getMaxX_0(this); jn_t3 = jm_getY_0(this); GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jn_t0, jn_t1, jn_t2, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t4 = jm_getRatios_0(this); jn_t5 = Double__new_1(jd(jn_ddiv(jf(l_nominator), jf(jm_getSize_0(this))))); jr_aset(jn_t4, l_index, jn_t5) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jf(jm_doubleValue_0({ jn_t6 = jm_getRatios_0(this); jn_t7 = ((((jr_alen(l_bufferedImage) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aget(jn_t6, jn_t7) })) > jf(jd(0.93d)))) {
+            jm_setGood_1__hZ(this, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setGood_1__hZ(this, 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jf(jm_doubleValue_0({ jn_t8 = jm_getRatios_0(this); jn_t9 = ((((jr_alen(l_bufferedImage) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aget(jn_t8, jn_t9) })) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0(this), 0L))))) {
+            jm_setDropping_1__hZ(this, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setDropping_1__hZ(this, 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MeteredGameObject__new_4(p_bufferedImage: long, p_minX: long, p_maxX: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MeteredGameObject__clinit();
+    this = jnew(jcid_MeteredGameObject, jsize_MeteredGameObject);
+    MeteredGameObject__init_4(this, p_bufferedImage, p_minX, p_maxX, p_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MeteredGameObject__m_isGood_0(this: long) -> long {
+    MeteredGameObject__uget_good(this)
+};
+func MeteredGameObject__m_setGood_1__pZ(this: long, p_good: long) -> long {
+    var l_good = 0L;
+    l_good = p_good;
+    MeteredGameObject__uset_good(this, l_good);
+    0L
+};
+func MeteredGameObject__m_isDropping_0(this: long) -> long {
+    MeteredGameObject__uget_dropping(this)
+};
+func MeteredGameObject__m_setDropping_1__pZ(this: long, p_dropping: long) -> long {
+    var l_dropping = 0L;
+    l_dropping = p_dropping;
+    MeteredGameObject__uset_dropping(this, l_dropping);
+    0L
+};
+func MeteredGameObject__m_getRatios_0(this: long) -> long {
+    MeteredGameObject__uget_ratios(this)
+};
+func MeteredGameObject__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var l_commonSeps = 0L;
+    var l_index = 0L;
+    var jfirst_N68308 = false;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonSeps = CommonSeps__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_RATIOS_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N68308 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68308)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68308 = false;
+            if ((!(l_index < jr_alen(jm_getRatios_0(this))))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(jm_getRatios_0(this), l_index)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_index < ((((jr_alen(jm_getRatios_0(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+                    jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_IS_GOOD_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendboolean_1__hZ(l_stringBuffer, jm_isGood_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, MeteredGameObject__uget_IS_DROPPPING_LABEL(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendboolean_1__hZ(l_stringBuffer, jm_isDropping_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MeteredGameObject__m_setRatios_1__pA(this: long, p_ratios: long) -> long {
+    var l_ratios = 0L;
+    l_ratios = p_ratios;
+    MeteredGameObject__uset_ratios(this, l_ratios);
+    0L
+};
+func MeteredGameObject__m_getMinX_0(this: long) -> long {
+    MeteredGameObject__uget_minX(this)
+};
+func MeteredGameObject__m_setMinX_1__pO(this: long, p_minX: long) -> long {
+    var l_minX = 0L;
+    l_minX = p_minX;
+    MeteredGameObject__uset_minX(this, l_minX);
+    0L
+};
+func MeteredGameObject__m_getMaxX_0(this: long) -> long {
+    MeteredGameObject__uget_maxX(this)
+};
+func MeteredGameObject__m_setMaxX_1__pO(this: long, p_maxX: long) -> long {
+    var l_maxX = 0L;
+    l_maxX = p_maxX;
+    MeteredGameObject__uset_maxX(this, l_maxX);
+    0L
+};
+func MeteredGameObject__m_getY_0(this: long) -> long {
+    MeteredGameObject__uget_y(this)
+};
+func MeteredGameObject__m_setY_1__pO(this: long, p_y: long) -> long {
+    var l_y = 0L;
+    l_y = p_y;
+    MeteredGameObject__uset_y(this, l_y);
+    0L
+};
+func MeteredGameObject__m_getSize_0(this: long) -> long {
+    MeteredGameObject__uget_size(this)
+};
+func MeteredGameObject__m_setSize_1__pO(this: long, p_size: long) -> long {
+    var l_size = 0L;
+    l_size = p_size;
+    MeteredGameObject__uset_size(this, l_size);
+    0L
+};
+

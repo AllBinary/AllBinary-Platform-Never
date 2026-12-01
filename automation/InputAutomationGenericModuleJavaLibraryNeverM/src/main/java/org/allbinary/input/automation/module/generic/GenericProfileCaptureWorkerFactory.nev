@@ -1,0 +1,151 @@
+# jpackage org.allbinary.input.automation.module.generic
+# jclass GenericProfileCaptureWorkerFactory extends Object
+var GenericProfileCaptureWorkerFactory__sinit = 0L;
+func GenericProfileCaptureWorkerFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GenericProfileCaptureWorkerFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GenericProfileCaptureWorkerFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GenericProfileCaptureWorkerFactory__initFields(this: long) -> long {
+    0L
+};
+func GenericProfileCaptureWorkerFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GenericProfileCaptureWorkerFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GenericProfileCaptureWorkerFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GenericProfileCaptureWorkerFactory__clinit();
+    this = jnew(jcid_GenericProfileCaptureWorkerFactory, jsize_GenericProfileCaptureWorkerFactory);
+    GenericProfileCaptureWorkerFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GenericProfileCaptureWorkerFactory__s_getInstance_1__pO(p_genericProfile: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_genericProfile = 0L;
+    var l_vector = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N68048 = false;
+    var l_genericProfileDataWorkerType = 0L;
+    GenericProfileCaptureWorkerFactory__clinit();
+    l_genericProfile = p_genericProfile;
+    l_vector = jm_getGenericProfileDataWorkerTypeVector_0(l_genericProfile);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_vector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N68048 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68048)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68048 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_genericProfileDataWorkerType = jm_get_1__hI(l_vector, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SCREEN_CAPTURE())) {
+                    jn_ret = ScreenCaptureImagesWorker__new_0();
+                    jn_flow = 1;
+                    0
+                } else if ((l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SAVED_CAPTURE())) {
+                    jn_ret = SavedCaptureImagesWorker__new_1(l_genericProfileDataWorkerType);
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jthrow(Exception__new_1(jr_str((jls_c652dd59977af6b1 != 0L ? jls_c652dd59977af6b1 : (jls_c652dd59977af6b1 = jr_lit("No CaptureWorkerInterface specified in GenericProfile"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

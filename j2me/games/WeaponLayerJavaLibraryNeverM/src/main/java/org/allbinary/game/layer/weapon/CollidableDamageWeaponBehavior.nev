@@ -1,0 +1,222 @@
+# jpackage org.allbinary.game.layer.weapon
+# jclass CollidableDamageWeaponBehavior extends CollidableDestroyableDamageableBehavior
+# jfield CollidableDamageWeaponBehavior collided collisionHelper
+var CollidableDamageWeaponBehavior__sinit = 0L;
+func CollidableDamageWeaponBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CollidableDamageWeaponBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableDamageWeaponBehavior__sinit = 1L;
+        CollidableDestroyableDamageableBehavior__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__initFields(this: long) -> long {
+    0L
+};
+func CollidableDamageWeaponBehavior__init_1(this: long, p_collidable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_collidable = 0L;
+    l_collidable = p_collidable;
+    CollidableDestroyableDamageableBehavior__init_1(this, l_collidable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableDamageWeaponBehavior__initFields(this);
+        jm_setCollided_1__hZ(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setCollidable_1__hZ(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableDamageWeaponBehavior__uset_collisionHelper(this, CollidableHelperFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__new_1(p_collidable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CollidableDamageWeaponBehavior__clinit();
+    this = jnew(jcid_CollidableDamageWeaponBehavior, jsize_CollidableDamageWeaponBehavior);
+    CollidableDamageWeaponBehavior__init_1(this, p_collidable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__m_init_1__pO(this: long, p_sourceLayerInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_sourceLayerInterface = 0L;
+    l_sourceLayerInterface = p_sourceLayerInterface;
+    jm_setCollided_1__hZ(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setOwnerLayerInterface_1__hO(CollidableDamageWeaponBehavior__uget_collisionHelper(this), l_sourceLayerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__m_isCollision_2__pOO(this: long, p_ownerLayer: long, p_collisionLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collisionLayer = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collisionLayer = p_collisionLayer;
+    if ((jm_isCollidable_1__hO(CollidableDamageWeaponBehavior__uget_collisionHelper(this), l_collisionLayer) != 0L)) {
+        if ((jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0L) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0L))) {
+            jn_ret = CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO(this, l_ownerLayer, l_collisionLayer);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__m_collide_2__pOO(this: long, p_ownerLayer: long, p_collisionLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collisionLayer = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collisionLayer = p_collisionLayer;
+    CollidableDestroyableDamageableBehavior__m_collide_2__hOO(this, l_ownerLayer, l_collisionLayer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableDamageWeaponBehavior__uset_collided(this, 1L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__m_isCollisionInterface_2__pOO(this: long, p_ownerLayer: long, p_collidableInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    var l_layerInterface = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    if ((jm_isCollidable_1__hO(CollidableDamageWeaponBehavior__uget_collisionHelper(this), l_collidableInterfaceCompositeInterface) != 0L)) {
+        l_layerInterface = l_collidableInterfaceCompositeInterface;
+        if ((jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0L) != jr_aget(jm_getGroupInterface_0(l_layerInterface), 0L))) {
+            if ((jm_isCollision_2__hOO(CollidableDamageWeaponBehavior__uget_layerCollisionUtil(this), l_ownerLayer, l_layerInterface) != 0L)) {
+                jn_ret = 1L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__m_collideInterface_2__pOO(this: long, p_ownerLayer: long, p_collidableInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    jm_process_2__hOO(CollidableDamageWeaponBehavior__uget_damageUtil(this), l_ownerLayer, l_collidableInterfaceCompositeInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableDamageWeaponBehavior__uset_collided(this, 1L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableDamageWeaponBehavior__m_getCollisionTypeWith_1__pO(this: long, p_layerInterface: long) -> long {
+    var l_layerInterface = 0L;
+    l_layerInterface = p_layerInterface;
+    jgetf_COLLISION(CollisionTypeFactory__s_getInstance_0())
+};
+func CollidableDamageWeaponBehavior__m_isCollided_0(this: long) -> long {
+    CollidableDamageWeaponBehavior__uget_collided(this)
+};
+func CollidableDamageWeaponBehavior__m_setCollided_1__pZ(this: long, p_collided: long) -> long {
+    var l_collided = 0L;
+    l_collided = p_collided;
+    CollidableDamageWeaponBehavior__uset_collided(this, l_collided);
+    0L
+};
+

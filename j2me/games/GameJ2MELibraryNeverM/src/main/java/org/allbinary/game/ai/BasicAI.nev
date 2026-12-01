@@ -1,0 +1,244 @@
+# jpackage org.allbinary.game.ai
+# jclass BasicAI extends ArtificialIntelligence implements GameKeyEventSourceInterface
+# jfield BasicAI logUtil commonStrings gameKeyEventFactory ownerLayerInterface gameInput lastKey
+var BasicAI__sinit = 0L;
+var BasicAI__sv_AI_VISITOR = 0L;
+func BasicAI__sget_AI_VISITOR() -> long {
+    BasicAI__clinit();
+    BasicAI__sv_AI_VISITOR
+};
+func BasicAI__sset_AI_VISITOR(v: long) -> long {
+    BasicAI__clinit();
+    BasicAI__sv_AI_VISITOR = v;
+    v
+};
+var BasicAI__sv_ID = 0L;
+func BasicAI__sget_ID() -> long {
+    BasicAI__clinit();
+    BasicAI__sv_ID
+};
+func BasicAI__sset_ID(v: long) -> long {
+    BasicAI__clinit();
+    BasicAI__sv_ID = v;
+    v
+};
+func BasicAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicAI__sinit = 1L;
+        ArtificialIntelligence__clinit();
+        BasicAI__sv_AI_VISITOR = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2L);
+        BasicAI__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicAI__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicAI__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicAI__uset_gameKeyEventFactory(this, GameKeyEventFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicAI__uset_lastKey(this, (-1L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__init_2(this: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    ArtificialIntelligence__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicAI__initFields(this);
+        BasicAI__uset_ownerLayerInterface(this, l_ownerLayerInterface);
+        BasicAI__uset_gameInput(this, l_gameInput);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__new_2(p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicAI__clinit();
+    this = jnew(jcid_BasicAI, jsize_BasicAI);
+    BasicAI__init_2(this, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__m_processKeyAI_1__pI(this: long, p_key: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_key = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_key = p_key;
+    if ((l_key != (-1L))) {
+        { jn_t0 = BasicAI__uget_gameInput(this); jn_t1 = jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory(this), this, l_key); jm_add_1__hU(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__m_setLastKey_1__pI(this: long, p_lastKey: long) -> long {
+    var l_lastKey = 0L;
+    l_lastKey = p_lastKey;
+    BasicAI__uset_lastKey(this, l_lastKey);
+    0L
+};
+func BasicAI__m_getLastKey_0(this: long) -> long {
+    BasicAI__uget_lastKey(this)
+};
+func BasicAI__m_getOwnerLayerInterface_0(this: long) -> long {
+    BasicAI__uget_ownerLayerInterface(this)
+};
+func BasicAI__m_getGameInput_0(this: long) -> long {
+    BasicAI__uget_gameInput(this)
+};
+func BasicAI__m_getName_0(this: long) -> long {
+    jr_classNameOf(this)
+};
+func BasicAI__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jm_getName_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_9eaf2430364f9b33 != 0L ? jls_9eaf2430364f9b33 : (jls_9eaf2430364f9b33 = jr_lit(" LastKey: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicAI__m_getSourceId_0(this: long) -> long {
+    1L
+};
+

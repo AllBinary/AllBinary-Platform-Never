@@ -1,0 +1,231 @@
+# jpackage org.allbinary.game.init
+# jclass CommonGameInitialization extends BaseGameInitialization
+# jfield CommonGameInitialization commonStrings
+var CommonGameInitialization__sinit = 0L;
+func CommonGameInitialization__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CommonGameInitialization__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommonGameInitialization__sinit = 1L;
+        BaseGameInitialization__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonGameInitialization__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CommonGameInitialization__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonGameInitialization__init_2(this: long, p_resourceInitializationArray: long, p_portion: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_resourceInitializationArray = 0L;
+    var l_portion = 0L;
+    l_resourceInitializationArray = p_resourceInitializationArray;
+    l_portion = p_portion;
+    BaseGameInitialization__init_2(this, l_resourceInitializationArray, l_portion);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CommonGameInitialization__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonGameInitialization__new_2(p_resourceInitializationArray: long, p_portion: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CommonGameInitialization__clinit();
+    this = jnew(jcid_CommonGameInitialization, jsize_CommonGameInitialization);
+    CommonGameInitialization__init_2(this, p_resourceInitializationArray, p_portion);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonGameInitialization__m_init_3__pOOI(this: long, p_abeClientInformation: long, p_commandListener: long, p_level: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_abeClientInformation = 0L;
+    var l_commandListener = 0L;
+    var l_level = 0L;
+    var l_resourceLoadingLevelFactory = 0L;
+    var l_progressCanvas = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_abeClientInformation = p_abeClientInformation;
+    l_commandListener = p_commandListener;
+    l_level = p_level;
+    BaseGameInitialization__m_init_3__hOOI(this, l_abeClientInformation, l_commandListener, l_level);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jnot(jm_isGameInitialized_0(this)) != 0L) && (l_level == jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))))) {
+            jm_setGameInitialized_1__hZ(this, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_progressCanvas = ProgressCanvasFactory__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_init_0(SmallIntegerSingletonFactory__s_getInstance_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_addNormalPortion_2__hIS(l_progressCanvas, 50L, jr_str((jls_11923c8c92b0b1dd != 0L ? jls_11923c8c92b0b1dd : (jls_11923c8c92b0b1dd = jr_lit("Integers")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_init_0(PointFactory__s_getInstance_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_addNormalPortion_2__hIS(l_progressCanvas, 50L, jr_str((jls_14de925e0a474b18 != 0L ? jls_14de925e0a474b18 : (jls_14de925e0a474b18 = jr_lit("Points")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                AngleFactory__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_addNormalPortion_2__hIS(l_progressCanvas, 50L, jr_str((jls_d427881b4c4bc2c9 != 0L ? jls_d427881b4c4bc2c9 : (jls_d427881b4c4bc2c9 = jr_lit("Angles")))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_initGame_0(this);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_init_0({ jn_t0 = CommonGameInitialization__uget_resourceInitializationArray(this); jn_t1 = CommonGameInitialization__uget_GAME_RESOURCES(this); jr_aget(jn_t0, jn_t1) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BaseGameInitialization__m_resourceInitialization_1__hI(this, l_level);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommonGameInitialization__m_initGame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonGameInitialization__uget_commonStrings(this))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

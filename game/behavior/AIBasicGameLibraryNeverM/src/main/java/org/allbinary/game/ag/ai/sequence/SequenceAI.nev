@@ -1,0 +1,193 @@
+# jpackage org.allbinary.game.ag.ai.sequence
+# jclass SequenceAI extends ArrayAI
+# jfield SequenceAI index
+var SequenceAI__sinit = 0L;
+var SequenceAI__sv_SEQUENCE_AI = 0L;
+func SequenceAI__sget_SEQUENCE_AI() -> long {
+    SequenceAI__clinit();
+    SequenceAI__sv_SEQUENCE_AI
+};
+func SequenceAI__sset_SEQUENCE_AI(v: long) -> long {
+    SequenceAI__clinit();
+    SequenceAI__sv_SEQUENCE_AI = v;
+    v
+};
+func SequenceAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((SequenceAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SequenceAI__sinit = 1L;
+        ArrayAI__clinit();
+        SequenceAI__sv_SEQUENCE_AI = jr_str((jls_a3de95c0a533c936 != 0L ? jls_a3de95c0a533c936 : (jls_a3de95c0a533c936 = jr_lit("Sequence AI"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SequenceAI__initFields(this: long) -> long {
+    0L
+};
+func SequenceAI__init_3(this: long, p_artificialIntelligenceInterfaceArray: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_artificialIntelligenceInterfaceArray = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    l_artificialIntelligenceInterfaceArray = p_artificialIntelligenceInterfaceArray;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    ArrayAI__init_3(this, l_artificialIntelligenceInterfaceArray, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SequenceAI__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SequenceAI__new_3(p_artificialIntelligenceInterfaceArray: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    SequenceAI__clinit();
+    this = jnew(jcid_SequenceAI, jsize_SequenceAI);
+    SequenceAI__init_3(this, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SequenceAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    jm_processAI_1__hO({ jn_t0 = jm_getArtificialIntelligenceInterface_0(this); jn_t1 = SequenceAI__uget_index(this); jr_aget(jn_t0, jn_t1) }, l_allBinaryLayerManager);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SequenceAI__m_next_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_artificialIntelligenceInterface = 0L;
+    var l_artificialIntelligenceTransitionInterface = 0L;
+    SequenceAI__uset_index(this, ((((SequenceAI__uget_index(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    l_artificialIntelligenceInterface = jm_getSelectedArtificialIntelligenceInterface_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_getId_0(l_artificialIntelligenceInterface) == ArtificialIntelligence__sget_AI_ID())) {
+            l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface;
+            jm_transition_0(l_artificialIntelligenceTransitionInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SequenceAI__m_getIndex_0(this: long) -> long {
+    SequenceAI__uget_index(this)
+};
+func SequenceAI__m_setIndex_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    SequenceAI__uset_index(this, l_index);
+    0L
+};
+func SequenceAI__m_getSelectedArtificialIntelligenceInterface_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jm_getArtificialIntelligenceInterface_0(this); jn_t1 = SequenceAI__uget_index(this); jr_aget(jn_t0, jn_t1) }
+};
+func SequenceAI__m_getName_0(this: long) -> long {
+    SequenceAI__sget_SEQUENCE_AI()
+};
+func SequenceAI__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, ArrayAI__m_toString_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_a289f6d3cb93bf7a != 0L ? jls_a289f6d3cb93bf7a : (jls_a289f6d3cb93bf7a = jr_lit(" Selected AI: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, { jn_t0 = StringUtil__s_getInstance_0(); jn_t1 = jm_getSelectedArtificialIntelligenceInterface_0(this); jm_toString_1__hO(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

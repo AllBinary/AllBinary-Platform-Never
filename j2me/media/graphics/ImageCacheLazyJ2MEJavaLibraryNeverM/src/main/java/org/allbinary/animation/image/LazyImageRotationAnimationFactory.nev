@@ -1,0 +1,140 @@
+# jpackage org.allbinary.animation.image
+# jclass LazyImageRotationAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
+# jfield LazyImageRotationAnimationFactory layoutIndex animationInterfaceFactoryInterface scaleProperties
+var LazyImageRotationAnimationFactory__sinit = 0L;
+func LazyImageRotationAnimationFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LazyImageRotationAnimationFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LazyImageRotationAnimationFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyImageRotationAnimationFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LazyImageRotationAnimationFactory__uset_scaleProperties(this, ScaleProperties__sget_instance());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyImageRotationAnimationFactory__init_3(this: long, p_layoutIndex: long, p_associatedLazyAnimationId: long, p_animationInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layoutIndex = 0L;
+    var l_associatedLazyAnimationId = 0L;
+    var l_animationInterfaceFactoryInterface = 0L;
+    l_layoutIndex = p_layoutIndex;
+    l_associatedLazyAnimationId = p_associatedLazyAnimationId;
+    l_animationInterfaceFactoryInterface = p_animationInterfaceFactoryInterface;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LazyImageRotationAnimationFactory__initFields(this);
+        LazyImageRotationAnimationFactory__uset_layoutIndex(this, l_layoutIndex);
+        LazyImageRotationAnimationFactory__uset_animationInterfaceFactoryInterface(this, l_animationInterfaceFactoryInterface);
+        jsetf_hasAnyLazyAnimationFactories(ImageCacheFactory__s_getInstance_0(), 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this)) == AnimationBehaviorFactory__s_getInstance_0())) {
+            ForcedLogUtil__s_log_2__hSO(jr_str((jls_c292a8c9d15aaebc != 0L ? jls_c292a8c9d15aaebc : (jls_c292a8c9d15aaebc = jr_lit("Using default AnimationBehaviorFactory with IndexedAnimationFactory")))), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyImageRotationAnimationFactory__new_3(p_layoutIndex: long, p_associatedLazyAnimationId: long, p_animationInterfaceFactoryInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LazyImageRotationAnimationFactory__clinit();
+    this = jnew(jcid_LazyImageRotationAnimationFactory, jsize_LazyImageRotationAnimationFactory);
+    LazyImageRotationAnimationFactory__init_3(this, p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyImageRotationAnimationFactory__m_getInstance_1__pI(this: long, p_instanceId: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_instanceId = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_instanceId = p_instanceId;
+    if ((jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this))) != 0L)) {
+        { jn_t0 = LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this); jn_t1 = LazyImageRotationAnimationFactory__uget_scaleProperties(this); jm_setInitialScale_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = jm_getInstance_1__hI(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this), l_instanceId);
+            jn_flow = 1;
+            0
+        };
+        0
+    } else {
+        jn_ret = { jn_t2 = LazyImageRotationAnimationFactory__uget_layoutIndex(this); jn_t3 = LazyImageRotationAnimationFactory__uget_scaleProperties(this); jn_t4 = LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this); jn_t5 = jm_getOrCreateInstance_0(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this))); LazyImageRotationAnimation__new_5(jn_t2, l_instanceId, jn_t3, jn_t4, jn_t5) };
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LazyImageRotationAnimationFactory__m_setInitialScale_1__pO(this: long, p_scaleProperties: long) -> long {
+    var l_scaleProperties = 0L;
+    l_scaleProperties = p_scaleProperties;
+    LazyImageRotationAnimationFactory__uset_scaleProperties(this, l_scaleProperties);
+    0L
+};
+

@@ -1,0 +1,126 @@
+# jpackage org.allbinary.globals
+# jclass WebAppUrlGlobals extends UrlGlobalsInterface
+# jfield WebAppUrlGlobals path isWebappPathSet
+var WebAppUrlGlobals__sinit = 0L;
+func WebAppUrlGlobals__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WebAppUrlGlobals__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WebAppUrlGlobals__sinit = 1L;
+        UrlGlobalsInterface__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebAppUrlGlobals__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    WebAppUrlGlobals__uset_isWebappPathSet(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebAppUrlGlobals__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UrlGlobalsInterface__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = WebAppUrlGlobals__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebAppUrlGlobals__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WebAppUrlGlobals__clinit();
+    this = jnew(jcid_WebAppUrlGlobals, jsize_WebAppUrlGlobals);
+    WebAppUrlGlobals__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WebAppUrlGlobals__m_isTestingMode_0(this: long) -> long {
+    jm_isTesting_0(InitInfo__s_getInstance_0())
+};
+func WebAppUrlGlobals__m_getWebappPath_0(this: long) -> long {
+    WebAppUrlGlobals__uget_path(this)
+};
+func WebAppUrlGlobals__m_setWebappPath_1__pS(this: long, p_path: long) -> long {
+    var l_path = 0L;
+    l_path = p_path;
+    l_path = l_path;
+    WebAppUrlGlobals__uset_isWebappPathSet(this, 1L);
+    0L
+};
+func WebAppUrlGlobals__m_getTestHtmlPath_0(this: long) -> long {
+    jm_getTestHtmlPath_0(InitInfo__s_getInstance_0())
+};
+func WebAppUrlGlobals__m_getMainPath_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_mainPath = 0L;
+    l_mainPath = jm_getMainPath_0(InitInfo__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mainPath)) != 0L)) {
+            jn_ret = l_mainPath;
+            jn_flow = 1;
+            0
+        } else if ((WebAppUrlGlobals__uget_isWebappPathSet(this) != 0L)) {
+            jn_ret = jm_getWebappPath_0(this);
+            jn_flow = 1;
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_fd134f8027eda390 != 0L ? jls_fd134f8027eda390 : (jls_fd134f8027eda390 = jr_lit("Webapp Path is not set"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

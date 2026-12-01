@@ -1,0 +1,413 @@
+# jpackage org.allbinary.game.health
+# jclass HealthBarThreedAnimation extends HealthBarAnimation
+# jfield HealthBarThreedAnimation rectangle basicColorFactory object3dProcessor
+var HealthBarThreedAnimation__sinit = 0L;
+func HealthBarThreedAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HealthBarThreedAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBarThreedAnimation__sinit = 1L;
+        HealthBarAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    HealthBarThreedAnimation__uset_basicColorFactory(this, BasicColorFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBarThreedAnimation__uset_object3dProcessor(this, jm_getInstanceObject3dProcessor_0(Object3dProcessorUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__init_2(this: long, p_layerInterface: long, p_location: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layerInterface = 0L;
+    var l_location = 0L;
+    l_layerInterface = p_layerInterface;
+    l_location = p_location;
+    HealthBarAnimation__init_2(this, l_layerInterface, l_location);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBarThreedAnimation__initFields(this);
+        HealthBarThreedAnimation__uset_basicColor(this, jgetf_GREEN(HealthBarThreedAnimation__uget_basicColorFactory(this)));
+        HealthBarThreedAnimation__uset_colorP(this, jm_intValue_0(HealthBarThreedAnimation__uget_basicColor(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HealthBarThreedAnimation__uset_rectangle(this, Rectangle__new_5(0L, 0L, 1L, 1L, HealthBarThreedAnimation__uget_basicColor(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setDoubleSidedEnabled_1__hZ(HealthBarThreedAnimation__uget_rectangle(this), 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setNormalsEnabled_1__hZ(HealthBarThreedAnimation__uget_rectangle(this), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setTexturesEnabled_1__hZ(HealthBarThreedAnimation__uget_rectangle(this), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__new_2(p_layerInterface: long, p_location: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HealthBarThreedAnimation__clinit();
+    this = jnew(jcid_HealthBarThreedAnimation, jsize_HealthBarThreedAnimation);
+    HealthBarThreedAnimation__init_2(this, p_layerInterface, p_location);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__m_updateColor_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_colorBufferList = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N73483 = false;
+    l_colorBufferList = jm_getColor4BufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_colorBufferList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = l_size;
+        jfirst_N73483 = true;
+        while (jn_flow == 0) {
+            jfirst_N73483 = false;
+            if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_set_2__hIU(l_colorBufferList, l_index, HealthBarThreedAnimation__uget_basicColor(this));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__m_updateSize_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_number3dBufferList = 0L;
+    var l_width = 0L;
+    var l_height = 0L;
+    var l_segsH = 0L;
+    var l_segsW = 0L;
+    var l_row = 0L;
+    var l_col = 0L;
+    var l_w = 0L;
+    var l_h = 0L;
+    var l_width5 = 0L;
+    var l_height5 = 0L;
+    var l_index = 0L;
+    var jfirst_N74046 = false;
+    var jfirst_N74054 = false;
+    l_number3dBufferList = jm_getPointsOnFacesNumber3dBufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle(this)));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_width = HealthBarThreedAnimation__uget_x2(this);
+        l_height = ((((HealthBarThreedAnimation__uget_thickness(this) * 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        l_segsH = 1L;
+        l_segsW = 1L;
+        l_row = 0L;
+        l_col = 0L;
+        l_w = jd2f(jl2d(jidiv(l_width, l_segsW)));
+        l_h = jd2f(jl2d(jidiv(l_height, l_segsH)));
+        l_width5 = jd2f(jd(jn_ddiv(jf(jd2f(jl2d(l_width))), jf(jd(2.0d)))));
+        l_height5 = jd2f(jd(jn_ddiv(jf(jd2f(jl2d(l_height))), jf(jd(2.0d)))));
+        l_index = 0L;
+        l_row = 0L;
+        jfirst_N74046 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N74046)) {
+                l_row = ((((l_row + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N74046 = false;
+            if ((!(l_row <= l_segsH))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_col = 0L;
+                jfirst_N74054 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N74054)) {
+                        l_col = ((((l_col + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N74054 = false;
+                    if ((!(l_col <= l_segsW))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_set_4__hIDDD(l_number3dBufferList, ((((l_index = (((l_index + 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), jd2f(jd((jf(jd2f(jd((jf(jd2f(jl2d(l_col))) * jf(l_w))))) - jf(l_width5)))), jd2f(jd((jf(jd2f(jd((jf(jd2f(jl2d(l_row))) * jf(l_h))))) - jf(l_height5)))), jd(0.0d));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__m_onHealthChange_1__pI(this: long, p_newX2: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_newX2 = 0L;
+    l_newX2 = p_newX2;
+    HealthBarAnimation__m_onHealthChange_1__hI(this, l_newX2);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateColor_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_updateSize_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII(this: long, p_graphics: long, p_x: long, p_y: long, p_z: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    var l_openGLESGraphics = 0L;
+    var l_gl = 0L;
+    var l_viewPosition = 0L;
+    var l_positionNumber3d = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_graphics = p_graphics;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    l_openGLESGraphics = l_graphics;
+    l_gl = jm_getGl10_0(l_openGLESGraphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_viewPosition = jm_getViewPosition_0(HealthBarThreedAnimation__uget_allbinaryLayer(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_positionNumber3d = jm_getPosition_0(HealthBarThreedAnimation__uget_rectangle(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsetf_x(l_positionNumber3d, jd((0.0d - jf(jd2f(jl2d(jm_getX_0(l_viewPosition)))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsetf_z(l_positionNumber3d, jd((0.0d - jf(jd2f(jl2d(jm_getY_0(l_viewPosition)))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsetf_y(l_positionNumber3d, jd2f(jl2d(((((jm_getZ_0(l_viewPosition) + jm_getHeight_0(HealthBarThreedAnimation__uget_allbinaryLayer(this))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = HealthBarThreedAnimation__uget_object3dProcessor(this); jn_t1 = HealthBarThreedAnimation__uget_rectangle(this); jm_drawObject_2__hOO(jn_t0, l_gl, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

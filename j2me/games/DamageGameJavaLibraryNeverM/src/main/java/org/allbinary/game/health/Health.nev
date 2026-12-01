@@ -1,0 +1,422 @@
+# jpackage org.allbinary.game.health
+# jclass Health extends Object implements HealthInterface
+# jfield Health health maxHealth healthListenerInterface
+var Health__sinit = 0L;
+var Health__sv_NULL_HEALTH = 0L;
+func Health__sget_NULL_HEALTH() -> long {
+    Health__clinit();
+    Health__sv_NULL_HEALTH
+};
+func Health__sset_NULL_HEALTH(v: long) -> long {
+    Health__clinit();
+    Health__sv_NULL_HEALTH = v;
+    v
+};
+var Health__sv_NAME = 0L;
+func Health__sget_NAME() -> long {
+    Health__clinit();
+    Health__sv_NAME
+};
+func Health__sset_NAME(v: long) -> long {
+    Health__clinit();
+    Health__sv_NAME = v;
+    v
+};
+var Health__sv_HEALTH_LABEL = 0L;
+func Health__sget_HEALTH_LABEL() -> long {
+    Health__clinit();
+    Health__sv_HEALTH_LABEL
+};
+func Health__sset_HEALTH_LABEL(v: long) -> long {
+    Health__clinit();
+    Health__sv_HEALTH_LABEL = v;
+    v
+};
+var Health__sv_MAX_HEALTH_LABEL = 0L;
+func Health__sget_MAX_HEALTH_LABEL() -> long {
+    Health__clinit();
+    Health__sv_MAX_HEALTH_LABEL
+};
+func Health__sset_MAX_HEALTH_LABEL(v: long) -> long {
+    Health__clinit();
+    Health__sv_MAX_HEALTH_LABEL = v;
+    v
+};
+func Health__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((Health__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Health__sinit = 1L;
+        Object__clinit();
+        Health__sv_NULL_HEALTH = Health__new_1(0L);
+        Health__sv_NAME = jr_str((jls_973b4aa464c28bf9 != 0L ? jls_973b4aa464c28bf9 : (jls_973b4aa464c28bf9 = jr_lit("Health Resource"))));
+        Health__sv_HEALTH_LABEL = jr_str((jls_9285b6db34c534b8 != 0L ? jls_9285b6db34c534b8 : (jls_9285b6db34c534b8 = jr_lit("Health: "))));
+        Health__sv_MAX_HEALTH_LABEL = jr_str((jls_7a7779b202e8bdf8 != 0L ? jls_7a7779b202e8bdf8 : (jls_7a7779b202e8bdf8 = jr_lit(" Max: "))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Health__uset_healthListenerInterface(this, NullHealthListener__sget_NULL_HEALTH_LISTENER());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__init_1(this: long, p_maxHealth: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_maxHealth = 0L;
+    l_maxHealth = p_maxHealth;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        Health__initFields(this);
+        jm_setMaxHealth_1__hI(this, l_maxHealth);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setHealth_1__hI(this, l_maxHealth);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__new_1(p_maxHealth: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    Health__clinit();
+    this = jnew(jcid_Health, jsize_Health);
+    Health__init_1(this, p_maxHealth);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_heal_1__pI(this: long, p_ahealth: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ahealth = 0L;
+    var l_newHealth = 0L;
+    l_ahealth = p_ahealth;
+    l_newHealth = ((((jm_getHealth_0(this) + l_ahealth) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_newHealth > jm_getMaxHealth_0(this))) {
+            jm_setHealth_1__hI(this, jm_getMaxHealth_0(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_setHealth_1__hI(this, l_newHealth);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_healMax_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_setHealth_1__hI(this, jm_getMaxHealth_0(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_isDamaged_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((jm_getHealth_0(this) != jm_getMaxHealth_0(this))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_damage_1__pI(this: long, p_ahealth: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ahealth = 0L;
+    var l_stringBuffer = 0L;
+    var l_health = 0L;
+    l_ahealth = p_ahealth;
+    if ((l_ahealth < 0L)) {
+        l_stringBuffer = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jr_str((jls_1a36e9c58243695a != 0L ? jls_1a36e9c58243695a : (jls_1a36e9c58243695a = jr_lit("******* Trying to heal when damaging. Damage: ")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_appendint_1__hI(l_stringBuffer, l_ahealth);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_append_1__hS(l_stringBuffer, jm_toString_0(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            ForcedLogUtil__s_log_2__hSO(jm_toString_0(l_stringBuffer), this);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_health = ((((jm_getHealth_0(this) - l_ahealth) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setHealth_1__hI(this, l_health);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_isAlive_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((jm_getHealth_0(this) <= 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_getMaxHealth_0(this: long) -> long {
+    Health__uget_maxHealth(this)
+};
+func Health__m_setMaxHealth_1__pI(this: long, p_maxHealth: long) -> long {
+    var l_maxHealth = 0L;
+    l_maxHealth = p_maxHealth;
+    Health__uset_maxHealth(this, l_maxHealth);
+    0L
+};
+func Health__m_setHealth_1__pI(this: long, p_health: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_health = 0L;
+    l_health = p_health;
+    if ((l_health > jm_getMaxHealth_0(this))) {
+        Health__uset_health(this, jm_getMaxHealth_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    } else if ((l_health < 0L)) {
+        Health__uset_health(this, 0L);
+        0
+    } else {
+        Health__uset_health(this, l_health);
+        0
+    };
+    if (jn_flow == 0) {
+        if ((Health__uget_healthListenerInterface(this) != 0L)) {
+            jm_onHealthChange_0(Health__uget_healthListenerInterface(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func Health__m_getHealth_0(this: long) -> long {
+    Health__uget_health(this)
+};
+func Health__m_addListener_1__pO(this: long, p_healthGraphic: long) -> long {
+    var l_healthGraphic = 0L;
+    l_healthGraphic = p_healthGraphic;
+    Health__uset_healthListenerInterface(this, l_healthGraphic);
+    0L
+};
+func Health__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, Health__sget_HEALTH_LABEL());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, Health__uget_health(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, Health__sget_MAX_HEALTH_LABEL());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, Health__uget_maxHealth(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

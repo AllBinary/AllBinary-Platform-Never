@@ -1,0 +1,120 @@
+# jpackage org.allbinary.media.image.filter
+# jclass ImageFileFilter extends FileFilter
+var ImageFileFilter__sinit = 0L;
+func ImageFileFilter__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ImageFileFilter__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ImageFileFilter__sinit = 1L;
+        FileFilter__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFileFilter__initFields(this: long) -> long {
+    0L
+};
+func ImageFileFilter__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FileFilter__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ImageFileFilter__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFileFilter__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ImageFileFilter__clinit();
+    this = jnew(jcid_ImageFileFilter, jsize_ImageFileFilter);
+    ImageFileFilter__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFileFilter__m_accept_1__pO(this: long, p_f: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_f = 0L;
+    var l_s = 0L;
+    var l_i = 0L;
+    var l_ext = 0L;
+    l_f = p_f;
+    if ((jm_isDirectory_0(l_f) != 0L)) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_s = jm_getName_0(l_f);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = String__m_lastIndexOfChar_1(l_s, 46L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((l_i > 0L) && (l_i < ((((jm_length_0(l_s) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)))) {
+            l_ext = jm_toLowerCase_0(jm_substring_1__hI(l_s, ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if (((jm_equals_1__hS(l_ext, jr_str((jls_ef8f1bf3dee5bf11 != 0L ? jls_ef8f1bf3dee5bf11 : (jls_ef8f1bf3dee5bf11 = jr_lit("jpg"))))) != 0L) || (jm_equals_1__hS(l_ext, jr_str((jls_ed63963ee5f09121 != 0L ? jls_ed63963ee5f09121 : (jls_ed63963ee5f09121 = jr_lit("jpeg"))))) != 0L))) {
+                    jn_ret = 1L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ImageFileFilter__m_getDescription_0(this: long) -> long {
+    jr_str((jls_75225a7a180148a1 != 0L ? jls_75225a7a180148a1 : (jls_75225a7a180148a1 = jr_lit("Accepts .jpg and .jpeg files"))))
+};
+

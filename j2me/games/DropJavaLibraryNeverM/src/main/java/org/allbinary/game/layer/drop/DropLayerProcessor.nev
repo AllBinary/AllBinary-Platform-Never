@@ -1,0 +1,170 @@
+# jpackage org.allbinary.game.layer.drop
+# jclass DropLayerProcessor extends BasicLayerProcessor
+var DropLayerProcessor__sinit = 0L;
+var DropLayerProcessor__sv_LAYER_PROCESSOR = 0L;
+func DropLayerProcessor__sget_LAYER_PROCESSOR() -> long {
+    DropLayerProcessor__clinit();
+    DropLayerProcessor__sv_LAYER_PROCESSOR
+};
+func DropLayerProcessor__sset_LAYER_PROCESSOR(v: long) -> long {
+    DropLayerProcessor__clinit();
+    DropLayerProcessor__sv_LAYER_PROCESSOR = v;
+    v
+};
+func DropLayerProcessor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DropLayerProcessor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DropLayerProcessor__sinit = 1L;
+        BasicLayerProcessor__clinit();
+        DropLayerProcessor__sv_LAYER_PROCESSOR = DropLayerProcessor__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DropLayerProcessor__initFields(this: long) -> long {
+    0L
+};
+func DropLayerProcessor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicLayerProcessor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DropLayerProcessor__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DropLayerProcessor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DropLayerProcessor__clinit();
+    this = jnew(jcid_DropLayerProcessor, jsize_DropLayerProcessor);
+    DropLayerProcessor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DropLayerProcessor__s_getInstance_0() -> long {
+    DropLayerProcessor__clinit();
+    DropLayerProcessor__sget_LAYER_PROCESSOR()
+};
+func DropLayerProcessor__m_process_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_list = 0L;
+    var l_size = 0L;
+    var l_layerInterface = 0L;
+    var l_dropLayerInterface = 0L;
+    var l_index = 0L;
+    var jfirst_N70131 = false;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_list = jm_getList_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_list);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_layerInterface = 0L;
+        l_dropLayerInterface = 0L;
+        l_index = 0L;
+        jfirst_N70131 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70131)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70131 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_layerInterface = jr_aget(jgetf_objectArray(l_list), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_dropLayerInterface = l_layerInterface;
+                l_layerInterface = jm_getDroppedLayer_0(l_dropLayerInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_append_1(l_allBinaryLayerManager, jr_strOf(l_layerInterface));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_clear_0(l_list);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,202 @@
+# jpackage org.allbinary.media.image
+# jclass CanvasExpandUtil extends Object
+# jfield CanvasExpandUtil logUtil stringUtil
+var CanvasExpandUtil__sinit = 0L;
+var CanvasExpandUtil__sv_instance = 0L;
+func CanvasExpandUtil__sget_instance() -> long {
+    CanvasExpandUtil__clinit();
+    CanvasExpandUtil__sv_instance
+};
+func CanvasExpandUtil__sset_instance(v: long) -> long {
+    CanvasExpandUtil__clinit();
+    CanvasExpandUtil__sv_instance = v;
+    v
+};
+func CanvasExpandUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CanvasExpandUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CanvasExpandUtil__sinit = 1L;
+        Object__clinit();
+        CanvasExpandUtil__sv_instance = CanvasExpandUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasExpandUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CanvasExpandUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CanvasExpandUtil__uset_stringUtil(this, StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasExpandUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = CanvasExpandUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasExpandUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CanvasExpandUtil__clinit();
+    this = jnew(jcid_CanvasExpandUtil, jsize_CanvasExpandUtil);
+    CanvasExpandUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CanvasExpandUtil__s_getInstance_0() -> long {
+    CanvasExpandUtil__clinit();
+    CanvasExpandUtil__sget_instance()
+};
+func CanvasExpandUtil__m_process_4__pOIIO(this: long, p_imageProcessorInput: long, p_increaseX: long, p_increaseY: long, p_visitor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageProcessorInput = 0L;
+    var l_increaseX = 0L;
+    var l_increaseY = 0L;
+    var l_visitor = 0L;
+    var l_imageUtil = 0L;
+    var l_bufferedImageArray = 0L;
+    var l_subBufferedImageArray = 0L;
+    var l_size = 0L;
+    var l_bufferedImage = 0L;
+    var l_index = 0L;
+    var jfirst_N69664 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_imageProcessorInput = p_imageProcessorInput;
+    l_increaseX = p_increaseX;
+    l_increaseY = p_increaseY;
+    l_visitor = p_visitor;
+    l_imageUtil = ImageUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_subBufferedImageArray = jr_newArray(jr_alen(l_bufferedImageArray));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_bufferedImageArray);
+        l_bufferedImage = 0L;
+        l_index = 0L;
+        jfirst_N69664 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N69664)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N69664 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_bufferedImage = jr_aget(l_bufferedImageArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jr_aset(l_subBufferedImageArray, l_index, { jn_t0 = ((((jm_getWidth_0(l_bufferedImage) + l_increaseX) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = ((((jm_getHeight_0(l_bufferedImage) + l_increaseY) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_createBufferedImage_4__hOIIZ(l_imageUtil, l_bufferedImage, jn_t0, jn_t1, 0L) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = jr_aget(l_subBufferedImageArray, l_index); jn_t3 = jgetf_EMPTY_STRING(CanvasExpandUtil__uget_stringUtil(this)); jm_visit_3__hOSI(l_visitor, jn_t2, jn_t3, l_index) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

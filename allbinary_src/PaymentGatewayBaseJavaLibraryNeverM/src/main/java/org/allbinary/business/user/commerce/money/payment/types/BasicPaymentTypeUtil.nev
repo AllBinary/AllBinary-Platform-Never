@@ -1,0 +1,265 @@
+# jpackage org.allbinary.business.user.commerce.money.payment.types
+# jclass BasicPaymentTypeUtil extends Object
+# jfield BasicPaymentTypeUtil paymentTypeVector
+var BasicPaymentTypeUtil__sinit = 0L;
+var BasicPaymentTypeUtil__sv_instance = 0L;
+func BasicPaymentTypeUtil__sget_instance() -> long {
+    BasicPaymentTypeUtil__clinit();
+    BasicPaymentTypeUtil__sv_instance
+};
+func BasicPaymentTypeUtil__sset_instance(v: long) -> long {
+    BasicPaymentTypeUtil__clinit();
+    BasicPaymentTypeUtil__sv_instance = v;
+    v
+};
+func BasicPaymentTypeUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicPaymentTypeUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicPaymentTypeUtil__sinit = 1L;
+        Object__clinit();
+        BasicPaymentTypeUtil__sv_instance = BasicPaymentTypeUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPaymentTypeUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicPaymentTypeUtil__uset_paymentTypeVector(this, BasicArrayListD__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPaymentTypeUtil__s_getInstance_0() -> long {
+    BasicPaymentTypeUtil__clinit();
+    BasicPaymentTypeUtil__sget_instance()
+};
+func BasicPaymentTypeUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicPaymentTypeUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPaymentTypeUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicPaymentTypeUtil__clinit();
+    this = jnew(jcid_BasicPaymentTypeUtil, jsize_BasicPaymentTypeUtil);
+    BasicPaymentTypeUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPaymentTypeUtil__m_add_1__pO(this: long, p_paymentType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_paymentType = 0L;
+    l_paymentType = p_paymentType;
+    jm_add_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_paymentType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPaymentTypeUtil__m_get_1__pS(this: long, p_paymentTypeString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_paymentTypeString = 0L;
+    var l_size = 0L;
+    var l_i = 0L;
+    var jfirst_N67760 = false;
+    var l_paymentType = 0L;
+    l_paymentTypeString = p_paymentTypeString;
+    l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = 0L;
+        jfirst_N67760 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67760)) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67760 = false;
+            if ((!(l_i < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_paymentType = jm_get_1__hI(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_i);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_compareTo_1__hS(jm_getName_0(l_paymentType), l_paymentTypeString) == 0L)) {
+                    jn_ret = l_paymentType;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jthrow(Exception__new_1(jr_concat(jr_str((jls_d803a5374791509b != 0L ? jls_d803a5374791509b : (jls_d803a5374791509b = jr_lit("Unknown PaymentType: ")))), l_paymentTypeString)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicPaymentTypeUtil__m_isContain_1__pO(this: long, p_paymentType: long) -> long {
+    var l_paymentType = 0L;
+    l_paymentType = p_paymentType;
+    jm_contains_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_paymentType)
+};
+func BasicPaymentTypeUtil__m_difference_1__pO(this: long, p_a_PaymentTypeVector: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_a_PaymentTypeVector = 0L;
+    var l_diff = 0L;
+    var l_size = 0L;
+    var l_i = 0L;
+    var jfirst_N68228 = false;
+    var l_paymentType = 0L;
+    l_a_PaymentTypeVector = p_a_PaymentTypeVector;
+    l_diff = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_i = 0L;
+        jfirst_N68228 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68228)) {
+                l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68228 = false;
+            if ((!(l_i < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_paymentType = jm_get_1__hI(BasicPaymentTypeUtil__uget_paymentTypeVector(this), l_i);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jnot(jm_contains_1__hO(l_a_PaymentTypeVector, l_paymentType)) != 0L)) {
+                    jm_add_1__hO(l_diff, l_paymentType);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_diff;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

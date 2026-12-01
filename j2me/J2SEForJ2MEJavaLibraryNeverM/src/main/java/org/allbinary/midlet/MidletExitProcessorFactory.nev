@@ -1,0 +1,90 @@
+# jpackage org.allbinary.midlet
+# jclass MidletExitProcessorFactory extends Object
+var MidletExitProcessorFactory__sinit = 0L;
+var MidletExitProcessorFactory__sv_instance = 0L;
+func MidletExitProcessorFactory__sget_instance() -> long {
+    MidletExitProcessorFactory__clinit();
+    MidletExitProcessorFactory__sv_instance
+};
+func MidletExitProcessorFactory__sset_instance(v: long) -> long {
+    MidletExitProcessorFactory__clinit();
+    MidletExitProcessorFactory__sv_instance = v;
+    v
+};
+func MidletExitProcessorFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MidletExitProcessorFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MidletExitProcessorFactory__sinit = 1L;
+        Object__clinit();
+        MidletExitProcessorFactory__sv_instance = MidletExitProcessorFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MidletExitProcessorFactory__initFields(this: long) -> long {
+    0L
+};
+func MidletExitProcessorFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = MidletExitProcessorFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MidletExitProcessorFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MidletExitProcessorFactory__clinit();
+    this = jnew(jcid_MidletExitProcessorFactory, jsize_MidletExitProcessorFactory);
+    MidletExitProcessorFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MidletExitProcessorFactory__s_getInstance_0() -> long {
+    MidletExitProcessorFactory__clinit();
+    MidletExitProcessorFactory__sget_instance()
+};
+func MidletExitProcessorFactory__m_getExitInstance_1__pO(this: long, p_midlet: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_midlet = 0L;
+    l_midlet = p_midlet;
+    if (((AppletUtil__s_isAppletLoader_1__hO(l_midlet) != 0L) || (J2MEUtil__s_isJ2ME_0() != 0L))) {
+        jn_ret = Processor__s_getInstance_0();
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = MidletExitProcessor__new_1(l_midlet);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

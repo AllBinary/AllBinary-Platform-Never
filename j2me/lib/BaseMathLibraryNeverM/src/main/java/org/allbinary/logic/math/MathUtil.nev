@@ -1,0 +1,215 @@
+# jpackage org.allbinary.logic.math
+# jclass MathUtil extends Object
+# jfield MathUtil ACCURACY
+var MathUtil__sinit = 0L;
+var MathUtil__sv_instance = 0L;
+func MathUtil__sget_instance() -> long {
+    MathUtil__clinit();
+    MathUtil__sv_instance
+};
+func MathUtil__sset_instance(v: long) -> long {
+    MathUtil__clinit();
+    MathUtil__sv_instance = v;
+    v
+};
+func MathUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MathUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MathUtil__sinit = 1L;
+        Object__clinit();
+        MathUtil__sv_instance = MathUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MathUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    MathUtil__uset_ACCURACY(this, 100L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MathUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = MathUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MathUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    MathUtil__clinit();
+    this = jnew(jcid_MathUtil, jsize_MathUtil);
+    MathUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MathUtil__s_getInstance_0() -> long {
+    MathUtil__clinit();
+    MathUtil__sget_instance()
+};
+func MathUtil__m_getTotalDigits_1__pI(this: long, p_digits: long) -> long {
+    var l_digits = 0L;
+    var l_total = 0L;
+    l_digits = p_digits;
+    l_total = 0L;
+    while ((l_digits > 0L)) {
+        l_digits = jidiv(l_digits, 10L);
+        l_total = ((((l_total + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        0
+    };
+    l_total
+};
+func MathUtil__m_sqrt_1__pI(this: long, p_value: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_value = 0L;
+    var l_accumulated = 0L;
+    var l_result = 0L;
+    var jfirst_N66096 = false;
+    l_value = p_value;
+    if ((l_value <= 1L)) {
+        jn_ret = l_value;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_accumulated = jishr(l_value, 1L);
+        l_result = jishr(((((l_accumulated + jidiv(l_value, l_accumulated)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 1L);
+        jfirst_N66096 = true;
+        while (jn_flow == 0) {
+            if (((!jfirst_N66096) && (!(l_accumulated > l_result)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jfirst_N66096 = false;
+                l_accumulated = l_result;
+                l_result = jishr(((((l_accumulated + jidiv(l_value, l_accumulated)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 1L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        jn_ret = l_accumulated;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MathUtil__m_sqrtd_1__pI(this: long, p_x: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_result = 0L;
+    var l_index = 0L;
+    var jfirst_N66452 = false;
+    l_x = p_x;
+    if ((l_x == 0L)) {
+        jn_ret = jd(0.0d);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_x < 0L)) {
+            jn_ret = jd((0.0d - jf(jd(1.0d))));
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_result = jl2d(l_x);
+        l_index = 0L;
+        jfirst_N66452 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N66452)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N66452 = false;
+            if ((!(l_index < MathUtil__uget_ACCURACY(this)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_result = jd(jn_ddiv(jf(jd((jf(l_result) + jf(jd(jn_ddiv(jf(jl2d(l_x)), jf(l_result))))))), jf(jd(2.0d))));
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        jn_ret = l_result;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MathUtil__m_abs_1__pI(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    ((l_value < 0L) ? ((((0L - l_value) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) : l_value)
+};
+func MathUtil__m_abslong_1__pL(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    ((l_value < 0L) ? jlneg(l_value) : l_value)
+};
+func MathUtil__m_min_2__pII(this: long, p_value: long, p_value2: long) -> long {
+    var l_value = 0L;
+    var l_value2 = 0L;
+    l_value = p_value;
+    l_value2 = p_value2;
+    ((l_value <= l_value2) ? l_value : l_value2)
+};
+func MathUtil__m_max_2__pII(this: long, p_value: long, p_value2: long) -> long {
+    var l_value = 0L;
+    var l_value2 = 0L;
+    l_value = p_value;
+    l_value2 = p_value2;
+    ((l_value >= l_value2) ? l_value : l_value2)
+};
+

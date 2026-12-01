@@ -1,0 +1,153 @@
+# jpackage admin.taghelpers
+# jclass BasicTextEmailHelper extends TagHelper
+# jfield BasicTextEmailHelper abeClientInformation hashMap pageContext
+var BasicTextEmailHelper__sinit = 0L;
+func BasicTextEmailHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicTextEmailHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTextEmailHelper__sinit = 1L;
+        TagHelper__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicTextEmailHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailHelper__init_2(this: long, p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_pageContext = 0L;
+    l_hashMap = p_hashMap;
+    l_pageContext = p_pageContext;
+    TagHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicTextEmailHelper__initFields(this);
+        BasicTextEmailHelper__uset_pageContext(this, l_pageContext);
+        BasicTextEmailHelper__uset_hashMap(this, l_hashMap);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailHelper__new_2(p_hashMap: long, p_pageContext: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicTextEmailHelper__clinit();
+    this = jnew(jcid_BasicTextEmailHelper, jsize_BasicTextEmailHelper);
+    BasicTextEmailHelper__init_2(this, p_hashMap, p_pageContext);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicTextEmailHelper__m_send_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_adminEmailSubject = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_adminEmailTextBody = 0L;
+    var l_adminBasicEmailInfo = 0L;
+    var l_adminEmailInfo = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var l_adminUserEmailEventHandler = 0L;
+    l_adminEmailSubject = { jn_t0 = BasicTextEmailHelper__uget_hashMap(this); jn_t1 = jr_str((jls_ab77b52f26fd62ed != 0L ? jls_ab77b52f26fd62ed : (jls_ab77b52f26fd62ed = jr_lit("Subject")))); jm_get_1__hS(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_adminEmailTextBody = { jn_t2 = BasicTextEmailHelper__uget_hashMap(this); jn_t3 = jr_str((jls_b36e5d6445e7ff6e != 0L ? jls_b36e5d6445e7ff6e : (jls_b36e5d6445e7ff6e = jr_lit("Body")))); jm_get_1__hS(jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_adminBasicEmailInfo = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_adminEmailInfo = EmailInfo__new_1(l_adminBasicEmailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_adminUserEmailEventHandler = { jn_t4 = AdminUserEmailEventHandlerSingletons__s_getInstance_0(); jn_t5 = BasicTextEmailHelper__uget_abeClientInformation(this); jn_t6 = UserEmailEventNameData__sget_INSTALLER(); jm_getInstance_2__hOU(jn_t4, jn_t5, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_INSTALLER(), l_adminEmailInfo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

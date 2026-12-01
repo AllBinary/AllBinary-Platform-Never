@@ -1,0 +1,193 @@
+# jpackage org.allbinary.logic.communication.smtp.configuration.server
+# jclass EmailServerConfigurationView extends Object implements DomNodeInterface
+# jfield EmailServerConfigurationView emailServerConfigurationInterface
+var EmailServerConfigurationView__sinit = 0L;
+func EmailServerConfigurationView__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((EmailServerConfigurationView__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmailServerConfigurationView__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailServerConfigurationView__initFields(this: long) -> long {
+    0L
+};
+func EmailServerConfigurationView__init_1(this: long, p_node: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_node = 0L;
+    var l_childNodeList = 0L;
+    var l_server = 0L;
+    var l_accountName = 0L;
+    var l_password = 0L;
+    l_node = p_node;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmailServerConfigurationView__initFields(this);
+        l_childNodeList = jm_getChildNodes_0(l_node);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_server = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_SERVER(), l_childNodeList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_accountName = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_ACCOUNT(), l_childNodeList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_password = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_PASSWORD(), l_childNodeList);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        EmailServerConfigurationView__uset_emailServerConfigurationInterface(this, EmailServerConfiguration__new_3(l_accountName, l_password, l_server));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailServerConfigurationView__new_1(p_node: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EmailServerConfigurationView__clinit();
+    this = jnew(jcid_EmailServerConfigurationView, jsize_EmailServerConfigurationView);
+    EmailServerConfigurationView__init_1(this, p_node);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailServerConfigurationView__init_b_1(this: long, p_emailServerConfigurationInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_emailServerConfigurationInterface = 0L;
+    l_emailServerConfigurationInterface = p_emailServerConfigurationInterface;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        EmailServerConfigurationView__initFields(this);
+        EmailServerConfigurationView__uset_emailServerConfigurationInterface(this, l_emailServerConfigurationInterface);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailServerConfigurationView__new_b_1(p_emailServerConfigurationInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    EmailServerConfigurationView__clinit();
+    this = jnew(jcid_EmailServerConfigurationView, jsize_EmailServerConfigurationView);
+    EmailServerConfigurationView__init_b_1(this, p_emailServerConfigurationInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func EmailServerConfigurationView__m_getEmailConfigurationInterface_0(this: long) -> long {
+    EmailServerConfigurationView__uget_emailServerConfigurationInterface(this)
+};
+func EmailServerConfigurationView__m_toXmlNode_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_emailConfigurationMapping = 0L;
+    var l_hashMap = 0L;
+    var l_node = 0L;
+    l_document = p_document;
+    l_emailConfigurationMapping = EmailServerConfigurationMapping__new_1(EmailServerConfigurationView__uget_emailServerConfigurationInterface(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_hashMap = jm_toHashMap_0(l_emailConfigurationMapping);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, EmailServerConfigurationData__sget_NAME(), l_hashMap);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_node;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,129 @@
+# jpackage org.allbinary.game.layer.special
+# jclass CollidableCharacterNoDamageBehavior extends CollidableDestroyableDamageableBehavior
+var CollidableCharacterNoDamageBehavior__sinit = 0L;
+func CollidableCharacterNoDamageBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CollidableCharacterNoDamageBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableCharacterNoDamageBehavior__sinit = 1L;
+        CollidableDestroyableDamageableBehavior__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableCharacterNoDamageBehavior__initFields(this: long) -> long {
+    0L
+};
+func CollidableCharacterNoDamageBehavior__init_1(this: long, p_collidable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_collidable = 0L;
+    l_collidable = p_collidable;
+    CollidableDestroyableDamageableBehavior__init_1(this, l_collidable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableCharacterNoDamageBehavior__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableCharacterNoDamageBehavior__new_1(p_collidable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CollidableCharacterNoDamageBehavior__clinit();
+    this = jnew(jcid_CollidableCharacterNoDamageBehavior, jsize_CollidableCharacterNoDamageBehavior);
+    CollidableCharacterNoDamageBehavior__init_1(this, p_collidable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableCharacterNoDamageBehavior__m_collide_2__pOO(this: long, p_ownerLayer: long, p_collidableInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    var l_collisionTypeFactory = 0L;
+    var l_collisionType = 0L;
+    var l_collidableDestroyableDamageableLayer = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_collisionType == jgetf_PICKUP(l_collisionTypeFactory))) {
+            l_collidableDestroyableDamageableLayer = l_ownerLayer;
+            jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO(this: long, p_ownerLayer: long, p_collidableInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterNoDamageBehavior__uget_commonStrings(this)), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

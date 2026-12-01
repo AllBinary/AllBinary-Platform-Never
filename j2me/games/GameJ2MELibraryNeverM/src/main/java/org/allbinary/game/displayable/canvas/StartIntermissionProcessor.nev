@@ -1,0 +1,128 @@
+# jpackage org.allbinary.game.displayable.canvas
+# jclass StartIntermissionProcessor extends Processor
+# jfield StartIntermissionProcessor logUtil commonStrings gameCanvas WAIT
+var StartIntermissionProcessor__sinit = 0L;
+func StartIntermissionProcessor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StartIntermissionProcessor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StartIntermissionProcessor__sinit = 1L;
+        Processor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StartIntermissionProcessor__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    StartIntermissionProcessor__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StartIntermissionProcessor__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StartIntermissionProcessor__uset_WAIT(this, 5000L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StartIntermissionProcessor__init_1(this: long, p_gameCanvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_gameCanvas = 0L;
+    l_gameCanvas = p_gameCanvas;
+    Processor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StartIntermissionProcessor__initFields(this);
+        StartIntermissionProcessor__uset_gameCanvas(this, l_gameCanvas);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StartIntermissionProcessor__new_1(p_gameCanvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StartIntermissionProcessor__clinit();
+    this = jnew(jcid_StartIntermissionProcessor, jsize_StartIntermissionProcessor);
+    StartIntermissionProcessor__init_1(this, p_gameCanvas);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StartIntermissionProcessor__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    if (({ jn_t0 = jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this))); jn_t1 = StartIntermissionProcessor__uget_WAIT(this); jm_isElapsedTNT_1__hL(jn_t0, jn_t1) } != 0L)) {
+        { jn_t2 = StartIntermissionProcessor__uget_logUtil(this); jn_t3 = jr_str((jls_e67e0c3f77145edc != 0L ? jls_e67e0c3f77145edc : (jls_e67e0c3f77145edc = jr_lit("Intermission End")))); jn_t4 = jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setEnabled_1__hZ(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this)), 0L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

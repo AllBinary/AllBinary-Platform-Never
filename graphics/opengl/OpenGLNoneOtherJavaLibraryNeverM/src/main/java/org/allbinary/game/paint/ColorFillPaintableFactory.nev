@@ -1,0 +1,102 @@
+# jpackage org.allbinary.game.paint
+# jclass ColorFillPaintableFactory extends Object
+var ColorFillPaintableFactory__sinit = 0L;
+var ColorFillPaintableFactory__sv_instance = 0L;
+func ColorFillPaintableFactory__sget_instance() -> long {
+    ColorFillPaintableFactory__clinit();
+    ColorFillPaintableFactory__sv_instance
+};
+func ColorFillPaintableFactory__sset_instance(v: long) -> long {
+    ColorFillPaintableFactory__clinit();
+    ColorFillPaintableFactory__sv_instance = v;
+    v
+};
+func ColorFillPaintableFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ColorFillPaintableFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ColorFillPaintableFactory__sinit = 1L;
+        Object__clinit();
+        ColorFillPaintableFactory__sv_instance = ColorFillPaintableFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintableFactory__initFields(this: long) -> long {
+    0L
+};
+func ColorFillPaintableFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ColorFillPaintableFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintableFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ColorFillPaintableFactory__clinit();
+    this = jnew(jcid_ColorFillPaintableFactory, jsize_ColorFillPaintableFactory);
+    ColorFillPaintableFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ColorFillPaintableFactory__s_getInstance_0() -> long {
+    ColorFillPaintableFactory__clinit();
+    ColorFillPaintableFactory__sget_instance()
+};
+func ColorFillPaintableFactory__m_getInstance_2__pOZ(this: long, p_basicColor: long, p_forThreedCanvas: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicColor = 0L;
+    var l_forThreedCanvas = 0L;
+    var l_operatingSystem = 0L;
+    l_basicColor = p_basicColor;
+    l_forThreedCanvas = p_forThreedCanvas;
+    l_operatingSystem = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isOverScan_0(l_operatingSystem) != 0L)) {
+            jn_ret = OverScanColorFillPaintable__new_1(l_basicColor);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = ColorFillPaintable__new_1(l_basicColor);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

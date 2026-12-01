@@ -1,0 +1,121 @@
+# jpackage org.allbinary.animation.image
+# jclass AllBinaryScreenRelationalImageAnimationInterfaceFactory extends BaseImageAnimationFactory
+# jfield AllBinaryScreenRelationalImageAnimationInterfaceFactory lastImage
+var AllBinaryScreenRelationalImageAnimationInterfaceFactory__sinit = 0L;
+func AllBinaryScreenRelationalImageAnimationInterfaceFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryScreenRelationalImageAnimationInterfaceFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryScreenRelationalImageAnimationInterfaceFactory__sinit = 1L;
+        BaseImageAnimationFactory__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryScreenRelationalImageAnimationInterfaceFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AllBinaryScreenRelationalImageAnimationInterfaceFactory__uset_lastImage(this, NullImage__sget_NULL_IMAGE());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2(this: long, p_image: long, p_animationBehaviorFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_image = 0L;
+    var l_animationBehaviorFactory = 0L;
+    var l_androidImageInterface = 0L;
+    var l_scale = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_image = p_image;
+    l_animationBehaviorFactory = p_animationBehaviorFactory;
+    BaseImageAnimationFactory__init_7(this, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), 0L, 0L, 0L, 0L, l_animationBehaviorFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryScreenRelationalImageAnimationInterfaceFactory__initFields(this);
+        if ((AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage(this) != NullImage__sget_NULL_IMAGE())) {
+            l_androidImageInterface = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage(this);
+            jm_recycle_0(jm_getBitmap_0(l_androidImageInterface));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_scale = jm_getScaleImage_1__hO(ScreenRelationalUtil__s_getInstance_0(), l_image);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryScreenRelationalImageAnimationInterfaceFactory__uset_lastImage(this, { jn_t0 = ImageScaleUtil__s_getInstance_0(); jn_t1 = GameFeatureImageCacheFactory__s_getInstance_0(); jn_t2 = jm_getImage_0(this); jm_createImage_5__hUUDDZ(jn_t0, jn_t1, jn_t2, l_scale, l_scale, 0L) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryScreenRelationalImageAnimationInterfaceFactory__new_2(p_image: long, p_animationBehaviorFactory: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryScreenRelationalImageAnimationInterfaceFactory__clinit();
+    this = jnew(jcid_AllBinaryScreenRelationalImageAnimationInterfaceFactory, jsize_AllBinaryScreenRelationalImageAnimationInterfaceFactory);
+    AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2(this, p_image, p_animationBehaviorFactory);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryScreenRelationalImageAnimationInterfaceFactory__m_getInstance_1__pI(this: long, p_instanceId: long) -> long {
+    var l_instanceId = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_instanceId = p_instanceId;
+    { jn_t0 = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage(this); jn_t1 = jm_getOrCreateInstance_0(AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_animationBehaviorFactory(this)); ImageAnimation__new_2(jn_t0, jn_t1) }
+};
+

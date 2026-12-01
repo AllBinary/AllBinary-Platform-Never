@@ -1,0 +1,469 @@
+# jpackage org.allbinary.game.layer
+# jclass AllBinaryJ2METiledLayer extends AllBinaryTiledLayer
+# jfield AllBinaryJ2METiledLayer tiledLayerP debugColor font2
+var AllBinaryJ2METiledLayer__sinit = 0L;
+func AllBinaryJ2METiledLayer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllBinaryJ2METiledLayer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryJ2METiledLayer__sinit = 1L;
+        AllBinaryTiledLayer__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    AllBinaryJ2METiledLayer__uset_font2(this, { jn_t0 = Font__sget_FACE_SYSTEM(); jn_t1 = Font__sget_STYLE_PLAIN(); Font__s_getFont_3__hIII(jn_t0, jn_t1, 4L) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__init_4(this: long, p_dataId: long, p_tiledLayer: long, p_mapTwoDArray: long, p_debugColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_dataId = 0L;
+    var l_tiledLayer = 0L;
+    var l_mapTwoDArray = 0L;
+    var l_debugColor = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_dataId = p_dataId;
+    l_tiledLayer = p_tiledLayer;
+    l_mapTwoDArray = p_mapTwoDArray;
+    l_debugColor = p_debugColor;
+    { jn_t0 = jm_getWidth_0(l_tiledLayer); jn_t1 = jm_getHeight_0(l_tiledLayer); jn_t2 = jm_getCellWidth_0(l_tiledLayer); jn_t3 = jm_getCellHeight_0(l_tiledLayer); AllBinaryTiledLayer__init_5(this, l_dataId, jn_t0, jn_t1, jn_t2, jn_t3) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryJ2METiledLayer__initFields(this);
+        AllBinaryJ2METiledLayer__uset_tiledLayerP(this, l_tiledLayer);
+        AllBinaryJ2METiledLayer__uset_debugColor(this, l_debugColor);
+        jm_setCells_1__hA(this, l_mapTwoDArray);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__new_4(p_dataId: long, p_tiledLayer: long, p_mapTwoDArray: long, p_debugColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllBinaryJ2METiledLayer__clinit();
+    this = jnew(jcid_AllBinaryJ2METiledLayer, jsize_AllBinaryJ2METiledLayer);
+    AllBinaryJ2METiledLayer__init_4(this, p_dataId, p_tiledLayer, p_mapTwoDArray, p_debugColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    l_graphics = p_graphics;
+    jm_paint_1__hO(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__m_paintDebug_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_firstColumn = 0L;
+    var l_firstRow = 0L;
+    var l_totalColumns = 0L;
+    var l_totalRows = 0L;
+    var l_x0 = 0L;
+    var l_tile = 0L;
+    var l_tileHeight = 0L;
+    var l_tileWidth = 0L;
+    var l_commonSeps = 0L;
+    var l_stringMaker = 0L;
+    var l_rowIndex = 0L;
+    var jfirst_N70553 = false;
+    var l_columnIndex = 0L;
+    var jfirst_N70586 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setFont_1__hO(l_graphics, AllBinaryJ2METiledLayer__uget_font2(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setColor_1__hI(l_graphics, AllBinaryJ2METiledLayer__uget_debugColor(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_x = jm_getX_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_y = jm_getY_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_firstColumn = 0L;
+        l_firstRow = 0L;
+        l_totalColumns = jm_getColumns_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_totalRows = jm_getRows_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_x0 = l_x;
+        l_tile = 0L;
+        l_tileHeight = jm_getCellHeight_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_tileWidth = jm_getCellWidth_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonSeps = CommonSeps__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringMaker = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_rowIndex = l_firstRow;
+        jfirst_N70553 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70553)) {
+                l_rowIndex = ((((l_rowIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                l_y = ((((l_y + l_tileHeight) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70553 = false;
+            if ((!(l_rowIndex < l_totalRows))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_x = l_x0;
+                l_columnIndex = l_firstColumn;
+                jfirst_N70586 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N70586)) {
+                        l_columnIndex = ((((l_columnIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        l_x = ((((l_x + l_tileWidth) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N70586 = false;
+                    if ((!(l_columnIndex < l_totalColumns))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_tile = jm_getCell_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_columnIndex, l_rowIndex);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_tile < 0L)) {
+                            l_tile = jm_getAnimatedTile_1__hI(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_tile);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_tile == 0L)) {
+                            jn_flow = 3;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_tile = ((((l_tile - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_drawString_4__hSIII(l_graphics, jm_toString_0(jm_appendint_1__hI({ jn_t2 = jm_appendint_1__hI({ jn_t0 = jm_appendint_1__hI(l_stringMaker, l_columnIndex); jn_t1 = jgetf_COMMA(l_commonSeps); jm_append_1__hS(jn_t0, jn_t1) }, l_rowIndex); jn_t3 = jgetf_COLON(l_commonSeps); jm_append_1__hS(jn_t2, jn_t3) }, l_tile)), ((((l_x + 5L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((l_y + 10L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 0L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 3) {
+                        jn_flow = 0;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setFont_1__hO(l_graphics, l_font);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__m_moveDXY_2__pII(this: long, p_dx: long, p_dy: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    jm_move_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_dx, l_dy);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__m_moveDXY_2__hII(this, ((((0L - l_dx) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((0L - l_dy) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__m_setPosition_3__pIII(this: long, p_x: long, p_y: long, p_z: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    var l_z = 0L;
+    l_x = p_x;
+    l_y = p_y;
+    l_z = p_z;
+    jm_setPosition_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllBinaryTiledLayer__m_setPosition_3__hIII(this, ((((0L - l_x) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), ((((0L - l_y) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_z);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__m_getTiledLayer_0(this: long) -> long {
+    AllBinaryJ2METiledLayer__uget_tiledLayerP(this)
+};
+func AllBinaryJ2METiledLayer__m_getCellWidth_0(this: long) -> long {
+    jm_getCellWidth_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this))
+};
+func AllBinaryJ2METiledLayer__m_getCellHeight_0(this: long) -> long {
+    jm_getCellHeight_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this))
+};
+func AllBinaryJ2METiledLayer__m_getCell_2__pII(this: long, p_col: long, p_row: long) -> long {
+    var l_col = 0L;
+    var l_row = 0L;
+    l_col = p_col;
+    l_row = p_row;
+    jm_getCell_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_col, l_row)
+};
+func AllBinaryJ2METiledLayer__m_getColumns_0(this: long) -> long {
+    jm_getColumns_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this))
+};
+func AllBinaryJ2METiledLayer__m_getRows_0(this: long) -> long {
+    jm_getRows_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this))
+};
+func AllBinaryJ2METiledLayer__m_setCell_3__pIII(this: long, p_col: long, p_row: long, p_index: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_col = 0L;
+    var l_row = 0L;
+    var l_index = 0L;
+    l_col = p_col;
+    l_row = p_row;
+    l_index = p_index;
+    jm_setCell_3__hIII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_col, l_row, l_index);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllBinaryJ2METiledLayer__m_getAnimatedTile_1__pI(this: long, p_animationTileIndex: long) -> long {
+    var l_animationTileIndex = 0L;
+    l_animationTileIndex = p_animationTileIndex;
+    jm_getAnimatedTile_1__hI(AllBinaryJ2METiledLayer__uget_tiledLayerP(this), l_animationTileIndex)
+};
+

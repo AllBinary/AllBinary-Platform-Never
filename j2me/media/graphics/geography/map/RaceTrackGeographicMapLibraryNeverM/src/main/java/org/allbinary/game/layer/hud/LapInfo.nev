@@ -1,0 +1,172 @@
+# jpackage org.allbinary.game.layer.hud
+# jclass LapInfo extends Object
+# jfield LapInfo numberOfLaps totalLaps
+var LapInfo__sinit = 0L;
+var LapInfo__sv_NULL_LAP_INFO = 0L;
+func LapInfo__sget_NULL_LAP_INFO() -> long {
+    LapInfo__clinit();
+    LapInfo__sv_NULL_LAP_INFO
+};
+func LapInfo__sset_NULL_LAP_INFO(v: long) -> long {
+    LapInfo__clinit();
+    LapInfo__sv_NULL_LAP_INFO = v;
+    v
+};
+func LapInfo__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LapInfo__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LapInfo__sinit = 1L;
+        Object__clinit();
+        LapInfo__sv_NULL_LAP_INFO = LapInfo__new_1((-1L));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapInfo__initFields(this: long) -> long {
+    0L
+};
+func LapInfo__init_1(this: long, p_totalLaps: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_totalLaps = 0L;
+    l_totalLaps = p_totalLaps;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LapInfo__initFields(this);
+        LapInfo__uset_totalLaps(this, l_totalLaps);
+        LapInfo__uset_numberOfLaps(this, 1L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapInfo__new_1(p_totalLaps: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LapInfo__clinit();
+    this = jnew(jcid_LapInfo, jsize_LapInfo);
+    LapInfo__init_1(this, p_totalLaps);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapInfo__m_add_0(this: long) -> long {
+    LapInfo__uset_numberOfLaps(this, ((((LapInfo__uget_numberOfLaps(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    0L
+};
+func LapInfo__m_getCurrentLap_0(this: long) -> long {
+    LapInfo__uget_numberOfLaps(this)
+};
+func LapInfo__m_getTotalLaps_0(this: long) -> long {
+    LapInfo__uget_totalLaps(this)
+};
+func LapInfo__m_isDone_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LapInfo__uget_numberOfLaps(this) >= LapInfo__uget_totalLaps(this))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LapInfo__m_toString_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_stringBuffer = 0L;
+    l_stringBuffer = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_d01ceffec5d3abca != 0L ? jls_d01ceffec5d3abca : (jls_d01ceffec5d3abca = jr_lit("isDone: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendboolean_1__hZ(l_stringBuffer, jm_isDone_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_7204ba75baa72e15 != 0L ? jls_7204ba75baa72e15 : (jls_7204ba75baa72e15 = jr_lit(" CurrentLap: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getCurrentLap_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_append_1__hS(l_stringBuffer, jr_str((jls_a1b2f0dbe1c8a3dd != 0L ? jls_a1b2f0dbe1c8a3dd : (jls_a1b2f0dbe1c8a3dd = jr_lit(" Total Laps: ")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_appendint_1__hI(l_stringBuffer, jm_getTotalLaps_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringBuffer);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

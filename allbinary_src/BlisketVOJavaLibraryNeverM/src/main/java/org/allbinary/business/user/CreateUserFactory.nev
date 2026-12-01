@@ -1,0 +1,117 @@
+# jpackage org.allbinary.business.user
+# jclass CreateUserFactory extends Object
+var CreateUserFactory__sinit = 0L;
+func CreateUserFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CreateUserFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CreateUserFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CreateUserFactory__initFields(this: long) -> long {
+    0L
+};
+func CreateUserFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CreateUserFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CreateUserFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CreateUserFactory__clinit();
+    this = jnew(jcid_CreateUserFactory, jsize_CreateUserFactory);
+    CreateUserFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CreateUserFactory__s_getInstance_1__pO(p_hashMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashMap = 0L;
+    var l_roleString = 0L;
+    var l_role = 0L;
+    CreateUserFactory__clinit();
+    l_hashMap = p_hashMap;
+    if ((l_hashMap != 0L)) {
+        l_roleString = jm_get_1__hS(l_hashMap, jm_toString_0(UserRoleData__sget_NAME()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString)) != 0L)) {
+                l_role = UserRoleB__s_getRole_1__hS(l_roleString);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = jm_getInstance_1__hO(jm_getUserFactory_0(l_role), l_hashMap);
+                    jn_flow = 1;
+                    0
+                };
+                0
+            } else {
+                jthrow(Exception__new_1(jr_str((jls_0bd5360ec8b0cb02 != 0L ? jls_0bd5360ec8b0cb02 : (jls_0bd5360ec8b0cb02 = jr_lit("No Role Specified"))))));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    } else {
+        jthrow(Exception__new_1(jr_str((jls_eea2e2c67fae8684 != 0L ? jls_eea2e2c67fae8684 : (jls_eea2e2c67fae8684 = jr_lit("Null HashMap"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,126 @@
+# jpackage org.allbinary.math
+# jclass FrameUtil extends Object
+var FrameUtil__sinit = 0L;
+var FrameUtil__sv_instance = 0L;
+func FrameUtil__sget_instance() -> long {
+    FrameUtil__clinit();
+    FrameUtil__sv_instance
+};
+func FrameUtil__sset_instance(v: long) -> long {
+    FrameUtil__clinit();
+    FrameUtil__sv_instance = v;
+    v
+};
+func FrameUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FrameUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FrameUtil__sinit = 1L;
+        Object__clinit();
+        FrameUtil__sv_instance = FrameUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FrameUtil__initFields(this: long) -> long {
+    0L
+};
+func FrameUtil__s_getInstance_0() -> long {
+    FrameUtil__clinit();
+    FrameUtil__sget_instance()
+};
+func FrameUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FrameUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FrameUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FrameUtil__clinit();
+    this = jnew(jcid_FrameUtil, jsize_FrameUtil);
+    FrameUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FrameUtil__m_getFrameForAngle_2__pII(this: long, p_angle: long, p_angleIncrement: long) -> long {
+    var l_angle = 0L;
+    var l_angleIncrement = 0L;
+    l_angle = p_angle;
+    l_angleIncrement = p_angleIncrement;
+    jidiv(jm_adjustAngleToFrameAngle_1__hI(this, l_angle), l_angleIncrement)
+};
+func FrameUtil__m_getFrameAngle_2__pII(this: long, p_frame: long, p_angleIncrement: long) -> long {
+    var l_frame = 0L;
+    var l_angleIncrement = 0L;
+    var l_frameAngle = 0L;
+    l_frame = p_frame;
+    l_angleIncrement = p_angleIncrement;
+    l_frameAngle = ((((((((l_angleIncrement * l_frame) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - 90L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    jm_adjustAngleToFrameAngle_1__hI(this, l_frameAngle)
+};
+func FrameUtil__m_adjustAngleToFrameAngle_1__pI(this: long, p_currentAngle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_currentAngle = 0L;
+    var l_angleFactory = 0L;
+    l_currentAngle = p_currentAngle;
+    l_angleFactory = AngleFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_currentAngle > 359L)) {
+            l_currentAngle = ((((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            while ((l_currentAngle > 359L)) {
+                l_currentAngle = ((((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if ((l_currentAngle < 0L)) {
+            l_currentAngle = ((((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            while ((l_currentAngle < 0L)) {
+                l_currentAngle = ((((l_currentAngle + jgetf_TOTAL_ANGLE(l_angleFactory)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        jn_ret = l_currentAngle;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

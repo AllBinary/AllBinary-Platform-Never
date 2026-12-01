@@ -1,0 +1,118 @@
+# jpackage org.allbinary.game.ag.ai
+# jclass ArrayAI extends BasicAI
+# jfield ArrayAI artificialIntelligenceInterfaceArray
+var ArrayAI__sinit = 0L;
+func ArrayAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ArrayAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ArrayAI__sinit = 1L;
+        BasicAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArrayAI__initFields(this: long) -> long {
+    0L
+};
+func ArrayAI__init_3(this: long, p_artificialIntelligenceInterface: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_artificialIntelligenceInterface = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    l_artificialIntelligenceInterface = p_artificialIntelligenceInterface;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ArrayAI__initFields(this);
+        ArrayAI__uset_artificialIntelligenceInterfaceArray(this, l_artificialIntelligenceInterface);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArrayAI__new_3(p_artificialIntelligenceInterface: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ArrayAI__clinit();
+    this = jnew(jcid_ArrayAI, jsize_ArrayAI);
+    ArrayAI__init_3(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArrayAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N70194 = false;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_size = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray(this));
+    l_index = 0L;
+    jfirst_N70194 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N70194)) {
+            l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N70194 = false;
+        if ((!(l_index < l_size))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_processAI_1__hO(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray(this), l_index), l_allBinaryLayerManager);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ArrayAI__m_getArtificialIntelligenceInterface_0(this: long) -> long {
+    ArrayAI__uget_artificialIntelligenceInterfaceArray(this)
+};
+

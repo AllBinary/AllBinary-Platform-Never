@@ -1,0 +1,229 @@
+# jpackage org.allbinary.logic.system.loader
+# jclass NativeLibraryHelperWrapper extends Object
+# jfield NativeLibraryHelperWrapper libraryName loader anyType
+var NativeLibraryHelperWrapper__sinit = 0L;
+func NativeLibraryHelperWrapper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NativeLibraryHelperWrapper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NativeLibraryHelperWrapper__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryHelperWrapper__initFields(this: long) -> long {
+    0L
+};
+func NativeLibraryHelperWrapper__init_1(this: long, p_libraryName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_libraryName = 0L;
+    l_libraryName = p_libraryName;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NativeLibraryHelperWrapper__initFields(this);
+        jm_setLibraryName_1__hS(this, l_libraryName);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryHelperWrapper__new_1(p_libraryName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NativeLibraryHelperWrapper__clinit();
+    this = jnew(jcid_NativeLibraryHelperWrapper, jsize_NativeLibraryHelperWrapper);
+    NativeLibraryHelperWrapper__init_1(this, p_libraryName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryHelperWrapper__m_load_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_params = 0L;
+    var l_classes = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_myClass = 0L;
+    var l_constructor = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_method = 0L;
+    l_params = jr_newArray(1L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(l_params, 0L, jm_getLibraryName_0(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_classes = jr_newArray(1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jr_aset(l_classes, 0L, jr_classNameOf(jm_getLibraryName_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        NativeLibraryHelperWrapper__uset_loader(this, NativeLibraryClassLoader__new_1(jm_getClassLoader_0(jr_classNameOf(this))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_myClass = { jn_t0 = NativeLibraryHelperWrapper__uget_loader(this); jn_t1 = jr_str((jls_beb7ace66db31dbb != 0L ? jls_beb7ace66db31dbb : (jls_beb7ace66db31dbb = jr_lit("dynamic.NativeLibraryHelper")))); jm_loadClass_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_constructor = jm_getConstructor_1__hA(l_myClass, l_classes);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        NativeLibraryHelperWrapper__uset_anyType(this, jm_newInstance_1__hA(l_constructor, l_params));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_commonStrings = CommonStrings__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_method = { jn_t2 = jr_classNameOf(NativeLibraryHelperWrapper__uget_anyType(this)); jn_t3 = jgetf_LOAD(l_commonStrings); jm_getMethod_2__hSN(jn_t2, jn_t3, 0L) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_invoke_2__hON(l_method, NativeLibraryHelperWrapper__uget_anyType(this), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryHelperWrapper__m_unload_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    NativeLibraryHelperWrapper__uset_anyType(this, 0L);
+    NativeLibraryHelperWrapper__uset_loader(this, 0L);
+    System__s_gc_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        System__s_gc_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryHelperWrapper__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = jr_str((jls_3da471aaf905225d != 0L ? jls_3da471aaf905225d : (jls_3da471aaf905225d = jr_lit("Library: ")))); jn_t1 = jr_strOf(jm_getLibraryName_0(this)); jr_concat(jn_t0, jn_t1) }
+};
+func NativeLibraryHelperWrapper__m_getLibraryName_0(this: long) -> long {
+    NativeLibraryHelperWrapper__uget_libraryName(this)
+};
+func NativeLibraryHelperWrapper__m_setLibraryName_1__pS(this: long, p_libraryName: long) -> long {
+    var l_libraryName = 0L;
+    l_libraryName = p_libraryName;
+    NativeLibraryHelperWrapper__uset_libraryName(this, l_libraryName);
+    0L
+};
+

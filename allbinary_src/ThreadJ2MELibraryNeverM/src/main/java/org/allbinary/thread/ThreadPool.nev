@@ -1,0 +1,598 @@
+# jpackage org.allbinary.thread
+# jclass ThreadPool extends Object
+# jfield ThreadPool logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
+var ThreadPool__sinit = 0L;
+var ThreadPool__sv_ROOT_NAME = 0L;
+func ThreadPool__sget_ROOT_NAME() -> long {
+    ThreadPool__clinit();
+    ThreadPool__sv_ROOT_NAME
+};
+func ThreadPool__sset_ROOT_NAME(v: long) -> long {
+    ThreadPool__clinit();
+    ThreadPool__sv_ROOT_NAME = v;
+    v
+};
+var ThreadPool__sv_NORMAL_PRIORITY = 0L;
+func ThreadPool__sget_NORMAL_PRIORITY() -> long {
+    ThreadPool__clinit();
+    ThreadPool__sv_NORMAL_PRIORITY
+};
+func ThreadPool__sset_NORMAL_PRIORITY(v: long) -> long {
+    ThreadPool__clinit();
+    ThreadPool__sv_NORMAL_PRIORITY = v;
+    v
+};
+func ThreadPool__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ThreadPool__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__sinit = 1L;
+        Object__clinit();
+        ThreadPool__sv_ROOT_NAME = jr_str((jls_8869957a53636776 != 0L ? jls_8869957a53636776 : (jls_8869957a53636776 = jr_lit("-PooledThread-"))));
+        ThreadPool__sv_NORMAL_PRIORITY = Thread__sget_NORM_PRIORITY();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ThreadPool__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__uset_NULL_RUNNABLE(this, NullRunnable__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__uset_threadPoolStrings(this, ThreadPoolStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__uset_threadObjectUtil(this, ThreadObjectUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__uset_isAlive(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__uset_taskQueue(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__init_3(this: long, p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_poolName = 0L;
+    var l_numThreads = 0L;
+    var l_priority = 0L;
+    l_poolName = p_poolName;
+    l_numThreads = p_numThreads;
+    l_priority = p_priority;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadPool__initFields(this);
+        ThreadPool__uset_poolName(this, l_poolName);
+        ThreadPool__uset_priority(this, l_priority);
+        ThreadPool__uset_numThreads(this, l_numThreads);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__new_3(p_poolName: long, p_numThreads: long, p_priority: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ThreadPool__clinit();
+    this = jnew(jcid_ThreadPool, jsize_ThreadPool);
+    ThreadPool__init_3(this, p_poolName, p_numThreads, p_priority);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pooledThread = 0L;
+    var l_i = 0L;
+    var jfirst_N70721 = false;
+    if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
+        ThreadPool__uset_isAlive(this, 1L);
+        ThreadPool__uset_taskQueue(this, BasicArrayListD__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_pooledThread = 0L;
+            l_i = 0L;
+            jfirst_N70721 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N70721)) {
+                    l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N70721 = false;
+                if ((!(l_i < ThreadPool__uget_numThreads(this)))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_pooledThread = PooledThread__new_1(this);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_setPriority_1__hI(l_pooledThread, ThreadPool__uget_priority(this));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_start_0(l_pooledThread);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_runAPriorityTask_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jthrow(RuntimeException__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    var l_size = 0L;
+    var l_runnable = 0L;
+    var l_lowerPriorityRunnable = 0L;
+    var l_index = 0L;
+    var jfirst_N71167 = false;
+    var l_index_d1 = 0L;
+    l_task = p_task;
+    if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
+        jm_init_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_task != 0L)) {
+            l_size = jm_size_0(ThreadPool__uget_taskQueue(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_runnable = 0L;
+                l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this));
+                l_index = 0L;
+                jfirst_N71167 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N71167)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N71167 = false;
+                    if ((!(l_index < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_runnable = jm_get_1__hI(ThreadPool__uget_taskQueue(this), l_index);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_getPriority_0(l_runnable) > jm_getPriority_0(l_task))) {
+                            l_lowerPriorityRunnable = l_runnable;
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) {
+                    jm_add_1__hO(ThreadPool__uget_taskQueue(this), l_task);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                } else {
+                    l_index_d1 = jm_indexOf_1__hO(ThreadPool__uget_taskQueue(this), l_lowerPriorityRunnable);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_addAt_2__hIO(ThreadPool__uget_taskQueue(this), l_index_d1, l_task);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_notify_0(this);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_runTask_1__pO(this: long, p_task: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_task = 0L;
+    l_task = p_task;
+    if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
+        jm_init_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_task != 0L)) {
+            jm_add_1__hO(ThreadPool__uget_taskQueue(this), l_task);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_notify_0(this);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_getTask_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_runnable = 0L;
+    while (jn_flow == 0 && (jm_size_0(ThreadPool__uget_taskQueue(this)) == 0L)) {
+        if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
+            jn_ret = ThreadPool__uget_NULL_RUNNABLE(this);
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_wait_0(this);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_runnable = jm_removeAt_1__hI(ThreadPool__uget_taskQueue(this), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_runnable;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_clear_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ThreadPool__uget_isAlive(this) != 0L)) {
+        jm_clear_0(ThreadPool__uget_taskQueue(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_close_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ThreadPool__uget_isAlive(this) != 0L)) {
+        ThreadPool__uset_isAlive(this, 0L);
+        jm_clear_0(ThreadPool__uget_taskQueue(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_join_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ThreadPool__uset_isAlive(this, 0L);
+    jm_clear_0(ThreadPool__uget_taskQueue(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_notifyAll_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_isBusy_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_size_0(ThreadPool__uget_taskQueue(this)) > 0L)) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((ThreadPool__uget_runningTask(this) != 0L)) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_threadStarted_0(this: long) -> long {
+    0L
+};
+func ThreadPool__m_threadStopped_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ThreadPool__uget_numThreads(this) == 1L)) {
+        ThreadPool__uset_isAlive(this, 0L);
+        jm_clear_0(ThreadPool__uget_taskQueue(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadPool__m_startTask_1__pO(this: long, p_task: long) -> long {
+    var l_task = 0L;
+    l_task = p_task;
+    0L
+};
+func ThreadPool__m_completedTask_1__pO(this: long, p_task: long) -> long {
+    var l_task = 0L;
+    l_task = p_task;
+    0L
+};
+func ThreadPool__m_createName_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    jm_toString_0({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = ThreadPool__uget_poolName(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = ThreadPool__sget_ROOT_NAME(); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = ((((ThreadPool__uset_threadID(this, ((((ThreadPool__uget_threadID(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_appendint_1__hI(jn_t4, jn_t5) })
+};
+

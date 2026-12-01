@@ -1,0 +1,289 @@
+# jpackage org.apache.commons.fileupload
+# jclass FileItemUtil extends Object
+# jfield FileItemUtil logUtil DEFAULT_CHARSET
+var FileItemUtil__sinit = 0L;
+var FileItemUtil__sv_instance = 0L;
+func FileItemUtil__sget_instance() -> long {
+    FileItemUtil__clinit();
+    FileItemUtil__sv_instance
+};
+func FileItemUtil__sset_instance(v: long) -> long {
+    FileItemUtil__clinit();
+    FileItemUtil__sv_instance = v;
+    v
+};
+func FileItemUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FileItemUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileItemUtil__sinit = 1L;
+        Object__clinit();
+        FileItemUtil__sv_instance = FileItemUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileItemUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FileItemUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileItemUtil__uset_DEFAULT_CHARSET(this, jr_str((jls_7d9fd123dc8ae111 != 0L ? jls_7d9fd123dc8ae111 : (jls_7d9fd123dc8ae111 = jr_lit("ISO-8859-1")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileItemUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FileItemUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileItemUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FileItemUtil__clinit();
+    this = jnew(jcid_FileItemUtil, jsize_FileItemUtil);
+    FileItemUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileItemUtil__s_getInstance_0() -> long {
+    FileItemUtil__clinit();
+    FileItemUtil__sget_instance()
+};
+func FileItemUtil__m_getString_1__pA(this: long, p_byteArray: long) -> long {
+    var l_byteArray = 0L;
+    l_byteArray = p_byteArray;
+    jr_newString1(l_byteArray)
+};
+func FileItemUtil__m_getString_1__pO(this: long, p_fileItem: long) -> long {
+    var l_fileItem = 0L;
+    l_fileItem = p_fileItem;
+    jr_newString1(jm_getBytes_1__hO(this, l_fileItem))
+};
+func FileItemUtil__m_getBytes_1__pO(this: long, p_fileItem: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileItem = 0L;
+    var l_streamUtil = 0L;
+    var l_inputStream = 0L;
+    var l_outputStream = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_stringBuffer = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jsave_N70239 = 0L;
+    l_fileItem = p_fileItem;
+    l_streamUtil = StreamUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputStream = 0L;
+        l_outputStream = 0L;
+        while (jn_flow == 0) {
+            l_inputStream = jm_openStream_0(l_fileItem);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_outputStream = ByteArrayOutputStream__new_0();
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jm_isFormField_0(l_fileItem) != 0L)) {
+                    { jn_t2 = FileItemUtil__uget_logUtil(this); jn_t3 = { jn_t0 = jr_str((jls_6c9004d279d555d6 != 0L ? jls_6c9004d279d555d6 : (jls_6c9004d279d555d6 = jr_lit("FileItemStream FieldName: ")))); jn_t1 = jr_strOf(jm_getFieldName_0(l_fileItem)); jr_concat(jn_t0, jn_t1) }; jn_t4 = jr_str((jls_906f57f46be4d797 != 0L ? jls_906f57f46be4d797 : (jls_906f57f46be4d797 = jr_lit("write()")))); jm_putF_3__hSOS(jn_t2, jn_t3, this, jn_t4) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                } else {
+                    l_stringBuffer = StringMaker__new_0();
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hS(l_stringBuffer, jr_str((jls_07bf551874302e79 != 0L ? jls_07bf551874302e79 : (jls_07bf551874302e79 = jr_lit("Uploaded File FieldName: ")))));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hS(l_stringBuffer, jr_str((jls_0d0cf0ab96e68651 != 0L ? jls_0d0cf0ab96e68651 : (jls_0d0cf0ab96e68651 = jr_lit(" name = ")))));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t5 = FileItemUtil__uget_logUtil(this); jn_t6 = jm_toString_0(l_stringBuffer); jn_t7 = jr_str((jls_906f57f46be4d797 != 0L ? jls_906f57f46be4d797 : (jls_906f57f46be4d797 = jr_lit("write()")))); jm_putF_3__hSOS(jn_t5, jn_t6, this, jn_t7) };
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_outputStream = jm_get_3__hOOA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384L));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_toByteArray_0(l_outputStream);
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jsave_N70239 = jexc;
+        jexc = 0L;
+        jm_close_1__hO(l_streamUtil, l_outputStream);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_close_1__hO(l_streamUtil, l_inputStream);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jexc == 0L)) {
+                jexc = jsave_N70239;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileItemUtil__m_write_2__pOO(this: long, p_fileItem: long, p_file: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileItem = 0L;
+    var l_file = 0L;
+    l_fileItem = p_fileItem;
+    l_file = p_file;
+    jm_write_1__hU(l_fileItem, AbFileNativeUtil__s_get_1__hO(l_file));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

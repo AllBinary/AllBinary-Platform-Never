@@ -1,0 +1,429 @@
+# jpackage org.allbinary.media.image.comparison.motion
+# jclass AllMotionRectangles extends MotionRectangles
+var AllMotionRectangles__sinit = 0L;
+var AllMotionRectangles__sv_NAME = 0L;
+func AllMotionRectangles__sget_NAME() -> long {
+    AllMotionRectangles__clinit();
+    AllMotionRectangles__sv_NAME
+};
+func AllMotionRectangles__sset_NAME(v: long) -> long {
+    AllMotionRectangles__clinit();
+    AllMotionRectangles__sv_NAME = v;
+    v
+};
+func AllMotionRectangles__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AllMotionRectangles__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllMotionRectangles__sinit = 1L;
+        MotionRectangles__clinit();
+        AllMotionRectangles__sv_NAME = jr_str((jls_1c9ce52775dbaa03 != 0L ? jls_1c9ce52775dbaa03 : (jls_1c9ce52775dbaa03 = jr_lit("allMotionRectangles_"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__initFields(this: long) -> long {
+    0L
+};
+func AllMotionRectangles__init_1(this: long, p_imageComparisonResult: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageComparisonResult = 0L;
+    l_imageComparisonResult = p_imageComparisonResult;
+    MotionRectangles__init_2(this, AllMotionRectangles__uget_NAME(this), l_imageComparisonResult);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AllMotionRectangles__initFields(this);
+        jm_createMotionRectangles_1__hO(this, l_imageComparisonResult);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__new_1(p_imageComparisonResult: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AllMotionRectangles__clinit();
+    this = jnew(jcid_AllMotionRectangles, jsize_AllMotionRectangles);
+    AllMotionRectangles__init_1(this, p_imageComparisonResult);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__m_createMotionRectangles_1__pO(this: long, p_imageComparisonInfo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_imageComparisonInfo = 0L;
+    var l_vector = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N67928 = false;
+    var l_pixelDelta = 0L;
+    l_imageComparisonInfo = p_imageComparisonInfo;
+    l_vector = jm_getNonMatchingPixelVector_0(l_imageComparisonInfo);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_vector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N67928 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67928)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67928 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_pixelDelta = jm_get_1__hI(l_vector, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_addPixelDeltaToAMotionRectangle_1__hO(this, l_pixelDelta);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO(this: long, p_pixelDelta: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pixelDelta = 0L;
+    var l_vector = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N68245 = false;
+    var l_motionRectangle = 0L;
+    var l_newWidth = 0L;
+    var l_newHeight = 0L;
+    l_pixelDelta = p_pixelDelta;
+    l_vector = jm_getVector_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_vector);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N68245 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N68245)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N68245 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_motionRectangle = jm_get_1__hI(l_vector, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO(this, l_motionRectangle, l_pixelDelta) != 0L)) {
+                    l_newWidth = ((((jm_getX_0(jm_getPoint_0(l_pixelDelta)) - jgetf_x(jm_getRectangle_0(l_motionRectangle))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_newHeight = ((((jm_getY_0(jm_getPoint_0(l_pixelDelta)) - jgetf_y(jm_getRectangle_0(l_motionRectangle))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_newWidth < jgetf_width(jm_getRectangle_0(l_motionRectangle)))) {
+                            l_newWidth = jgetf_width(jm_getRectangle_0(l_motionRectangle));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((l_newHeight < jgetf_height(jm_getRectangle_0(l_motionRectangle)))) {
+                            l_newHeight = jgetf_height(jm_getRectangle_0(l_motionRectangle));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_setSize_2__hII(jm_getRectangle_0(l_motionRectangle), l_newWidth, l_newHeight);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jn_ret = 1L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO(this: long, p_pixelDelta: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pixelDelta = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_newRectangle = 0L;
+    var l_motionRectangle = 0L;
+    l_pixelDelta = p_pixelDelta;
+    if ((jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO(this, l_pixelDelta)) != 0L)) {
+        l_newRectangle = { jn_t0 = jm_getX_0(jm_getPoint_0(l_pixelDelta)); jn_t1 = jm_getY_0(jm_getPoint_0(l_pixelDelta)); Rectangle__new_4(jn_t0, jn_t1, 1L, 1L) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_motionRectangle = MotionRectangle__new_1(l_newRectangle);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hO(jm_getPixelDeltaVector_0(l_motionRectangle), l_pixelDelta);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hO(jm_getVector_0(this), l_motionRectangle);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO(this: long, p_motionRectangle: long, p_pixelDelta: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_motionRectangle = 0L;
+    var l_pixelDelta = 0L;
+    var l_isPixelLeftOfTheRectangle = 0L;
+    l_motionRectangle = p_motionRectangle;
+    l_pixelDelta = p_pixelDelta;
+    l_isPixelLeftOfTheRectangle = 0L;
+    if ((jgetf_y(jm_getRectangle_0(l_motionRectangle)) > jm_getY_0(jm_getPoint_0(l_pixelDelta)))) {
+        jthrow(Exception__new_1(jr_str((jls_a09119ff73b354f1 != 0L ? jls_a09119ff73b354f1 : (jls_a09119ff73b354f1 = jr_lit("PixelAboveTheRectangle"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jgetf_x(jm_getRectangle_0(l_motionRectangle)) > jm_getX_0(jm_getPoint_0(l_pixelDelta)))) {
+            l_isPixelLeftOfTheRectangle = 1L;
+            0
+        };
+        if ((jnot(l_isPixelLeftOfTheRectangle) != 0L)) {
+            jn_ret = jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO(this, l_motionRectangle, l_pixelDelta);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO(this: long, p_motionRectangle: long, p_pixelDelta: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_motionRectangle = 0L;
+    var l_pixelDelta = 0L;
+    var l_maxX = 0L;
+    var l_maxY = 0L;
+    var l_horizontalDistance = 0L;
+    var l_verticalDistance = 0L;
+    l_motionRectangle = p_motionRectangle;
+    l_pixelDelta = p_pixelDelta;
+    l_maxX = ((((jgetf_x(jm_getRectangle_0(l_motionRectangle)) + jgetf_width(jm_getRectangle_0(l_motionRectangle))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_maxY = ((((jgetf_y(jm_getRectangle_0(l_motionRectangle)) + jgetf_height(jm_getRectangle_0(l_motionRectangle))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_horizontalDistance = ((((jm_getX_0(jm_getPoint_0(l_pixelDelta)) - l_maxX) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_verticalDistance = ((((jm_getY_0(jm_getPoint_0(l_pixelDelta)) - l_maxY) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((l_horizontalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this)) && (l_verticalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this)))) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

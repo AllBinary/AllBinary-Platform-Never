@@ -1,0 +1,209 @@
+# jpackage org.allbinary.animation.caption
+# jclass CaptionAnimationHelper extends CaptionAnimationHelperBase
+# jfield CaptionAnimationHelper timeHelper textAnimation captionAnimation animation
+var CaptionAnimationHelper__sinit = 0L;
+func CaptionAnimationHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CaptionAnimationHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CaptionAnimationHelper__sinit = 1L;
+        CaptionAnimationHelperBase__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    CaptionAnimationHelper__uset_timeHelper(this, TimeDelayHelper__new_1(620L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CaptionAnimationHelper__uset_textAnimation(this, { jn_t0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()); jn_t1 = AnimationBehavior__s_getInstance_0(); TextAnimation__new_2(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CaptionAnimationHelper__uset_animation(this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__init_5(this: long, p_captionAnimation: long, p_captionDx: long, p_captionDy: long, p_dx: long, p_dy: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_captionAnimation = 0L;
+    var l_captionDx = 0L;
+    var l_captionDy = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    l_captionAnimation = p_captionAnimation;
+    l_captionDx = p_captionDx;
+    l_captionDy = p_captionDy;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    CaptionAnimationHelperBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CaptionAnimationHelper__initFields(this);
+        CaptionAnimationHelper__uset_captionAnimation(this, CaptionAnimation__new_6(l_captionAnimation, CaptionAnimationHelper__uget_textAnimation(this), l_captionDx, l_captionDy, l_dx, l_dy));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__new_5(p_captionAnimation: long, p_captionDx: long, p_captionDy: long, p_dx: long, p_dy: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CaptionAnimationHelper__clinit();
+    this = jnew(jcid_CaptionAnimationHelper, jsize_CaptionAnimationHelper);
+    CaptionAnimationHelper__init_5(this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__m_isShowing_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CaptionAnimationHelper__uget_animation(this) == CaptionAnimationHelper__uget_captionAnimation(this))) {
+        jn_ret = 1L;
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__m_tick_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    if (({ jn_t0 = CaptionAnimationHelper__uget_timeHelper(this); jn_t1 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()); jm_isTime_1__hL(jn_t0, jn_t1) } != 0L)) {
+        CaptionAnimationHelper__uset_animation(this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__m_update_2__pSO(this: long, p_message: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_message = 0L;
+    var l_basicColor = 0L;
+    l_message = p_message;
+    l_basicColor = p_basicColor;
+    jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation(this), l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation(this), l_message);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CaptionAnimationHelper__uset_animation(this, CaptionAnimationHelper__uget_captionAnimation(this));
+        jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CaptionAnimationHelper__m_paintXY_3__pOII(this: long, p_graphics: long, p_x: long, p_y: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_graphics = p_graphics;
+    l_x = p_x;
+    l_y = p_y;
+    jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation(this), l_graphics, l_x, l_y);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

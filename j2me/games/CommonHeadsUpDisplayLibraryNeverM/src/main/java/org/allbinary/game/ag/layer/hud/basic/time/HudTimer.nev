@@ -1,0 +1,198 @@
+# jpackage org.allbinary.game.ag.layer.hud.basic.time
+# jclass HudTimer extends Object
+# jfield HudTimer startTime hundredthTime maxTime modifier hundrethsString totalDigits primitiveLongUtil MAX gameTickTimeDelayHelper
+var HudTimer__sinit = 0L;
+func HudTimer__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HudTimer__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudTimer__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    HudTimer__uset_startTime(this, (-1L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__uset_hundrethsString(this, jgetf_ZERO(PrimitiveLongSingleton__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__uset_totalDigits(this, 1L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__uset_MAX(this, { jn_t0 = jr_newArray(3L); jr_aset(jn_t0, 0L, 76L); jr_aset(jn_t0, 1L, 79L); jr_aset(jn_t0, 2L, 76L); jn_t0 });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudTimer__init_1(this: long, p_maxTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_maxTime = 0L;
+    l_maxTime = p_maxTime;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__initFields(this);
+        HudTimer__uset_primitiveLongUtil(this, PrimitiveLongUtil__s_createPowerOfTen_1__hI(l_maxTime));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        HudTimer__uset_maxTime(this, l_maxTime);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudTimer__new_1(p_maxTime: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HudTimer__clinit();
+    this = jnew(jcid_HudTimer, jsize_HudTimer);
+    HudTimer__init_1(this, p_maxTime);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudTimer__m_start_0(this: long) -> long {
+    HudTimer__uset_hundredthTime(this, 0L);
+    HudTimer__uset_startTime(this, jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this)));
+    0L
+};
+func HudTimer__m_get_0(this: long) -> long {
+    HudTimer__uget_hundredthTime(this)
+};
+func HudTimer__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lastLowerTime = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_currentTime = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_lastLowerTime = HudTimer__uget_hundredthTime(this);
+    l_currentTime = { jn_t2 = { jn_t0 = HudTimer__uget_modifier(this); jn_t1 = jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper(this)); jladd(jn_t0, jn_t1) }; jn_t3 = HudTimer__uget_startTime(this); jlsub(jn_t2, jn_t3) };
+    if ((l_currentTime < 0L)) {
+        l_currentTime = 0L;
+        0
+    };
+    HudTimer__uset_hundredthTime(this, jldiv(l_currentTime, 100L));
+    if ((HudTimer__uget_hundredthTime(this) >= HudTimer__uget_maxTime(this))) {
+        if ((HudTimer__uget_startTime(this) > 0L)) {
+            HudTimer__uset_hundrethsString(this, HudTimer__uget_MAX(this));
+            0
+        };
+        0
+    } else if ((l_lastLowerTime != HudTimer__uget_hundredthTime(this))) {
+        HudTimer__uset_hundrethsString(this, { jn_t4 = HudTimer__uget_primitiveLongUtil(this); jn_t5 = (((HudTimer__uget_hundredthTime(this) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_getCharArray_1__hI(jn_t4, jn_t5) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            HudTimer__uset_totalDigits(this, jm_getCurrentTotalDigits_0(HudTimer__uget_primitiveLongUtil(this)));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HudTimer__m_reduce_1__pI(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    HudTimer__uset_modifier(this, jlsub(HudTimer__uget_modifier(this), l_value));
+    0L
+};
+func HudTimer__m_add_1__pI(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    HudTimer__uset_modifier(this, jladd(HudTimer__uget_modifier(this), l_value));
+    0L
+};
+func HudTimer__m_getTimeChars_0(this: long) -> long {
+    HudTimer__uget_hundrethsString(this)
+};
+func HudTimer__m_getCurrentTotalDigits_0(this: long) -> long {
+    HudTimer__uget_totalDigits(this)
+};
+

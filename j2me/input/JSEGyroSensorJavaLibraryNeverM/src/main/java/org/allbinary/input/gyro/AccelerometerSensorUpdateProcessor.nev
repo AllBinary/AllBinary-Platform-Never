@@ -1,0 +1,124 @@
+# jpackage org.allbinary.input.gyro
+# jclass AccelerometerSensorUpdateProcessor extends Processor
+var AccelerometerSensorUpdateProcessor__sinit = 0L;
+func AccelerometerSensorUpdateProcessor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AccelerometerSensorUpdateProcessor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AccelerometerSensorUpdateProcessor__sinit = 1L;
+        Processor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorUpdateProcessor__initFields(this: long) -> long {
+    0L
+};
+func AccelerometerSensorUpdateProcessor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Processor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AccelerometerSensorUpdateProcessor__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorUpdateProcessor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AccelerometerSensorUpdateProcessor__clinit();
+    this = jnew(jcid_AccelerometerSensorUpdateProcessor, jsize_AccelerometerSensorUpdateProcessor);
+    AccelerometerSensorUpdateProcessor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorUpdateProcessor__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_sensorFeatureFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    l_sensorFeatureFactory = SensorFeatureFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = Features__s_getInstance_0(); jn_t1 = jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory); jm_isFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
+            { jn_t2 = AccelerometerSensorFactory__s_getInstance_0(); jn_t3 = SingleKeyPressGameKeyFromMotionGestureEventListener__new_0(); jm_setCompleteMotionGestureInputEventListener_1__hO(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if (({ jn_t4 = Features__s_getInstance_0(); jn_t5 = jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory); jm_isFeature_1__hU(jn_t4, jn_t5) } != 0L)) {
+            { jn_t6 = AccelerometerSensorFactory__s_getInstance_0(); jn_t7 = SingleKeyPressGameKeyFromMotionGestureEventListener__new_0(); jm_setCompleteMotionGestureInputEventListener_1__hO(jn_t6, jn_t7) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if (({ jn_t8 = Features__s_getInstance_0(); jn_t9 = jgetf_NO_ORIENTATION(l_sensorFeatureFactory); jm_isFeature_1__hU(jn_t8, jn_t9) } != 0L)) {
+            { jn_t10 = AccelerometerSensorFactory__s_getInstance_0(); jn_t11 = NoCompleteMotionGestureInputEventListener__s_getInstance_0(); jm_setCompleteMotionGestureInputEventListener_1__hU(jn_t10, jn_t11) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_62b03af5a1c2b52b != 0L ? jls_62b03af5a1c2b52b : (jls_62b03af5a1c2b52b = jr_lit("Sensor Feature Not Set"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

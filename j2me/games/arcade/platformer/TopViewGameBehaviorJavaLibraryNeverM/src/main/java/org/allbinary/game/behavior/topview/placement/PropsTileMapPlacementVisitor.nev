@@ -1,0 +1,480 @@
+# jpackage org.allbinary.game.behavior.topview.placement
+# jclass PropsTileMapPlacementVisitor extends TileMapPlacementVisitor
+# jfield PropsTileMapPlacementVisitor logUtil randomFactory
+var PropsTileMapPlacementVisitor__sinit = 0L;
+func PropsTileMapPlacementVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((PropsTileMapPlacementVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PropsTileMapPlacementVisitor__sinit = 1L;
+        TileMapPlacementVisitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PropsTileMapPlacementVisitor__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PropsTileMapPlacementVisitor__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        PropsTileMapPlacementVisitor__uset_randomFactory(this, MyRandomFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PropsTileMapPlacementVisitor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TileMapPlacementVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = PropsTileMapPlacementVisitor__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PropsTileMapPlacementVisitor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    PropsTileMapPlacementVisitor__clinit();
+    this = jnew(jcid_PropsTileMapPlacementVisitor, jsize_PropsTileMapPlacementVisitor);
+    PropsTileMapPlacementVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PropsTileMapPlacementVisitor__m_visit_2__pOA(this: long, p_lastMap: long, p_mapData: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lastMap = 0L;
+    var l_mapData = 0L;
+    var l_layerIndex = 0L;
+    var l_tileLayer = 0L;
+    var l_mapArray = 0L;
+    var l_size = 0L;
+    var l_size2 = 0L;
+    var l_index = 0L;
+    var jfirst_N70340 = false;
+    var l_index2 = 0L;
+    var jfirst_N70348 = false;
+    var l_randomInt = 0L;
+    var l_randomInt_d1 = 0L;
+    var l_randomInt_d2 = 0L;
+    l_lastMap = p_lastMap;
+    l_mapData = p_mapData;
+    l_layerIndex = 0L;
+    l_tileLayer = jm_getLayer_1__hI(l_lastMap, l_layerIndex);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_mapArray = jm_getMapArray_0(l_tileLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_mapData);
+        l_size2 = jr_alen(jr_aget(l_mapData, 0L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N70340 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70340)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70340 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index2 = 0L;
+                jfirst_N70348 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N70348)) {
+                        l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N70348 = false;
+                    if ((!(l_index2 < l_size2))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 14L)) {
+                            0
+                        } else {
+                            jm_visit2_4__hAAII(this, l_mapArray, l_mapData, l_index, l_index2);
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jirem(l_index, 7L) == 0L)) {
+                            if ((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 19L)) {
+                                l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this), 3L);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if ((l_randomInt == 0L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 1L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt == 1L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 81L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt == 2L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 97L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            } else if ((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 17L)) {
+                                l_randomInt_d1 = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this), 3L);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if ((l_randomInt_d1 == 0L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 17L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt_d1 == 1L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 81L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt_d1 == 2L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 97L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jirem(l_index2, 7L) == 0L)) {
+                            if ((jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 34L)) {
+                                l_randomInt_d2 = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this), 4L);
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                if (jn_flow == 0) {
+                                    if ((l_randomInt_d2 == 0L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 33L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt_d2 == 1L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 65L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt_d2 == 2L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 81L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    } else if ((l_randomInt_d2 == 3L)) {
+                                        jr_aset(jr_aget(l_mapData, l_index), l_index2, 97L);
+                                        if ((jexc != 0L)) {
+                                            jn_flow = 2;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func PropsTileMapPlacementVisitor__m_visit2_4__pAAII(this: long, p_mapArray: long, p_mapData: long, p_index: long, p_index2: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_mapArray = 0L;
+    var l_mapData = 0L;
+    var l_index = 0L;
+    var l_index2 = 0L;
+    var l_commonStrings = 0L;
+    var l_countX = 0L;
+    var l_countY = 0L;
+    var l_index3 = 0L;
+    var l_index4 = 0L;
+    var jfirst_N71962 = false;
+    var l_index5 = 0L;
+    var jfirst_N72182 = false;
+    var l_index6 = 0L;
+    var jfirst_N72190 = false;
+    var l_x = 0L;
+    var l_y = 0L;
+    l_mapArray = p_mapArray;
+    l_mapData = p_mapData;
+    l_index = p_index;
+    l_index2 = p_index2;
+    l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_countX = 0L;
+        l_countY = 0L;
+        l_index3 = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        l_index4 = ((((l_index2 - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N71962 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71962)) {
+                l_index4 = ((((l_index4 - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71962 = false;
+            if ((!(l_index4 > 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index3 = ((((l_index3 - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                if (((l_index3 < 0L) || (l_index4 < 0L))) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if (((jr_aget(jr_aget(l_mapArray, l_index3), l_index4) != 14L) || (jr_aget(jr_aget(l_mapData, l_index3), l_index4) != 0L))) {
+                    if (((l_countX > 10L) && (l_countY > 10L))) {
+                        l_index5 = ((((l_index3 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        jfirst_N72182 = true;
+                        while (jn_flow == 0) {
+                            if ((!jfirst_N72182)) {
+                                l_index5 = ((((l_index5 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                                0
+                            };
+                            jfirst_N72182 = false;
+                            if ((!(l_index5 < ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)))) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                l_index6 = ((((l_index4 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                                jfirst_N72190 = true;
+                                while (jn_flow == 0) {
+                                    if ((!jfirst_N72190)) {
+                                        l_index6 = ((((l_index6 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                                        0
+                                    };
+                                    jfirst_N72190 = false;
+                                    if ((!(l_index6 < ((((l_index2 - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)))) {
+                                        jn_flow = 2;
+                                        0
+                                    };
+                                    if (jn_flow == 0) {
+                                        if (((jr_aget(jr_aget(l_mapArray, l_index5), l_index6) != 14L) || (jr_aget(jr_aget(l_mapData, l_index5), l_index6) != 0L))) {
+                                            jn_ret = 0L;
+                                            jn_flow = 1;
+                                            0
+                                        };
+                                        0
+                                    };
+                                    0
+                                };
+                                if (jn_flow == 2) {
+                                    jn_flow = 0;
+                                    0
+                                };
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                if ((jexc != 0L)) {
+                                    jn_flow = 2;
+                                    0
+                                };
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 2) {
+                            jn_flow = 0;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            l_x = ((((l_index - jidiv(l_countX, 2L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                            l_y = ((((l_index2 - jidiv(l_countY, 2L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                            if (((((l_x >= 0L) && (l_y >= 0L)) && (l_x < jr_alen(l_mapData))) && (l_y < jr_alen(jr_aget(l_mapData, 0L))))) {
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_countY = ((((l_countY + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                l_countX = ((((l_countX + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

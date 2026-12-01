@@ -1,0 +1,787 @@
+# jpackage org.allbinary.logic.io.file
+# jclass FileListFetcher extends Object
+# jfield FileListFetcher subDirectory
+var FileListFetcher__sinit = 0L;
+var FileListFetcher__sv_instance = 0L;
+func FileListFetcher__sget_instance() -> long {
+    FileListFetcher__clinit();
+    FileListFetcher__sv_instance
+};
+func FileListFetcher__sset_instance(v: long) -> long {
+    FileListFetcher__clinit();
+    FileListFetcher__sv_instance = v;
+    v
+};
+func FileListFetcher__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FileListFetcher__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileListFetcher__sinit = 1L;
+        Object__clinit();
+        FileListFetcher__sv_instance = FileListFetcher__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FileListFetcher__uset_subDirectory(this, SubDirectory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FileListFetcher__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FileListFetcher__clinit();
+    this = jnew(jcid_FileListFetcher, jsize_FileListFetcher);
+    FileListFetcher__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__s_getInstance_0() -> long {
+    FileListFetcher__clinit();
+    FileListFetcher__sget_instance()
+};
+func FileListFetcher__m_getFiles_1__pS(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    while (jn_flow == 0) {
+        l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_1__hU(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__m_getFiles_2__pSA(this: long, p_path: long, p_includeExtensions: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_includeExtensions = 0L;
+    var l_includeExtensionBasicArrayList = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N69323 = false;
+    var l_visitorFileFilter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    l_includeExtensions = p_includeExtensions;
+    while (jn_flow == 0) {
+        l_includeExtensionBasicArrayList = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_size = jr_alen(l_includeExtensions);
+            l_index = 0L;
+            jfirst_N69323 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N69323)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N69323 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_2__hOU(jn_t0, l_visitorFileFilter, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__m_getFiles_2__pSS(this: long, p_path: long, p_includeExtension: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_includeExtension = 0L;
+    var l_includeExtensionBasicArrayList = 0L;
+    var l_visitorFileFilter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    l_includeExtension = p_includeExtension;
+    while (jn_flow == 0) {
+        l_includeExtensionBasicArrayList = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_2__hOU(jn_t0, l_visitorFileFilter, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__m_getFiles_3__pSSS(this: long, p_path: long, p_pathIncludes: long, p_includeExtension: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_pathIncludes = 0L;
+    var l_includeExtension = 0L;
+    var l_includeExtensionBasicArrayList = 0L;
+    var l_visitorFileFilter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    l_pathIncludes = p_pathIncludes;
+    l_includeExtension = p_includeExtension;
+    while (jn_flow == 0) {
+        l_includeExtensionBasicArrayList = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(l_includeExtensionBasicArrayList, l_pathIncludes));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_2__hOU(jn_t0, l_visitorFileFilter, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__m_getTrackedFiles_2__pSA(this: long, p_path: long, p_includeExtensions: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_includeExtensions = 0L;
+    var l_includeExtensionBasicArrayList = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N70932 = false;
+    var l_visitorFileFilter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    l_includeExtensions = p_includeExtensions;
+    while (jn_flow == 0) {
+        l_includeExtensionBasicArrayList = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_size = jr_alen(l_includeExtensions);
+            l_index = 0L;
+            jfirst_N70932 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N70932)) {
+                    l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N70932 = false;
+                if ((!(l_index < l_size))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_2__hOU(jn_t0, l_visitorFileFilter, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__m_getTrackedFiles_2__pSS(this: long, p_path: long, p_includeExtension: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_includeExtension = 0L;
+    var l_includeExtensionBasicArrayList = 0L;
+    var l_visitorFileFilter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    l_includeExtension = p_includeExtension;
+    while (jn_flow == 0) {
+        l_includeExtensionBasicArrayList = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_2__hOU(jn_t0, l_visitorFileFilter, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileListFetcher__m_getDirectories_1__pS(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_visitorFileFilter = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_files = 0L;
+    var l_e = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_path = p_path;
+    while (jn_flow == 0) {
+        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0());
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_files = { jn_t0 = FileListFetcher__uget_subDirectory(this); jn_t1 = AbFile__s_createAbFile_1__hS(l_path); jm_search_2__hOU(jn_t0, l_visitorFileFilter, jn_t1) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_files;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jm_printStackTrace_0(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jr_println({ jn_t6 = { jn_t4 = { jn_t2 = jr_str((jls_0908867a343f8bbe != 0L ? jls_0908867a343f8bbe : (jls_0908867a343f8bbe = jr_lit("Error: ")))); jn_t3 = jr_strOf(l_e); jr_concat(jn_t2, jn_t3) }; jn_t5 = jr_str((jls_f6c5198f3fbb3605 != 0L ? jls_f6c5198f3fbb3605 : (jls_f6c5198f3fbb3605 = jr_lit("~000AMsg: ")))); jr_concat(jn_t4, jn_t5) }; jn_t7 = jm_getMessage_0(l_e); jr_concat(jn_t6, jn_t7) });
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

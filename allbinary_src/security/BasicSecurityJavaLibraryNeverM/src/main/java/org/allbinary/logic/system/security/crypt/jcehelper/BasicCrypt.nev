@@ -1,0 +1,287 @@
+# jpackage org.allbinary.logic.system.security.crypt.jcehelper
+# jclass BasicCrypt extends Object implements CryptInterface
+# jfield BasicCrypt byteUtil key
+var BasicCrypt__sinit = 0L;
+func BasicCrypt__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicCrypt__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicCrypt__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCrypt__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicCrypt__uset_byteUtil(this, ByteUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCrypt__init_1(this: long, p_keyAsString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_keyAsString = 0L;
+    var l_key = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_keyAsString = p_keyAsString;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicCrypt__initFields(this);
+        l_key = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            l_key = jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jr_str((jls_eadf4a23dd80f6d4 != 0L ? jls_eadf4a23dd80f6d4 : (jls_eadf4a23dd80f6d4 = jr_lit("AbCrypt(alg,key)")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicCrypt__uset_key(this, l_key);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCrypt__new_1(p_keyAsString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicCrypt__clinit();
+    this = jnew(jcid_BasicCrypt, jsize_BasicCrypt);
+    BasicCrypt__init_1(this, p_keyAsString);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_array = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_array = p_array;
+    while (jn_flow == 0) {
+        jn_ret = jm_mutilate_1__hA(this, l_array);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jr_str((jls_87ce4a7785c63ecd != 0L ? jls_87ce4a7785c63ecd : (jls_87ce4a7785c63ecd = jr_lit("Encrypt Failed")))); jn_t1 = jr_str((jls_0d1b768d90cdccb4 != 0L ? jls_0d1b768d90cdccb4 : (jls_0d1b768d90cdccb4 = jr_lit("encrypt")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_array = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_array = p_array;
+    while (jn_flow == 0) {
+        jn_ret = jm_mutilate_1__hA(this, l_array);
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jr_str((jls_ae56f168e158f6ce != 0L ? jls_ae56f168e158f6ce : (jls_ae56f168e158f6ce = jr_lit("decrypt Failed")))); jn_t1 = jr_str((jls_292094bb01bc874b != 0L ? jls_292094bb01bc874b : (jls_292094bb01bc874b = jr_lit("decrypt")))); PreLogUtil__s_putOE_4__hSOSU(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCrypt__m_mutilate_1__pA(this: long, p_array: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_array = 0L;
+    var l_value = 0L;
+    var l_index = 0L;
+    var jfirst_N67760 = false;
+    l_array = p_array;
+    l_value = 0L;
+    l_index = 0L;
+    jfirst_N67760 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N67760)) {
+            l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N67760 = false;
+        if ((!(l_index < jr_alen(BasicCrypt__uget_key(this))))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_value = jr_aget(BasicCrypt__uget_key(this), l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_array = jm_xor_2__hAI(BasicCrypt__uget_byteUtil(this), l_array, l_value);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_array;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

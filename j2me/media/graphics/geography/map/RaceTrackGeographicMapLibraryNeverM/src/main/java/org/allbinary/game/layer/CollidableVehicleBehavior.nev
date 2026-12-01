@@ -1,0 +1,320 @@
+# jpackage org.allbinary.game.layer
+# jclass CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior
+# jfield CollidableVehicleBehavior totalImpactVelocity halfImpactVelocityX halfImpactVelocityY
+var CollidableVehicleBehavior__sinit = 0L;
+func CollidableVehicleBehavior__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((CollidableVehicleBehavior__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableVehicleBehavior__sinit = 1L;
+        CollidableDestroyableDamageableBehavior__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    CollidableVehicleBehavior__uset_totalImpactVelocity(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__init_1(this: long, p_collidable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_collidable = 0L;
+    l_collidable = p_collidable;
+    CollidableDestroyableDamageableBehavior__init_1(this, l_collidable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableVehicleBehavior__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__new_1(p_collidable: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    CollidableVehicleBehavior__clinit();
+    this = jnew(jcid_CollidableVehicleBehavior, jsize_CollidableVehicleBehavior);
+    CollidableVehicleBehavior__init_1(this, p_collidable);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__m_collide_2__pOO(this: long, p_ownerLayer: long, p_collidableInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    var l_collisionTypeFactory = 0L;
+    var l_collisionType = 0L;
+    var l_collidableDestroyableDamageableLayer = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_collisionType == jgetf_PICKUP(l_collisionTypeFactory))) {
+            l_collidableDestroyableDamageableLayer = l_ownerLayer;
+            jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((l_collisionType == jgetf_COLLISION(l_collisionTypeFactory))) {
+            CollidableDestroyableDamageableBehavior__m_collide_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jm_collideVehicle_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__m_collideInterface_2__pOO(this: long, p_ownerLayer: long, p_collidableInterfaceCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_collidableInterfaceCompositeInterface = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
+    ForcedLogUtil__s_log_2__hSO(jr_str((jls_84e47ca3cda7ef03 != 0L ? jls_84e47ca3cda7ef03 : (jls_84e47ca3cda7ef03 = jr_lit("Don't Use Interface Version It Is Slower")))), this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__m_collideVehicle_2__pOO(this: long, p_ownerLayer: long, p_vehiclePropertiesCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayer = 0L;
+    var l_vehiclePropertiesCompositeInterface = 0L;
+    var l_ownerVehicleLayerInterface = 0L;
+    var l_ownerVehicleProperties = 0L;
+    var l_vehicleProperties = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_impactVelocityX = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_impactVelocityY = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    l_ownerLayer = p_ownerLayer;
+    l_vehiclePropertiesCompositeInterface = p_vehiclePropertiesCompositeInterface;
+    l_ownerVehicleLayerInterface = l_ownerLayer;
+    l_ownerVehicleProperties = jm_getVehicleProperties_0(l_ownerVehicleLayerInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_vehicleProperties = jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_impactVelocityX = { jn_t0 = jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties))); jn_t1 = jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties))); jlsub(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_impactVelocityY = { jn_t2 = jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties))); jn_t3 = jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties))); jlsub(jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_impactVelocityX != 0L)) {
+            CollidableVehicleBehavior__uset_halfImpactVelocityX(this, jlshr(l_impactVelocityX, 1L));
+            { jn_t4 = jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)); jn_t5 = CollidableVehicleBehavior__uget_halfImpactVelocityX(this); jm_addlong_1__hL(jn_t4, jn_t5) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t6 = jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)); jn_t7 = CollidableVehicleBehavior__uget_halfImpactVelocityX(this); jm_addlong_1__hL(jn_t6, jn_t7) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_impactVelocityY != 0L)) {
+            CollidableVehicleBehavior__uset_halfImpactVelocityY(this, jlshr(l_impactVelocityY, 1L));
+            { jn_t8 = jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)); jn_t9 = CollidableVehicleBehavior__uget_halfImpactVelocityY(this); jm_addlong_1__hL(jn_t8, jn_t9) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t10 = jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)); jn_t11 = CollidableVehicleBehavior__uget_halfImpactVelocityY(this); jm_addlong_1__hL(jn_t10, jn_t11) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_collideFriction_1__hO(this, l_ownerVehicleLayerInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_collideFriction_1__hO(this, l_vehiclePropertiesCompositeInterface);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        CollidableVehicleBehavior__uset_totalImpactVelocity(this, jladd(l_impactVelocityX, l_impactVelocityY));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CollidableVehicleBehavior__m_collideFriction_1__pO(this: long, p_vehiclePropertiesCompositeInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_vehiclePropertiesCompositeInterface = 0L;
+    var l_vehicleFrictionProperties = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_vehiclePropertiesCompositeInterface = p_vehiclePropertiesCompositeInterface;
+    l_vehicleFrictionProperties = jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)); jn_t1 = jm_getVelocityProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)); jn_t2 = jm_getCrashFrictionNominator_0(l_vehicleFrictionProperties); jm_friction_2__hUI(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

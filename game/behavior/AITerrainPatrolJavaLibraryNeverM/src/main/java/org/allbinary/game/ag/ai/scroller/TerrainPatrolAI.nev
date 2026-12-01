@@ -1,0 +1,258 @@
+# jpackage org.allbinary.game.ag.ai.scroller
+# jclass TerrainPatrolAI extends PacePatrolAI
+# jfield TerrainPatrolAI terrainEventListener DOWN CLIFF
+var TerrainPatrolAI__sinit = 0L;
+func TerrainPatrolAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TerrainPatrolAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TerrainPatrolAI__sinit = 1L;
+        PacePatrolAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TerrainPatrolAI__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TerrainPatrolAI__uset_terrainEventListener(this, TerrainEventListener__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TerrainPatrolAI__uset_DOWN(this, jgetf_DOWN(AngleFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        TerrainPatrolAI__uset_CLIFF(this, BasicTerrainInfo__new_1(TerrainPatrolAI__uget_DOWN(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TerrainPatrolAI__init_3(this: long, p_hashtable: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_hashtable = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    l_hashtable = p_hashtable;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    PacePatrolAI__init_3(this, l_hashtable, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TerrainPatrolAI__initFields(this);
+        { jn_t0 = TerrainEventHandler__s_getInstance_1__hO(l_ownerLayerInterface); jn_t1 = TerrainPatrolAI__uget_terrainEventListener(this); jm_addListener_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = TerrainPatrolAI__uget_terrainEventListener(this); jn_t5 = { jn_t2 = TerrainEventCircularStaticPool__s_getInstance_0(); jn_t3 = TerrainPatrolAI__uget_CLIFF(this); jm_getNext_1__hO(jn_t2, jn_t3) }; jm_onTerrainEvent_1__hU(jn_t4, jn_t5) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TerrainPatrolAI__new_3(p_hashtable: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TerrainPatrolAI__clinit();
+    this = jnew(jcid_TerrainPatrolAI, jsize_TerrainPatrolAI);
+    TerrainPatrolAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TerrainPatrolAI__m_update_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    PacePatrolAI__m_update_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_changeDirectionIfCliffReached_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TerrainPatrolAI__m_changeDirectionIfCliffReached_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N71593 = false;
+    var l_terrainEvent = 0L;
+    var l_basicTerrainInfo = 0L;
+    var l_angle = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_list = jm_getList_0(TerrainPatrolAI__uget_terrainEventListener(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(l_list);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N71593 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N71593)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N71593 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_terrainEvent = jm_removeAt_1__hI(l_list, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_basicTerrainInfo = jm_getBasicTerrainInfo_0(l_terrainEvent);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_angle = jm_getAngle_0(l_basicTerrainInfo);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_angle == TerrainPatrolAI__uget_DOWN(this))) {
+                    jm_nextDirection_0(this);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain(this)) != 0L)) {
+                            { jn_t0 = TerrainPatrolAI__uget_logUtil(this); jn_t1 = jr_str((jls_08df659132828d32 != 0L ? jls_08df659132828d32 : (jls_08df659132828d32 = jr_lit("Following Limited")))); jn_t2 = jr_str((jls_8a7877f229d37853 != 0L ? jls_8a7877f229d37853 : (jls_8a7877f229d37853 = jr_lit("onTerrainEvent")))); jm_putF_3__hSOS(jn_t0, jn_t1, this, jn_t2) };
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            if (jn_flow == 0) {
+                                TerrainPatrolAI__uset_isFollowLimitedByTerrain(this, 1L);
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

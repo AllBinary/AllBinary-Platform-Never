@@ -1,0 +1,200 @@
+# jpackage org.allbinary.game.ag.ai
+# jclass UpDownVectorAI extends BasicAI
+# jfield UpDownVectorAI velocityInterface index
+var UpDownVectorAI__sinit = 0L;
+func UpDownVectorAI__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((UpDownVectorAI__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UpDownVectorAI__sinit = 1L;
+        BasicAI__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UpDownVectorAI__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    UpDownVectorAI__uset_index(this, 0L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UpDownVectorAI__init_2(this: long, p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_ownerLayerInterface = 0L;
+    var l_gameInput = 0L;
+    var l_velocityInterfaceCompositeInterface = 0L;
+    l_ownerLayerInterface = p_ownerLayerInterface;
+    l_gameInput = p_gameInput;
+    BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        UpDownVectorAI__initFields(this);
+        l_velocityInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        UpDownVectorAI__uset_velocityInterface(this, jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setint_1__hI(jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface(this)), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UpDownVectorAI__new_2(p_ownerLayerInterface: long, p_gameInput: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    UpDownVectorAI__clinit();
+    this = jnew(jcid_UpDownVectorAI, jsize_UpDownVectorAI);
+    UpDownVectorAI__init_2(this, p_ownerLayerInterface, p_gameInput);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func UpDownVectorAI__m_processAI_1__pO(this: long, p_allBinaryLayerManager: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_allBinaryLayerManager = 0L;
+    var l_y = 0L;
+    var l_basicDecimal = 0L;
+    var l_basicDecimal_d1 = 0L;
+    l_allBinaryLayerManager = p_allBinaryLayerManager;
+    l_y = ((((jm_getHeight_0(jm_getOwnerLayerInterface_0(this)) * 270L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((UpDownVectorAI__uget_index(this) < 5L)) {
+            l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setint_1__hI(l_basicDecimal, 0L);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_addint_1__hI(l_basicDecimal, l_y);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                UpDownVectorAI__uset_index(this, ((((UpDownVectorAI__uget_index(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                0
+            };
+            0
+        } else if ((UpDownVectorAI__uget_index(this) < 10L)) {
+            l_basicDecimal_d1 = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface(this));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setint_1__hI(l_basicDecimal_d1, 0L);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_subtractint_1__hI(l_basicDecimal_d1, l_y);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                UpDownVectorAI__uset_index(this, ((((UpDownVectorAI__uget_index(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                0
+            };
+            0
+        } else {
+            UpDownVectorAI__uset_index(this, 0L);
+            jm_processAI_1__hO(this, l_allBinaryLayerManager);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

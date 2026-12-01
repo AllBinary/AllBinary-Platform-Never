@@ -1,0 +1,76 @@
+# jpackage org.allbinary.logic.system.loader
+# jclass NativeLibraryClassLoader extends ClassLoader
+# jfield NativeLibraryClassLoader message
+var NativeLibraryClassLoader__sinit = 0L;
+func NativeLibraryClassLoader__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NativeLibraryClassLoader__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NativeLibraryClassLoader__sinit = 1L;
+        ClassLoader__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryClassLoader__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    NativeLibraryClassLoader__uset_message(this, jr_str((jls_fd7c17edf10c89af != 0L ? jls_fd7c17edf10c89af : (jls_fd7c17edf10c89af = jr_lit("This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries")))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryClassLoader__init_1(this: long, p_parent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_parent = 0L;
+    l_parent = p_parent;
+    ClassLoader__init_1(this, l_parent);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NativeLibraryClassLoader__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NativeLibraryClassLoader__new_1(p_parent: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NativeLibraryClassLoader__clinit();
+    this = jnew(jcid_NativeLibraryClassLoader, jsize_NativeLibraryClassLoader);
+    NativeLibraryClassLoader__init_1(this, p_parent);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

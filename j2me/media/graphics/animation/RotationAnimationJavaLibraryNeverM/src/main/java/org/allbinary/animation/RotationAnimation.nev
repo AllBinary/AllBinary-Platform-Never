@@ -1,0 +1,282 @@
+# jpackage org.allbinary.animation
+# jclass RotationAnimation extends IndexedAnimation implements RotationAnimationInterface
+# jfield RotationAnimation frameUtil directionUtil angleInfo circularIndexUtil
+var RotationAnimation__sinit = 0L;
+func RotationAnimation__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RotationAnimation__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RotationAnimation__sinit = 1L;
+        IndexedAnimation__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RotationAnimation__uset_frameUtil(this, FrameUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RotationAnimation__uset_directionUtil(this, DirectionUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__init_3(this: long, p_angleInfo: long, p_circularIndexUtil: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angleInfo = 0L;
+    var l_circularIndexUtil = 0L;
+    var l_animationBehavior = 0L;
+    l_angleInfo = p_angleInfo;
+    l_circularIndexUtil = p_circularIndexUtil;
+    l_animationBehavior = p_animationBehavior;
+    IndexedAnimation__init_1(this, l_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RotationAnimation__initFields(this);
+        RotationAnimation__uset_angleInfo(this, l_angleInfo);
+        RotationAnimation__uset_circularIndexUtil(this, l_circularIndexUtil);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__new_3(p_angleInfo: long, p_circularIndexUtil: long, p_animationBehavior: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RotationAnimation__clinit();
+    this = jnew(jcid_RotationAnimation, jsize_RotationAnimation);
+    RotationAnimation__init_3(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_nextRotationX_0(this: long) -> long {
+    0L
+};
+func RotationAnimation__m_previousRotationX_0(this: long) -> long {
+    0L
+};
+func RotationAnimation__m_nextRotation_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = RotationAnimation__uget_angleInfo(this); jn_t1 = jm_next_0(RotationAnimation__uget_circularIndexUtil(this)); jm_adjustAngle_1__hI(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_previousRotation_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = RotationAnimation__uget_angleInfo(this); jn_t1 = jm_previous_0(RotationAnimation__uget_circularIndexUtil(this)); jm_adjustAngle_1__hI(jn_t0, jn_t1) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_nextRotationZ_0(this: long) -> long {
+    0L
+};
+func RotationAnimation__m_previousRotationZ_0(this: long) -> long {
+    0L
+};
+func RotationAnimation__m_setFrame_1__pI(this: long, p_index: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    var l_newFrame = 0L;
+    l_index = p_index;
+    jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil(this), l_index);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_newFrame = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this), l_newFrame);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_setFrameByDirection_1__pO(this: long, p_direction: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_direction = 0L;
+    var l_angle = 0L;
+    l_direction = p_direction;
+    l_angle = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil(this), l_direction);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_adjustFrameToAngle_1__hO(this, l_angle);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_setFrameToAngle_1__pO(this: long, p_angle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angle = 0L;
+    l_angle = p_angle;
+    jm_adjustFrameToAngle_1__hO(this, l_angle);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_adjustFrameToAngle_1__pO(this: long, p_angle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angle = 0L;
+    l_angle = p_angle;
+    jm_adjustFrame_1__hI(this, jm_getValue_0(l_angle));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_adjustFrame_1__pI(this: long, p_angle: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_angle = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_angle = p_angle;
+    jm_setFrame_1__hI(this, { jn_t0 = RotationAnimation__uget_frameUtil(this); jn_t1 = jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo(this))); jm_getFrameForAngle_2__hII(jn_t0, l_angle, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RotationAnimation__m_getFrame_0(this: long) -> long {
+    jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this))
+};
+func RotationAnimation__m_getSize_0(this: long) -> long {
+    jm_getSize_0(RotationAnimation__uget_circularIndexUtil(this))
+};
+func RotationAnimation__m_getAngleInfoP_0(this: long) -> long {
+    RotationAnimation__uget_angleInfo(this)
+};
+func RotationAnimation__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    jm_toString_0({ jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = IndexedAnimation__m_toString_0(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_cf02ce9d204f2679 != 0L ? jls_cf02ce9d204f2679 : (jls_cf02ce9d204f2679 = jr_lit("circularIndexUtil: ")))); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = jm_toString_0(RotationAnimation__uget_circularIndexUtil(this)); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = jr_str((jls_ab070cefcbb3a84a != 0L ? jls_ab070cefcbb3a84a : (jls_ab070cefcbb3a84a = jr_lit("angleInfo: ")))); jm_append_1__hS(jn_t6, jn_t7) }; jn_t9 = jm_toString_0(RotationAnimation__uget_angleInfo(this)); jm_append_1__hS(jn_t8, jn_t9) })
+};
+

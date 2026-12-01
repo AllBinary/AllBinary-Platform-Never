@@ -1,0 +1,164 @@
+# jpackage org.allbinary.graphics.pipeline
+# jclass GraphicsPipeline extends BasicGraphicsPipeline
+var GraphicsPipeline__sinit = 0L;
+func GraphicsPipeline__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((GraphicsPipeline__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicsPipeline__sinit = 1L;
+        BasicGraphicsPipeline__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicsPipeline__initFields(this: long) -> long {
+    0L
+};
+func GraphicsPipeline__init_1(this: long, p_points: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    l_points = p_points;
+    BasicGraphicsPipeline__init_1(this, l_points);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicsPipeline__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicsPipeline__new_1(p_points: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    GraphicsPipeline__clinit();
+    this = jnew(jcid_GraphicsPipeline, jsize_GraphicsPipeline);
+    GraphicsPipeline__init_1(this, p_points);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func GraphicsPipeline__m_rotateTheta_1__pD(this: long, p_aTheta: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_aTheta = 0L;
+    var l_newVector = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N67010 = false;
+    var l_secondPoint = 0L;
+    var l_secondX = 0L;
+    var l_secondY = 0L;
+    var l_point = 0L;
+    l_aTheta = p_aTheta;
+    l_newVector = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jm_size_0(GraphicsPipeline__uget_pointBasicArrayList(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N67010 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67010)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67010 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_secondPoint = jm_get_1__hI(GraphicsPipeline__uget_pointBasicArrayList(this), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_secondX = jd((jf(jd((jf(jl2d(jm_getX_0(l_secondPoint))) * jf(Math__s_cos_1(l_aTheta))))) - jf(jd((jf(jl2d(jm_getY_0(l_secondPoint))) * jf(Math__s_sin_1(l_aTheta)))))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_secondY = jd((jf(jd((jf(jl2d(jm_getX_0(l_secondPoint))) * jf(Math__s_sin_1(l_aTheta))))) + jf(jd((jf(jl2d(jm_getY_0(l_secondPoint))) * jf(Math__s_cos_1(l_aTheta)))))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0(), jr_d2i(l_secondX), jr_d2i(l_secondY));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hO(l_newVector, l_point);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        GraphicsPipeline__uset_pointBasicArrayList(this, l_newVector);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

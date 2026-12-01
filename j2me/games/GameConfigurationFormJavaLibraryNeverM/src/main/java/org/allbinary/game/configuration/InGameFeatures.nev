@@ -1,0 +1,320 @@
+# jpackage org.allbinary.game.configuration
+# jclass InGameFeatures extends Init
+var InGameFeatures__sinit = 0L;
+func InGameFeatures__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InGameFeatures__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InGameFeatures__sinit = 1L;
+        Init__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameFeatures__initFields(this: long) -> long {
+    0L
+};
+func InGameFeatures__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Init__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = InGameFeatures__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameFeatures__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InGameFeatures__clinit();
+    this = jnew(jcid_InGameFeatures, jsize_InGameFeatures);
+    InGameFeatures__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameFeatures__m_init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_LABEL = 0L;
+    var l_orientationData = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_exclusiveOrientationSensorVector = 0L;
+    var l_inGameFeatureChoiceGroups = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_inGameExclusiveOrientationSensorVectorCanBeNull = 0L;
+    var l_inGameExclusiveOrientationSensorVector = 0L;
+    var l_features = 0L;
+    var l_exclusiveScreenButtonsVector = 0L;
+    var l_touchFeatureFactory = 0L;
+    l_LABEL = jr_str((jls_4b954e86931e4b32 != 0L ? jls_4b954e86931e4b32 : (jls_4b954e86931e4b32 = jr_lit("Screen Buttons"))));
+    l_orientationData = OrientationData__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_exclusiveOrientationSensorVector = { jn_t0 = jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()); jn_t1 = jgetf_ORIENTATION_SENSOR_INPUT(l_orientationData); jm_get_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_inGameFeatureChoiceGroups = InGameFeatureChoiceGroups__s_getExclusiveInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_exclusiveOrientationSensorVector != 0L)) {
+            l_inGameExclusiveOrientationSensorVectorCanBeNull = { jn_t2 = jm_get_0(l_inGameFeatureChoiceGroups); jn_t3 = jgetf_ORIENTATION_SENSOR_INPUT(l_orientationData); jm_get_1__hO(jn_t2, jn_t3) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_inGameExclusiveOrientationSensorVectorCanBeNull == 0L)) {
+                    jm_addToInGameMenu_0(this);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                } else {
+                    l_inGameExclusiveOrientationSensorVector = l_inGameExclusiveOrientationSensorVectorCanBeNull;
+                    if ((jm_size_0(l_inGameExclusiveOrientationSensorVector) == 0L)) {
+                        jm_addToInGameMenu_0(this);
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_features = Features__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0())) != 0L) || (jm_isFeature_1__hU(l_features, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0())) != 0L)) || (jm_isFeature_1__hU(l_features, jgetf_HIDE_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0())) != 0L))) {
+            l_exclusiveScreenButtonsVector = BasicArrayListD__new_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_touchFeatureFactory = TouchFeatureFactory__s_getInstance_0();
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hU(l_exclusiveScreenButtonsVector, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hU(l_exclusiveScreenButtonsVector, jgetf_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hU(l_exclusiveScreenButtonsVector, jgetf_HIDE_SCREEN_BUTTONS(l_touchFeatureFactory));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_2__hSO(l_inGameFeatureChoiceGroups, l_LABEL, l_exclusiveScreenButtonsVector);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameFeatures__m_addToInGameMenu_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_orientationData = 0L;
+    var l_inGameExclusiveOrientationSensorVector = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_orientationData = OrientationData__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_inGameExclusiveOrientationSensorVector = BasicArrayListD__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hU(l_inGameExclusiveOrientationSensorVector, jgetf_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_add_1__hU(l_inGameExclusiveOrientationSensorVector, jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = InGameFeatureChoiceGroups__s_getExclusiveInstance_0(); jn_t1 = jgetf_ORIENTATION_SENSOR_INPUT(l_orientationData); jm_add_2__hSO(jn_t0, jn_t1, l_inGameExclusiveOrientationSensorVector) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InGameFeatures__m_isAny_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_features = 0L;
+    var l_touchFeatureFactory = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_exclusiveOrientationSensorVector = 0L;
+    l_features = Features__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_touchFeatureFactory = TouchFeatureFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((((jm_isFeature_1__hU(l_features, jgetf_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory)) != 0L) || (jm_isFeature_1__hU(l_features, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory)) != 0L)) || (jm_isFeature_1__hU(l_features, jgetf_HIDE_SCREEN_BUTTONS(l_touchFeatureFactory)) != 0L))) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_exclusiveOrientationSensorVector = { jn_t0 = jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()); jn_t1 = jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0()); jm_get_1__hO(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_exclusiveOrientationSensorVector != 0L)) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

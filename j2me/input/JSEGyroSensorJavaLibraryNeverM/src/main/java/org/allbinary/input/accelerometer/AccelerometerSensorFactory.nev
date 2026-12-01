@@ -1,0 +1,137 @@
+# jpackage org.allbinary.input.accelerometer
+# jclass AccelerometerSensorFactory extends Object
+var AccelerometerSensorFactory__sinit = 0L;
+var AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = 0L;
+func AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor() -> long {
+    AccelerometerSensorFactory__clinit();
+    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor
+};
+func AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(v: long) -> long {
+    AccelerometerSensorFactory__clinit();
+    AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor = v;
+    v
+};
+func AccelerometerSensorFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AccelerometerSensorFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AccelerometerSensorFactory__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorFactory__initFields(this: long) -> long {
+    0L
+};
+func AccelerometerSensorFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AccelerometerSensorFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AccelerometerSensorFactory__clinit();
+    this = jnew(jcid_AccelerometerSensorFactory, jsize_AccelerometerSensorFactory);
+    AccelerometerSensorFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorFactory__s_init_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_features = 0L;
+    var l_sensorFeatureFactory = 0L;
+    AccelerometerSensorFactory__clinit();
+    l_features = Features__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_sensorFeatureFactory = SensorFeatureFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isFeature_1__hU(l_features, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_bd8bb9c75159bd90 != 0L ? jls_bd8bb9c75159bd90 : (jls_bd8bb9c75159bd90 = jr_lit("No Orientation Sensors"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((jm_isFeature_1__hU(l_features, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0L)) {
+            jthrow(Exception__new_1(jr_str((jls_463baae1ca1cdd65 != 0L ? jls_463baae1ca1cdd65 : (jls_463baae1ca1cdd65 = jr_lit("No Simulation Sensors"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else if ((jm_isFeature_1__hU(l_features, jgetf_NO_ORIENTATION(l_sensorFeatureFactory)) != 0L)) {
+            AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0());
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_80d5f9160407c3b5 != 0L ? jls_80d5f9160407c3b5 : (jls_80d5f9160407c3b5 = jr_lit("Not Such SensorFeature"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AccelerometerSensorFactory__s_getInstance_0() -> long {
+    AccelerometerSensorFactory__clinit();
+    AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor()
+};
+

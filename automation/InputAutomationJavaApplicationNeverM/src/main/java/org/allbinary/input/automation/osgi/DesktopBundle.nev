@@ -1,0 +1,182 @@
+# jpackage org.allbinary.input.automation.osgi
+# jclass DesktopBundle extends Object
+# jfield DesktopBundle bundle
+var DesktopBundle__sinit = 0L;
+var DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = 0L;
+func DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME() -> long {
+    DesktopBundle__clinit();
+    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME
+};
+func DesktopBundle__sset_DESKTOP_SYMBOLIC_NAME(v: long) -> long {
+    DesktopBundle__clinit();
+    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = v;
+    v
+};
+func DesktopBundle__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DesktopBundle__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DesktopBundle__sinit = 1L;
+        Object__clinit();
+        DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME = jr_str((jls_e603248939947d3e != 0L ? jls_e603248939947d3e : (jls_e603248939947d3e = jr_lit("org.knopflerfish.bundle.desktop"))));
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DesktopBundle__initFields(this: long) -> long {
+    0L
+};
+func DesktopBundle__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bundleContext = 0L;
+    var l_bundleArray = 0L;
+    var l_index = 0L;
+    var jfirst_N67271 = false;
+    var l_bundle = 0L;
+    var l_symbolicName = 0L;
+    var l_textJDialog = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DesktopBundle__initFields(this);
+        l_bundleContext = InputAutomationBundleActivator__s_getBundleContext_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_bundleContext != 0L)) {
+            l_bundleArray = jm_getBundles_0(l_bundleContext);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                l_index = 0L;
+                jfirst_N67271 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N67271)) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N67271 = false;
+                    if ((!(l_index < jr_alen(l_bundleArray)))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_bundle = jr_aget(l_bundleArray, l_index);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_symbolicName = jm_getSymbolicName_0(l_bundle);
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        if ((jm_compareTo_1__hS(l_symbolicName, DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME()) == 0L)) {
+                            DesktopBundle__uset_bundle(this, l_bundle);
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            l_textJDialog = BasicTextJDialog__new_1(jr_str((jls_52ba9f91a5ecd805 != 0L ? jls_52ba9f91a5ecd805 : (jls_52ba9f91a5ecd805 = jr_lit("BundlContext is Null")))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setVisible_1__hZ(l_textJDialog, 1L);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DesktopBundle__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DesktopBundle__clinit();
+    this = jnew(jcid_DesktopBundle, jsize_DesktopBundle);
+    DesktopBundle__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DesktopBundle__m_start_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    jm_start_0(DesktopBundle__uget_bundle(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

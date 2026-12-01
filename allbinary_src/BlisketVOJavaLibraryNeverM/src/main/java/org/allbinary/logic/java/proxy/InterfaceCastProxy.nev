@@ -1,0 +1,120 @@
+# jpackage org.allbinary.logic.java.proxy
+# jclass InterfaceCastProxy extends Object implements InvocationHandler
+# jfield InterfaceCastProxy anyType
+var InterfaceCastProxy__sinit = 0L;
+func InterfaceCastProxy__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((InterfaceCastProxy__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InterfaceCastProxy__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InterfaceCastProxy__initFields(this: long) -> long {
+    0L
+};
+func InterfaceCastProxy__init_1(this: long, p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    l_anyType = p_anyType;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        InterfaceCastProxy__initFields(this);
+        InterfaceCastProxy__uset_anyType(this, l_anyType);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InterfaceCastProxy__new_1(p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    InterfaceCastProxy__clinit();
+    this = jnew(jcid_InterfaceCastProxy, jsize_InterfaceCastProxy);
+    InterfaceCastProxy__init_1(this, p_anyType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func InterfaceCastProxy__s_newInstance_1__pO(p_anyType: long) -> long {
+    var l_anyType = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    InterfaceCastProxy__clinit();
+    l_anyType = p_anyType;
+    { jn_t0 = jm_getClassLoader_0(jr_classNameOf(l_anyType)); jn_t1 = jm_getInterfaces_0(jr_classNameOf(l_anyType)); jn_t2 = InterfaceCastProxy__new_1(l_anyType); Proxy__s_newProxyInstance_3__hUUO(jn_t0, jn_t1, jn_t2) }
+};
+func InterfaceCastProxy__m_invoke_3__pOOA(this: long, p_proxyObject: long, p_proxyMethod: long, p_proxyArgs: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_proxyObject = 0L;
+    var l_proxyMethod = 0L;
+    var l_proxyArgs = 0L;
+    var l_methodName = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_realMethod = 0L;
+    l_proxyObject = p_proxyObject;
+    l_proxyMethod = p_proxyMethod;
+    l_proxyArgs = p_proxyArgs;
+    l_methodName = jm_getName_0(l_proxyMethod);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_realMethod = { jn_t0 = jr_classNameOf(InterfaceCastProxy__uget_anyType(this)); jn_t1 = jm_getParameterTypes_0(l_proxyMethod); jm_getMethod_2__hSU(jn_t0, l_methodName, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(jm_isAccessible_0(l_realMethod)) != 0L)) {
+            jm_setAccessible_1__hZ(l_realMethod, 1L);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_invoke_2__hOA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this), l_proxyArgs);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

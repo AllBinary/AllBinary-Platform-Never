@@ -1,0 +1,155 @@
+# jpackage org.allbinary.logic.io
+# jclass FileStreamFactory extends Object
+# jfield FileStreamFactory context
+var FileStreamFactory__sinit = 0L;
+var FileStreamFactory__sv_SINGLETON = 0L;
+func FileStreamFactory__sget_SINGLETON() -> long {
+    FileStreamFactory__clinit();
+    FileStreamFactory__sv_SINGLETON
+};
+func FileStreamFactory__sset_SINGLETON(v: long) -> long {
+    FileStreamFactory__clinit();
+    FileStreamFactory__sv_SINGLETON = v;
+    v
+};
+func FileStreamFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((FileStreamFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileStreamFactory__sinit = 1L;
+        Object__clinit();
+        FileStreamFactory__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileStreamFactory__initFields(this: long) -> long {
+    0L
+};
+func FileStreamFactory__s_getInstance_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    FileStreamFactory__clinit();
+    if ((FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))) {
+        FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = FileStreamFactory__sget_SINGLETON();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileStreamFactory__init_1(this: long, p_context: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_context = 0L;
+    l_context = p_context;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        FileStreamFactory__initFields(this);
+        FileStreamFactory__uset_context(this, l_context);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileStreamFactory__new_1(p_context: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    FileStreamFactory__clinit();
+    this = jnew(jcid_FileStreamFactory, jsize_FileStreamFactory);
+    FileStreamFactory__init_1(this, p_context);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileStreamFactory__m_getFileInputStreamInstance_2__pSS(this: long, p_path: long, p_fileName: long) -> long {
+    var l_path = 0L;
+    var l_fileName = 0L;
+    l_path = p_path;
+    l_fileName = p_fileName;
+    AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0(this), l_fileName))
+};
+func FileStreamFactory__m_getFileOutputStreamInstance_2__pSS(this: long, p_path: long, p_fileName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_fileName = 0L;
+    var l_context = 0L;
+    l_path = p_path;
+    l_fileName = p_fileName;
+    l_context = jm_getContext_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_deleteFile_1__hS(l_context, l_fileName);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0L));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileStreamFactory__m_delete_2__pSS(this: long, p_path: long, p_fileName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_fileName = 0L;
+    l_path = p_path;
+    l_fileName = p_fileName;
+    jm_deleteFile_1__hS(jm_getContext_0(this), l_fileName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func FileStreamFactory__m_getContext_0(this: long) -> long {
+    FileStreamFactory__uget_context(this)
+};
+

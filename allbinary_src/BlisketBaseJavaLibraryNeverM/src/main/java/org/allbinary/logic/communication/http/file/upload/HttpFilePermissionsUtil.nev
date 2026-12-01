@@ -1,0 +1,105 @@
+# jpackage org.allbinary.logic.communication.http.file.upload
+# jclass HttpFilePermissionsUtil extends Object
+var HttpFilePermissionsUtil__sinit = 0L;
+var HttpFilePermissionsUtil__sv_instance = 0L;
+func HttpFilePermissionsUtil__sget_instance() -> long {
+    HttpFilePermissionsUtil__clinit();
+    HttpFilePermissionsUtil__sv_instance
+};
+func HttpFilePermissionsUtil__sset_instance(v: long) -> long {
+    HttpFilePermissionsUtil__clinit();
+    HttpFilePermissionsUtil__sv_instance = v;
+    v
+};
+func HttpFilePermissionsUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((HttpFilePermissionsUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        HttpFilePermissionsUtil__sinit = 1L;
+        Object__clinit();
+        HttpFilePermissionsUtil__sv_instance = HttpFilePermissionsUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissionsUtil__initFields(this: long) -> long {
+    0L
+};
+func HttpFilePermissionsUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = HttpFilePermissionsUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissionsUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    HttpFilePermissionsUtil__clinit();
+    this = jnew(jcid_HttpFilePermissionsUtil, jsize_HttpFilePermissionsUtil);
+    HttpFilePermissionsUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func HttpFilePermissionsUtil__s_getInstance_0() -> long {
+    HttpFilePermissionsUtil__clinit();
+    HttpFilePermissionsUtil__sget_instance()
+};
+func HttpFilePermissionsUtil__m_create_1__pO(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_file = 0L;
+    l_path = p_path;
+    l_file = AbFile__s_createAbFileFromAbPath_1__hO(l_path);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jnot(jm_isFile_0(l_file)) != 0L)) {
+            jm_createNewFile_0(l_file);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

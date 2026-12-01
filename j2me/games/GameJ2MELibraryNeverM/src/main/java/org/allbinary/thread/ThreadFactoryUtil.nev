@@ -1,0 +1,242 @@
+# jpackage org.allbinary.thread
+# jclass ThreadFactoryUtil extends Object
+# jfield ThreadFactoryUtil logUtil
+var ThreadFactoryUtil__sinit = 0L;
+var ThreadFactoryUtil__sv_instance = 0L;
+func ThreadFactoryUtil__sget_instance() -> long {
+    ThreadFactoryUtil__clinit();
+    ThreadFactoryUtil__sv_instance
+};
+func ThreadFactoryUtil__sset_instance(v: long) -> long {
+    ThreadFactoryUtil__clinit();
+    ThreadFactoryUtil__sv_instance = v;
+    v
+};
+func ThreadFactoryUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ThreadFactoryUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ThreadFactoryUtil__sinit = 1L;
+        Object__clinit();
+        ThreadFactoryUtil__sv_instance = ThreadFactoryUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadFactoryUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ThreadFactoryUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadFactoryUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ThreadFactoryUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadFactoryUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ThreadFactoryUtil__clinit();
+    this = jnew(jcid_ThreadFactoryUtil, jsize_ThreadFactoryUtil);
+    ThreadFactoryUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadFactoryUtil__s_getInstance_0() -> long {
+    ThreadFactoryUtil__clinit();
+    ThreadFactoryUtil__sget_instance()
+};
+func ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO(this: long, p_runnable: long) -> long {
+    var l_runnable = 0L;
+    l_runnable = p_runnable;
+    jm_getInstanceType_2__hOI(this, l_runnable, jm_getType_0(l_runnable))
+};
+func ThreadFactoryUtil__m_getInstanceForRunnable_1__pO(this: long, p_runnable: long) -> long {
+    var l_runnable = 0L;
+    l_runnable = p_runnable;
+    jm_getInstanceType_2__hOI(this, l_runnable, jm_getType_0(l_runnable))
+};
+func ThreadFactoryUtil__m_getInstanceType_2__pOI(this: long, p_runnable: long, p_type: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_runnable = 0L;
+    var l_type = 0L;
+    var l_commonStrings = 0L;
+    var l_demoGameSingleThreadStartRunnable = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_primaryThreadPool = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var l_primaryThreadPool_d1 = 0L;
+    var l_thread = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    l_runnable = p_runnable;
+    l_type = p_type;
+    l_commonStrings = CommonStrings__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((J2MEUtil__s_isHTML_0() != 0L)) {
+            if (((l_type == DemoCanvas__sget_TYPE()) || (l_type == AllBinaryGameCanvas__sget_TYPE()))) {
+                l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable__new_1(l_runnable);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    { jn_t4 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_ffe10d0586dc92c0 != 0L ? jls_ffe10d0586dc92c0 : (jls_ffe10d0586dc92c0 = jr_lit("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_runnable); jm_append_1__hS(jn_t2, jn_t3) }); jn_t5 = jgetf_CONSTRUCTOR(l_commonStrings); PreLogUtil__s_put_3__hSOS(jn_t4, this, jn_t5) };
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0();
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_runTask_1__hO(l_primaryThreadPool, l_demoGameSingleThreadStartRunnable);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            } else {
+                { jn_t10 = jm_toString_0({ jn_t8 = { jn_t6 = StringMaker__new_0(); jn_t7 = jr_str((jls_c08bd56af38eb8d0 != 0L ? jls_c08bd56af38eb8d0 : (jls_c08bd56af38eb8d0 = jr_lit("Using Pseudo Thread for Runnable under PlayN/HTML5: ")))); jm_append_1__hS(jn_t6, jn_t7) }; jn_t9 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_runnable); jm_append_1__hS(jn_t8, jn_t9) }); jn_t11 = jgetf_CONSTRUCTOR(l_commonStrings); PreLogUtil__s_put_3__hSOS(jn_t10, this, jn_t11) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_primaryThreadPool_d1 = PrimaryThreadPool__s_getInstance_0();
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_runTask_1__hO(l_primaryThreadPool_d1, l_runnable);
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_thread = Thread__new_2(l_runnable, jm_toString_0(l_runnable));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t12 = ThreadFactoryUtil__uget_logUtil(this); jn_t13 = jm_toString_0(l_thread); jn_t14 = jgetf_CONSTRUCTOR(l_commonStrings); jm_putF_3__hSOS(jn_t12, jn_t13, this, jn_t14) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_thread;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ThreadFactoryUtil__m_start_1__pO(this: long, p_thread: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_thread = 0L;
+    l_thread = p_thread;
+    jm_start_0(l_thread);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

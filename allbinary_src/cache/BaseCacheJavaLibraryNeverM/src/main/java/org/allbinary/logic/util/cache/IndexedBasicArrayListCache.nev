@@ -1,0 +1,248 @@
+# jpackage org.allbinary.logic.util.cache
+# jclass IndexedBasicArrayListCache extends BaseBasicArrayListCache implements CacheInterface
+# jfield IndexedBasicArrayListCache commonStrings size index
+var IndexedBasicArrayListCache__sinit = 0L;
+func IndexedBasicArrayListCache__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((IndexedBasicArrayListCache__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        IndexedBasicArrayListCache__sinit = 1L;
+        BaseBasicArrayListCache__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    IndexedBasicArrayListCache__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        IndexedBasicArrayListCache__uset_size(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        IndexedBasicArrayListCache__uset_index(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__s_createCache_1__pI(p_size: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_indexedBasicArrayListCache = 0L;
+    IndexedBasicArrayListCache__clinit();
+    l_size = p_size;
+    l_indexedBasicArrayListCache = IndexedBasicArrayListCache__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_init_1__hI(l_indexedBasicArrayListCache, l_size);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_indexedBasicArrayListCache;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BaseBasicArrayListCache__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        IndexedBasicArrayListCache__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    IndexedBasicArrayListCache__clinit();
+    this = jnew(jcid_IndexedBasicArrayListCache, jsize_IndexedBasicArrayListCache);
+    IndexedBasicArrayListCache__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__m_init_1__pI(this: long, p_size: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N67157 = false;
+    l_size = p_size;
+    if ((IndexedBasicArrayListCache__uget_size(this) < l_size)) {
+        jm_ensureCapacity_1__hI(IndexedBasicArrayListCache__uget_list(this), l_size);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            jfirst_N67157 = true;
+            while (jn_flow == 0) {
+                if ((!jfirst_N67157)) {
+                    l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                jfirst_N67157 = false;
+                if ((!(l_index >= IndexedBasicArrayListCache__uget_size(this)))) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_addDefault_0(this);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            IndexedBasicArrayListCache__uset_size(this, l_size);
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__m_getAt_1__pI(this: long, p_index: long) -> long {
+    var l_index = 0L;
+    l_index = p_index;
+    jr_aget(jgetf_objectArray(IndexedBasicArrayListCache__uget_list(this)), l_index)
+};
+func IndexedBasicArrayListCache__m_addDefault_0(this: long) -> long {
+    0L
+};
+func IndexedBasicArrayListCache__m_addObject_1__pO(this: long, p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    l_anyType = p_anyType;
+    jm_add_1__hO(IndexedBasicArrayListCache__uget_list(this), l_anyType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__m_add_1__pO(this: long, p_cacheableInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cacheableInterface = 0L;
+    l_cacheableInterface = p_cacheableInterface;
+    jm_add_1__hO(IndexedBasicArrayListCache__uget_list(this), l_cacheableInterface);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__m_addArray_1__pA(this: long, p_cacheableInterfaces: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_cacheableInterfaces = 0L;
+    l_cacheableInterfaces = p_cacheableInterfaces;
+    jthrow(Exception__new_1(jr_str((jls_5f872fffaf5dc4cc != 0L ? jls_5f872fffaf5dc4cc : (jls_5f872fffaf5dc4cc = jr_lit("No Imple"))))));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func IndexedBasicArrayListCache__m_clear_0(this: long) -> long {
+    IndexedBasicArrayListCache__uset_index(this, 0L);
+    0L
+};
+

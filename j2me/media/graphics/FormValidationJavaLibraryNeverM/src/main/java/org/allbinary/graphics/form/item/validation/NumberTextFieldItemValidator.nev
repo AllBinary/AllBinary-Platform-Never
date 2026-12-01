@@ -1,0 +1,391 @@
+# jpackage org.allbinary.graphics.form.item.validation
+# jclass NumberTextFieldItemValidator extends ValidatorBase
+# jfield NumberTextFieldItemValidator textFieldItem min max maxChars
+var NumberTextFieldItemValidator__sinit = 0L;
+func NumberTextFieldItemValidator__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((NumberTextFieldItemValidator__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NumberTextFieldItemValidator__sinit = 1L;
+        ValidatorBase__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberTextFieldItemValidator__initFields(this: long) -> long {
+    0L
+};
+func NumberTextFieldItemValidator__init_4(this: long, p_textFieldItem: long, p_maxChars: long, p_min: long, p_max: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_textFieldItem = 0L;
+    var l_maxChars = 0L;
+    var l_min = 0L;
+    var l_max = 0L;
+    l_textFieldItem = p_textFieldItem;
+    l_maxChars = p_maxChars;
+    l_min = p_min;
+    l_max = p_max;
+    ValidatorBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        NumberTextFieldItemValidator__initFields(this);
+        NumberTextFieldItemValidator__uset_textFieldItem(this, l_textFieldItem);
+        NumberTextFieldItemValidator__uset_min(this, l_min);
+        NumberTextFieldItemValidator__uset_max(this, l_max);
+        NumberTextFieldItemValidator__uset_maxChars(this, l_maxChars);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberTextFieldItemValidator__new_4(p_textFieldItem: long, p_maxChars: long, p_min: long, p_max: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    NumberTextFieldItemValidator__clinit();
+    this = jnew(jcid_NumberTextFieldItemValidator, jsize_NumberTextFieldItemValidator);
+    NumberTextFieldItemValidator__init_4(this, p_textFieldItem, p_maxChars, p_min, p_max);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberTextFieldItemValidator__m_isNumberValid_1__pO(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    jgetf_TRUE(BooleanFactory__s_getInstance_0())
+};
+func NumberTextFieldItemValidator__m_toNumberVector_1__pO(this: long, p_value: long) -> long {
+    var l_value = 0L;
+    l_value = p_value;
+    BasicArrayListD__new_0()
+};
+func NumberTextFieldItemValidator__m_isValid_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_result = 0L;
+    var l_string = 0L;
+    var l_textLength = 0L;
+    var l_e = 0L;
+    l_result = jgetf_TRUE(BooleanFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_string = jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_textLength = jm_length_0(l_string);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((l_textLength > 0L) && (l_textLength < NumberTextFieldItemValidator__uget_maxChars(this)))) {
+            while (jn_flow == 0) {
+                Integer__s_parseInt_1__hS(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this)));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_NumberFormatException))) {
+                l_e = jexc;
+                jexc = 0L;
+                l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            if ((l_textLength < 1L)) {
+                l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            } else if ((l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
+                l_result = jgetf_FALSE(BooleanFactory__s_getInstance_0());
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_result;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func NumberTextFieldItemValidator__m_toList_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_string = 0L;
+    var l_textLength = 0L;
+    var l_label = 0L;
+    var l_name = 0L;
+    var l_smallIntegerSingletonFactory = 0L;
+    var l_stringMaker = 0L;
+    var l_number = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_e = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    l_list = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_string = jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_textLength = jm_length_0(l_string);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_label = jm_getLabel_0(NumberTextFieldItemValidator__uget_textFieldItem(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_name = jm_substring_2__hII(l_label, 0L, ((((jm_length_0(l_label) - 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_stringMaker = StringMaker__new_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((l_textLength > 0L) && (l_textLength < NumberTextFieldItemValidator__uget_maxChars(this)))) {
+            while (jn_flow == 0) {
+                l_number = jm_createInstance_1__hI(l_smallIntegerSingletonFactory, Integer__s_parseInt_1__hS(jm_getString_0(NumberTextFieldItemValidator__uget_textFieldItem(this))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_min(this))) {
+                        jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_add_1__hS(l_list, jm_toString_0({ jn_t0 = jm_append_1__hS(l_stringMaker, l_name); jn_t1 = jr_str((jls_9a223ea42b8ea573 != 0L ? jls_9a223ea42b8ea573 : (jls_9a223ea42b8ea573 = jr_lit(" is to small")))); jm_append_1__hS(jn_t0, jn_t1) }));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    } else if ((jm_intValue_0(l_number) > NumberTextFieldItemValidator__uget_max(this))) {
+                        jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        if (jn_flow == 0) {
+                            jm_add_1__hS(l_list, jm_toString_0({ jn_t2 = jm_append_1__hS(l_stringMaker, l_name); jn_t3 = jr_str((jls_8fa5c2272b9d39e5 != 0L ? jls_8fa5c2272b9d39e5 : (jls_8fa5c2272b9d39e5 = jr_lit(" is to large")))); jm_append_1__hS(jn_t2, jn_t3) }));
+                            if ((jexc != 0L)) {
+                                jn_flow = 2;
+                                0
+                            };
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if (((jexc != 0L) && jr_catch(jcid_NumberFormatException))) {
+                l_e = jexc;
+                jexc = 0L;
+                jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_list, jm_toString_0({ jn_t4 = jm_append_1__hS(l_stringMaker, l_name); jn_t5 = jr_str((jls_9f5e54db7a49039c != 0L ? jls_9f5e54db7a49039c : (jls_9f5e54db7a49039c = jr_lit(" is not a number")))); jm_append_1__hS(jn_t4, jn_t5) }));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else {
+            if ((l_textLength < 1L)) {
+                jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_list, jm_toString_0({ jn_t6 = jm_append_1__hS(l_stringMaker, l_name); jn_t7 = jr_str((jls_8739c14049896f23 != 0L ? jls_8739c14049896f23 : (jls_8739c14049896f23 = jr_lit(" is to short")))); jm_append_1__hS(jn_t6, jn_t7) }));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            } else if ((l_textLength > NumberTextFieldItemValidator__uget_maxChars(this))) {
+                jm_delete_2__hII(l_stringMaker, 0L, jm_length_0(l_stringMaker));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hS(l_list, jm_toString_0({ jn_t8 = jm_append_1__hS(l_stringMaker, l_name); jn_t9 = jr_str((jls_752447e65e2daac6 != 0L ? jls_752447e65e2daac6 : (jls_752447e65e2daac6 = jr_lit(" is to long")))); jm_append_1__hS(jn_t8, jn_t9) }));
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_list;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

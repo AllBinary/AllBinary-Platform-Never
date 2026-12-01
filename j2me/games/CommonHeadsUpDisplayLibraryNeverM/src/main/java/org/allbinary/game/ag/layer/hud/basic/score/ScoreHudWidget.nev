@@ -1,0 +1,118 @@
+# jpackage org.allbinary.game.ag.layer.hud.basic.score
+# jclass ScoreHudWidget extends NumberStringHud
+var ScoreHudWidget__sinit = 0L;
+func ScoreHudWidget__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ScoreHudWidget__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScoreHudWidget__sinit = 1L;
+        NumberStringHud__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreHudWidget__initFields(this: long) -> long {
+    0L
+};
+func ScoreHudWidget__s_getInstance_3__pIII(p_maxscore: long, p_location: long, p_direction: long) -> long {
+    var l_maxscore = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    ScoreHudWidget__clinit();
+    l_maxscore = p_maxscore;
+    l_location = p_location;
+    l_direction = p_direction;
+    ScoreHudWidget__new_5(l_maxscore, l_location, l_direction, 2L, jgetf_GREY(BasicColorFactory__s_getInstance_0()))
+};
+func ScoreHudWidget__init_5(this: long, p_maxscore: long, p_location: long, p_direction: long, p_bufferZone: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_maxscore = 0L;
+    var l_location = 0L;
+    var l_direction = 0L;
+    var l_bufferZone = 0L;
+    var l_basicColor = 0L;
+    l_maxscore = p_maxscore;
+    l_location = p_location;
+    l_direction = p_direction;
+    l_bufferZone = p_bufferZone;
+    l_basicColor = p_basicColor;
+    NumberStringHud__init_6(this, jr_str((jls_5b62bc117ca940a5 != 0L ? jls_5b62bc117ca940a5 : (jls_5b62bc117ca940a5 = jr_lit("Pts ")))), l_maxscore, l_location, l_direction, l_bufferZone, l_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScoreHudWidget__initFields(this);
+        ScoreHudWidget__uset_updateMaxHeight(this, 14L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreHudWidget__new_5(p_maxscore: long, p_location: long, p_direction: long, p_bufferZone: long, p_basicColor: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ScoreHudWidget__clinit();
+    this = jnew(jcid_ScoreHudWidget, jsize_ScoreHudWidget);
+    ScoreHudWidget__init_5(this, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreHudWidget__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    l_graphics = p_graphics;
+    l_font = jm_getFont_0(l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScoreHudWidget__uset_updateMaxWidth(this, ((((jm_getSize_0(l_font) * 5L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        NumberStringHud__m_updateMeasurement_1__hO(this, l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

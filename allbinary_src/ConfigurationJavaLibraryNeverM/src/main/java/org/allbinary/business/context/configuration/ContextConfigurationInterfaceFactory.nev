@@ -1,0 +1,157 @@
+# jpackage org.allbinary.business.context.configuration
+# jclass ContextConfigurationInterfaceFactory extends Object
+var ContextConfigurationInterfaceFactory__sinit = 0L;
+var ContextConfigurationInterfaceFactory__sv_instance = 0L;
+func ContextConfigurationInterfaceFactory__sget_instance() -> long {
+    ContextConfigurationInterfaceFactory__clinit();
+    ContextConfigurationInterfaceFactory__sv_instance
+};
+func ContextConfigurationInterfaceFactory__sset_instance(v: long) -> long {
+    ContextConfigurationInterfaceFactory__clinit();
+    ContextConfigurationInterfaceFactory__sv_instance = v;
+    v
+};
+func ContextConfigurationInterfaceFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ContextConfigurationInterfaceFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ContextConfigurationInterfaceFactory__sinit = 1L;
+        Object__clinit();
+        ContextConfigurationInterfaceFactory__sv_instance = ContextConfigurationInterfaceFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ContextConfigurationInterfaceFactory__initFields(this: long) -> long {
+    0L
+};
+func ContextConfigurationInterfaceFactory__s_getInstance_0() -> long {
+    ContextConfigurationInterfaceFactory__clinit();
+    ContextConfigurationInterfaceFactory__sget_instance()
+};
+func ContextConfigurationInterfaceFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ContextConfigurationInterfaceFactory__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ContextConfigurationInterfaceFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ContextConfigurationInterfaceFactory__clinit();
+    this = jnew(jcid_ContextConfigurationInterfaceFactory, jsize_ContextConfigurationInterfaceFactory);
+    ContextConfigurationInterfaceFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ContextConfigurationInterfaceFactory__m_getInstance_1__pO(this: long, p_document: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_document = 0L;
+    var l_contextConfigurationData = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_contextConfigurationNode = 0L;
+    l_document = p_document;
+    l_contextConfigurationData = ContextConfigurationData__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_contextConfigurationNode = { jn_t0 = jgetf_NAME(l_contextConfigurationData); jn_t1 = jm_getChildNodes_0(l_document); DomSearchHelper__s_getNode_2__hSU(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1(l_contextConfigurationNode));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ContextConfigurationInterfaceFactory__m_getInstance_1__pS(this: long, p_contextName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_contextName = 0L;
+    var l_abPath = 0L;
+    var l_contextConfigurationData = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_documentString = 0L;
+    var l_document = 0L;
+    l_contextName = p_contextName;
+    l_abPath = ContextConfigurationPathUtil__s_getAbPath_1__hS(l_contextName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_contextConfigurationData = ContextConfigurationData__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_documentString = jm_get_1__hO({ jn_t0 = jgetf_UNCRYPTED_EXTENSION(l_contextConfigurationData); jn_t1 = jgetf_ENCRYPTED_EXTENSION(l_contextConfigurationData); CryptFileReader__new_2(jn_t0, jn_t1) }, l_abPath);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_document = DomDocumentHelper__s_create_1__hS(l_documentString);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_getInstance_1__hO(this, l_document);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

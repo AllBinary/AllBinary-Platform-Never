@@ -1,0 +1,353 @@
+# jpackage org.allbinary.logic.control.workflow
+# jclass WorkFlowWrapper extends Object implements WorkFlowInterface
+# jfield WorkFlowWrapper logUtil commonStrings anyType
+var WorkFlowWrapper__sinit = 0L;
+func WorkFlowWrapper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WorkFlowWrapper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WorkFlowWrapper__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkFlowWrapper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    WorkFlowWrapper__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WorkFlowWrapper__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkFlowWrapper__init_1(this: long, p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    l_anyType = p_anyType;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WorkFlowWrapper__initFields(this);
+        WorkFlowWrapper__uset_anyType(this, l_anyType);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkFlowWrapper__new_1(p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WorkFlowWrapper__clinit();
+    this = jnew(jcid_WorkFlowWrapper, jsize_WorkFlowWrapper);
+    WorkFlowWrapper__init_1(this, p_anyType);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkFlowWrapper__m_getWorkFlowObject_0(this: long) -> long {
+    WorkFlowWrapper__uget_anyType(this)
+};
+func WorkFlowWrapper__m_getName_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_helperClass = 0L;
+    var l_method = 0L;
+    var l_result = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_method = jm_getMethod_2__hSN(l_helperClass, jr_str((jls_5d7afbe1ecab80c1 != 0L ? jls_5d7afbe1ecab80c1 : (jls_5d7afbe1ecab80c1 = jr_lit("getName")))), 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this), 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_result;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_412983ce4978c6c2 != 0L ? jls_412983ce4978c6c2 : (jls_412983ce4978c6c2 = jr_lit("Reflection Exception"))));
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = WorkFlowWrapper__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this)); jn_t4 = jr_str((jls_a2b6b5f8467c0bec != 0L ? jls_a2b6b5f8467c0bec : (jls_a2b6b5f8467c0bec = jr_lit("getName()")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(Exception__new_1(l_error));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkFlowWrapper__m_getStoreName_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_helperClass = 0L;
+    var l_method = 0L;
+    var l_result = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_method = jm_getMethod_2__hSN(l_helperClass, jr_str((jls_aa25c230832ae679 != 0L ? jls_aa25c230832ae679 : (jls_aa25c230832ae679 = jr_lit("getStoreName")))), 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this), 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_result;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_412983ce4978c6c2 != 0L ? jls_412983ce4978c6c2 : (jls_412983ce4978c6c2 = jr_lit("Reflection Exception"))));
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = WorkFlowWrapper__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this)); jn_t4 = jr_str((jls_e2758c8094a94f02 != 0L ? jls_e2758c8094a94f02 : (jls_e2758c8094a94f02 = jr_lit("getStoreName()")))); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(Exception__new_1(l_error));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WorkFlowWrapper__m_process_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_helperClass = 0L;
+    var l_method = 0L;
+    var l_result = 0L;
+    var l_e = 0L;
+    var l_error = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    while (jn_flow == 0) {
+        l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this));
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_method = jm_getMethod_2__hSN(l_helperClass, jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings(this)), 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this), 0L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_result;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_error = jr_str((jls_412983ce4978c6c2 != 0L ? jls_412983ce4978c6c2 : (jls_412983ce4978c6c2 = jr_lit("Reflection Exception"))));
+            if (({ jn_t0 = LogConfigTypes__sget_LOGGING(); jn_t1 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()); jm_contains_1__hU(jn_t0, jn_t1) } != 0L)) {
+                { jn_t2 = WorkFlowWrapper__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this)); jn_t4 = jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings(this)); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(Exception__new_1(l_error));
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

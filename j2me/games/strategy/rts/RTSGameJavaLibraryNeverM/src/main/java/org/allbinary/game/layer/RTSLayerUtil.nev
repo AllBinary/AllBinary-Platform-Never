@@ -1,0 +1,791 @@
+# jpackage org.allbinary.game.layer
+# jclass RTSLayerUtil extends Object
+# jfield RTSLayerUtil logUtil groupCommonFactory MAX_RELOAD_TIME
+var RTSLayerUtil__sinit = 0L;
+var RTSLayerUtil__sv_instance = 0L;
+func RTSLayerUtil__sget_instance() -> long {
+    RTSLayerUtil__clinit();
+    RTSLayerUtil__sv_instance
+};
+func RTSLayerUtil__sset_instance(v: long) -> long {
+    RTSLayerUtil__clinit();
+    RTSLayerUtil__sv_instance = v;
+    v
+};
+func RTSLayerUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((RTSLayerUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerUtil__sinit = 1L;
+        Object__clinit();
+        RTSLayerUtil__sv_instance = RTSLayerUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    RTSLayerUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerUtil__uset_groupCommonFactory(this, GroupCommonFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        RTSLayerUtil__uset_MAX_RELOAD_TIME(this, jldiv(Integer__sget_MAX_VALUE(), 100000L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = RTSLayerUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    RTSLayerUtil__clinit();
+    this = jnew(jcid_RTSLayerUtil, jsize_RTSLayerUtil);
+    RTSLayerUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__s_getInstance_0() -> long {
+    RTSLayerUtil__clinit();
+    RTSLayerUtil__sget_instance()
+};
+func RTSLayerUtil__m_createWeaponProperties_3__pOII(this: long, p_weaponProperties: long, p_currentLevel: long, p_lastLevel: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_weaponProperties = 0L;
+    var l_currentLevel = 0L;
+    var l_lastLevel = 0L;
+    var l_reloadTime = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_newWeaponProperties = 0L;
+    l_weaponProperties = p_weaponProperties;
+    l_currentLevel = p_currentLevel;
+    l_lastLevel = p_lastLevel;
+    l_reloadTime = jm_getReloadTime_0(l_weaponProperties);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_lastLevel > l_currentLevel)) {
+            l_reloadTime = jladd(l_reloadTime, 50L);
+            0
+        } else if ((l_lastLevel < l_currentLevel)) {
+            l_reloadTime = jlsub(l_reloadTime, 50L);
+            0
+        };
+        l_newWeaponProperties = { jn_t0 = jm_getTargetingTime_0(l_weaponProperties); jn_t1 = jm_getUnscaled_0(jm_getSpeed_0(l_weaponProperties)); jn_t2 = ((((jidiv(jm_getDamage_0(l_weaponProperties), l_lastLevel) * l_currentLevel) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = jm_getDissipation_0(l_weaponProperties); WeaponProperties__new_5(l_reloadTime, jn_t0, jn_t1, jn_t2, jn_t3) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_newWeaponProperties;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_downgrade_1__pO(this: long, p_rtsLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_partInterface = 0L;
+    var l_index = 0L;
+    var jfirst_N80758 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_rtsLayer = p_rtsLayer;
+    jm_setLevel_1__hI(l_rtsLayer, ((((jm_getLevel_0(l_rtsLayer) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_partInterfaceArray = jm_getPartInterfaceArray_0(l_rtsLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_partInterface = 0L;
+        l_index = l_size;
+        jfirst_N80758 = true;
+        while (jn_flow == 0) {
+            jfirst_N80758 = false;
+            if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_partInterface = jr_aget(l_partInterfaceArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setWeaponProperties_1__hO(l_partInterface, { jn_t0 = jm_getWeaponProperties_0(l_partInterface); jn_t1 = jm_getLevel_0(l_rtsLayer); jn_t2 = ((((jm_getLevel_0(l_rtsLayer) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_createWeaponProperties_3__hUII(this, jn_t0, jn_t1, jn_t2) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_select_0(l_rtsLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_upgrade_1__pO(this: long, p_rtsLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_partInterface = 0L;
+    var l_index = 0L;
+    var jfirst_N81212 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_rtsLayer = p_rtsLayer;
+    jm_setLevel_1__hI(l_rtsLayer, ((((jm_getLevel_0(l_rtsLayer) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_partInterfaceArray = jm_getPartInterfaceArray_0(l_rtsLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_partInterface = 0L;
+        l_index = l_size;
+        jfirst_N81212 = true;
+        while (jn_flow == 0) {
+            jfirst_N81212 = false;
+            if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_partInterface = jr_aget(l_partInterfaceArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_setWeaponProperties_1__hO(l_partInterface, { jn_t0 = jm_getWeaponProperties_0(l_partInterface); jn_t1 = jm_getLevel_0(l_rtsLayer); jn_t2 = ((((jm_getLevel_0(l_rtsLayer) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jm_createWeaponProperties_3__hUII(this, jn_t0, jn_t1, jn_t2) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_select_0(l_rtsLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_getCostExponential_1__pL(this: long, p_cost: long) -> long {
+    var l_cost = 0L;
+    l_cost = p_cost;
+    jldiv(jlmul(jlmul(l_cost, l_cost), l_cost), jlmul(l_cost, 1000L))
+};
+func RTSLayerUtil__m_getWeaponPropertiesCost_1__pO(this: long, p_weaponProperties: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_weaponProperties = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var l_cost = 0L;
+    l_weaponProperties = p_weaponProperties;
+    l_cost = { jn_t2 = ((((jm_getDamage_0(l_weaponProperties) + jm_getRange_0(l_weaponProperties)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = jlshr({ jn_t0 = RTSLayerUtil__uget_MAX_RELOAD_TIME(this); jn_t1 = jm_getReloadTime_0(l_weaponProperties); jldiv(jn_t0, jn_t1) }, 1L); jladd(jn_t2, jn_t3) };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_cost = jm_getCostExponential_1__hL(this, l_cost);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = (((l_cost &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_getCost_1__pO(this: long, p_rtsLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var l_total = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_partInterface = 0L;
+    var l_weaponProperties = 0L;
+    var l_index = 0L;
+    var jfirst_N82102 = false;
+    l_rtsLayer = p_rtsLayer;
+    l_total = 0L;
+    l_partInterfaceArray = jm_getPartInterfaceArray_0(l_rtsLayer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_partInterface = 0L;
+        l_weaponProperties = 0L;
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N82102 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N82102)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N82102 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_partInterface = jr_aget(l_partInterfaceArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_weaponProperties = jm_getWeaponProperties_0(l_partInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_total = ((((l_total + jm_getWeaponPropertiesCost_1__hO(this, l_weaponProperties)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_total;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_getDowngradeCost_1__pO(this: long, p_rtsLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_downgradeCost = 0L;
+    var l_partInterface = 0L;
+    var l_weaponProperties = 0L;
+    var l_downgradeWeaponCost = 0L;
+    var l_currentWeaponCost = 0L;
+    var l_index = 0L;
+    var jfirst_N82592 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_rtsLayer = p_rtsLayer;
+    l_partInterfaceArray = jm_getPartInterfaceArray_0(l_rtsLayer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_downgradeCost = 0L;
+        l_partInterface = 0L;
+        l_weaponProperties = 0L;
+        l_downgradeWeaponCost = 0L;
+        l_currentWeaponCost = 0L;
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N82592 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N82592)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N82592 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_partInterface = jr_aget(l_partInterfaceArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_weaponProperties = jm_getWeaponProperties_0(l_partInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_downgradeWeaponCost = jm_getWeaponPropertiesCost_1__hO(this, { jn_t0 = ((((jm_getLevel_0(l_rtsLayer) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = jm_getLevel_0(l_rtsLayer); jm_createWeaponProperties_3__hOII(this, l_weaponProperties, jn_t0, jn_t1) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_currentWeaponCost = jm_getWeaponPropertiesCost_1__hO(this, l_weaponProperties);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_downgradeCost = ((((l_downgradeCost + ((((l_currentWeaponCost - l_downgradeWeaponCost) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_downgradeCost = jidiv(((((l_downgradeCost * 9L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 10L);
+        { jn_t4 = RTSLayerUtil__uget_logUtil(this); jn_t5 = jm_toString_0(jm_appendint_1__hI({ jn_t2 = StringMaker__new_0(); jn_t3 = jr_str((jls_0ae1b1d8b8902493 != 0L ? jls_0ae1b1d8b8902493 : (jls_0ae1b1d8b8902493 = jr_lit("Total Cost: ")))); jm_append_1__hS(jn_t2, jn_t3) }, l_downgradeCost)); jn_t6 = jr_str((jls_4bfe2d13ae2ac8d7 != 0L ? jls_4bfe2d13ae2ac8d7 : (jls_4bfe2d13ae2ac8d7 = jr_lit("getDowngradeCost")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_downgradeCost;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_getUpgradeCost_1__pO(this: long, p_rtsLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var l_upgradeCost = 0L;
+    var l_partInterfaceArray = 0L;
+    var l_size = 0L;
+    var l_partInterface = 0L;
+    var l_weaponProperties = 0L;
+    var l_upgradedWeaponCost = 0L;
+    var l_currentWeaponCost = 0L;
+    var l_index = 0L;
+    var jfirst_N83355 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    l_rtsLayer = p_rtsLayer;
+    l_upgradeCost = 0L;
+    l_partInterfaceArray = jm_getPartInterfaceArray_0(l_rtsLayer);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_partInterfaceArray);
+        l_partInterface = 0L;
+        l_weaponProperties = 0L;
+        l_upgradedWeaponCost = 0L;
+        l_currentWeaponCost = 0L;
+        l_index = ((((l_size - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jfirst_N83355 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N83355)) {
+                l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N83355 = false;
+            if ((!(l_index >= 0L))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_partInterface = jr_aget(l_partInterfaceArray, l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_weaponProperties = jm_getWeaponProperties_0(l_partInterface);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_upgradedWeaponCost = jm_getWeaponPropertiesCost_1__hO(this, { jn_t0 = ((((jm_getLevel_0(l_rtsLayer) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t1 = jm_getLevel_0(l_rtsLayer); jm_createWeaponProperties_3__hOII(this, l_weaponProperties, jn_t0, jn_t1) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_currentWeaponCost = jm_getWeaponPropertiesCost_1__hO(this, l_weaponProperties);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_upgradeCost = ((((l_upgradeCost + ((((l_upgradedWeaponCost - l_currentWeaponCost) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t4 = RTSLayerUtil__uget_logUtil(this); jn_t5 = jm_toString_0(jm_appendint_1__hI({ jn_t2 = StringMaker__new_0(); jn_t3 = jr_str((jls_0ae1b1d8b8902493 != 0L ? jls_0ae1b1d8b8902493 : (jls_0ae1b1d8b8902493 = jr_lit("Total Cost: ")))); jm_append_1__hS(jn_t2, jn_t3) }, l_upgradeCost)); jn_t6 = jr_str((jls_c8358297a9beb52a != 0L ? jls_c8358297a9beb52a : (jls_c8358297a9beb52a = jr_lit("getUpgradeCost")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_upgradeCost;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_destroyAndClear_1__pO(this: long, p_list: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_rtsLayer = 0L;
+    var l_index = 0L;
+    var jfirst_N83874 = false;
+    l_list = p_list;
+    l_rtsLayer = 0L;
+    l_index = ((((jm_size_0(l_list) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    jfirst_N83874 = true;
+    while (jn_flow == 0) {
+        if ((!jfirst_N83874)) {
+            l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            0
+        };
+        jfirst_N83874 = false;
+        if ((!(l_index >= 0L))) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            l_rtsLayer = jm_get_1__hI(l_list, l_index);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jm_setDestroyed_1__hZ(l_rtsLayer, 1L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_clear_0(l_list);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO(this: long, p_baseRaceTrackGeographicMap: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_baseRaceTrackGeographicMap = 0L;
+    var l_hashtable = 0L;
+    var l_layerManager = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_baseRaceTrackGeographicMap = p_baseRaceTrackGeographicMap;
+    l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_layerManager = FakeLayerManager__new_1(GameInfo__sget_NONE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setGeographicMapInterface_1__hA(l_layerManager, { jn_t0 = jr_newArray(1L); jr_aset(jn_t0, 0L, l_baseRaceTrackGeographicMap); jn_t0 });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jm_put_2__hUO(l_hashtable, AllBinaryGameLayerManager__sget_ID(), l_layerManager);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t1 = jgetf_NAME(DirectionFactory__s_getInstance_0()); jn_t2 = jgetf_LEFT(DirectionFactory__s_getInstance_0()); jm_put_2__hSU(l_hashtable, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t3 = jgetf_ID(RTSLayerUtil__uget_groupCommonFactory(this)); jn_t4 = jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()); jm_put_2__hUU(l_hashtable, jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_hashtable;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

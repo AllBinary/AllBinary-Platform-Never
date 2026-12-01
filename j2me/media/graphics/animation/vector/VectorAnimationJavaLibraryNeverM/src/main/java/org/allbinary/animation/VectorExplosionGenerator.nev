@@ -1,0 +1,611 @@
+# jpackage org.allbinary.animation
+# jclass VectorExplosionGenerator extends Object
+# jfield VectorExplosionGenerator RANDOM ROTATION vectorAnimationUtil randomRotationFactory
+var VectorExplosionGenerator__sinit = 0L;
+var VectorExplosionGenerator__sv_instance = 0L;
+func VectorExplosionGenerator__sget_instance() -> long {
+    VectorExplosionGenerator__clinit();
+    VectorExplosionGenerator__sv_instance
+};
+func VectorExplosionGenerator__sset_instance(v: long) -> long {
+    VectorExplosionGenerator__clinit();
+    VectorExplosionGenerator__sv_instance = v;
+    v
+};
+func VectorExplosionGenerator__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VectorExplosionGenerator__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionGenerator__sinit = 1L;
+        Object__clinit();
+        VectorExplosionGenerator__sv_instance = VectorExplosionGenerator__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    VectorExplosionGenerator__uset_RANDOM(this, VectorExplosionType__new_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionGenerator__uset_ROTATION(this, VectorExplosionType__new_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionGenerator__uset_vectorAnimationUtil(this, VectorAnimationUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionGenerator__uset_randomRotationFactory(this, RandomRotationFactory__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__s_getInstance_0() -> long {
+    VectorExplosionGenerator__clinit();
+    VectorExplosionGenerator__sget_instance()
+};
+func VectorExplosionGenerator__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VectorExplosionGenerator__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VectorExplosionGenerator__clinit();
+    this = jnew(jcid_VectorExplosionGenerator, jsize_VectorExplosionGenerator);
+    VectorExplosionGenerator__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__m_createList_3__pOIO(this: long, p_list: long, p_howMuch: long, p_type: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_list = 0L;
+    var l_howMuch = 0L;
+    var l_type = 0L;
+    var l_point = 0L;
+    var l_size = 0L;
+    var l_points = 0L;
+    var l_index = 0L;
+    var jfirst_N67412 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_list = p_list;
+    l_howMuch = p_howMuch;
+    l_type = p_type;
+    l_point = 0L;
+    l_size = jm_size_0(l_list);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_points = jr_newArray2(l_size, 2L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N67412 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67412)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67412 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                l_point = jr_aget(jgetf_objectArray(l_list), l_index);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = jr_aget(l_points, l_index); jn_t1 = jm_getX_0(l_point); jr_aset(jn_t0, 0L, jn_t1) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t2 = jr_aget(l_points, l_index); jn_t3 = jm_getY_0(l_point); jr_aset(jn_t2, 1L, jn_t3) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_createListFromPoints_4__hOAIO(this, l_list, l_points, l_howMuch, l_type);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__m_getInstance_3__pAIO(this: long, p_points: long, p_howMuch: long, p_type: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    var l_howMuch = 0L;
+    var l_type = 0L;
+    var l_pointsBasicArrayList = 0L;
+    var l_tempBasicArrayList = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_newPoints = 0L;
+    l_points = p_points;
+    l_howMuch = p_howMuch;
+    l_type = p_type;
+    l_pointsBasicArrayList = jm_getInstanceStartFrame_4__hAIOZ(this, l_points, l_howMuch, l_type, 1L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_tempBasicArrayList = jr_aget(jgetf_objectArray(l_pointsBasicArrayList), 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_newPoints = { jn_t0 = VectorExplosionGenerator__uget_vectorAnimationUtil(this); jn_t1 = jm_size_0(l_tempBasicArrayList); jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(jn_t0, l_pointsBasicArrayList, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_newPoints;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ(this: long, p_points: long, p_howMuch: long, p_type: long, p_startFrame: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    var l_howMuch = 0L;
+    var l_type = 0L;
+    var l_startFrame = 0L;
+    var l_pointsBasicArrayList = 0L;
+    var l_frameIndex = 0L;
+    var l_tempBasicArrayList = 0L;
+    var l_pointBasicArrayList = 0L;
+    var l_e = 0L;
+    l_points = p_points;
+    l_howMuch = p_howMuch;
+    l_type = p_type;
+    l_startFrame = p_startFrame;
+    while (jn_flow == 0) {
+        l_pointsBasicArrayList = BasicArrayListS__new_1(l_howMuch);
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            jm_add_1__hO(l_pointsBasicArrayList, jm_createPointsBasicArrayList_1__hA(this, l_points));
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_frameIndex = 0L;
+            l_tempBasicArrayList = 0L;
+            l_pointBasicArrayList = 0L;
+            while (jn_flow == 0 && (l_frameIndex < l_howMuch)) {
+                l_tempBasicArrayList = jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_frameIndex);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_pointBasicArrayList = jm_createListFromPoints_4__hOAIO(this, l_tempBasicArrayList, l_points, l_howMuch, l_type);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jm_add_1__hO(l_pointsBasicArrayList, l_pointBasicArrayList);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    l_frameIndex = ((((l_frameIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                    0
+                };
+                0
+            };
+            if (jn_flow == 2) {
+                jn_flow = 0;
+                0
+            };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jnot(l_startFrame) != 0L)) {
+                jm_removeAt_1__hI(l_pointsBasicArrayList, 0L);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = l_pointsBasicArrayList;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            jthrow(l_e);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__m_createListFromPoints_4__pOAIO(this: long, p_tempBasicArrayList: long, p_points: long, p_howMuch: long, p_type: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_tempBasicArrayList = 0L;
+    var l_points = 0L;
+    var l_howMuch = 0L;
+    var l_type = 0L;
+    var l_index = 0L;
+    var l_pointBasicArrayList = 0L;
+    var l_sectionBasicArrayList = 0L;
+    var l_size = 0L;
+    var l_index2 = 0L;
+    var jfirst_N69374 = false;
+    l_tempBasicArrayList = p_tempBasicArrayList;
+    l_points = p_points;
+    l_howMuch = p_howMuch;
+    l_type = p_type;
+    l_index = 0L;
+    l_pointBasicArrayList = BasicArrayListD__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_sectionBasicArrayList = 0L;
+        while (jn_flow == 0 && (l_index < jr_alen(l_points))) {
+            l_sectionBasicArrayList = BasicArrayListD__new_0();
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                while (jn_flow == 0 && (jr_aget(jr_aget(l_points, l_index), 0L) != 1000L)) {
+                    jm_add_1__hU(l_sectionBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        if ((l_index >= jr_alen(l_points))) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_sectionBasicArrayList = RandomTranslation__s_getInstance_2__hOI(l_sectionBasicArrayList, l_howMuch);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_type == VectorExplosionGenerator__uget_ROTATION(this))) {
+                    l_sectionBasicArrayList = jm_getInstanceList_2__hOI(VectorExplosionGenerator__uget_randomRotationFactory(this), l_sectionBasicArrayList, l_howMuch);
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_size = jm_size_0(l_sectionBasicArrayList);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_index2 = 0L;
+                jfirst_N69374 = true;
+                while (jn_flow == 0) {
+                    if ((!jfirst_N69374)) {
+                        l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    jfirst_N69374 = false;
+                    if ((!(l_index2 < l_size))) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jm_add_1__hU(l_pointBasicArrayList, jr_aget(jgetf_objectArray(l_sectionBasicArrayList), l_index2));
+                        if ((jexc != 0L)) {
+                            jn_flow = 2;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_index >= jr_alen(l_points))) {
+                    jn_flow = 2;
+                    0
+                } else if ((jr_aget(jr_aget(l_points, l_index), 0L) == 1000L)) {
+                    jm_add_1__hU(l_pointBasicArrayList, jr_aget(jgetf_objectArray(l_tempBasicArrayList), l_index));
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                        0
+                    };
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_pointBasicArrayList;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA(this: long, p_points: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_points = 0L;
+    var l_firstPointBasicArrayList = 0L;
+    var l_pointFactory = 0L;
+    var l_index = 0L;
+    var jfirst_N70022 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_points = p_points;
+    if ((jr_alen(l_points) == 0L)) {
+        jthrow(Exception__new_1(jr_str((jls_2564cfe61c75dc8c != 0L ? jls_2564cfe61c75dc8c : (jls_2564cfe61c75dc8c = jr_lit("Not Points Provided"))))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_firstPointBasicArrayList = BasicArrayListS__new_1(jr_alen(l_points));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_pointFactory = PointFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = 0L;
+        jfirst_N70022 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N70022)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N70022 = false;
+            if ((!(l_index < jr_alen(l_points)))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_add_1__hU(l_firstPointBasicArrayList, { jn_t0 = jr_aget(jr_aget(l_points, l_index), 0L); jn_t1 = jr_aget(jr_aget(l_points, l_index), 1L); jm_createXY_2__hUU(l_pointFactory, jn_t0, jn_t1) });
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_firstPointBasicArrayList;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

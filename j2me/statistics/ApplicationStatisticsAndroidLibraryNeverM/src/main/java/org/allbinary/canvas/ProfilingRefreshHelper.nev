@@ -1,0 +1,172 @@
+# jpackage org.allbinary.canvas
+# jclass ProfilingRefreshHelper extends AndroidGameStatistics
+# jfield ProfilingRefreshHelper firstTime bestFrameProcessingTime worstFrameProcessingTime frameProcessingTimeElapsed
+var ProfilingRefreshHelper__sinit = 0L;
+var ProfilingRefreshHelper__sv_instance = 0L;
+func ProfilingRefreshHelper__sget_instance() -> long {
+    ProfilingRefreshHelper__clinit();
+    ProfilingRefreshHelper__sv_instance
+};
+func ProfilingRefreshHelper__sset_instance(v: long) -> long {
+    ProfilingRefreshHelper__clinit();
+    ProfilingRefreshHelper__sv_instance = v;
+    v
+};
+func ProfilingRefreshHelper__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ProfilingRefreshHelper__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ProfilingRefreshHelper__sinit = 1L;
+        AndroidGameStatistics__clinit();
+        ProfilingRefreshHelper__sv_instance = ProfilingRefreshHelper__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProfilingRefreshHelper__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ProfilingRefreshHelper__uset_firstTime(this, 1L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProfilingRefreshHelper__s_getInstance_0() -> long {
+    ProfilingRefreshHelper__clinit();
+    ProfilingRefreshHelper__sget_instance()
+};
+func ProfilingRefreshHelper__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AndroidGameStatistics__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ProfilingRefreshHelper__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProfilingRefreshHelper__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ProfilingRefreshHelper__clinit();
+    this = jnew(jcid_ProfilingRefreshHelper, jsize_ProfilingRefreshHelper);
+    ProfilingRefreshHelper__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProfilingRefreshHelper__m_initView_1__pO(this: long, p_view: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_view = 0L;
+    l_view = p_view;
+    AndroidGameStatistics__m_initView_1__hO(this, l_view);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ProfilingRefreshHelper__uset_frameProcessingTimeElapsed(this, jm_getStartTime_0(jm_getTimeDelayHelper_0(this)));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        ProfilingRefreshHelper__uset_bestFrameProcessingTime(this, Integer__sget_MAX_VALUE());
+        ProfilingRefreshHelper__uset_worstFrameProcessingTime(this, 0L);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProfilingRefreshHelper__m_nextFrame_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    ProfilingRefreshHelper__uset_frameProcessingTimeElapsed(this, { jn_t0 = System__s_currentTimeMillis_0(); jn_t1 = ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this); jlsub(jn_t0, jn_t1) });
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((ProfilingRefreshHelper__uget_firstTime(this) != 1L)) {
+            if ((ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this) > ProfilingRefreshHelper__uget_worstFrameProcessingTime(this))) {
+                ProfilingRefreshHelper__uset_worstFrameProcessingTime(this, (((ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                0
+            };
+            if ((ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this) < ProfilingRefreshHelper__uget_bestFrameProcessingTime(this))) {
+                ProfilingRefreshHelper__uset_bestFrameProcessingTime(this, (((ProfilingRefreshHelper__uget_frameProcessingTimeElapsed(this) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+                0
+            };
+            0
+        } else {
+            ProfilingRefreshHelper__uset_firstTime(this, 0L);
+            0
+        };
+        AndroidGameStatistics__m_nextFrame_0(this);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ProfilingRefreshHelper__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    jm_toString_0({ jn_t8 = { jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = AndroidGameStatistics__m_toString_0(this); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_74c5bb14b527986b != 0L ? jls_74c5bb14b527986b : (jls_74c5bb14b527986b = jr_lit(" Worst: ")))); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = ProfilingRefreshHelper__uget_worstFrameProcessingTime(this); jm_appendint_1__hI(jn_t4, jn_t5) }; jn_t7 = jr_str((jls_e23598525fdecd91 != 0L ? jls_e23598525fdecd91 : (jls_e23598525fdecd91 = jr_lit(" Best: ")))); jm_append_1__hS(jn_t6, jn_t7) }; jn_t9 = ProfilingRefreshHelper__uget_bestFrameProcessingTime(this); jm_appendint_1__hI(jn_t8, jn_t9) })
+};
+

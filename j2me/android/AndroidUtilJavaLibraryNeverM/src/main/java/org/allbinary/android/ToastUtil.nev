@@ -1,0 +1,252 @@
+# jpackage org.allbinary.android
+# jclass ToastUtil extends Object
+# jfield ToastUtil logUtil
+var ToastUtil__sinit = 0L;
+var ToastUtil__sv_instance = 0L;
+func ToastUtil__sget_instance() -> long {
+    ToastUtil__clinit();
+    ToastUtil__sv_instance
+};
+func ToastUtil__sset_instance(v: long) -> long {
+    ToastUtil__clinit();
+    ToastUtil__sv_instance = v;
+    v
+};
+func ToastUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ToastUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ToastUtil__sinit = 1L;
+        Object__clinit();
+        ToastUtil__sv_instance = ToastUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ToastUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ToastUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ToastUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ToastUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ToastUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ToastUtil__clinit();
+    this = jnew(jcid_ToastUtil, jsize_ToastUtil);
+    ToastUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ToastUtil__s_getInstance_0() -> long {
+    ToastUtil__clinit();
+    ToastUtil__sget_instance()
+};
+func ToastUtil__m_makeToast_4__pOOSI(this: long, p_view: long, p_context: long, p_message: long, p_time: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_view = 0L;
+    var l_context = 0L;
+    var l_message = 0L;
+    var l_time = 0L;
+    l_view = p_view;
+    l_context = p_context;
+    l_message = p_message;
+    l_time = p_time;
+    jm_post_1__hO(l_view, MakeToast__new_3(l_context, l_message, l_time));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+# jclass MakeToast extends Object implements Runnable
+# jfield MakeToast context string time
+# jouter MakeToast ToastUtil
+var MakeToast__sinit = 0L;
+func MakeToast__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((MakeToast__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        MakeToast__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func MakeToast__initFields(this: long) -> long {
+    0L
+};
+func ToastUtil__init_3(this: long, p_context: long, p_string: long, p_time: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_context = 0L;
+    var l_string = 0L;
+    var l_time = 0L;
+    l_context = p_context;
+    l_string = p_string;
+    l_time = p_time;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ToastUtil__initFields(this);
+        ToastUtil__uset_context(this, l_context);
+        ToastUtil__uset_string(this, l_string);
+        ToastUtil__uset_time(this, l_time);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ToastUtil__new_3(p_context: long, p_string: long, p_time: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ToastUtil__clinit();
+    this = jnew(jcid_ToastUtil, jsize_ToastUtil);
+    ToastUtil__init_3(this, p_context, p_string, p_time);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ToastUtil__m_run_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_logUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_logUtil = LogUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        while (jn_flow == 0) {
+            jm_show_0({ jn_t0 = ToastUtil__uget_context(this); jn_t1 = ToastUtil__uget_string(this); jn_t2 = ToastUtil__uget_time(this); Toast__s_makeText_3__hOSI(jn_t0, jn_t1, jn_t2) });
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jgetf_RUN(l_commonStrings); jm_put_4__hSOSU(l_logUtil, jn_t3, this, jn_t4, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

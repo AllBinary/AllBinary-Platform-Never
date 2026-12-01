@@ -1,0 +1,321 @@
+# jpackage org.allbinary.logic.io
+# jclass LineReader extends Object
+# jfield LineReader logUtil commonStrings fileName string index idFile idData
+var LineReader__sinit = 0L;
+func LineReader__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LineReader__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LineReader__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LineReader__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    LineReader__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LineReader__uset_commonStrings(this, CommonStrings__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        LineReader__uset_index(this, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LineReader__init_1(this: long, p_fileName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_fileName = 0L;
+    var l_bytes = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_fileName = p_fileName;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LineReader__initFields(this);
+        while (jn_flow == 0) {
+            l_bytes = jr_newArray(100000L);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                LineReader__uset_fileName(this, l_fileName);
+                LineReader__uset_idFile(this, AbFileInputStream__new_1(l_fileName));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_read_1__hA(LineReader__uget_idFile(this), l_bytes);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                LineReader__uset_string(this, jr_newString1(l_bytes));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = LineReader__uget_logUtil(this); jn_t1 = jr_concat(jr_str((jls_92326f73816ac9ef != 0L ? jls_92326f73816ac9ef : (jls_92326f73816ac9ef = jr_lit("File: ")))), l_fileName); jn_t2 = jr_str((jls_416d12bc795992aa != 0L ? jls_416d12bc795992aa : (jls_416d12bc795992aa = jr_lit("LineReader")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LineReader__new_1(p_fileName: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LineReader__clinit();
+    this = jnew(jcid_LineReader, jsize_LineReader);
+    LineReader__init_1(this, p_fileName);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LineReader__m_hasNext_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_nextIndex = 0L;
+    var l_e = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    while (jn_flow == 0) {
+        l_nextIndex = { jn_t0 = LineReader__uget_string(this); jn_t1 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()); jn_t2 = LineReader__uget_index(this); jm_indexOf_2__hSI(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_nextIndex == (-1L))) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t3 = LineReader__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(LineReader__uget_commonStrings(this)); jn_t5 = jr_str((jls_8d6e6ddfc1a9c63b != 0L ? jls_8d6e6ddfc1a9c63b : (jls_8d6e6ddfc1a9c63b = jr_lit("hasNext")))); jm_put_4__hSOSU(jn_t3, jn_t4, this, jn_t5, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LineReader__m_next_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_nextIndex = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var l_temp = 0L;
+    var l_e = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    while (jn_flow == 0) {
+        l_nextIndex = { jn_t0 = LineReader__uget_string(this); jn_t1 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()); jn_t2 = LineReader__uget_index(this); jm_indexOf_2__hSI(jn_t0, jn_t1, jn_t2) };
+        if ((jexc != 0L)) {
+            jn_flow = 2;
+            0
+        };
+        if (jn_flow == 0) {
+            if ((l_nextIndex == (-1L))) {
+                jthrow(Exception__new_1(jr_str((jls_9af8b3f52e0734f3 != 0L ? jls_9af8b3f52e0734f3 : (jls_9af8b3f52e0734f3 = jr_lit("next() should have been called first"))))));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            l_temp = { jn_t3 = LineReader__uget_string(this); jn_t4 = LineReader__uget_index(this); jm_substring_2__hII(jn_t3, jn_t4, l_nextIndex) };
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            LineReader__uset_index(this, ((((l_nextIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            jn_ret = l_temp;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t5 = LineReader__uget_logUtil(this); jn_t6 = jgetf_EXCEPTION(LineReader__uget_commonStrings(this)); jn_t7 = jr_str((jls_e83b307379e81fc5 != 0L ? jls_e83b307379e81fc5 : (jls_e83b307379e81fc5 = jr_lit("next")))); jm_put_4__hSOSU(jn_t5, jn_t6, this, jn_t7, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jthrow(l_e);
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,356 @@
+# jpackage org.allbinary.logic.io.path
+# jclass AbPathData extends Object
+# jfield AbPathData EXTENSION_SEP SEPARATORCHAR SEPARATOR
+var AbPathData__sinit = 0L;
+var AbPathData__sv_instance = 0L;
+func AbPathData__sget_instance() -> long {
+    AbPathData__clinit();
+    AbPathData__sv_instance
+};
+func AbPathData__sset_instance(v: long) -> long {
+    AbPathData__clinit();
+    AbPathData__sv_instance = v;
+    v
+};
+func AbPathData__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((AbPathData__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbPathData__sinit = 1L;
+        Object__clinit();
+        AbPathData__sv_instance = AbPathData__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    AbPathData__uset_EXTENSION_SEP(this, jgetf_PERIOD(CommonSeps__s_getInstance_0()));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbPathData__uset_SEPARATORCHAR(this, 47L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        AbPathData__uset_SEPARATOR(this, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__s_getInstance_0() -> long {
+    AbPathData__clinit();
+    AbPathData__sget_instance()
+};
+func AbPathData__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        AbPathData__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    AbPathData__clinit();
+    this = jnew(jcid_AbPathData, jsize_AbPathData);
+    AbPathData__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__m_getExtensionIndex_1__pS(this: long, p_filePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePath = 0L;
+    var l_indexOfFileExtensionDelmiter = 0L;
+    var l_indexOfLatDelimiter = 0L;
+    l_filePath = p_filePath;
+    l_indexOfFileExtensionDelmiter = jm_lastIndexOf_1__hS(l_filePath, AbPathData__uget_EXTENSION_SEP(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_indexOfLatDelimiter = String__m_lastIndexOfChar_1(l_filePath, AbPathData__uget_SEPARATORCHAR(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_indexOfFileExtensionDelmiter < 0L)) {
+            jn_ret = (-1L);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_indexOfFileExtensionDelmiter < l_indexOfLatDelimiter)) {
+            jn_ret = (-1L);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_indexOfFileExtensionDelmiter;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__m_getExtensionWithDot_1__pS(this: long, p_filePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePath = 0L;
+    var l_indexOfFileExtensionDelmiter = 0L;
+    var l_extension = 0L;
+    l_filePath = p_filePath;
+    l_indexOfFileExtensionDelmiter = jm_getExtensionIndex_1__hS(this, l_filePath);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_extension = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_indexOfFileExtensionDelmiter >= 0L)) {
+            l_extension = jm_substring_1__hI(l_filePath, l_indexOfFileExtensionDelmiter);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_extension;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__m_getExtension_1__pS(this: long, p_filePath: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_filePath = 0L;
+    var l_indexOfFileExtensionDelmiter = 0L;
+    var l_extension = 0L;
+    l_filePath = p_filePath;
+    l_indexOfFileExtensionDelmiter = jm_getExtensionIndex_1__hS(this, l_filePath);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_extension = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_indexOfFileExtensionDelmiter >= 0L)) {
+            l_extension = jm_substring_1__hI(l_filePath, ((((l_indexOfFileExtensionDelmiter + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_extension;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func AbPathData__m_getNameFromPath_1__pS(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_endIndex = 0L;
+    var l_categoryName = 0L;
+    var l_categoryName_d1 = 0L;
+    l_path = p_path;
+    l_endIndex = String__m_lastIndexOfChar_1(l_path, AbPathData__uget_SEPARATORCHAR(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_endIndex < 0L)) {
+            l_endIndex = jm_lastIndexOf_1__hU(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_endIndex < 0L)) {
+            jn_ret = l_path;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_length_0(l_path) == ((((l_endIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+            l_categoryName = jm_substring_2__hII(l_path, 0L, l_endIndex);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jm_getNameFromPath_1__hS(this, l_categoryName);
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            l_categoryName_d1 = jm_substring_1__hI(l_path, ((((l_endIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_categoryName_d1;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func AbPathData__m_removeNameFromPath_1__pS(this: long, p_path: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_path = 0L;
+    var l_endIndex = 0L;
+    var l_pathWithoutName = 0L;
+    l_path = p_path;
+    l_endIndex = String__m_lastIndexOfChar_1(l_path, AbPathData__uget_SEPARATORCHAR(this));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_endIndex < 0L)) {
+            l_endIndex = jm_lastIndexOf_1__hU(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_endIndex < 0L)) {
+            jn_ret = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0());
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_length_0(l_path) == ((((l_endIndex + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))) {
+            jn_ret = jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_path, 0L, ((((l_endIndex - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)));
+            jn_flow = 1;
+            0
+        } else {
+            l_pathWithoutName = jm_substring_2__hII(l_path, 0L, l_endIndex);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = l_pathWithoutName;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    jn_ret
+};
+

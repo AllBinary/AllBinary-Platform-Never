@@ -1,0 +1,114 @@
+# jpackage org.allbinary.android.input
+# jclass VirtualKeyboardFactory extends Object
+var VirtualKeyboardFactory__sinit = 0L;
+var VirtualKeyboardFactory__sv_virtualKeyboard = 0L;
+func VirtualKeyboardFactory__sget_virtualKeyboard() -> long {
+    VirtualKeyboardFactory__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard
+};
+func VirtualKeyboardFactory__sset_virtualKeyboard(v: long) -> long {
+    VirtualKeyboardFactory__clinit();
+    VirtualKeyboardFactory__sv_virtualKeyboard = v;
+    v
+};
+func VirtualKeyboardFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((VirtualKeyboardFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        VirtualKeyboardFactory__sinit = 1L;
+        Object__clinit();
+        VirtualKeyboardFactory__sv_virtualKeyboard = VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VirtualKeyboardFactory__initFields(this: long) -> long {
+    0L
+};
+func VirtualKeyboardFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = VirtualKeyboardFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VirtualKeyboardFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    VirtualKeyboardFactory__clinit();
+    this = jnew(jcid_VirtualKeyboardFactory, jsize_VirtualKeyboardFactory);
+    VirtualKeyboardFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VirtualKeyboardFactory__s_init_1__pO(p_activity: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_activity = 0L;
+    var l_SDK_VERSION = 0L;
+    VirtualKeyboardFactory__clinit();
+    l_activity = p_activity;
+    l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_SDK_VERSION <= 2L)) {
+            VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1(l_activity));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        } else {
+            VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1(l_activity));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func VirtualKeyboardFactory__s_getInstance_0() -> long {
+    VirtualKeyboardFactory__clinit();
+    VirtualKeyboardFactory__sget_virtualKeyboard()
+};
+

@@ -1,0 +1,181 @@
+# jpackage org.allbinary.game.layer.building
+# jclass BuildingPropertiesFactory extends Object
+# jfield BuildingPropertiesFactory damageFloatersPaintableInterface
+var BuildingPropertiesFactory__sinit = 0L;
+var BuildingPropertiesFactory__sv_instance = 0L;
+func BuildingPropertiesFactory__sget_instance() -> long {
+    BuildingPropertiesFactory__clinit();
+    BuildingPropertiesFactory__sv_instance
+};
+func BuildingPropertiesFactory__sset_instance(v: long) -> long {
+    BuildingPropertiesFactory__clinit();
+    BuildingPropertiesFactory__sv_instance = v;
+    v
+};
+func BuildingPropertiesFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BuildingPropertiesFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BuildingPropertiesFactory__sinit = 1L;
+        Object__clinit();
+        BuildingPropertiesFactory__sv_instance = BuildingPropertiesFactory__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BuildingPropertiesFactory__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this, NullPaintable__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BuildingPropertiesFactory__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BuildingPropertiesFactory__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BuildingPropertiesFactory__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BuildingPropertiesFactory__clinit();
+    this = jnew(jcid_BuildingPropertiesFactory, jsize_BuildingPropertiesFactory);
+    BuildingPropertiesFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BuildingPropertiesFactory__s_getInstance_0() -> long {
+    BuildingPropertiesFactory__clinit();
+    BuildingPropertiesFactory__sget_instance()
+};
+func BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO(this: long, p_buildingLayer: long) -> long {
+    var l_buildingLayer = 0L;
+    l_buildingLayer = p_buildingLayer;
+    ((((jidiv(10000L, jm_getMaxLevel_0(l_buildingLayer)) + jirem(10000L, jm_getMaxLevel_0(l_buildingLayer))) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+};
+func BuildingPropertiesFactory__m_getDamageFloaters_1__pO(this: long, p_buildingLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_buildingLayer = 0L;
+    var l_damageFloaters = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_buildingLayer = p_buildingLayer;
+    l_damageFloaters = DamageFloaters__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = Features__s_getInstance_0(); jn_t1 = jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
+            l_damageFloaters = PtsDamageFloaters__new_1(l_buildingLayer);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                BuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this, l_damageFloaters);
+                0
+            };
+            0
+        } else {
+            l_damageFloaters = DamageFloaters__new_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_damageFloaters;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BuildingPropertiesFactory__m_getHealthBar_1__pO(this: long, p_buildingLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_buildingLayer = 0L;
+    var l_healthBar = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_buildingLayer = p_buildingLayer;
+    l_healthBar = NullPaintable__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = Features__s_getInstance_0(); jn_t1 = jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
+            l_healthBar = { jn_t2 = jm_getHealthInterface_0(l_buildingLayer); jn_t3 = HealthBarTwodAnimation__new_2(l_buildingLayer, jgetf_BOTTOMLEFT(BasicHudFactory__s_getInstance_0())); HealthBar__new_4(l_buildingLayer, jn_t2, jn_t3, (-1L)) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = l_healthBar;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BuildingPropertiesFactory__m_getHashtable_0(this: long) -> long {
+    jm_createHashtable_0(StdUtil__s_getInstance_0())
+};
+func BuildingPropertiesFactory__m_getTrackingEvent_1__pO(this: long, p_buildingLayer: long) -> long {
+    var l_buildingLayer = 0L;
+    l_buildingLayer = p_buildingLayer;
+    TrackingEvent__new_1(l_buildingLayer)
+};
+

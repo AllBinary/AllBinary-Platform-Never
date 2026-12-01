@@ -1,0 +1,69 @@
+# jpackage org.allbinary.graphics.form
+# jclass LockableFormPaintableFactory extends ItemPaintableFactory
+# jfield LockableFormPaintableFactory lockedIndex
+var LockableFormPaintableFactory__sinit = 0L;
+func LockableFormPaintableFactory__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((LockableFormPaintableFactory__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LockableFormPaintableFactory__sinit = 1L;
+        ItemPaintableFactory__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LockableFormPaintableFactory__initFields(this: long) -> long {
+    0L
+};
+func LockableFormPaintableFactory__init_1(this: long, p_lockedIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_lockedIndex = 0L;
+    l_lockedIndex = p_lockedIndex;
+    ItemPaintableFactory__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        LockableFormPaintableFactory__initFields(this);
+        LockableFormPaintableFactory__uset_lockedIndex(this, l_lockedIndex);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LockableFormPaintableFactory__new_1(p_lockedIndex: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    LockableFormPaintableFactory__clinit();
+    this = jnew(jcid_LockableFormPaintableFactory, jsize_LockableFormPaintableFactory);
+    LockableFormPaintableFactory__init_1(this, p_lockedIndex);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO(this: long, p_paintableForm: long) -> long {
+    var l_paintableForm = 0L;
+    l_paintableForm = p_paintableForm;
+    LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex(this))
+};
+

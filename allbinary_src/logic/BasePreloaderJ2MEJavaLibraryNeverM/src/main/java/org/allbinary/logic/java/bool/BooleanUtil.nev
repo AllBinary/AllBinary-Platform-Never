@@ -1,0 +1,254 @@
+# jpackage org.allbinary.logic.java.bool
+# jclass BooleanUtil extends Object
+# jfield BooleanUtil tsUtil
+var BooleanUtil__sinit = 0L;
+var BooleanUtil__sv_instance = 0L;
+func BooleanUtil__sget_instance() -> long {
+    BooleanUtil__clinit();
+    BooleanUtil__sv_instance
+};
+func BooleanUtil__sset_instance(v: long) -> long {
+    BooleanUtil__clinit();
+    BooleanUtil__sv_instance = v;
+    v
+};
+func BooleanUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BooleanUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BooleanUtil__sinit = 1L;
+        Object__clinit();
+        BooleanUtil__sv_instance = BooleanUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BooleanUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BooleanUtil__uset_tsUtil(this, TsUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BooleanUtil__s_getInstance_0() -> long {
+    BooleanUtil__clinit();
+    BooleanUtil__sget_instance()
+};
+func BooleanUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BooleanUtil__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BooleanUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BooleanUtil__clinit();
+    this = jnew(jcid_BooleanUtil, jsize_BooleanUtil);
+    BooleanUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BooleanUtil__m_getFromString_1__pS(this: long, p_booleanString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_booleanString = 0L;
+    var l_stringValidationUtil = 0L;
+    var l_booleanFactory = 0L;
+    var l_booleanStringLowerCase = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    l_booleanString = p_booleanString;
+    l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_booleanFactory = BooleanFactory__s_getInstance_0();
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jm_isEmpty_1__hS(l_stringValidationUtil, l_booleanString) != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_booleanStringLowerCase = jm_toLowerCase_0(l_booleanString);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (({ jn_t0 = BooleanUtil__uget_tsUtil(this); jn_t1 = jgetf_TRUE_STRING(l_booleanFactory); jm_compareTo_2__hSS(jn_t0, l_booleanStringLowerCase, jn_t1) } == 0L)) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        } else if (({ jn_t2 = BooleanUtil__uget_tsUtil(this); jn_t3 = jgetf_FALSE_STRING(l_booleanFactory); jm_compareTo_2__hSS(jn_t2, l_booleanStringLowerCase, jn_t3) } == 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        } else {
+            jthrow(Exception__new_1(jr_str((jls_efe3d1da3388af5f != 0L ? jls_efe3d1da3388af5f : (jls_efe3d1da3388af5f = jr_lit("Invalid booleanString - Must be true or false"))))));
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BooleanUtil__m_isStringBoolean_1__pS(this: long, p_booleanString: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_booleanString = 0L;
+    var l_booleanFactory = 0L;
+    var l_booleanStringLowerCase = 0L;
+    l_booleanString = p_booleanString;
+    l_booleanFactory = BooleanFactory__s_getInstance_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_booleanStringLowerCase = jm_toLowerCase_0(l_booleanString);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_TRUE_STRING(l_booleanFactory)) == 0L) || (jm_compareTo_1__hS(l_booleanStringLowerCase, jgetf_FALSE_STRING(l_booleanFactory)) == 0L))) {
+            jn_ret = 1L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BooleanUtil__m_toStringFromBooleanArray_1__pA(this: long, p_booleanArray: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_booleanArray = 0L;
+    var l_stringMaker = 0L;
+    var l_size = 0L;
+    var l_index = 0L;
+    var jfirst_N67537 = false;
+    l_booleanArray = p_booleanArray;
+    l_stringMaker = StringMaker__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_size = jr_alen(l_booleanArray);
+        l_index = 0L;
+        jfirst_N67537 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67537)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67537 = false;
+            if ((!(l_index < l_size))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_appendboolean_1__hZ(l_stringMaker, jr_aget(l_booleanArray, l_index));
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = jm_toString_0(l_stringMaker);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

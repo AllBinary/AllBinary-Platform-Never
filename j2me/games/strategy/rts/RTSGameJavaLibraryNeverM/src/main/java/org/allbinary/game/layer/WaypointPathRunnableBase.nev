@@ -1,0 +1,184 @@
+# jpackage org.allbinary.game.layer
+# jclass WaypointPathRunnableBase extends Object implements RunnableInterface PriorityRunnable
+# jfield WaypointPathRunnableBase layerDistanceUtil pathFindingLayer targetPathFindingLayer priorityP runningP
+var WaypointPathRunnableBase__sinit = 0L;
+func WaypointPathRunnableBase__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WaypointPathRunnableBase__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointPathRunnableBase__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointPathRunnableBase__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    WaypointPathRunnableBase__uset_layerDistanceUtil(this, LayerDistanceUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointPathRunnableBase__uset_pathFindingLayer(this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointPathRunnableBase__uset_targetPathFindingLayer(this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointPathRunnableBase__uset_priorityP(this, Integer__sget_MAX_VALUE());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointPathRunnableBase__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = WaypointPathRunnableBase__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointPathRunnableBase__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WaypointPathRunnableBase__clinit();
+    this = jnew(jcid_WaypointPathRunnableBase, jsize_WaypointPathRunnableBase);
+    WaypointPathRunnableBase__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointPathRunnableBase__m_isRunning_0(this: long) -> long {
+    WaypointPathRunnableBase__uget_runningP(this)
+};
+func WaypointPathRunnableBase__m_setRunning_1__pZ(this: long, p_isRunning: long) -> long {
+    var l_isRunning = 0L;
+    l_isRunning = p_isRunning;
+    WaypointPathRunnableBase__uset_runningP(this, l_isRunning);
+    0L
+};
+func WaypointPathRunnableBase__m_setThread_1__pO(this: long, p_thread: long) -> long {
+    var l_thread = 0L;
+    l_thread = p_thread;
+    0L
+};
+func WaypointPathRunnableBase__m_setTargetLayer_1__pO(this: long, p_waypointLayer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_waypointLayer = 0L;
+    l_waypointLayer = p_waypointLayer;
+    WaypointPathRunnableBase__uset_targetPathFindingLayer(this, l_waypointLayer);
+    jm_setPriority_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointPathRunnableBase__m_setPriority_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_pathFindingLayer = 0L;
+    var l_targetLayer = 0L;
+    var l_distance = 0L;
+    var l_distanceCategory = 0L;
+    l_pathFindingLayer = WaypointPathRunnableBase__uget_pathFindingLayer(this);
+    l_targetLayer = WaypointPathRunnableBase__uget_targetPathFindingLayer(this);
+    if ((l_targetLayer != 0L)) {
+        l_distance = jm_getDistance_2__hOO(WaypointPathRunnableBase__uget_layerDistanceUtil(this), l_targetLayer, l_pathFindingLayer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_distanceCategory = jidiv(l_distance, 70L);
+            WaypointPathRunnableBase__uset_priorityP(this, l_distanceCategory);
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointPathRunnableBase__m_getTargetLayer_0(this: long) -> long {
+    WaypointPathRunnableBase__uget_targetPathFindingLayer(this)
+};
+func WaypointPathRunnableBase__m_setUnitLayer_1__pO(this: long, p_unitLayer: long) -> long {
+    var l_unitLayer = 0L;
+    l_unitLayer = p_unitLayer;
+    WaypointPathRunnableBase__uset_pathFindingLayer(this, l_unitLayer);
+    0L
+};
+func WaypointPathRunnableBase__m_getPriority_0(this: long) -> long {
+    WaypointPathRunnableBase__uget_priorityP(this)
+};
+func WaypointPathRunnableBase__m_isDone_0(this: long) -> long {
+    1L
+};
+func WaypointPathRunnableBase__m_run_0(this: long) -> long {
+    0L
+};
+func WaypointPathRunnableBase__m_reset_0(this: long) -> long {
+    0L
+};
+

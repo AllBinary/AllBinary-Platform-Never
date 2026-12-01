@@ -1,0 +1,494 @@
+# jpackage org.allbinary.logic.string
+# jclass StringMaker extends Object
+# jfield StringMaker charArray currentLength
+var StringMaker__sinit = 0L;
+func StringMaker__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((StringMaker__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StringMaker__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__initFields(this: long) -> long {
+    0L
+};
+func StringMaker__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        StringMaker__initFields(this);
+        StringMaker__uset_charArray(this, jr_newArray(20L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    StringMaker__clinit();
+    this = jnew(jcid_StringMaker, jsize_StringMaker);
+    StringMaker__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_append_1__pS(this: long, p_string: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_string = 0L;
+    var l_stringLength = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_string = p_string;
+    l_stringLength = jm_length_0(l_string);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_ensureCapacity_1__hI(this, ((((StringMaker__uget_currentLength(this) + l_stringLength) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = StringMaker__uget_charArray(this); jn_t1 = StringMaker__uget_currentLength(this); jm_getChars_4__hIIAI(l_string, 0L, l_stringLength, jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + l_stringLength) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendchar_1__pC(this: long, p_c: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_c = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_c = p_c;
+    jm_ensureCapacity_1__hI(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = StringMaker__uget_charArray(this); jn_t1 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t0, jn_t1, l_c) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendCharArray_3__pAII(this: long, p_charArray: long, p_start: long, p_end: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_charArray = 0L;
+    var l_start = 0L;
+    var l_end = 0L;
+    var l_index = 0L;
+    var jfirst_N67312 = false;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    l_charArray = p_charArray;
+    l_start = p_start;
+    l_end = p_end;
+    jm_ensureCapacity_1__hI(this, ((((StringMaker__uget_currentLength(this) + ((((l_end - l_start) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = l_start;
+        jfirst_N67312 = true;
+        while (jn_flow == 0) {
+            if ((!jfirst_N67312)) {
+                l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+                0
+            };
+            jfirst_N67312 = false;
+            if ((!(l_index < l_end))) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = StringMaker__uget_charArray(this); jn_t1 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t2 = jr_aget(l_charArray, l_index); jr_aset(jn_t0, jn_t1, jn_t2) };
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendbyte_1__pI(this: long, p_b: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_b = 0L;
+    l_b = p_b;
+    jm_append_1__hS(this, jr_strOfLong(l_b));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendshort_1__pI(this: long, p_b: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_b = 0L;
+    l_b = p_b;
+    jm_append_1__hS(this, jr_strOfLong(l_b));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendint_1__pI(this: long, p_i: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_i = 0L;
+    l_i = p_i;
+    jm_append_1__hS(this, jr_strOfLong(l_i));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendlong_1__pL(this: long, p_l: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_l = 0L;
+    l_l = p_l;
+    jm_append_1__hS(this, jr_strOfLong(l_l));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendfloat_1__pD(this: long, p_f: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_f = 0L;
+    l_f = p_f;
+    jm_append_1__hS(this, jr_strOfFloat(l_f));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_appendboolean_1__pZ(this: long, p_bool: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_bool = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    var jn_t9 = 0L;
+    var jn_t10 = 0L;
+    var jn_t11 = 0L;
+    var jn_t12 = 0L;
+    var jn_t13 = 0L;
+    var jn_t14 = 0L;
+    var jn_t15 = 0L;
+    var jn_t16 = 0L;
+    var jn_t17 = 0L;
+    l_bool = p_bool;
+    if ((l_bool != 0L)) {
+        jm_ensureCapacity_1__hI(this, ((((StringMaker__uget_currentLength(this) + 4L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t0 = StringMaker__uget_charArray(this); jn_t1 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t0, jn_t1, 116L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t2 = StringMaker__uget_charArray(this); jn_t3 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t2, jn_t3, 114L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t4 = StringMaker__uget_charArray(this); jn_t5 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t4, jn_t5, 117L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t6 = StringMaker__uget_charArray(this); jn_t7 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t6, jn_t7, 101L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    } else {
+        jm_ensureCapacity_1__hI(this, ((((StringMaker__uget_currentLength(this) + 5L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t8 = StringMaker__uget_charArray(this); jn_t9 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t8, jn_t9, 102L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t10 = StringMaker__uget_charArray(this); jn_t11 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t10, jn_t11, 97L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t12 = StringMaker__uget_charArray(this); jn_t13 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t12, jn_t13, 108L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t14 = StringMaker__uget_charArray(this); jn_t15 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t14, jn_t15, 115L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            { jn_t16 = StringMaker__uget_charArray(this); jn_t17 = ((((StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jr_aset(jn_t16, jn_t17, 101L) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_ensureCapacity_1__pI(this: long, p_minSize: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_minSize = 0L;
+    var l_oldCapacity = 0L;
+    var l_newCapacity = 0L;
+    var l_copy = 0L;
+    var l_min = 0L;
+    l_minSize = p_minSize;
+    l_oldCapacity = jr_alen(StringMaker__uget_charArray(this));
+    if ((l_minSize > l_oldCapacity)) {
+        l_newCapacity = ((((l_oldCapacity * 3L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        if ((l_newCapacity < l_minSize)) {
+            l_newCapacity = l_minSize;
+            0
+        };
+        l_copy = jr_newArray(l_newCapacity);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_min = jm_min_2__hII(this, jr_alen(StringMaker__uget_charArray(this)), l_newCapacity);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            jr_arraycopy(StringMaker__uget_charArray(this), 0L, l_copy, 0L, l_min);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            StringMaker__uset_charArray(this, l_copy);
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func StringMaker__m_min_2__pII(this: long, p_value: long, p_value2: long) -> long {
+    var l_value = 0L;
+    var l_value2 = 0L;
+    l_value = p_value;
+    l_value2 = p_value2;
+    ((l_value <= l_value2) ? l_value : l_value2)
+};
+func StringMaker__m_delete_2__pII(this: long, p_start: long, p_end: long) -> long {
+    var l_start = 0L;
+    var l_end = 0L;
+    l_start = p_start;
+    l_end = p_end;
+    StringMaker__uset_currentLength(this, ((((StringMaker__uget_currentLength(this) - ((((l_end - l_start) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    this
+};
+func StringMaker__m_length_0(this: long) -> long {
+    StringMaker__uget_currentLength(this)
+};
+func StringMaker__m_toString_0(this: long) -> long {
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    { jn_t0 = StringMaker__uget_charArray(this); jn_t1 = StringMaker__uget_currentLength(this); jr_newString3(jn_t0, 0L, jn_t1) }
+};
+

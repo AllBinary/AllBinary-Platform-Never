@@ -1,0 +1,310 @@
+# jpackage org.allbinary.game.score
+# jclass ScoreComparator extends Object implements RecordComparator
+# jfield ScoreComparator logUtil isHighestBest
+var ScoreComparator__sinit = 0L;
+func ScoreComparator__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((ScoreComparator__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScoreComparator__sinit = 1L;
+        Object__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreComparator__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    ScoreComparator__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreComparator__init_1(this: long, p_isHighestBest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_isHighestBest = 0L;
+    l_isHighestBest = p_isHighestBest;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        ScoreComparator__initFields(this);
+        ScoreComparator__uset_isHighestBest(this, l_isHighestBest);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreComparator__new_1(p_isHighestBest: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    ScoreComparator__clinit();
+    this = jnew(jcid_ScoreComparator, jsize_ScoreComparator);
+    ScoreComparator__init_1(this, p_isHighestBest);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreComparator__m_getBestScore_0(this: long) -> long {
+    ((ScoreComparator__uget_isHighestBest(this) != 0L) ? Long__sget_MAX_VALUE() : 0L)
+};
+func ScoreComparator__m_compare_2__pAA(this: long, p_recordOne: long, p_recordTwo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_recordOne = 0L;
+    var l_recordTwo = 0L;
+    var l_byteArrayInputStreamOne = 0L;
+    var l_inputStreamOne = 0L;
+    var l_byteArrayInputStreamTwo = 0L;
+    var l_inputStreamTwo = 0L;
+    var l_scoreOne = 0L;
+    var l_scoreTwo = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var l_e_d1 = 0L;
+    var l_commonStrings_d1 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var l_e_d2 = 0L;
+    var l_commonStrings_d2 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    var jn_t8 = 0L;
+    l_recordOne = p_recordOne;
+    l_recordTwo = p_recordTwo;
+    l_byteArrayInputStreamOne = ByteArrayInputStream__new_1(l_recordOne);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputStreamOne = DataInputStream__new_1(l_byteArrayInputStreamOne);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_byteArrayInputStreamTwo = ByteArrayInputStream__new_1(l_recordTwo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_inputStreamTwo = DataInputStream__new_1(l_byteArrayInputStreamTwo);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_scoreOne = 0L;
+        l_scoreTwo = 0L;
+        while (jn_flow == 0) {
+            jm_readUTF_0(l_inputStreamOne);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                jm_readUTF_0(l_inputStreamTwo);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_scoreOne = jm_readLong_0(l_inputStreamOne);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                l_scoreTwo = jm_readLong_0(l_inputStreamTwo);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jn_flow = 2;
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if (((jexc != 0L) && jr_catch(jcid_EOFException))) {
+            l_e = jexc;
+            jexc = 0L;
+            l_commonStrings = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t0 = ScoreComparator__uget_logUtil(this); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jn_t2 = jr_str((jls_0490ef9705065f8e != 0L ? jls_0490ef9705065f8e : (jls_0490ef9705065f8e = jr_lit("compare")))); jm_put_4__hSOSU(jn_t0, jn_t1, this, jn_t2, l_e) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_IOException))) {
+            l_e_d1 = jexc;
+            jexc = 0L;
+            l_commonStrings_d1 = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t3 = ScoreComparator__uget_logUtil(this); jn_t4 = jgetf_EXCEPTION(l_commonStrings_d1); jn_t5 = jr_str((jls_0490ef9705065f8e != 0L ? jls_0490ef9705065f8e : (jls_0490ef9705065f8e = jr_lit("compare")))); jm_put_4__hSOSU(jn_t3, jn_t4, this, jn_t5, l_e_d1) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        } else if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e_d2 = jexc;
+            jexc = 0L;
+            l_commonStrings_d2 = CommonStrings__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                { jn_t6 = ScoreComparator__uget_logUtil(this); jn_t7 = jgetf_EXCEPTION(l_commonStrings_d2); jn_t8 = jr_str((jls_0490ef9705065f8e != 0L ? jls_0490ef9705065f8e : (jls_0490ef9705065f8e = jr_lit("compare")))); jm_put_4__hSOSU(jn_t6, jn_t7, this, jn_t8, l_e_d2) };
+                if ((jexc != 0L)) {
+                    jn_ret = 0L;
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((ScoreComparator__uget_isHighestBest(this) != 0L)) {
+            jn_ret = jm_getHighTooLow_2__hLL(this, l_scoreOne, l_scoreTwo);
+            jn_flow = 1;
+            0
+        } else {
+            jn_ret = jm_getLowTooHigh_2__hLL(this, l_scoreOne, l_scoreTwo);
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    jn_ret
+};
+func ScoreComparator__m_getHighTooLow_2__pLL(this: long, p_scoreOne: long, p_scoreTwo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_scoreOne = 0L;
+    var l_scoreTwo = 0L;
+    l_scoreOne = p_scoreOne;
+    l_scoreTwo = p_scoreTwo;
+    if ((l_scoreOne > l_scoreTwo)) {
+        jn_ret = RecordComparator__sget_PRECEDES();
+        jn_flow = 1;
+        0
+    } else if ((l_scoreOne < l_scoreTwo)) {
+        jn_ret = RecordComparator__sget_FOLLOWS();
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = RecordComparator__sget_EQUIVALENT();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func ScoreComparator__m_getLowTooHigh_2__pLL(this: long, p_scoreOne: long, p_scoreTwo: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_scoreOne = 0L;
+    var l_scoreTwo = 0L;
+    l_scoreOne = p_scoreOne;
+    l_scoreTwo = p_scoreTwo;
+    if ((l_scoreOne < l_scoreTwo)) {
+        jn_ret = RecordComparator__sget_PRECEDES();
+        jn_flow = 1;
+        0
+    } else if ((l_scoreOne > l_scoreTwo)) {
+        jn_ret = RecordComparator__sget_FOLLOWS();
+        jn_flow = 1;
+        0
+    } else {
+        jn_ret = RecordComparator__sget_EQUIVALENT();
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

@@ -1,0 +1,110 @@
+# jpackage org.allbinary.physics.movement
+# jclass DelayedConstantVelocityMovement extends BasicConstantVelocityMovement
+# jfield DelayedConstantVelocityMovement timeDelayHelper
+var DelayedConstantVelocityMovement__sinit = 0L;
+func DelayedConstantVelocityMovement__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((DelayedConstantVelocityMovement__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DelayedConstantVelocityMovement__sinit = 1L;
+        BasicConstantVelocityMovement__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DelayedConstantVelocityMovement__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    DelayedConstantVelocityMovement__uset_timeDelayHelper(this, TimeDelayHelper__new_1(60L));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DelayedConstantVelocityMovement__init_2(this: long, p_basicDecimal: long, p_velocityProperties: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_basicDecimal = 0L;
+    var l_velocityProperties = 0L;
+    l_basicDecimal = p_basicDecimal;
+    l_velocityProperties = p_velocityProperties;
+    BasicConstantVelocityMovement__init_2(this, l_basicDecimal, l_velocityProperties);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        DelayedConstantVelocityMovement__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DelayedConstantVelocityMovement__new_2(p_basicDecimal: long, p_velocityProperties: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    DelayedConstantVelocityMovement__clinit();
+    this = jnew(jcid_DelayedConstantVelocityMovement, jsize_DelayedConstantVelocityMovement);
+    DelayedConstantVelocityMovement__init_2(this, p_basicDecimal, p_velocityProperties);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func DelayedConstantVelocityMovement__m_init_3__pOII(this: long, p_speedBasicDecimal: long, p_angle: long, p_otherAngle: long) -> long {
+    var l_speedBasicDecimal = 0L;
+    var l_angle = 0L;
+    var l_otherAngle = 0L;
+    l_speedBasicDecimal = p_speedBasicDecimal;
+    l_angle = p_angle;
+    l_otherAngle = p_otherAngle;
+    0L
+};
+func DelayedConstantVelocityMovement__m_process_1__pO(this: long, p_layer: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_layer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_layer = p_layer;
+    if (({ jn_t0 = DelayedConstantVelocityMovement__uget_timeDelayHelper(this); jn_t1 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()); jm_isTime_1__hL(jn_t0, jn_t1) } != 0L)) {
+        BasicConstantVelocityMovement__m_process_1__hO(this, l_layer);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

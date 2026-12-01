@@ -1,0 +1,206 @@
+# jpackage org.allbinary.init.crypt.jcehelper
+# jclass BasicCryptUtil extends Object
+# jfield BasicCryptUtil logUtil tsUtil XML_START
+var BasicCryptUtil__sinit = 0L;
+var BasicCryptUtil__sv_instance = 0L;
+func BasicCryptUtil__sget_instance() -> long {
+    BasicCryptUtil__clinit();
+    BasicCryptUtil__sv_instance
+};
+func BasicCryptUtil__sset_instance(v: long) -> long {
+    BasicCryptUtil__clinit();
+    BasicCryptUtil__sv_instance = v;
+    v
+};
+func BasicCryptUtil__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((BasicCryptUtil__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicCryptUtil__sinit = 1L;
+        Object__clinit();
+        BasicCryptUtil__sv_instance = BasicCryptUtil__new_0();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCryptUtil__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    BasicCryptUtil__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        BasicCryptUtil__uset_tsUtil(this, TsUtil__s_getInstance_0());
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        BasicCryptUtil__uset_XML_START(this, jr_str((jls_5b050d23a6c10352 != 0L ? jls_5b050d23a6c10352 : (jls_5b050d23a6c10352 = jr_lit("<?xml")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCryptUtil__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Object__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = BasicCryptUtil__initFields(this);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCryptUtil__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    BasicCryptUtil__clinit();
+    this = jnew(jcid_BasicCryptUtil, jsize_BasicCryptUtil);
+    BasicCryptUtil__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func BasicCryptUtil__s_getInstance_0() -> long {
+    BasicCryptUtil__clinit();
+    BasicCryptUtil__sget_instance()
+};
+func BasicCryptUtil__m_getDecryptedInputStream_2__pOO(this: long, p_inputStream: long, p_cryptInterface: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_inputStream = 0L;
+    var l_cryptInterface = 0L;
+    var l_buffer = 0L;
+    var l_ch = 0L;
+    var l_decrypted = 0L;
+    var l_decryptedString = 0L;
+    var l_index = 0L;
+    l_inputStream = p_inputStream;
+    l_cryptInterface = p_cryptInterface;
+    l_buffer = ByteArrayOutputStream__new_0();
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_ch = 0L;
+        while (jn_flow == 0 && (1L != 0L)) {
+            l_ch = jm_read_0(l_inputStream);
+            if ((jexc != 0L)) {
+                jn_flow = 2;
+                0
+            };
+            if (jn_flow == 0) {
+                if ((l_ch == (-1L))) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            if (jn_flow == 0) {
+                jm_write_1__hI(l_buffer, l_ch);
+                if ((jexc != 0L)) {
+                    jn_flow = 2;
+                    0
+                };
+                0
+            };
+            0
+        };
+        if (jn_flow == 2) {
+            jn_flow = 0;
+            0
+        };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_decrypted = jm_decrypt_1__hU(l_cryptInterface, jm_toByteArray_0(l_buffer));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_decryptedString = jr_newString1(l_decrypted);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        l_index = jm_indexOf_1__hS(l_decryptedString, BasicCryptUtil__uget_XML_START(this));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((l_index > 0L)) {
+            l_decryptedString = jm_substring_1__hI(l_decryptedString, l_index);
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ByteArrayInputStream__new_1(jm_getByteArray_1__hS(BasicCryptUtil__uget_tsUtil(this), l_decryptedString));
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+

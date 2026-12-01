@@ -1,0 +1,184 @@
+# jpackage org.allbinary.graphics.form.item.validation
+# jclass TextItemUserIdentifierVisitor extends Visitor
+# jfield TextItemUserIdentifierVisitor logUtil
+var TextItemUserIdentifierVisitor__sinit = 0L;
+func TextItemUserIdentifierVisitor__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((TextItemUserIdentifierVisitor__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TextItemUserIdentifierVisitor__sinit = 1L;
+        Visitor__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TextItemUserIdentifierVisitor__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    TextItemUserIdentifierVisitor__uset_logUtil(this, LogUtil__s_getInstance_0());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TextItemUserIdentifierVisitor__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    Visitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        TextItemUserIdentifierVisitor__initFields(this);
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TextItemUserIdentifierVisitor__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    TextItemUserIdentifierVisitor__clinit();
+    this = jnew(jcid_TextItemUserIdentifierVisitor, jsize_TextItemUserIdentifierVisitor);
+    TextItemUserIdentifierVisitor__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TextItemUserIdentifierVisitor__m_visit_1__pO(this: long, p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    var l_value = 0L;
+    var l_charValue = 0L;
+    var l_stringValidationUtil = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var l_e = 0L;
+    var l_commonStrings = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_anyType = p_anyType;
+    l_value = l_anyType;
+    if ((jm_length_0(l_value) < 2L)) {
+        l_charValue = jm_charAt_1__hI(l_value, 0L);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        if (jn_flow == 0) {
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0();
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        if (jn_flow == 0) {
+            if ((jm_isNumber_1__hS(l_stringValidationUtil, l_value) != 0L)) {
+                jn_ret = jgetf_TRUE(BooleanFactory__s_getInstance_0());
+                jn_flow = 1;
+                0
+            } else if ((jm_isLetter_1__hC(this, l_charValue) != 0L)) {
+                jn_ret = jgetf_TRUE(BooleanFactory__s_getInstance_0());
+                jn_flow = 1;
+                0
+            } else {
+                while (jn_flow == 0) {
+                    { jn_t0 = TextNotificationUtil__s_getInstance_0(); jn_t1 = jr_str((jls_d3b15fe37d84d92a != 0L ? jls_d3b15fe37d84d92a : (jls_d3b15fe37d84d92a = jr_lit("Only Letters & Numbers Allowed")))); jm_fireError_1__hS(jn_t0, jn_t1) };
+                    if ((jexc != 0L)) {
+                        jn_flow = 2;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        jn_flow = 2;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 2) {
+                    jn_flow = 0;
+                    0
+                };
+                if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+                    l_e = jexc;
+                    jexc = 0L;
+                    l_commonStrings = CommonStrings__s_getInstance_0();
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    if (jn_flow == 0) {
+                        { jn_t2 = TextItemUserIdentifierVisitor__uget_logUtil(this); jn_t3 = jgetf_EXCEPTION(l_commonStrings); jn_t4 = jgetf_VISIT(l_commonStrings); jm_put_4__hSOSU(jn_t2, jn_t3, this, jn_t4, l_e) };
+                        if ((jexc != 0L)) {
+                            jn_ret = 0L;
+                            jn_flow = 1;
+                            0
+                        };
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    if ((jexc != 0L)) {
+                        jn_ret = 0L;
+                        jn_flow = 1;
+                        0
+                    };
+                    0
+                };
+                if (jn_flow == 0) {
+                    jn_ret = jgetf_FALSE(BooleanFactory__s_getInstance_0());
+                    jn_flow = 1;
+                    0
+                };
+                0
+            };
+            0
+        };
+        0
+    } else {
+        jn_ret = jgetf_FALSE(BooleanFactory__s_getInstance_0());
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func TextItemUserIdentifierVisitor__m_isLetter_1__pC(this: long, p_charValue: long) -> long {
+    var l_charValue = 0L;
+    var l_value = 0L;
+    l_charValue = p_charValue;
+    l_value = l_charValue;
+    ((((l_value > 64L) && (l_value < 91L)) || ((l_value > 96L) && (l_value < 123L))) ? 1L : 0L)
+};
+

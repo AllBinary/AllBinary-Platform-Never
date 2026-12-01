@@ -1,0 +1,210 @@
+# jpackage org.allbinary.game.layer.waypoint
+# jclass WaypointInfoHudPaintable extends SelectionHudPaintable
+# jfield WaypointInfoHudPaintable keyvalueDrawString rtsLayerP textLine2Y
+var WaypointInfoHudPaintable__sinit = 0L;
+func WaypointInfoHudPaintable__clinit() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    if ((WaypointInfoHudPaintable__sinit != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointInfoHudPaintable__sinit = 1L;
+        SelectionHudPaintable__clinit();
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointInfoHudPaintable__initFields(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    WaypointInfoHudPaintable__uset_rtsLayerP(this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER());
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointInfoHudPaintable__init_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    SelectionHudPaintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointInfoHudPaintable__initFields(this);
+        WaypointInfoHudPaintable__uset_keyvalueDrawString(this, { jn_t0 = jr_str((jls_4bc9178704dbada1 != 0L ? jls_4bc9178704dbada1 : (jls_4bc9178704dbada1 = jr_lit("Owner: ")))); jn_t1 = WaypointInfoHudPaintable__uget_textX(this); KeyValueDrawString__new_2(jn_t0, jn_t1) });
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointInfoHudPaintable__new_0() -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var this = 0L;
+    WaypointInfoHudPaintable__clinit();
+    this = jnew(jcid_WaypointInfoHudPaintable, jsize_WaypointInfoHudPaintable);
+    WaypointInfoHudPaintable__init_0(this);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = this;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointInfoHudPaintable__m_updateMeasurement_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var l_font = 0L;
+    l_graphics = p_graphics;
+    SelectionHudPaintable__m_updateMeasurement_1__hO(this, l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        l_font = jm_getFont_0(l_graphics);
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        WaypointInfoHudPaintable__uset_textLine2Y(this, ((((WaypointInfoHudPaintable__uget_y(this) + jm_getHeight_0(l_font)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointInfoHudPaintable__m_updateSelectionInfo_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_rtsLayer = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    l_rtsLayer = WaypointInfoHudPaintable__uget_rtsLayerP(this);
+    jm_setName_1__hS(this, jm_getName_0(l_rtsLayer));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jm_setAnimationInterface_1__hU(this, jm_getVerticleBuildAnimationInterface_0(l_rtsLayer));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = WaypointInfoHudPaintable__uget_keyvalueDrawString(this); jn_t1 = jm_getName_0(jm_getParentLayer_0(l_rtsLayer)); jm_update_1__hS(jn_t0, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func WaypointInfoHudPaintable__m_setRtsLayer_1__pO(this: long, p_rtsLayer: long) -> long {
+    var l_rtsLayer = 0L;
+    l_rtsLayer = p_rtsLayer;
+    WaypointInfoHudPaintable__uset_rtsLayerP(this, l_rtsLayer);
+    0L
+};
+func WaypointInfoHudPaintable__m_getRtsLayer_0(this: long) -> long {
+    WaypointInfoHudPaintable__uget_rtsLayerP(this)
+};
+func WaypointInfoHudPaintable__m_paint_1__pO(this: long, p_graphics: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_graphics = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    l_graphics = p_graphics;
+    SelectionHudPaintable__m_paint_1__hO(this, l_graphics);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t0 = WaypointInfoHudPaintable__uget_keyvalueDrawString(this); jn_t1 = WaypointInfoHudPaintable__uget_textLine2Y(this); jm_paint_2__hOI(jn_t0, l_graphics, jn_t1) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        { jn_t2 = jm_getAnimationInterface_0(this); jn_t3 = WaypointInfoHudPaintable__uget_imageX(this); jn_t4 = WaypointInfoHudPaintable__uget_y(this); jm_paintXY_3__hOUU(jn_t2, l_graphics, jn_t3, jn_t4) };
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+
