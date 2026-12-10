@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 
-# Checks the Never files the Never converter generated. The files are the Goose converter's output translated to Never,
+# Own converter and runtime (2026-12): the Never files now come from the Never converter's own XSL (converter/never),
+# not from the Goose output translated as said below, and the runtime class files in worknever J2SEForNeverLibraryNeverM are
+# Never source (the Goose route that first made them is retired: planned_language_build/never/retired_goose_route).
+# A rerun of the retired route (ownconv b38) differs from the live runtime: java/lang/Float.nev differs, java/io/File.nev,
+# FileInputStream.nev, FileOutputStream.nev and java/lang/Runtime.nev are live only (retired_goose_route/LIVE_RUNTIME_DIFFERS.txt).
+# Checks the Never files the Never converter generated. The files were once the Goose converter's output translated to Never,
 # so a project is one program like Goose: the runtime (allbinary_never_prims.nev, allbinary_java.nev and the class files),
 # the Never of the dependencies (META-INF/never/src of their jars) and this project are one tree (NeverProgramGenerator
 # reads the folders in that order, a later file replacing an earlier one of the same path, as a cp -R of them would;
@@ -14,7 +19,9 @@
 #   every function also the ones nothing calls (an unknown name, a wrong argument count or type, a long where a bool is
 #   wanted ... fail; a conversion warning in generated code fails too), then
 # - the program runs: every static initializer (an exception nothing caught, a virtual machine error or the runtime's out
-#   of memory fails; main prints "Never program initialized" at the end).
+#   of memory fails; main prints "Never program initialized" at the end). Tier 3 (-clinits): every static initializer of
+#   the program runs; one that leaves a Java exception is reported ("Never static initializer X left exception E") and
+#   reset, and the final "Never static initializers run: N (K left an exception)" line is required (never.log).
 # never runs in WSL (wsl.exe -d Ubuntu-26.04, never_wsl_check.sh); the generator runs here (Windows Java).
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
@@ -111,7 +118,7 @@ if [ -d "$dependency_dir/modules" ]; then
 fi
 folders+=("$(cygpath -m "$source_dir")")
 
-generated="$(java "$generator" "-program=$(cygpath -m "$object_dir/jprogram.nev")" -clinits "${folders[@]}")" || { echo "$generated"; exit 1; }
+generated="$(java -Xmx2g "$generator" "-program=$(cygpath -m "$object_dir/jprogram.nev")" -clinits "${folders[@]}")" || { echo "$generated"; exit 1; }
 echo "$generated" | grep -v '^Never program: same name interface'
 # The classes the program has, so an optional dependency adder adds only classes no file defines
 grep -h -o -E "^# j(class|interface) [A-Za-z0-9_]+" "$object_dir/jprogram.nev" | sed 's/^.* //' | sort -u > "$object_dir/defined.txt"
