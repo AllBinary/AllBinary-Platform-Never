@@ -22,6 +22,12 @@
 #   of memory fails; main prints "Never program initialized" at the end). Tier 3 (-clinits): every static initializer of
 #   the program runs; one that leaves a Java exception is reported ("Never static initializer X left exception E") and
 #   reset, and the final "Never static initializers run: N (K left an exception)" line is required (never.log).
+# - Never integration s1 (2026-12-13, Sunder s1 / Wave s1 / ASM / C3 / Teal check standard): the generator prints "Never
+#   static initializers to run: N" and a key line with a random key per generation; the last two non-empty lines of the
+#   run (CR stripped, copied back by never_wsl_check.sh) must be exactly that key line and "Never static initializers run:
+#   N (K left an exception)" with K = the exception reports printed (a fake count line printed by converted code, a crash,
+#   a timeout, a nonzero exit or System.exit in an initializer fails). The generator's exit status is checked, no retries,
+#   no sed/awk.
 # never runs in WSL (wsl.exe -d Ubuntu-26.04, never_wsl_check.sh); the generator runs here (Windows Java).
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
@@ -118,22 +124,67 @@ if [ -d "$dependency_dir/modules" ]; then
 fi
 folders+=("$(cygpath -m "$source_dir")")
 
-generated="$(java -Xmx2g "$generator" "-program=$(cygpath -m "$object_dir/jprogram.nev")" -clinits "${folders[@]}")" || { echo "$generated"; exit 1; }
+# Never integration s1 (Sunder s1 / Wave s1 / ASM s1 / C3 / Teal check standard): the generator's exit status is its own (not
+# a pipe stage's), its output CR-stripped; it prints "Never static initializers to run: N" and "Never static initializers
+# key: R" (R random per generation)
+: > "$object_dir/generator.out"
+java -Xmx2g "$generator" "-program=$(cygpath -m "$object_dir/jprogram.nev")" -clinits "${folders[@]}" > "$object_dir/generator.out" 2>&1
+generator_status=$?
+generated="$(tr -d '\r' < "$object_dir/generator.out")"
+if [ "$generator_status" != "0" ]; then
+    echo "$generated" | tail -40
+    echo "Never generator failed: exit $generator_status"
+    echo "Never build failed: $artifact" >&2
+    exit 1
+fi
 echo "$generated" | grep -v '^Never program: same name interface'
+to_run="$(echo "$generated" | grep -E '^Never static initializers to run: [0-9]+$' | grep -o -E '[0-9]+$')"
+key_line="$(echo "$generated" | grep -E '^Never static initializers key: [0-9a-f]+$' | head -1)"
+if [ -z "$to_run" ] || [ -z "$key_line" ]; then
+    echo "Never generator printed no to-run/key line"
+    echo "Never build failed: $artifact" >&2
+    exit 1
+fi
 # The classes the program has, so an optional dependency adder adds only classes no file defines
-grep -h -o -E "^# j(class|interface) [A-Za-z0-9_]+" "$object_dir/jprogram.nev" | sed 's/^.* //' | sort -u > "$object_dir/defined.txt"
+grep -h -o -E "^# j(class|interface) [A-Za-z0-9_]+" "$object_dir/jprogram.nev" | grep -o -E '[A-Za-z0-9_]+$' | sort -u > "$object_dir/defined.txt"
 
 # never in WSL: the object dir as a WSL path (G:/x -> /mnt/g/x)
 windows_object_dir="$(cygpath -m "$object_dir")"
 drive="$(echo "${windows_object_dir:0:1}" | tr 'A-Z' 'a-z')"
 wsl_object_dir="/mnt/$drive${windows_object_dir:2}"
+# NEVER_RUN_TIMEOUT (seconds, default 300 in the WSL half) reaches WSL through WSLENV when it is set
+if [ -n "${NEVER_RUN_TIMEOUT:-}" ]; then
+    export WSLENV="NEVER_RUN_TIMEOUT/u${WSLENV:+:$WSLENV}"
+fi
+# The run output the WSL half copies back (emptied first: an old one never counts)
+: > "$object_dir/run.out"
 # A bounded wait: a WSL that stops answering (its VM restarted) fails the module instead of blocking the build
-timeout "${NEVER_WSL_TIMEOUT:-900}" "$wsl" -d "$distribution" -- bash "$wsl_check" "$wsl_object_dir" "$artifact" "$compiler" "${compiler_flags[@]}" > "$object_dir/wsl.out" 2>&1
+timeout -k 30 "${NEVER_WSL_TIMEOUT:-900}" "$wsl" -d "$distribution" -- bash "$wsl_check" "$wsl_object_dir" "$artifact" "$compiler" "${compiler_flags[@]}" > "$object_dir/wsl.out" 2>&1
 status=$?
-tr -d '\000' < "$object_dir/wsl.out" | grep -v -i -E 'hyper-v|mirrored|dns tunn|^wsl:|Falling back to NAT'
+tr -d '\000' < "$object_dir/wsl.out" | tr -d '\r' | grep -v -i -E 'hyper-v|mirrored|dns tunn|^wsl:|Falling back to NAT'
 errors=0
 if [ "$status" != "0" ]; then
     errors=$((errors + 1))
+else
+    # The last two non-empty run lines (CR stripped) must be exactly this generation's key line and
+    # "Never static initializers run: N (K left an exception)" with the generator's N and K = the exception reports printed
+    tr -d '\r' < "$object_dir/run.out" | grep -v -E '^[[:space:]]*$' > "$object_dir/run.lines"
+    reports="$(grep -c -E '^Never static initializer .* left exception ' "$object_dir/run.lines")"
+    last_line="$(tail -1 "$object_dir/run.lines")"
+    before_last="$(tail -2 "$object_dir/run.lines" | head -1)"
+    expected="Never static initializers run: $to_run ($reports left an exception)"
+    if [ "$(wc -l < "$object_dir/run.lines")" -lt 2 ]; then
+        echo "Never the run printed fewer than two lines"
+        errors=$((errors + 1))
+    elif [ "$last_line" != "$expected" ]; then
+        echo "Never the last run line is not \"$expected\": \"$last_line\""
+        errors=$((errors + 1))
+    elif [ "$before_last" != "$key_line" ]; then
+        echo "Never the line before the count line is not this build's key line: \"$before_last\""
+        errors=$((errors + 1))
+    else
+        echo "Never run checked: $to_run static initializers, $reports left an exception, key line ok"
+    fi
 fi
 # A class no file of the program defines (an optional dependency of a dependency or a Java library class the runtime
 # does not have), a member the program does not have, or a function defined twice: the module fails, so the dependency is
@@ -144,7 +195,7 @@ if [ "$errors" = "0" ]; then
     echo "Never compiled: $artifact"
     exit 0
 fi
-echo "Never errors: $errors (never/run exit $status)"
+echo "Never errors: $errors (never/run exit $status, generator findings $stubbed)"
 echo "Never build failed: $artifact" >&2
 if [ "$fail_on_error" = "true" ]; then
     exit 1
