@@ -104,7 +104,7 @@ func PlayerComposite__new_2(p_player: long, p_repeatTime: long) -> long {
     };
     jn_ret
 };
-func PlayerComposite__m_addPlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+func PlayerComposite__m_addPlayerListener_1__pO__xPlayerListener(this: long, p_playerListener: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_playerListener = 0L;
@@ -122,7 +122,7 @@ func PlayerComposite__m_addPlayerListener_1__pO(this: long, p_playerListener: lo
     };
     jn_ret
 };
-func PlayerComposite__m_removePlayerListener_1__pO(this: long, p_playerListener: long) -> long {
+func PlayerComposite__m_removePlayerListener_1__pO__xPlayerListener(this: long, p_playerListener: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_playerListener = 0L;
@@ -311,7 +311,11 @@ func PlayerComposite__m_setMediaTime_1__pL(this: long, p_now: long) -> long {
     l_now = p_now;
     while (jn_flow == 0) {
         jn_ret = jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now);
-        jn_flow = 1;
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {

@@ -112,7 +112,7 @@ func GLUtil__m_makeFloatBuffer3_3__pDDD(this: long, p_p_a: long, p_p_b: long, p_
         0
     };
     if (jn_flow == 0) {
-        jm_order_1__hU(l_b, ByteOrder__s_nativeOrder_0());
+        jm_order_1__hU__xByteOrder(l_b, ByteOrder__s_nativeOrder_0());
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -192,7 +192,7 @@ func GLUtil__m_makeFloatBuffer4_4__pDDDD(this: long, p_p_a: long, p_p_b: long, p
         0
     };
     if (jn_flow == 0) {
-        jm_order_1__hU(l_b, ByteOrder__s_nativeOrder_0());
+        jm_order_1__hU__xByteOrder(l_b, ByteOrder__s_nativeOrder_0());
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -261,7 +261,7 @@ func GLUtil__m_makeFloatBuffer4_4__pDDDD(this: long, p_p_a: long, p_p_b: long, p
     };
     jn_ret
 };
-func GLUtil__m_makeFloatBuffer_1__pO(this: long, p_byteBuffer: long) -> long {
+func GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer(this: long, p_byteBuffer: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_byteBuffer = 0L;
@@ -270,14 +270,14 @@ func GLUtil__m_makeFloatBuffer_1__pO(this: long, p_byteBuffer: long) -> long {
     var l_unsigned = 0L;
     var l_v = 0L;
     l_byteBuffer = p_byteBuffer;
-    l_b = ByteBuffer__s_allocateDirect_1__hU(((((jm_limit_0(l_byteBuffer) * GLUtil__uget_BYTES_PER_FLOAT(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
+    l_b = ByteBuffer__s_allocateDirect_1__hI(((((jm_limit_0(l_byteBuffer) * GLUtil__uget_BYTES_PER_FLOAT(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        jm_order_1__hU(l_b, ByteOrder__s_nativeOrder_0());
+        jm_order_1__hU__xByteOrder(l_b, ByteOrder__s_nativeOrder_0());
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -298,7 +298,7 @@ func GLUtil__m_makeFloatBuffer_1__pO(this: long, p_byteBuffer: long) -> long {
         l_unsigned = 0L;
         l_v = 0L;
         while (jn_flow == 0 && (jm_hasRemaining_0(l_byteBuffer) != 0L)) {
-            l_unsigned = ((((jm_get_0(l_byteBuffer) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) &&& 255L);
+            l_unsigned = (jm_get_0(l_byteBuffer) &&& 255L);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -341,14 +341,14 @@ func GLUtil__m_makeFloatBuffer_1__pO(this: long, p_byteBuffer: long) -> long {
     };
     jn_ret
 };
-func GLUtil__m_position_2__pOI(this: long, p_buffer: long, p_newPosition: long) -> long {
+func GLUtil__m_position_2__pOI__xBuffer_int(this: long, p_buffer: long, p_newPosition: long) -> long {
     var l_buffer = 0L;
     var l_newPosition = 0L;
     l_buffer = p_buffer;
     l_newPosition = p_newPosition;
     jm_position_1__hI(l_buffer, l_newPosition)
 };
-func GLUtil__m_rotateUVs_4__pADDD(this: long, p_uvs: long, p_angleDegrees: long, p_pivotU: long, p_pivotV: long) -> long {
+func GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float(this: long, p_uvs: long, p_angleDegrees: long, p_pivotU: long, p_pivotV: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_uvs = 0L;
@@ -359,7 +359,7 @@ func GLUtil__m_rotateUVs_4__pADDD(this: long, p_uvs: long, p_angleDegrees: long,
     var l_cosA = 0L;
     var l_sinA = 0L;
     var l_i = 0L;
-    var jfirst_N67646 = false;
+    var jfirst_N69412 = false;
     var l_u = 0L;
     var l_v = 0L;
     var l_du = 0L;
@@ -396,13 +396,13 @@ func GLUtil__m_rotateUVs_4__pADDD(this: long, p_uvs: long, p_angleDegrees: long,
     };
     if (jn_flow == 0) {
         l_i = 0L;
-        jfirst_N67646 = true;
+        jfirst_N69412 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N67646)) {
+            if ((!jfirst_N69412)) {
                 l_i = ((((l_i + 2L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N67646 = false;
+            jfirst_N69412 = false;
             if ((!(l_i < jr_alen(l_uvs)))) {
                 jn_flow = 2;
                 0

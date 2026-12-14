@@ -152,7 +152,7 @@ func AbCrypt__m_init_1__pS(this: long, p_keyAsString: long) -> long {
                 0
             };
             if (jn_flow == 0) {
-                l_keySpec = { jn_t2 = KeySpecFactory__s_getInstance_0(); jn_t3 = AbCrypt__uget_algorithm(this); jm_getInstance_2__hSA(jn_t2, jn_t3, l_key) };
+                l_keySpec = { jn_t2 = KeySpecFactory__s_getInstance_0(); jn_t3 = AbCrypt__uget_algorithm(this); jm_getInstance_2__hSA__xString_byteA(jn_t2, jn_t3, l_key) };
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -229,7 +229,7 @@ func AbCrypt__m_init_1__pS(this: long, p_keyAsString: long) -> long {
     };
     jn_ret
 };
-func AbCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
+func AbCrypt__m_encrypt_1__pA__xbyteA(this: long, p_array: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_array = 0L;
@@ -238,8 +238,12 @@ func AbCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
     var jn_t1 = 0L;
     l_array = p_array;
     while (jn_flow == 0) {
-        jn_ret = jm_encrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array);
-        jn_flow = 1;
+        jn_ret = jm_encrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite(this), l_array);
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {
@@ -276,7 +280,7 @@ func AbCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
     };
     jn_ret
 };
-func AbCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
+func AbCrypt__m_decrypt_1__pA__xbyteA(this: long, p_array: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_array = 0L;
@@ -285,8 +289,12 @@ func AbCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
     var jn_t1 = 0L;
     l_array = p_array;
     while (jn_flow == 0) {
-        jn_ret = jm_decrypt_1__hA(AbCrypt__uget_secretComposite(this), l_array);
-        jn_flow = 1;
+        jn_ret = jm_decrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite(this), l_array);
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {

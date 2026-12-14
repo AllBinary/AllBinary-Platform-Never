@@ -161,7 +161,7 @@ func ThreadPool__m_init_0(this: long) -> long {
     var jn_ret = 0L;
     var l_pooledThread = 0L;
     var l_i = 0L;
-    var jfirst_N70721 = false;
+    var jfirst_N69255 = false;
     if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
         ThreadPool__uset_isAlive(this, 1L);
         ThreadPool__uset_taskQueue(this, BasicArrayListD__new_0());
@@ -173,13 +173,13 @@ func ThreadPool__m_init_0(this: long) -> long {
         if (jn_flow == 0) {
             l_pooledThread = 0L;
             l_i = 0L;
-            jfirst_N70721 = true;
+            jfirst_N69255 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N70721)) {
+                if ((!jfirst_N69255)) {
                     l_i = ((((l_i + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N70721 = false;
+                jfirst_N69255 = false;
                 if ((!(l_i < ThreadPool__uget_numThreads(this)))) {
                     jn_flow = 2;
                     0
@@ -246,7 +246,7 @@ func ThreadPool__m_runAPriorityTask_0(this: long) -> long {
     };
     jn_ret
 };
-func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
+func ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable(this: long, p_task: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_task = 0L;
@@ -254,7 +254,7 @@ func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
     var l_runnable = 0L;
     var l_lowerPriorityRunnable = 0L;
     var l_index = 0L;
-    var jfirst_N71167 = false;
+    var jfirst_N69701 = false;
     var l_index_d1 = 0L;
     l_task = p_task;
     if ((jnot(ThreadPool__uget_isAlive(this)) != 0L)) {
@@ -278,13 +278,13 @@ func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
                 l_runnable = 0L;
                 l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this));
                 l_index = 0L;
-                jfirst_N71167 = true;
+                jfirst_N69701 = true;
                 while (jn_flow == 0) {
-                    if ((!jfirst_N71167)) {
+                    if ((!jfirst_N69701)) {
                         l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                         0
                     };
-                    jfirst_N71167 = false;
+                    jfirst_N69701 = false;
                     if ((!(l_index < l_size))) {
                         jn_flow = 2;
                         0
@@ -367,7 +367,7 @@ func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
     };
     jn_ret
 };
-func ThreadPool__m_runTask_1__pO(this: long, p_task: long) -> long {
+func ThreadPool__m_runTask_1__pO__xRunnable(this: long, p_task: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_task = 0L;
@@ -576,12 +576,12 @@ func ThreadPool__m_threadStopped_0(this: long) -> long {
     };
     jn_ret
 };
-func ThreadPool__m_startTask_1__pO(this: long, p_task: long) -> long {
+func ThreadPool__m_startTask_1__pO__xRunnable(this: long, p_task: long) -> long {
     var l_task = 0L;
     l_task = p_task;
     0L
 };
-func ThreadPool__m_completedTask_1__pO(this: long, p_task: long) -> long {
+func ThreadPool__m_completedTask_1__pO__xRunnable(this: long, p_task: long) -> long {
     var l_task = 0L;
     l_task = p_task;
     0L

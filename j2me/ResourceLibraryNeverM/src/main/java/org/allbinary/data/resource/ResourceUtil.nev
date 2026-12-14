@@ -120,7 +120,7 @@ func ResourceUtil__m_setLoadingPaths_2__pSS(this: long, p_path: long, p_ext: lon
     };
     jn_ret
 };
-func ResourceUtil__m_setClassLoader_1__pO(this: long, p_classLoader: long) -> long {
+func ResourceUtil__m_setClassLoader_1__pO__xClassLoader(this: long, p_classLoader: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_classLoader = 0L;
@@ -132,7 +132,7 @@ func ResourceUtil__m_setClassLoader_1__pO(this: long, p_classLoader: long) -> lo
     var jn_t5 = 0L;
     var jn_t6 = 0L;
     l_classLoader = p_classLoader;
-    { jn_t4 = ResourceUtil__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_2b8b73e03a1f1a35 != 0L ? jls_2b8b73e03a1f1a35 : (jls_2b8b73e03a1f1a35 = jr_lit("Resource Loader: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jr_classNameOf(l_classLoader); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_01d1e3840130f1ae != 0L ? jls_01d1e3840130f1ae : (jls_01d1e3840130f1ae = jr_lit("setClassLoader")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    { jn_t4 = ResourceUtil__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_2b8b73e03a1f1a35 != 0L ? jls_2b8b73e03a1f1a35 : (jls_2b8b73e03a1f1a35 = jr_lit("Resource Loader: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_getName_0(jr_classOfObject(l_classLoader)); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_01d1e3840130f1ae != 0L ? jls_01d1e3840130f1ae : (jls_01d1e3840130f1ae = jr_lit("setClassLoader")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -228,7 +228,7 @@ func ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: long, p_resource: l
         0
     };
     if (jn_flow == 0) {
-        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath);
+        l_inputStream = jm_getResourceAsStream_1__hS(jr_classOfObject(l_resource), l_resourcePath);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -286,7 +286,7 @@ func ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: long, p_resource: l
     };
     jn_ret
 };
-func ResourceUtil__m_addResource_2__pSO(this: long, p_resource: long, p_value: long) -> long {
+func ResourceUtil__m_addResource_2__pSO__xString_Integer(this: long, p_resource: long, p_value: long) -> long {
     var l_resource = 0L;
     var l_value = 0L;
     l_resource = p_resource;

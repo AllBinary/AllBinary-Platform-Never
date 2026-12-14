@@ -157,13 +157,13 @@ func AbFileSystem__m_readAsString_1__pS(this: long, p_fileName: long) -> long {
         0
     };
     if (jn_flow == 0) {
-        jn_ret = jm_readAsString_2__hSA(this, l_fileName, l_bytes);
+        jn_ret = jm_readAsString_2__hSA__xString_byteA(this, l_fileName, l_bytes);
         jn_flow = 1;
         0
     };
     jn_ret
 };
-func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: long) -> long {
+func AbFileSystem__m_readAsString_2__pSA__xString_byteA(this: long, p_fileName: long, p_bytes: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_fileName = 0L;
@@ -175,7 +175,7 @@ func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: 
     var jn_t0 = 0L;
     var jn_t1 = 0L;
     var jn_t2 = 0L;
-    var jsave_N70581 = 0L;
+    var jsave_N70023 = 0L;
     l_fileName = p_fileName;
     l_bytes = p_bytes;
     l_closeable = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0());
@@ -193,7 +193,7 @@ func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: 
             };
             if (jn_flow == 0) {
                 l_closeable = l_idFile;
-                l_size = jm_read_1__hA(l_idFile, l_bytes);
+                l_size = jm_read_1__hA__xbyteA(l_idFile, l_bytes);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -203,7 +203,7 @@ func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: 
             if (jn_flow == 0) {
                 if ((l_size > 0L)) {
                     jn_ret = jr_newString3(l_bytes, 0L, l_size);
-                    jn_flow = 1;
+                    jn_flow = (jexc != 0L ? 2 : 1);
                     0
                 };
                 0
@@ -235,7 +235,7 @@ func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: 
         0
     };
     if (jn_flow == 0) {
-        jsave_N70581 = jexc;
+        jsave_N70023 = jexc;
         jexc = 0L;
         jm_close_1__hO__xAny(this, l_closeable);
         if ((jexc != 0L)) {
@@ -245,7 +245,7 @@ func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: 
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N70581;
+                jexc = jsave_N70023;
                 0
             };
             0
@@ -267,7 +267,7 @@ func AbFileSystem__m_readAsString_2__pSA(this: long, p_fileName: long, p_bytes: 
     };
     jn_ret
 };
-func AbFileSystem__m_close_1__pO(this: long, p_closeable: long) -> long {
+func AbFileSystem__m_close_1__pO__xAny(this: long, p_closeable: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_closeable = 0L;
@@ -289,7 +289,7 @@ func AbFileSystem__m_close_1__pO(this: long, p_closeable: long) -> long {
         };
         if (jn_flow == 0) {
             jn_ret = 1L;
-            jn_flow = 1;
+            jn_flow = (jexc != 0L ? 2 : 1);
             0
         };
         0

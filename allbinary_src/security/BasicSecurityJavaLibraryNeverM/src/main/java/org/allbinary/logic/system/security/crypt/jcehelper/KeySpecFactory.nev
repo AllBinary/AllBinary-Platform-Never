@@ -104,7 +104,7 @@ func KeySpecFactory__new_0() -> long {
     };
     jn_ret
 };
-func KeySpecFactory__m_getInstance_2__pSA(this: long, p_algorithm: long, p_keyData: long) -> long {
+func KeySpecFactory__m_getInstance_2__pSA__xString_byteA(this: long, p_algorithm: long, p_keyData: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_algorithm = 0L;
@@ -125,11 +125,11 @@ func KeySpecFactory__m_getInstance_2__pSA(this: long, p_algorithm: long, p_keyDa
         if (jn_flow == 0) {
             if ((jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(this)) == 0L)) {
                 jn_ret = DESKeySpec__new_1(l_keyData);
-                jn_flow = 1;
+                jn_flow = (jexc != 0L ? 2 : 1);
                 0
             } else if ((jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this)) == 0L)) {
                 jn_ret = DESedeKeySpec__new_1(l_keyData);
-                jn_flow = 1;
+                jn_flow = (jexc != 0L ? 2 : 1);
                 0
             } else {
                 jthrow(RuntimeException__new_0());

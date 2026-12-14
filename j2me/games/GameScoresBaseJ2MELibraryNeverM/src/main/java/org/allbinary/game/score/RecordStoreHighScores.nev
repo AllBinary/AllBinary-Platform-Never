@@ -210,7 +210,7 @@ func RecordStoreHighScores__s_getInstance_6__pOOSSSO(p_abeClientInformation: lon
     };
     jn_ret
 };
-func RecordStoreHighScores__m_getRecordId_1__pO(this: long, p_abeClientInformation: long) -> long {
+func RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface(this: long, p_abeClientInformation: long) -> long {
     var l_abeClientInformation = 0L;
     var jn_t0 = 0L;
     var jn_t1 = 0L;
@@ -223,7 +223,7 @@ func RecordStoreHighScores__m_getRecordId_1__pO(this: long, p_abeClientInformati
     l_abeClientInformation = p_abeClientInformation;
     { jn_t6 = RecordStoreHighScores__uget_platformRecordIdUtil(this); jn_t7 = jm_toString_0({ jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_getName_0(this); jm_append_1__hS(jn_t2, jn_t3) }; jn_t5 = RecordStoreHighScores__uget_RECORD_ID(this); jm_append_1__hS(jn_t4, jn_t5) }); jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(jn_t6, l_abeClientInformation, jn_t7) }
 };
-func RecordStoreHighScores__m_addHighScore_1__pO(this: long, p_newHighScore: long) -> long {
+func RecordStoreHighScores__m_addHighScore_1__pO__xHighScore(this: long, p_newHighScore: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_newHighScore = 0L;
@@ -252,7 +252,7 @@ func RecordStoreHighScores__m_addHighScore_1__pO(this: long, p_newHighScore: lon
     var jn_t16 = 0L;
     var jn_t17 = 0L;
     var jn_t18 = 0L;
-    var jsave_N74249 = 0L;
+    var jsave_N73973 = 0L;
     var jn_t19 = 0L;
     var jn_t20 = 0L;
     var l_e_d3 = 0L;
@@ -303,7 +303,7 @@ func RecordStoreHighScores__m_addHighScore_1__pO(this: long, p_newHighScore: lon
             0
         };
         if (jn_flow == 0) {
-            l_recordId = jm_addRecord_3__hAII(l_recordStore, l_highScoreBytes, 0L, jr_alen(l_highScoreBytes));
+            l_recordId = jm_addRecord_3__hAII__xbyteA_int_int(l_recordStore, l_highScoreBytes, 0L, jr_alen(l_highScoreBytes));
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -360,7 +360,7 @@ func RecordStoreHighScores__m_addHighScore_1__pO(this: long, p_newHighScore: lon
         0
     };
     if (jn_flow == 0) {
-        jsave_N74249 = jexc;
+        jsave_N73973 = jexc;
         jexc = 0L;
         while (jn_flow == 0) {
             if ((l_recordStore != 0L)) {
@@ -410,7 +410,7 @@ func RecordStoreHighScores__m_addHighScore_1__pO(this: long, p_newHighScore: lon
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N74249;
+                jexc = jsave_N73973;
                 0
             };
             0
@@ -469,7 +469,7 @@ func RecordStoreHighScores__m_removeLowestHighScore_0(this: long) -> long {
     var jn_t18 = 0L;
     var jn_t19 = 0L;
     var jn_t20 = 0L;
-    var jsave_N75331 = 0L;
+    var jsave_N75055 = 0L;
     var jn_t21 = 0L;
     var jn_t22 = 0L;
     var l_e_d2 = 0L;
@@ -558,7 +558,7 @@ func RecordStoreHighScores__m_removeLowestHighScore_0(this: long) -> long {
                             0
                         };
                         if (jn_flow == 0) {
-                            if (({ jn_t5 = RecordStoreHighScores__uget_recordComparatorInterface(this); jn_t6 = jm_getAsBytes_0(l_nextCurrentHighScore); jn_t7 = jm_getAsBytes_0(l_bestHighScore); jm_compare_2__hUU(jn_t5, jn_t6, jn_t7) } == RecordComparator__sget_FOLLOWS())) {
+                            if (({ jn_t5 = RecordStoreHighScores__uget_recordComparatorInterface(this); jn_t6 = jm_getAsBytes_0(l_nextCurrentHighScore); jn_t7 = jm_getAsBytes_0(l_bestHighScore); jm_compare_2__hUU__xbyteA_byteA(jn_t5, jn_t6, jn_t7) } == RecordComparator__sget_FOLLOWS())) {
                                 l_bestHighScore = l_nextCurrentHighScore;
                                 0
                             };
@@ -631,7 +631,7 @@ func RecordStoreHighScores__m_removeLowestHighScore_0(this: long) -> long {
         0
     };
     if (jn_flow == 0) {
-        jsave_N75331 = jexc;
+        jsave_N75055 = jexc;
         jexc = 0L;
         while (jn_flow == 0) {
             if ((l_recordStore != 0L)) {
@@ -681,7 +681,7 @@ func RecordStoreHighScores__m_removeLowestHighScore_0(this: long) -> long {
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N75331;
+                jexc = jsave_N75055;
                 0
             };
             0
@@ -721,7 +721,7 @@ func RecordStoreHighScores__m_load_0(this: long) -> long {
     var l_size = 0L;
     var l_lastIndex = 0L;
     var l_index = 0L;
-    var jfirst_N77925 = false;
+    var jfirst_N77649 = false;
     var l_highScore = 0L;
     var jn_t2 = 0L;
     var jn_t3 = 0L;
@@ -746,7 +746,7 @@ func RecordStoreHighScores__m_load_0(this: long) -> long {
     var jn_t17 = 0L;
     var jn_t18 = 0L;
     var jn_t19 = 0L;
-    var jsave_N76894 = 0L;
+    var jsave_N76618 = 0L;
     var jn_t20 = 0L;
     var jn_t21 = 0L;
     var l_e_d5 = 0L;
@@ -851,13 +851,13 @@ func RecordStoreHighScores__m_load_0(this: long) -> long {
                                 if (jn_flow == 0) {
                                     l_lastIndex = l_size;
                                     l_index = 0L;
-                                    jfirst_N77925 = true;
+                                    jfirst_N77649 = true;
                                     while (jn_flow == 0) {
-                                        if ((!jfirst_N77925)) {
+                                        if ((!jfirst_N77649)) {
                                             l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                                             0
                                         };
-                                        jfirst_N77925 = false;
+                                        jfirst_N77649 = false;
                                         if ((!(l_index < l_size))) {
                                             jn_flow = 2;
                                             0
@@ -871,7 +871,7 @@ func RecordStoreHighScores__m_load_0(this: long) -> long {
                                             0
                                         };
                                         if (jn_flow == 0) {
-                                            if (({ jn_t2 = RecordStoreHighScores__uget_recordComparatorInterface(this); jn_t3 = jm_getAsBytes_0(l_newHighScore); jn_t4 = jm_getAsBytes_0(l_highScore); jm_compare_2__hUU(jn_t2, jn_t3, jn_t4) } == RecordComparator__sget_PRECEDES())) {
+                                            if (({ jn_t2 = RecordStoreHighScores__uget_recordComparatorInterface(this); jn_t3 = jm_getAsBytes_0(l_newHighScore); jn_t4 = jm_getAsBytes_0(l_highScore); jm_compare_2__hUU__xbyteA_byteA(jn_t2, jn_t3, jn_t4) } == RecordComparator__sget_PRECEDES())) {
                                                 l_lastIndex = l_index;
                                                 jn_flow = 2;
                                                 0
@@ -1003,7 +1003,7 @@ func RecordStoreHighScores__m_load_0(this: long) -> long {
         0
     };
     if (jn_flow == 0) {
-        jsave_N76894 = jexc;
+        jsave_N76618 = jexc;
         jexc = 0L;
         while (jn_flow == 0) {
             if ((l_recordStore != 0L)) {
@@ -1053,7 +1053,7 @@ func RecordStoreHighScores__m_load_0(this: long) -> long {
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N76894;
+                jexc = jsave_N76618;
                 0
             };
             0
@@ -1105,7 +1105,7 @@ func RecordStoreHighScores__m_isTooManyHighScores_0(this: long) -> long {
     };
     jn_ret
 };
-func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long) -> long {
+func RecordStoreHighScores__m_isBestScore_1__pO__xHighScore(this: long, p_newHighScore: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_newHighScore = 0L;
@@ -1115,7 +1115,7 @@ func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long
     var l_list = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N79148 = false;
+    var jfirst_N78872 = false;
     var l_highScore = 0L;
     var jn_t3 = 0L;
     var jn_t4 = 0L;
@@ -1140,7 +1140,7 @@ func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long
             };
             if (jn_flow == 0) {
                 jn_ret = 1L;
-                jn_flow = 1;
+                jn_flow = (jexc != 0L ? 2 : 1);
                 0
             };
             0
@@ -1160,13 +1160,13 @@ func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long
             };
             if (jn_flow == 0) {
                 l_index = 0L;
-                jfirst_N79148 = true;
+                jfirst_N78872 = true;
                 while (jn_flow == 0) {
-                    if ((!jfirst_N79148)) {
+                    if ((!jfirst_N78872)) {
                         l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                         0
                     };
-                    jfirst_N79148 = false;
+                    jfirst_N78872 = false;
                     if ((!(l_index < l_size))) {
                         jn_flow = 2;
                         0
@@ -1180,7 +1180,7 @@ func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long
                         0
                     };
                     if (jn_flow == 0) {
-                        if (({ jn_t3 = RecordStoreHighScores__uget_recordComparatorInterface(this); jn_t4 = jm_getAsBytes_0(l_newHighScore); jn_t5 = jm_getAsBytes_0(l_highScore); jm_compare_2__hUU(jn_t3, jn_t4, jn_t5) } == RecordComparator__sget_FOLLOWS())) {
+                        if (({ jn_t3 = RecordStoreHighScores__uget_recordComparatorInterface(this); jn_t4 = jm_getAsBytes_0(l_newHighScore); jn_t5 = jm_getAsBytes_0(l_highScore); jm_compare_2__hUU__xbyteA_byteA(jn_t3, jn_t4, jn_t5) } == RecordComparator__sget_FOLLOWS())) {
                             { jn_t6 = RecordStoreHighScores__uget_logUtil(this); jn_t7 = jr_str((jls_faad9e5b2f217dff != 0L ? jls_faad9e5b2f217dff : (jls_faad9e5b2f217dff = jr_lit("Obtained a High Score")))); jn_t8 = jr_str((jls_b60ca5880688e338 != 0L ? jls_b60ca5880688e338 : (jls_b60ca5880688e338 = jr_lit("isBestScore")))); jm_putF_3__hSOS(jn_t6, jn_t7, this, jn_t8) };
                             if ((jexc != 0L)) {
                                 jn_flow = 2;
@@ -1188,7 +1188,7 @@ func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long
                             };
                             if (jn_flow == 0) {
                                 jn_ret = 1L;
-                                jn_flow = 1;
+                                jn_flow = (jexc != 0L ? 2 : 1);
                                 0
                             };
                             0
@@ -1222,7 +1222,7 @@ func RecordStoreHighScores__m_isBestScore_1__pO(this: long, p_newHighScore: long
         };
         if (jn_flow == 0) {
             jn_ret = 0L;
-            jn_flow = 1;
+            jn_flow = (jexc != 0L ? 2 : 1);
             0
         };
         0
@@ -1276,7 +1276,7 @@ func RecordStoreHighScores__m_toString_0(this: long) -> long {
     var l_list = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N79899 = false;
+    var jfirst_N79623 = false;
     var l_highScore = 0L;
     l_stringBuffer = StringMaker__new_0();
     if ((jexc != 0L)) {
@@ -1313,13 +1313,13 @@ func RecordStoreHighScores__m_toString_0(this: long) -> long {
     };
     if (jn_flow == 0) {
         l_index = 0L;
-        jfirst_N79899 = true;
+        jfirst_N79623 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N79899)) {
+            if ((!jfirst_N79623)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N79899 = false;
+            jfirst_N79623 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0

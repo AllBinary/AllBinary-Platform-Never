@@ -62,7 +62,7 @@ func FileWrapperUtil__s_wrapFiles_1__pA(p_files: long) -> long {
     var l_files = 0L;
     var l_abFileArray = 0L;
     var l_index = 0L;
-    var jfirst_N67319 = false;
+    var jfirst_N66825 = false;
     var l_e = 0L;
     var jn_t0 = 0L;
     var jn_t1 = 0L;
@@ -77,13 +77,13 @@ func FileWrapperUtil__s_wrapFiles_1__pA(p_files: long) -> long {
         };
         if (jn_flow == 0) {
             l_index = ((((jr_alen(l_files) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-            jfirst_N67319 = true;
+            jfirst_N66825 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N67319)) {
+                if ((!jfirst_N66825)) {
                     l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N67319 = false;
+                jfirst_N66825 = false;
                 if ((!(l_index >= 0L))) {
                     jn_flow = 2;
                     0
@@ -110,7 +110,7 @@ func FileWrapperUtil__s_wrapFiles_1__pA(p_files: long) -> long {
         };
         if (jn_flow == 0) {
             jn_ret = l_abFileArray;
-            jn_flow = 1;
+            jn_flow = (jexc != 0L ? 2 : 1);
             0
         };
         0
@@ -165,7 +165,11 @@ func FileWrapperUtil__s_wrapFile_1__pO(p_file: long) -> long {
     l_file = p_file;
     while (jn_flow == 0) {
         jn_ret = AbFile__new_1(l_file);
-        jn_flow = 1;
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {

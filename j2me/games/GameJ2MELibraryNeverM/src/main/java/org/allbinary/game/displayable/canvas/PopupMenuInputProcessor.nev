@@ -98,7 +98,7 @@ func PopupMenuInputProcessor__new_4(p_gameKeyEventList: long, p_playerInputId: l
     };
     jn_ret
 };
-func PopupMenuInputProcessor__m_init_1__pO(this: long, p_rectangle: long) -> long {
+func PopupMenuInputProcessor__m_init_1__pO__xRectangle(this: long, p_rectangle: long) -> long {
     var l_rectangle = 0L;
     l_rectangle = p_rectangle;
     PopupMenuInputProcessor__uset_rectangle(this, l_rectangle);
@@ -149,7 +149,7 @@ func PopupMenuInputProcessor__m_processInputList_0(this: long) -> long {
     var l_key = 0L;
     var l_gameKeyEvent = 0L;
     var l_index = 0L;
-    var jfirst_N82909 = false;
+    var jfirst_N90725 = false;
     var l_e = 0L;
     var jn_t0 = 0L;
     var jn_t1 = 0L;
@@ -180,13 +180,13 @@ func PopupMenuInputProcessor__m_processInputList_0(this: long) -> long {
             l_key = 0L;
             l_gameKeyEvent = 0L;
             l_index = 0L;
-            jfirst_N82909 = true;
+            jfirst_N90725 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N82909)) {
+                if ((!jfirst_N90725)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N82909 = false;
+                jfirst_N90725 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
@@ -240,11 +240,11 @@ func PopupMenuInputProcessor__m_processInputList_0(this: long) -> long {
         if (jn_flow == 0) {
             if (((l_size > 0L) || (l_motionInputsIndex >= 0L))) {
                 jn_ret = 1L;
-                jn_flow = 1;
+                jn_flow = (jexc != 0L ? 2 : 1);
                 0
             } else {
                 jn_ret = (-1L);
-                jn_flow = 1;
+                jn_flow = (jexc != 0L ? 2 : 1);
                 0
             };
             0
@@ -337,7 +337,7 @@ func PopupMenuInputProcessor__m_processMotionInputs_0(this: long) -> long {
     };
     jn_ret
 };
-func PopupMenuInputProcessor__m_processMotionInput_1__pO(this: long, p_motionGestureEvent: long) -> long {
+func PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent(this: long, p_motionGestureEvent: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_motionGestureEvent = 0L;

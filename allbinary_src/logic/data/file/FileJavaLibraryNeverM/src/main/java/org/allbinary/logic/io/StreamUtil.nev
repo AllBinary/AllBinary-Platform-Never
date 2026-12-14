@@ -86,7 +86,7 @@ func StreamUtil__new_0() -> long {
     };
     jn_ret
 };
-func StreamUtil__m_get_3__pOOA(this: long, p_inputStream: long, p_outputStream: long, p_buffer: long) -> long {
+func StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA(this: long, p_inputStream: long, p_outputStream: long, p_buffer: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_inputStream = 0L;
@@ -98,7 +98,7 @@ func StreamUtil__m_get_3__pOOA(this: long, p_inputStream: long, p_outputStream: 
     l_buffer = p_buffer;
     l_len = 0L;
     while (jn_flow == 0 && (1L != 0L)) {
-        l_len = jm_read_3__hAII(l_inputStream, l_buffer, 0L, jr_alen(l_buffer));
+        l_len = jm_read_3__hAII__xbyteA_int_int(l_inputStream, l_buffer, 0L, jr_alen(l_buffer));
         if ((jexc != 0L)) {
             jn_flow = 2;
             0
@@ -113,7 +113,7 @@ func StreamUtil__m_get_3__pOOA(this: long, p_inputStream: long, p_outputStream: 
             0
         };
         if (jn_flow == 0) {
-            jm_write_3__hAII(l_outputStream, l_buffer, 0L, l_len);
+            jm_write_3__hAII__xbyteA_int_int(l_outputStream, l_buffer, 0L, l_len);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -138,7 +138,7 @@ func StreamUtil__m_get_3__pOOA(this: long, p_inputStream: long, p_outputStream: 
     };
     jn_ret
 };
-func StreamUtil__m_getByteArray_3__pOOA(this: long, p_inputStream: long, p_outputStream2: long, p_byteArray: long) -> long {
+func StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA(this: long, p_inputStream: long, p_outputStream2: long, p_byteArray: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_inputStream = 0L;
@@ -146,20 +146,20 @@ func StreamUtil__m_getByteArray_3__pOOA(this: long, p_inputStream: long, p_outpu
     var l_byteArray = 0L;
     var l_outputStream = 0L;
     var l_e = 0L;
-    var jsave_N69233 = 0L;
+    var jsave_N68212 = 0L;
     l_inputStream = p_inputStream;
     l_outputStream2 = p_outputStream2;
     l_byteArray = p_byteArray;
     l_outputStream = l_outputStream2;
     while (jn_flow == 0) {
-        jm_get_3__hOOA(this, l_inputStream, l_outputStream, l_byteArray);
+        jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(this, l_inputStream, l_outputStream, l_byteArray);
         if ((jexc != 0L)) {
             jn_flow = 2;
             0
         };
         if (jn_flow == 0) {
             jn_ret = jm_toByteArray_0(l_outputStream);
-            jn_flow = 1;
+            jn_flow = (jexc != 0L ? 2 : 1);
             0
         };
         0
@@ -183,7 +183,7 @@ func StreamUtil__m_getByteArray_3__pOOA(this: long, p_inputStream: long, p_outpu
         0
     };
     if (jn_flow == 0) {
-        jsave_N69233 = jexc;
+        jsave_N68212 = jexc;
         jexc = 0L;
         jm_close_1__hO__xByteArrayOutputStream(this, l_outputStream);
         if ((jexc != 0L)) {
@@ -193,7 +193,7 @@ func StreamUtil__m_getByteArray_3__pOOA(this: long, p_inputStream: long, p_outpu
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N69233;
+                jexc = jsave_N68212;
                 0
             };
             0
@@ -215,7 +215,7 @@ func StreamUtil__m_getByteArray_3__pOOA(this: long, p_inputStream: long, p_outpu
     };
     jn_ret
 };
-func StreamUtil__m_close_1__pO(this: long, p_closeable: long) -> long {
+func StreamUtil__m_close_1__pO__xCloseable(this: long, p_closeable: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_closeable = 0L;
@@ -236,7 +236,7 @@ func StreamUtil__m_close_1__pO(this: long, p_closeable: long) -> long {
         };
         if (jn_flow == 0) {
             jn_ret = 1L;
-            jn_flow = 1;
+            jn_flow = (jexc != 0L ? 2 : 1);
             0
         };
         0

@@ -135,7 +135,7 @@ func BasicCrypt__new_1(p_keyAsString: long) -> long {
     };
     jn_ret
 };
-func BasicCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
+func BasicCrypt__m_encrypt_1__pA__xbyteA(this: long, p_array: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_array = 0L;
@@ -144,8 +144,12 @@ func BasicCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
     var jn_t1 = 0L;
     l_array = p_array;
     while (jn_flow == 0) {
-        jn_ret = jm_mutilate_1__hA(this, l_array);
-        jn_flow = 1;
+        jn_ret = jm_mutilate_1__hA__xbyteA(this, l_array);
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {
@@ -182,7 +186,7 @@ func BasicCrypt__m_encrypt_1__pA(this: long, p_array: long) -> long {
     };
     jn_ret
 };
-func BasicCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
+func BasicCrypt__m_decrypt_1__pA__xbyteA(this: long, p_array: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_array = 0L;
@@ -191,8 +195,12 @@ func BasicCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
     var jn_t1 = 0L;
     l_array = p_array;
     while (jn_flow == 0) {
-        jn_ret = jm_mutilate_1__hA(this, l_array);
-        jn_flow = 1;
+        jn_ret = jm_mutilate_1__hA__xbyteA(this, l_array);
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {
@@ -229,23 +237,23 @@ func BasicCrypt__m_decrypt_1__pA(this: long, p_array: long) -> long {
     };
     jn_ret
 };
-func BasicCrypt__m_mutilate_1__pA(this: long, p_array: long) -> long {
+func BasicCrypt__m_mutilate_1__pA__xbyteA(this: long, p_array: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_array = 0L;
     var l_value = 0L;
     var l_index = 0L;
-    var jfirst_N67760 = false;
+    var jfirst_N68177 = false;
     l_array = p_array;
     l_value = 0L;
     l_index = 0L;
-    jfirst_N67760 = true;
+    jfirst_N68177 = true;
     while (jn_flow == 0) {
-        if ((!jfirst_N67760)) {
+        if ((!jfirst_N68177)) {
             l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
             0
         };
-        jfirst_N67760 = false;
+        jfirst_N68177 = false;
         if ((!(l_index < jr_alen(BasicCrypt__uget_key(this))))) {
             jn_flow = 2;
             0
@@ -259,7 +267,7 @@ func BasicCrypt__m_mutilate_1__pA(this: long, p_array: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            l_array = jm_xor_2__hAI(BasicCrypt__uget_byteUtil(this), l_array, l_value);
+            l_array = jm_xor_2__hAI__xbyteA_byte(BasicCrypt__uget_byteUtil(this), l_array, l_value);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0

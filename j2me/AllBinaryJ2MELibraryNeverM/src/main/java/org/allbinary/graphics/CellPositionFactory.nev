@@ -115,9 +115,9 @@ func CellPositionFactory__m_init_2__pII(this: long, p_columns: long, p_rows: lon
     var jn_t1 = 0L;
     var jn_t2 = 0L;
     var l_column = 0L;
-    var jfirst_N68153 = false;
+    var jfirst_N67260 = false;
     var l_row = 0L;
-    var jfirst_N68161 = false;
+    var jfirst_N67268 = false;
     l_columns = p_columns;
     l_rows = p_rows;
     l_commonStrings = CommonStrings__s_getInstance_0();
@@ -193,26 +193,26 @@ func CellPositionFactory__m_init_2__pII(this: long, p_columns: long, p_rows: lon
         CellPositionFactory__uset_columns(this, l_columns);
         CellPositionFactory__uset_rows(this, l_rows);
         l_column = 0L;
-        jfirst_N68153 = true;
+        jfirst_N67260 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N68153)) {
+            if ((!jfirst_N67260)) {
                 l_column = ((((l_column + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N68153 = false;
+            jfirst_N67260 = false;
             if ((!(l_column < l_columns))) {
                 jn_flow = 2;
                 0
             };
             if (jn_flow == 0) {
                 l_row = 0L;
-                jfirst_N68161 = true;
+                jfirst_N67268 = true;
                 while (jn_flow == 0) {
-                    if ((!jfirst_N68161)) {
+                    if ((!jfirst_N67268)) {
                         l_row = ((((l_row + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                         0
                     };
-                    jfirst_N68161 = false;
+                    jfirst_N67268 = false;
                     if ((!(l_row < l_rows))) {
                         jn_flow = 2;
                         0
@@ -283,7 +283,11 @@ func CellPositionFactory__m_getInstanceColRow_2__pII(this: long, p_i_column: lon
     l_i_row = p_i_row;
     while (jn_flow == 0) {
         jn_ret = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this), l_i_column), l_i_row);
-        jn_flow = 1;
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
         0
     };
     if (jn_flow == 0) {

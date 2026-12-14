@@ -288,7 +288,7 @@ func PCClipWavPlayer__m_start2_0(this: long) -> long {
     };
     jn_ret
 };
-func PCClipWavPlayer__m_create_1__pO(this: long, p_audioInputStream: long) -> long {
+func PCClipWavPlayer__m_create_1__pO__xAudioInputStream(this: long, p_audioInputStream: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_audioInputStream = 0L;
@@ -409,7 +409,7 @@ func PCClipWavPlayer__m_getVolume_0(this: long) -> long {
         0
     };
     if (jn_flow == 0) {
-        jn_ret = jd2f(Math__s_pow_2(jd(10.0d), jl2d(jd2f(jd(jn_ddiv(jf(jm_getValue_0(l_masterGainFloatControl)), jf(jd(20.0d))))))));
+        jn_ret = jd2f(Math__s_pow_2(jd(10.0d), jd2f(jd(jn_ddiv(jf(jm_getValue_0(l_masterGainFloatControl)), jf(jd(20.0d)))))));
         jn_flow = 1;
         0
     };
@@ -462,7 +462,7 @@ func PCClipWavPlayer__m_setVolumeF_1__pD(this: long, p_volume: long) -> long {
 func PCClipWavPlayer__m_getDuration_0(this: long) -> long {
     jldiv(jm_getMicrosecondLength_0(PCClipWavPlayer__uget_clip(this)), 1000L)
 };
-func PCClipWavPlayer__m_update_1__pO(this: long, p_event: long) -> long {
+func PCClipWavPlayer__m_update_1__pO__xLineEvent(this: long, p_event: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_event = 0L;
@@ -470,7 +470,7 @@ func PCClipWavPlayer__m_update_1__pO(this: long, p_event: long) -> long {
     var jn_t1 = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N85747 = false;
+    var jfirst_N85264 = false;
     var l_listener = 0L;
     l_event = p_event;
     if (({ jn_t0 = jm_getType_0(l_event); jn_t1 = jgetf_STOP(LineEvent__sget_Type()); jm_equals_1__hU(jn_t0, jn_t1) } != 0L)) {
@@ -482,13 +482,13 @@ func PCClipWavPlayer__m_update_1__pO(this: long, p_event: long) -> long {
         };
         if (jn_flow == 0) {
             l_index = 0L;
-            jfirst_N85747 = true;
+            jfirst_N85264 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N85747)) {
+                if ((!jfirst_N85264)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N85747 = false;
+                jfirst_N85264 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
