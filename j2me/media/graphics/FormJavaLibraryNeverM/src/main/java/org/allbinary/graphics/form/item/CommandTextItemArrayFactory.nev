@@ -88,14 +88,14 @@ func CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: long, p_vector: lo
     var l_isLargeEnoughDisplayForBigMenu = 0L;
     var l_command = 0L;
     var l_index = 0L;
-    var jfirst_N73682 = false;
+    var jfirst_N73899 = false;
     var l_aBoolean = 0L;
     var jn_t0 = 0L;
     var jn_t1 = 0L;
     var l_textItemArray = 0L;
     var l_size2 = 0L;
     var l_index_d1 = 0L;
-    var jfirst_N74217 = false;
+    var jfirst_N74434 = false;
     l_vector = p_vector;
     l_backgroundBasicColor = p_backgroundBasicColor;
     l_foregroundBasicColor = p_foregroundBasicColor;
@@ -106,7 +106,7 @@ func CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: long, p_vector: lo
         0
     };
     if (jn_flow == 0) {
-        l_size = jm_getSize_1__hO(l_vectorUtil, l_vector);
+        l_size = jm_getSize_1__hO__xAny(l_vectorUtil, l_vector);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -150,19 +150,19 @@ func CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: long, p_vector: lo
         };
         l_command = 0L;
         l_index = 0L;
-        jfirst_N73682 = true;
+        jfirst_N73899 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N73682)) {
+            if ((!jfirst_N73899)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N73682 = false;
+            jfirst_N73899 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
             };
             if (jn_flow == 0) {
-                l_command = jm_elementAt_2__hOI(l_vectorUtil, l_vector, l_index);
+                l_command = jm_elementAt_2__hOI__xAny_int(l_vectorUtil, l_vector, l_index);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -171,7 +171,7 @@ func CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: long, p_vector: lo
             };
             if (jn_flow == 0) {
                 if ((jm_getPriority_0(l_command) < l_priorityLimit)) {
-                    l_aBoolean = jm_visit_1__hO(CommandTextItemArrayFactory__uget_visitorInterface(this), l_command);
+                    l_aBoolean = jm_visit_1__hO__xCommand(CommandTextItemArrayFactory__uget_visitorInterface(this), l_command);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -184,7 +184,7 @@ func CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: long, p_vector: lo
                                 0
                             };
                             if (jn_flow == 0) {
-                                jm_add_1__hO(CommandTextItemArrayFactory__uget_list(this), l_textItem);
+                                jm_add_1__hO__xCommandTextItem(CommandTextItemArrayFactory__uget_list(this), l_textItem);
                                 if ((jexc != 0L)) {
                                     jn_flow = 2;
                                     0
@@ -224,13 +224,13 @@ func CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: long, p_vector: lo
     if (jn_flow == 0) {
         l_size2 = jr_alen(l_textItemArray);
         l_index_d1 = 0L;
-        jfirst_N74217 = true;
+        jfirst_N74434 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N74217)) {
+            if ((!jfirst_N74434)) {
                 l_index_d1 = ((((l_index_d1 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N74217 = false;
+            jfirst_N74434 = false;
             if ((!(l_index_d1 < l_size2))) {
                 jn_flow = 2;
                 0

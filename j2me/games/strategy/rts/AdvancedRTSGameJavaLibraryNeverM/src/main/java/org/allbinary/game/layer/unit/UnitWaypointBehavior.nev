@@ -270,7 +270,7 @@ func UnitWaypointBehavior__m_onWaypointEvent_1__pO(this: long, p_event: long) ->
     };
     if (jn_flow == 0) {
         if ((jm_isSelected_0(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) != 0L)) {
-            jm_addWaypointFromUser_1__hO(this, l_advancedRTSGameLayer);
+            jm_addWaypointFromUser_1__hO__xAdvancedRTSGameLayer(this, l_advancedRTSGameLayer);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -278,7 +278,7 @@ func UnitWaypointBehavior__m_onWaypointEvent_1__pO(this: long, p_event: long) ->
             };
             0
         } else if ((jm_shouldAddWaypointFromBuilding_0(l_advancedRTSGameLayer) != 0L)) {
-            jm_addWaypointFromBuilding_1__hO(this, l_advancedRTSGameLayer);
+            jm_addWaypointFromBuilding_1__hO__xAdvancedRTSGameLayer(this, l_advancedRTSGameLayer);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -313,7 +313,7 @@ func UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO(this: long, p_advance
     var jn_t6 = 0L;
     l_advancedRTSGameLayer = p_advancedRTSGameLayer;
     if (((l_advancedRTSGameLayer == jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0())) || (jm_getParentLayer_0(l_advancedRTSGameLayer) == jm_getParentLayer_0(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this))))) {
-        if ((jnot(jm_contains_1__hO(UnitWaypointBehavior__uget_targetList(this), l_advancedRTSGameLayer)) != 0L)) {
+        if ((jnot(jm_contains_1__hO__xAdvancedRTSGameLayer(UnitWaypointBehavior__uget_targetList(this), l_advancedRTSGameLayer)) != 0L)) {
             { jn_t0 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)); jn_t1 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this); jm_addWaypointFromBuilding_2__hOO(jn_t0, jn_t1, l_advancedRTSGameLayer) };
             if ((jexc != 0L)) {
                 jn_ret = 0L;
@@ -333,7 +333,7 @@ func UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO(this: long, p_advance
                 0
             };
             if (jn_flow == 0) {
-                jm_add_1__hO(UnitWaypointBehavior__uget_targetList(this), l_advancedRTSGameLayer);
+                jm_add_1__hO__xAdvancedRTSGameLayer(UnitWaypointBehavior__uget_targetList(this), l_advancedRTSGameLayer);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -380,7 +380,7 @@ func UnitWaypointBehavior__m_insertWaypoint_2__pIO(this: long, p_index: long, p_
     var jn_t8 = 0L;
     l_index = p_index;
     l_rtsLayer = p_rtsLayer;
-    if ((jm_canInsertWaypoint_2__hIO(this, l_index, l_rtsLayer) != 0L)) {
+    if ((jm_canInsertWaypoint_2__hIO__xint_CollidableDestroyableDamageableLayer(this, l_index, l_rtsLayer) != 0L)) {
         { jn_t0 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)); jn_t1 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this); jn_t2 = jm_getName_0(this); jm_insertWaypoint_4__hOIOS(jn_t0, jn_t1, l_index, l_rtsLayer, jn_t2) };
         if ((jexc != 0L)) {
             jn_ret = 0L;
@@ -400,7 +400,7 @@ func UnitWaypointBehavior__m_insertWaypoint_2__pIO(this: long, p_index: long, p_
             0
         };
         if (jn_flow == 0) {
-            jm_addAt_2__hIO(UnitWaypointBehavior__uget_targetList(this), l_index, l_rtsLayer);
+            jm_addAt_2__hIO__xint_CollidableDestroyableDamageableLayer(UnitWaypointBehavior__uget_targetList(this), l_index, l_rtsLayer);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -493,14 +493,14 @@ func UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO(this: long,
     };
     if (jn_flow == 0) {
         if ((l_size > 0L)) {
-            l_geographicMapCellPositionBasicArrayList = jm_getRandom_1__hO(BasicArrayListUtil__s_getInstance_0(), l_pathsList);
+            l_geographicMapCellPositionBasicArrayList = jm_getRandom_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0(), l_pathsList);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
                 0
             };
             if (jn_flow == 0) {
-                jm_setGeographicMapCellHistoryPath_1__hO(this, l_geographicMapCellPositionBasicArrayList);
+                jm_setGeographicMapCellHistoryPath_1__hO__xBasicArrayList(this, l_geographicMapCellPositionBasicArrayList);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -591,7 +591,7 @@ func UnitWaypointBehavior__m_canInsertWaypoint_2__pIO(this: long, p_index: long,
     l_rtsLayer = p_rtsLayer;
     if ((jm_size_0(UnitWaypointBehavior__uget_targetList(this)) > 4L)) {
         0
-    } else if ((jm_contains_1__hO(UnitWaypointBehavior__uget_targetList(this), l_rtsLayer) != 0L)) {
+    } else if ((jm_contains_1__hO__xCollidableDestroyableDamageableLayer(UnitWaypointBehavior__uget_targetList(this), l_rtsLayer) != 0L)) {
         0
     } else {
         jn_ret = 1L;
@@ -638,7 +638,7 @@ func UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO(this: long, p_buildingLa
         0
     };
     if (jn_flow == 0) {
-        if ((jm_contains_1__hO(l_list, l_geographicMapCellPosition) != 0L)) {
+        if ((jm_contains_1__hO__xGeographicMapCellPosition(l_list, l_geographicMapCellPosition) != 0L)) {
             if ((jm_insertWaypoint_2__hIO(this, 0L, UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER(this)) != 0L)) {
                 { jn_t0 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)); jn_t1 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this); jm_moveAwayFromBuilding_1__hO(jn_t0, jn_t1) };
                 if ((jexc != 0L)) {
@@ -647,7 +647,7 @@ func UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO(this: long, p_buildingLa
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setCurrentTargetLayerInterface_1__hO(this, UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER(this));
+                    jm_setCurrentTargetLayerInterface_1__hO__xCollidableDestroyableDamageableLayer(this, UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER(this));
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -656,7 +656,7 @@ func UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO(this: long, p_buildingLa
                     0
                 };
                 if (jn_flow == 0) {
-                    l_pathsList = jm_getMoveOutOfBuildAreaPath_1__hO(l_buildingLayer, l_geographicMapCellPosition);
+                    l_pathsList = jm_getMoveOutOfBuildAreaPath_1__hO__xGeographicMapCellPosition(l_buildingLayer, l_geographicMapCellPosition);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -665,7 +665,7 @@ func UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO(this: long, p_buildingLa
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setClosestGeographicMapCellHistory_1__hO(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this), l_pathsList);
+                    jm_setClosestGeographicMapCellHistory_1__hO__xBasicArrayList(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this), l_pathsList);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;

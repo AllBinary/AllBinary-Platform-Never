@@ -212,7 +212,7 @@ func PickupBehavior__m_doPickupLayer_1__pO(this: long, p_pickupLayerInterface: l
         };
         if (jn_flow == 0) {
             if (((((l_pickedUpLayerType == jgetf_BEAM(l_pickedUpLayerTypeFactory)) || (l_pickedUpLayerType == jgetf_MINE(l_pickedUpLayerTypeFactory))) || (l_pickedUpLayerType == jgetf_PROJECTILE(l_pickedUpLayerTypeFactory))) || (l_pickedUpLayerType == jgetf_ENHANCEMENT(l_pickedUpLayerTypeFactory)))) {
-                jm_add_1__hO(this, l_pickedUpLayerInterfaceFactoryInterface);
+                jm_add_1__hO__xCountedPickedUpLayerInterfaceFactoryInterface(this, l_pickedUpLayerInterfaceFactoryInterface);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -220,7 +220,7 @@ func PickupBehavior__m_doPickupLayer_1__pO(this: long, p_pickupLayerInterface: l
                 0
             } else if ((jm_getPickedUpLayerType_0(l_pickedUpLayerInterfaceFactoryInterface) == jgetf_PART(l_pickedUpLayerTypeFactory))) {
                 l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
-                jm_addPart_1__hO(l_collidableDestroyableDamageableLayer, l_pickedUpLayerInterfaceFactoryInterface);
+                jm_addPart_1__hO__xPickedUpLayerInterfaceFactoryInterface(l_collidableDestroyableDamageableLayer, l_pickedUpLayerInterfaceFactoryInterface);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -230,7 +230,7 @@ func PickupBehavior__m_doPickupLayer_1__pO(this: long, p_pickupLayerInterface: l
                 0
             } else {
                 l_pickupProcessorInterface = l_pickedUpLayerInterfaceFactoryInterface;
-                jm_doPickup_1__hO(this, l_pickupProcessorInterface);
+                jm_doPickup_1__hO__xPickupProcessorInterface(this, l_pickupProcessorInterface);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -305,7 +305,7 @@ func PickupBehavior__m_add_1__pO(this: long, p_countedPickedUpLayerInterfaceFact
         0
     };
     if (jn_flow == 0) {
-        jm_addAt_2__hOI(this, l_countedPickedUpLayerInterfaceFactoryInterface, l_partIndex);
+        jm_addAt_2__hOI__xCountedPickedUpLayerInterfaceFactoryInterface_int(this, l_countedPickedUpLayerInterfaceFactoryInterface, l_partIndex);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -362,9 +362,9 @@ func PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA(this:
     var l_nextCountedLayerInterfaceFactory = 0L;
     var l_countedPickedUpLayerInterfaceFactory = 0L;
     var l_index = 0L;
-    var jfirst_N74677 = false;
+    var jfirst_N74692 = false;
     var l_index2 = 0L;
-    var jfirst_N74775 = false;
+    var jfirst_N74790 = false;
     l_pickedUpLayerTypeArray = p_pickedUpLayerTypeArray;
     l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
     l_partInterfaceArray = jm_getPartInterfaceArray_0(l_collidableDestroyableDamageableLayer);
@@ -378,13 +378,13 @@ func PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA(this:
         l_nextCountedLayerInterfaceFactory = 0L;
         l_countedPickedUpLayerInterfaceFactory = 0L;
         l_index = PickupBehavior__uget_countedIndex(this);
-        jfirst_N74677 = true;
+        jfirst_N74692 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N74677)) {
+            if ((!jfirst_N74692)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N74677 = false;
+            jfirst_N74692 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
@@ -407,9 +407,9 @@ func PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA(this:
             };
             if (jn_flow == 0) {
                 l_index2 = jr_alen(l_pickedUpLayerTypeArray);
-                jfirst_N74775 = true;
+                jfirst_N74790 = true;
                 while (jn_flow == 0) {
-                    jfirst_N74775 = false;
+                    jfirst_N74790 = false;
                     if ((!((l_index2 = (((l_index2 - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
                         jn_flow = 2;
                         0
@@ -473,7 +473,7 @@ func PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI(this: long, 
     var l_size = 0L;
     var l_nextCountedLayerInterfaceFactory = 0L;
     var l_index = 0L;
-    var jfirst_N75310 = false;
+    var jfirst_N75325 = false;
     l_slotIndex = p_slotIndex;
     l_currentSlot = 0L;
     l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface(this);
@@ -487,13 +487,13 @@ func PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI(this: long, 
         l_size = jr_alen(l_partInterfaceArray);
         l_nextCountedLayerInterfaceFactory = 0L;
         l_index = PickupBehavior__uget_countedIndex(this);
-        jfirst_N75310 = true;
+        jfirst_N75325 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N75310)) {
+            if ((!jfirst_N75325)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N75310 = false;
+            jfirst_N75325 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0

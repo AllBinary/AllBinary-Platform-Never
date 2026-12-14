@@ -116,13 +116,13 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
     var jn_t9 = 0L;
     var jn_t10 = 0L;
     var l_e = 0L;
-    var jsave_N72849 = 0L;
+    var jsave_N72892 = 0L;
     var jn_t11 = 0L;
     var jn_t12 = 0L;
     l_abeClientInformation = p_abeClientInformation;
     l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
     while (jn_flow == 0) {
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1L);
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1L);
         if ((jexc != 0L)) {
             jn_flow = 2;
             0
@@ -207,7 +207,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
                     0
                 };
                 if (jn_flow == 0) {
-                    l_recordAsBytes = jm_getRecord_2__hOI(InputPersistance__uget_tsUtil(this), l_recordStore, l_id);
+                    l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(InputPersistance__uget_tsUtil(this), l_recordStore, l_id);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -395,7 +395,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
                                     0
                                 };
                                 if (jn_flow == 0) {
-                                    jm_put_2__hOO(l_hashtable, l_input, l_gameActionInput);
+                                    jm_put_2__hOO__xInput_Input(l_hashtable, l_input, l_gameActionInput);
                                     if ((jexc != 0L)) {
                                         jn_flow = 2;
                                         0
@@ -415,7 +415,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
                             0
                         };
                         if (jn_flow == 0) {
-                            jm_add_1__hO(InputPersistance__uget_valueList(this), l_hashtable);
+                            jm_add_1__hO__xABHashtable(InputPersistance__uget_valueList(this), l_hashtable);
                             if ((jexc != 0L)) {
                                 jn_flow = 2;
                                 0
@@ -470,7 +470,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
         0
     };
     if (jn_flow == 0) {
-        jsave_N72849 = jexc;
+        jsave_N72892 = jexc;
         jexc = 0L;
         if ((l_recordStore != 0L)) {
             { jn_t11 = jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this)); jn_t12 = jgetf_LOAD_ALL(InputPersistance__uget_persistanceStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t11, this, jn_t12) };
@@ -492,7 +492,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N72849;
+                jexc = jsave_N72892;
                 0
             };
             0
@@ -536,13 +536,13 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
     var l_inputObjectArray = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N76155 = false;
+    var jfirst_N76198 = false;
     var l_index2 = 0L;
-    var jfirst_N76292 = false;
+    var jfirst_N76335 = false;
     var l_gameActionInputIdAsString = 0L;
     var l_inputIdAsString = 0L;
     var l_e = 0L;
-    var jsave_N75367 = 0L;
+    var jsave_N75410 = 0L;
     var jn_t4 = 0L;
     var jn_t5 = 0L;
     l_abeClientInformation = p_abeClientInformation;
@@ -555,7 +555,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
             0
         };
         if (jn_flow == 0) {
-            { jn_t2 = jm_toString_0({ jn_t0 = jm_append_1__hS(l_stringBuffer, jgetf_SAVING(InputPersistance__uget_persistanceStrings(this))); jn_t1 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable); jm_append_1__hS(jn_t0, jn_t1) }); jn_t3 = jgetf_SAVE(InputPersistance__uget_commonStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t2, this, jn_t3) };
+            { jn_t2 = jm_toString_0({ jn_t0 = jm_append_1__hS(l_stringBuffer, jgetf_SAVING(InputPersistance__uget_persistanceStrings(this))); jn_t1 = jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable); jm_append_1__hS(jn_t0, jn_t1) }); jn_t3 = jgetf_SAVE(InputPersistance__uget_commonStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t2, this, jn_t3) };
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -563,7 +563,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
             0
         };
         if (jn_flow == 0) {
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1L);
+            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1L);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -607,7 +607,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
             0
         };
         if (jn_flow == 0) {
-            l_inputObjectArray = jm_getKeysAsArray_1__hO(InputPersistance__uget_hashtableUtil(this), l_hashtable);
+            l_inputObjectArray = jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -617,13 +617,13 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
         if (jn_flow == 0) {
             l_size = jr_alen(l_inputObjectArray);
             l_index = 0L;
-            jfirst_N76155 = true;
+            jfirst_N76198 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N76155)) {
+                if ((!jfirst_N76198)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N76155 = false;
+                jfirst_N76198 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
@@ -637,7 +637,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
                     0
                 };
                 if (jn_flow == 0) {
-                    l_list = jm_get_1__hO(l_hashtable, jr_aget(l_inputObjectArray, l_index));
+                    l_list = jm_get_1__hO__xAny(l_hashtable, jr_aget(l_inputObjectArray, l_index));
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -646,13 +646,13 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
                 };
                 if (jn_flow == 0) {
                     l_index2 = 0L;
-                    jfirst_N76292 = true;
+                    jfirst_N76335 = true;
                     while (jn_flow == 0) {
-                        if ((!jfirst_N76292)) {
+                        if ((!jfirst_N76335)) {
                             l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                             0
                         };
-                        jfirst_N76292 = false;
+                        jfirst_N76335 = false;
                         if ((!(l_index2 < jm_size_0(l_list)))) {
                             jn_flow = 2;
                             0
@@ -767,7 +767,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
         0
     };
     if (jn_flow == 0) {
-        jsave_N75367 = jexc;
+        jsave_N75410 = jexc;
         jexc = 0L;
         if ((l_recordStore != 0L)) {
             { jn_t4 = jgetf_CLOSING_RECORDSTORE(InputPersistance__uget_persistanceStrings(this)); jn_t5 = jgetf_SAVE(InputPersistance__uget_commonStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t4, this, jn_t5) };
@@ -789,7 +789,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N75367;
+                jexc = jsave_N75410;
                 0
             };
             0

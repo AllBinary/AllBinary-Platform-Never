@@ -109,8 +109,8 @@ func LayerManagerEventHandler__m_addListener_1__pO(this: long, p_layerManagerEve
     var jn_ret = 0L;
     var l_layerManagerEventListener = 0L;
     l_layerManagerEventListener = p_layerManagerEventListener;
-    if ((jnot(jm_contains_1__hO(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener)) != 0L)) {
-        jm_add_1__hO(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener);
+    if ((jnot(jm_contains_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener)) != 0L)) {
+        jm_add_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list(this), l_layerManagerEventListener);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -155,14 +155,14 @@ func LayerManagerEventHandler__m_removeListener_1__pO(this: long, p_eventListene
     var jn_ret = 0L;
     var l_eventListenerInterface = 0L;
     l_eventListenerInterface = p_eventListenerInterface;
-    jm_remove_1__hO(LayerManagerEventHandler__uget_list(this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(LayerManagerEventHandler__uget_list(this), l_eventListenerInterface);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        BasicEventHandler__m_removeListener_1__hO(this, l_eventListenerInterface);
+        BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -205,7 +205,7 @@ func LayerManagerEventHandler__m_fireEvent_1__pO(this: long, p_eventObject: long
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_onCreateLayerManagerEvent_1__hO(l_layerManagerEventListener, l_eventObject);
+                    jm_onCreateLayerManagerEvent_1__hO__xLayerManagerEvent(l_layerManagerEventListener, l_eventObject);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -253,7 +253,7 @@ func LayerManagerEventHandler__m_fireEvent_1__pO(this: long, p_eventObject: long
         0
     };
     if (jn_flow == 0) {
-        BasicEventHandler__m_fireEvent_1__hO(this, l_eventObject);
+        BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -304,7 +304,7 @@ func LayerManagerEventHandler__m_fireDeleteEvent_1__pO(this: long, p_eventObject
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_onDeleteLayerManagerEvent_1__hO(l_layerManagerEventListener, l_eventObject);
+                    jm_onDeleteLayerManagerEvent_1__hO__xLayerManagerEvent(l_layerManagerEventListener, l_eventObject);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -365,7 +365,7 @@ func LayerManagerEventHandler__m_fireDeleteEvent_1__pO(this: long, p_eventObject
                 };
                 if (jn_flow == 0) {
                     l_layerManagerEventListenerInterface = l_eventListenerInterface;
-                    jm_onDeleteLayerManagerEvent_1__hO(l_layerManagerEventListenerInterface, l_eventObject);
+                    jm_onDeleteLayerManagerEvent_1__hO__xLayerManagerEvent(l_layerManagerEventListenerInterface, l_eventObject);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -432,7 +432,7 @@ func LayerManagerEventHandler__m_process_2__pOO(this: long, p_eventObject: long,
     l_eventObject = p_eventObject;
     l_eventListenerInterface = p_eventListenerInterface;
     l_layerManagerEventListenerInterface = l_eventListenerInterface;
-    jm_onCreateLayerManagerEvent_1__hO(l_layerManagerEventListenerInterface, l_eventObject);
+    jm_onCreateLayerManagerEvent_1__hO__xLayerManagerEvent(l_layerManagerEventListenerInterface, l_eventObject);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;

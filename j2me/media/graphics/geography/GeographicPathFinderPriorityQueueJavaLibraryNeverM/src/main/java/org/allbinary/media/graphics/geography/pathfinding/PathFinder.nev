@@ -281,7 +281,7 @@ func PathFinder__m_searchTotalPath_3__pOOI(this: long, p_startPathFindingNodeLis
     l_endPathFindingNodeList = p_endPathFindingNodeList;
     l_totalPaths = p_totalPaths;
     while (jn_flow == 0) {
-        jn_ret = { jn_t0 = jm_get_1__hI(l_startPathFindingNodeList, 0L); jn_t1 = jm_get_1__hI(l_endPathFindingNodeList, 0L); jm_search_2__hOO(this, jn_t0, jn_t1) };
+        jn_ret = { jn_t0 = jm_get_1__hI(l_startPathFindingNodeList, 0L); jn_t1 = jm_get_1__hI(l_endPathFindingNodeList, 0L); jm_search_2__hOO__xPathFindingNode_PathFindingNode(this, jn_t0, jn_t1) };
         jn_flow = 1;
         0
     };
@@ -347,7 +347,7 @@ func PathFinder__m_searchTotalPathN_4__pOOIO(this: long, p_startPathFindingNodeL
         jsetf_step(l_multipassState, ((((jgetf_step(l_multipassState) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L));
         0
     } else if ((jgetf_step(l_multipassState) == 1L)) {
-        { jn_t0 = jm_get_1__hI(l_startPathFindingNodeList, 0L); jn_t1 = jm_get_1__hI(l_endPathFindingNodeList, 0L); jm_searchStart_3__hOOO(this, jn_t0, jn_t1, l_multipassState) };
+        { jn_t0 = jm_get_1__hI(l_startPathFindingNodeList, 0L); jn_t1 = jm_get_1__hI(l_endPathFindingNodeList, 0L); jm_searchStart_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState(this, jn_t0, jn_t1, l_multipassState) };
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -355,7 +355,7 @@ func PathFinder__m_searchTotalPathN_4__pOOIO(this: long, p_startPathFindingNodeL
         };
         0
     } else if ((jgetf_step(l_multipassState) == 2L)) {
-        jn_ret = { jn_t2 = jm_get_1__hI(l_startPathFindingNodeList, 0L); jn_t3 = jm_get_1__hI(l_endPathFindingNodeList, 0L); jm_searchN_3__hOOO(this, jn_t2, jn_t3, l_multipassState) };
+        jn_ret = { jn_t2 = jm_get_1__hI(l_startPathFindingNodeList, 0L); jn_t3 = jm_get_1__hI(l_endPathFindingNodeList, 0L); jm_searchN_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState(this, jn_t2, jn_t3, l_multipassState) };
         jn_flow = 1;
         0
     };
@@ -393,7 +393,7 @@ func PathFinder__m_search_2__pOO(this: long, p_startPathFindingNode: long, p_end
         0
     };
     if (jn_flow == 0) {
-        jm_add_1__hO(l_pathList, l_list);
+        jm_add_1__hO__xBasicArrayList(l_pathList, l_list);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -469,7 +469,7 @@ func PathFinder__m_searchN_3__pOOO(this: long, p_startPathFindingNode: long, p_e
         0
     };
     if (jn_flow == 0) {
-        jm_add_1__hO(l_pathList, l_list);
+        jm_add_1__hO__xBasicArrayList(l_pathList, l_list);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -660,7 +660,7 @@ func PathFinder__m_findPath_2__pOO(this: long, p_start: long, p_target: long) ->
         0
     };
     if (jn_flow == 0) {
-        jm_add_1__hO(PathFinder__uget_openPriorityQueue(this), l_startNode);
+        jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_startNode);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -714,7 +714,7 @@ func PathFinder__m_findPath_2__pOO(this: long, p_start: long, p_target: long) ->
                 0
             };
             if (jn_flow == 0) {
-                jm_add_1__hO(PathFinder__uget_closedSet(this), l_current);
+                jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet(this), l_current);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -722,8 +722,8 @@ func PathFinder__m_findPath_2__pOO(this: long, p_start: long, p_target: long) ->
                 0
             };
             if (jn_flow == 0) {
-                if ((jm_equals_1__hO(l_current, l_targetNode) != 0L)) {
-                    jn_ret = jm_extractPath_2__hOO(this, l_start, l_current);
+                if ((jm_equals_1__hO__xPathFindingNodeCost(l_current, l_targetNode) != 0L)) {
+                    jn_ret = jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost(this, l_start, l_current);
                     jn_flow = 1;
                     0
                 };
@@ -766,7 +766,7 @@ func PathFinder__m_findPath_2__pOO(this: long, p_start: long, p_target: long) ->
                                         0
                                     };
                                     if (jn_flow == 0) {
-                                        if ((jm_contains_1__hO(PathFinder__uget_closedSet(this), l_neighbor) != 0L)) {
+                                        if ((jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet(this), l_neighbor) != 0L)) {
                                             jn_flow = 3;
                                             0
                                         };
@@ -775,12 +775,12 @@ func PathFinder__m_findPath_2__pOO(this: long, p_start: long, p_target: long) ->
                                     if (jn_flow == 0) {
                                         l_neighborInfo = jgetf_pathFindingNodeCostInfoP(l_neighbor);
                                         l_calculatedCost = { jn_t12 = { jn_t10 = jgetf_costToEndP(l_neighborInfo); jn_t11 = jgetf_costFromStartP(l_neighborInfo); jladd(jn_t10, jn_t11) }; jn_t13 = jgetf_totalCostP(jgetf_pathFindingNodeCostInfoP(l_current)); jladd(jn_t12, jn_t13) };
-                                        if (((l_calculatedCost < jgetf_totalCostP(l_neighborInfo)) || (jnot(jm_contains_1__hO(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L))) {
+                                        if (((l_calculatedCost < jgetf_totalCostP(l_neighborInfo)) || (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L))) {
                                             jsetf_totalCostP(l_neighborInfo, l_calculatedCost);
                                             jsetf_parent(l_neighbor, l_current);
-                                            if ((jnot(jm_contains_1__hO(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L)) {
+                                            if ((jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L)) {
                                                 if (({ jn_t14 = jgetf_geographicMapCellPosition(l_current); jn_t15 = jgetf_geographicMapCellPosition(l_neighbor); jm_isOfFourDirections_2__hUU(l_geographicMapInterface, jn_t14, jn_t15) } != 0L)) {
-                                                    jm_add_1__hO(PathFinder__uget_openPriorityQueue(this), l_neighbor);
+                                                    jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_neighbor);
                                                     if ((jexc != 0L)) {
                                                         jn_flow = 2;
                                                         0
@@ -1010,7 +1010,7 @@ func PathFinder__m_findPathStart_3__pOOO(this: long, p_start: long, p_target: lo
         0
     };
     if (jn_flow == 0) {
-        jm_add_1__hO(PathFinder__uget_openPriorityQueue(this), l_startNode);
+        jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_startNode);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1103,7 +1103,7 @@ func PathFinder__m_findPathEnd_3__pOOO(this: long, p_start: long, p_target: long
                 0
             };
             if (jn_flow == 0) {
-                jm_add_1__hO(PathFinder__uget_closedSet(this), l_current);
+                jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet(this), l_current);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -1111,8 +1111,8 @@ func PathFinder__m_findPathEnd_3__pOOO(this: long, p_start: long, p_target: long
                 0
             };
             if (jn_flow == 0) {
-                if ((jm_equals_1__hO(l_current, l_targetNode) != 0L)) {
-                    jn_ret = jm_extractPath_2__hOO(this, l_start, l_current);
+                if ((jm_equals_1__hO__xPathFindingNodeCost(l_current, l_targetNode) != 0L)) {
+                    jn_ret = jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost(this, l_start, l_current);
                     jn_flow = 1;
                     0
                 };
@@ -1155,7 +1155,7 @@ func PathFinder__m_findPathEnd_3__pOOO(this: long, p_start: long, p_target: long
                                         0
                                     };
                                     if (jn_flow == 0) {
-                                        if ((jm_contains_1__hO(PathFinder__uget_closedSet(this), l_neighbor) != 0L)) {
+                                        if ((jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet(this), l_neighbor) != 0L)) {
                                             jn_flow = 3;
                                             0
                                         };
@@ -1164,12 +1164,12 @@ func PathFinder__m_findPathEnd_3__pOOO(this: long, p_start: long, p_target: long
                                     if (jn_flow == 0) {
                                         l_neighborInfo = jgetf_pathFindingNodeCostInfoP(l_neighbor);
                                         l_calculatedCost = { jn_t6 = { jn_t4 = jgetf_costToEndP(l_neighborInfo); jn_t5 = jgetf_costFromStartP(l_neighborInfo); jladd(jn_t4, jn_t5) }; jn_t7 = jgetf_totalCostP(jgetf_pathFindingNodeCostInfoP(l_current)); jladd(jn_t6, jn_t7) };
-                                        if (((l_calculatedCost < jgetf_totalCostP(l_neighborInfo)) || (jnot(jm_contains_1__hO(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L))) {
+                                        if (((l_calculatedCost < jgetf_totalCostP(l_neighborInfo)) || (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L))) {
                                             jsetf_totalCostP(l_neighborInfo, l_calculatedCost);
                                             jsetf_parent(l_neighbor, l_current);
-                                            if ((jnot(jm_contains_1__hO(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L)) {
+                                            if ((jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_neighbor)) != 0L)) {
                                                 if (({ jn_t8 = jgetf_geographicMapCellPosition(l_current); jn_t9 = jgetf_geographicMapCellPosition(l_neighbor); jm_isOfFourDirections_2__hUU(l_geographicMapInterface, jn_t8, jn_t9) } != 0L)) {
-                                                    jm_add_1__hO(PathFinder__uget_openPriorityQueue(this), l_neighbor);
+                                                    jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue(this), l_neighbor);
                                                     if ((jexc != 0L)) {
                                                         jn_flow = 2;
                                                         0
@@ -1294,7 +1294,7 @@ func PathFinder__m_extractPath_2__pOO(this: long, p_start: long, p_current: long
         0
     };
     if (jn_flow == 0) {
-        jm_add_1__hO(l_path, l_start);
+        jm_add_1__hO__xGeographicMapCellPosition(l_path, l_start);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1303,7 +1303,7 @@ func PathFinder__m_extractPath_2__pOO(this: long, p_start: long, p_current: long
         0
     };
     if (jn_flow == 0) {
-        jm_reverse_1__hO(PathFinder__uget_basicArrayListUtil(this), l_path);
+        jm_reverse_1__hO__xBasicArrayList(PathFinder__uget_basicArrayListUtil(this), l_path);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;

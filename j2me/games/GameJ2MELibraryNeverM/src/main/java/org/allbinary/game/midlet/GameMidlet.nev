@@ -1114,7 +1114,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
             l_gameCanvasRunnableInterface = l_allbinaryGameCanvasRunnableInterface;
             if ((l_command == jgetf_SHOW_GAME_CANVAS(l_gameCommandsFactory))) {
                 if (((jm_getCurrent_0(jm_getDisplay_0(this)) != l_gameCanvasRunnableInterface) && (jm_getType_0(l_allbinaryGameCanvasRunnableInterface) != jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())))) {
-                    jm_setDisplay_1__hO(this, l_gameCanvasRunnableInterface);
+                    jm_setDisplay_1__hO__xDisplayable(this, l_gameCanvasRunnableInterface);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1138,7 +1138,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setDisplay_1__hO(this, l_gameCanvasRunnableInterface);
+                    jm_setDisplay_1__hO__xDisplayable(this, l_gameCanvasRunnableInterface);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1164,7 +1164,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    { jn_t6 = GameMidletEventHandler__s_getInstance_0(); jn_t7 = DemoGameMidletEvent__new_2(this, jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0())); jm_fireEvent_1__hO(jn_t6, jn_t7) };
+                    { jn_t6 = GameMidletEventHandler__s_getInstance_0(); jn_t7 = DemoGameMidletEvent__new_2(this, jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0())); jm_fireEvent_1__hO__xDemoGameMidletEvent(jn_t6, jn_t7) };
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1248,8 +1248,8 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    if (((jm_size_0(l_list) > 0L) && (jnot(jm_isPurchased_1__hO(l_inApplicationPurchaseFactory, l_lockableFeature)) != 0L))) {
-                        jm_purchase_1__hO(l_inApplicationPurchaseFactory, l_lockableFeature);
+                    if (((jm_size_0(l_list) > 0L) && (jnot(jm_isPurchased_1__hO__xLockableFeature(l_inApplicationPurchaseFactory, l_lockableFeature)) != 0L))) {
+                        jm_purchase_1__hO__xLockableFeature(l_inApplicationPurchaseFactory, l_lockableFeature);
                         if ((jexc != 0L)) {
                             jn_flow = 2;
                             0
@@ -1325,7 +1325,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setDisplay_1__hO(this, l_displayable);
+                    jm_setDisplay_1__hO__xDisplayable(this, l_displayable);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1349,7 +1349,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setDisplay_1__hO(this, l_displayable);
+                    jm_setDisplay_1__hO__xDisplayable(this, l_displayable);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1424,7 +1424,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
             } else if ((l_command == jgetf_DEFAULT_OPTIONS(l_gameCommandsFactory))) {
                 l_tempDisplayable = l_displayable;
                 if ({ jn_t25 = jclass(l_tempDisplayable); jn_t26 = jcid_GameOptionsForm; jisa(jn_t25, jn_t26) }) {
-                    jm_setDefault_1__hO(GameFeatureFormUtil__s_getInstance_0(), l_tempDisplayable);
+                    jm_setDefault_1__hO__xCommandForm(GameFeatureFormUtil__s_getInstance_0(), l_tempDisplayable);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1452,11 +1452,11 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 0
-            } else if ((jm_isHighScoreCommand_1__hO(HighScoreCommandsFactory__s_getInstance_0(), l_command) != 0L)) {
+            } else if ((jm_isHighScoreCommand_1__hO__xCommand(HighScoreCommandsFactory__s_getInstance_0(), l_command) != 0L)) {
                 l_tempDisplayable_d2 = l_displayable;
                 if ({ jn_t31 = jclass(l_tempDisplayable_d2); jn_t32 = jcid_HighScoresCanvas; jisa(jn_t31, jn_t32) }) {
                     l_highScoresCanvas = l_tempDisplayable_d2;
-                    jm_updateCommand_1__hO(l_highScoresCanvas, l_command);
+                    jm_updateCommand_1__hO__xCommand(l_highScoresCanvas, l_command);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1572,7 +1572,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setItemStateListener_1__hO(l_inGameOptionsForm, l_allbinaryGameCanvasRunnableInterface);
+                    jm_setItemStateListener_1__hO__xGameCanvasRunnableInterface(l_inGameOptionsForm, l_allbinaryGameCanvasRunnableInterface);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1595,7 +1595,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_setDefault_1__hO(GameFeatureFormUtil__s_getInstance_0(), l_inGameOptionsForm_d1);
+                    jm_setDefault_1__hO__xInGameOptionsForm(GameFeatureFormUtil__s_getInstance_0(), l_inGameOptionsForm_d1);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -1786,7 +1786,7 @@ func GameMidlet__m_commandAction_2__pOO(this: long, p_command: long, p_displayab
                             0
                         };
                         if (jn_flow == 0) {
-                            jm_setLoadGameForm_1__hO(this, { jn_t55 = jr_str((jls_0d0fd88cabd7755b != 0L ? jls_0d0fd88cabd7755b : (jls_0d0fd88cabd7755b = jr_lit("Load Game")))); jn_t56 = jm_getBackgroundBasicColor_0(l_layerManager_d1); jn_t57 = jm_getForegroundBasicColor_0(l_layerManager_d1); LoadGameForm__new_4(this, jn_t55, jn_t56, jn_t57) });
+                            jm_setLoadGameForm_1__hO__xLoadGameForm(this, { jn_t55 = jr_str((jls_0d0fd88cabd7755b != 0L ? jls_0d0fd88cabd7755b : (jls_0d0fd88cabd7755b = jr_lit("Load Game")))); jn_t56 = jm_getBackgroundBasicColor_0(l_layerManager_d1); jn_t57 = jm_getForegroundBasicColor_0(l_layerManager_d1); LoadGameForm__new_4(this, jn_t55, jn_t56, jn_t57) });
                             if ((jexc != 0L)) {
                                 jn_flow = 2;
                                 0
@@ -2585,14 +2585,14 @@ func GameMidlet__m_getCurrentStateHashtable_0(this: long) -> long {
             };
             if (jn_flow == 0) {
                 l_key = 0L;
-                while (jn_flow == 0 && (jm_hasMoreElements_1__hO(GameMidlet__uget_enumerationUtil(this), l_enumeration) != 0L)) {
-                    l_key = jm_nextElement_1__hO(GameMidlet__uget_enumerationUtil(this), l_enumeration);
+                while (jn_flow == 0 && (jm_hasMoreElements_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil(this), l_enumeration) != 0L)) {
+                    l_key = jm_nextElement_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil(this), l_enumeration);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
                     };
                     if (jn_flow == 0) {
-                        jm_put_2__hOU(l_hashtable, l_key, jm_get_1__hO(l_currentHashtable, l_key));
+                        jm_put_2__hOU(l_hashtable, l_key, jm_get_1__hO__xAny(l_currentHashtable, l_key));
                         if ((jexc != 0L)) {
                             jn_flow = 2;
                             0

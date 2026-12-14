@@ -127,18 +127,18 @@ func OpenGLImageCache__m_update_1__pO(this: long, p_gl: long) -> long {
     var jn_ret = 0L;
     var l_gl = 0L;
     var l_index = 0L;
-    var jfirst_N77471 = false;
+    var jfirst_N77576 = false;
     var l_openGLESImage = 0L;
     l_gl = p_gl;
     OpenGLImageCache__uset_gl(this, l_gl);
     l_index = ((((jm_size_0(OpenGLImageCache__uget_list(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-    jfirst_N77471 = true;
+    jfirst_N77576 = true;
     while (jn_flow == 0) {
-        if ((!jfirst_N77471)) {
+        if ((!jfirst_N77576)) {
             l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
             0
         };
-        jfirst_N77471 = false;
+        jfirst_N77576 = false;
         if ((!(l_index >= 0L))) {
             jn_flow = 2;
             0
@@ -153,7 +153,7 @@ func OpenGLImageCache__m_update_1__pO(this: long, p_gl: long) -> long {
         };
         if (jn_flow == 0) {
             if ((l_openGLESImage != OpenGLESImage__sget_NULL_OPENGL_IMAGE())) {
-                jm_set_1__hO(l_openGLESImage, l_gl);
+                jm_set_1__hO__xGL10(l_openGLESImage, l_gl);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -210,7 +210,7 @@ func OpenGLImageCache__m_createImage_3__pSII(this: long, p_caller: long, p_width
         0
     };
     if (jn_flow == 0) {
-        l_image = jm_encapsulate_1__hO(OpenGLImageCache__uget_preResourceImageUtil(this), l_image2);
+        l_image = jm_encapsulate_1__hO__xImage(OpenGLImageCache__uget_preResourceImageUtil(this), l_image2);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -220,7 +220,7 @@ func OpenGLImageCache__m_createImage_3__pSII(this: long, p_caller: long, p_width
     };
     if (jn_flow == 0) {
         if ((l_image != NullImage__sget_NULL_IMAGE())) {
-            jm_add_1__hO(OpenGLImageCache__uget_list(this), l_image);
+            jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -246,14 +246,14 @@ func OpenGLImageCache__m_createImageFromInputStream_2__pOO(this: long, p_key: lo
     var l_image = 0L;
     l_key = p_key;
     l_inputStream = p_inputStream;
-    l_cachedImage = jm_getWithKey_1__hO(OpenGLImageCache__uget_imageCache(this), l_key);
+    l_cachedImage = jm_getWithKey_1__hO__xAny(OpenGLImageCache__uget_imageCache(this), l_key);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        l_image = jm_encapsulate_1__hO(OpenGLImageCache__uget_preResourceImageUtil(this), l_cachedImage);
+        l_image = jm_encapsulate_1__hO__xImage(OpenGLImageCache__uget_preResourceImageUtil(this), l_cachedImage);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -263,7 +263,7 @@ func OpenGLImageCache__m_createImageFromInputStream_2__pOO(this: long, p_key: lo
     };
     if (jn_flow == 0) {
         if ((l_image != NullImage__sget_NULL_IMAGE())) {
-            jm_add_1__hO(OpenGLImageCache__uget_list(this), l_image);
+            jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -293,7 +293,7 @@ func OpenGLImageCache__m_init_1__pO(this: long, p_image: long) -> long {
     var jn_t2 = 0L;
     l_image = p_image;
     while (jn_flow == 0) {
-        if ((jm_contains_1__hO(OpenGLImageCache__uget_list(this), l_image) != 0L)) {
+        if ((jm_contains_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image) != 0L)) {
             jthrow(RuntimeException__new_0());
             if ((jexc != 0L)) {
                 jn_flow = 2;
@@ -302,7 +302,7 @@ func OpenGLImageCache__m_init_1__pO(this: long, p_image: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            jm_add_1__hO(OpenGLImageCache__uget_list(this), l_image);
+            jm_add_1__hO__xImage(OpenGLImageCache__uget_list(this), l_image);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -310,7 +310,7 @@ func OpenGLImageCache__m_init_1__pO(this: long, p_image: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            jm_add_1__hO(OpenGLImageCache__uget_renderer(this), l_image);
+            jm_add_1__hO__xImage(OpenGLImageCache__uget_renderer(this), l_image);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0

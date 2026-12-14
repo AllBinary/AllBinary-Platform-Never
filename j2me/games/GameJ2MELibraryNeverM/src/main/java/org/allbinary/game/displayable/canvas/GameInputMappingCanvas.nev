@@ -278,7 +278,7 @@ func GameInputMappingCanvas__m_initCommands_1__pO(this: long, p_cmdListener: lon
         0
     };
     if (jn_flow == 0) {
-        jm_setCommandListener_1__hO(this, l_cmdListener);
+        jm_setCommandListener_1__hO__xCommandListener(this, l_cmdListener);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -419,7 +419,7 @@ func GameInputMappingCanvas__m_addGameKey_2__pIZ(this: long, p_keyCode: long, p_
             0
         };
         if (jn_flow == 0) {
-            jm_processInputMapping_2__hOO(this, l_gameKey, l_input);
+            jm_processInputMapping_2__hOO__xGameKey_Input(this, l_gameKey, l_input);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -489,7 +489,7 @@ func GameInputMappingCanvas__m_processInputMapping_2__pOO(this: long, p_gameKey:
         0
     };
     if (jn_flow == 0) {
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(this), l_gameKey));
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGameKey(GameInputMappingCanvas__uget_stringUtil(this), l_gameKey));
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -507,7 +507,7 @@ func GameInputMappingCanvas__m_processInputMapping_2__pOO(this: long, p_gameKey:
         0
     };
     if (jn_flow == 0) {
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(this), l_input));
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(GameInputMappingCanvas__uget_stringUtil(this), l_input));
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -526,7 +526,7 @@ func GameInputMappingCanvas__m_processInputMapping_2__pOO(this: long, p_gameKey:
     };
     if (jn_flow == 0) {
         if ((GameInputMappingCanvas__uget_selectedGameKey(this) != GameInputMappingCanvas__uget_NONE(this))) {
-            jm_gameActionCrud_2__hOO(this, l_gameKey, l_input);
+            jm_gameActionCrud_2__hOO__xGameKey_Input(this, l_gameKey, l_input);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -534,7 +534,7 @@ func GameInputMappingCanvas__m_processInputMapping_2__pOO(this: long, p_gameKey:
             };
             0
         } else {
-            jm_setSelectedAction_1__hO(this, l_gameKey);
+            jm_setSelectedAction_1__hO__xGameKey(this, l_gameKey);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -566,7 +566,7 @@ func GameInputMappingCanvas__m_setSelectedAction_1__pO(this: long, p_gameKey: lo
     var jn_t8 = 0L;
     var jn_t9 = 0L;
     l_gameKey = p_gameKey;
-    { jn_t4 = GameInputMappingCanvas__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_b4ee6687ed8a5779 != 0L ? jls_b4ee6687ed8a5779 : (jls_b4ee6687ed8a5779 = jr_lit("Selected GameKey: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(this), l_gameKey); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_175b7961e0b07356 != 0L ? jls_175b7961e0b07356 : (jls_175b7961e0b07356 = jr_lit("setSelectedAction")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    { jn_t4 = GameInputMappingCanvas__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_b4ee6687ed8a5779 != 0L ? jls_b4ee6687ed8a5779 : (jls_b4ee6687ed8a5779 = jr_lit("Selected GameKey: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO__xGameKey(GameInputMappingCanvas__uget_stringUtil(this), l_gameKey); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_175b7961e0b07356 != 0L ? jls_175b7961e0b07356 : (jls_175b7961e0b07356 = jr_lit("setSelectedAction")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -688,7 +688,7 @@ func GameInputMappingCanvas__m_gameActionCrud_2__pOO(this: long, p_gameKey: long
                 0
             };
             if (jn_flow == 0) {
-                l_isInputAlreadyMappedToSelectedAction = jm_contains_1__hO(l_list, l_input);
+                l_isInputAlreadyMappedToSelectedAction = jm_contains_1__hO__xInput(l_list, l_input);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -698,7 +698,7 @@ func GameInputMappingCanvas__m_gameActionCrud_2__pOO(this: long, p_gameKey: long
             };
             if (jn_flow == 0) {
                 if ((l_isInputAlreadyMappedToSelectedAction != 0L)) {
-                    { jn_t13 = GameInputMappingCanvas__uget_logUtil(this); jn_t14 = jm_toString_0({ jn_t11 = { jn_t9 = StringMaker__new_0(); jn_t10 = jr_str((jls_7343168d81dd0a41 != 0L ? jls_7343168d81dd0a41 : (jls_7343168d81dd0a41 = jr_lit("Already Mapped Input: ")))); jm_append_1__hS(jn_t9, jn_t10) }; jn_t12 = jm_toString_1__hO(GameInputMappingCanvas__uget_stringUtil(this), l_input); jm_append_1__hS(jn_t11, jn_t12) }); jn_t15 = jr_str((jls_314533192de6e409 != 0L ? jls_314533192de6e409 : (jls_314533192de6e409 = jr_lit("gameActionCrud")))); jm_putF_3__hSOS(jn_t13, jn_t14, this, jn_t15) };
+                    { jn_t13 = GameInputMappingCanvas__uget_logUtil(this); jn_t14 = jm_toString_0({ jn_t11 = { jn_t9 = StringMaker__new_0(); jn_t10 = jr_str((jls_7343168d81dd0a41 != 0L ? jls_7343168d81dd0a41 : (jls_7343168d81dd0a41 = jr_lit("Already Mapped Input: ")))); jm_append_1__hS(jn_t9, jn_t10) }; jn_t12 = jm_toString_1__hO__xInput(GameInputMappingCanvas__uget_stringUtil(this), l_input); jm_append_1__hS(jn_t11, jn_t12) }); jn_t15 = jr_str((jls_314533192de6e409 != 0L ? jls_314533192de6e409 : (jls_314533192de6e409 = jr_lit("gameActionCrud")))); jm_putF_3__hSOS(jn_t13, jn_t14, this, jn_t15) };
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -725,7 +725,7 @@ func GameInputMappingCanvas__m_gameActionCrud_2__pOO(this: long, p_gameKey: long
                     };
                     0
                 } else {
-                    jm_addNewMapping_2__hOO(this, l_gameKey, l_input);
+                    jm_addNewMapping_2__hOO__xGameKey_Input(this, l_gameKey, l_input);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -736,7 +736,7 @@ func GameInputMappingCanvas__m_gameActionCrud_2__pOO(this: long, p_gameKey: long
                 0
             };
             0
-        } else if ((jm_isDelete_1__hO(GameInputMappingCanvas__uget_inputMapping(this), l_input) != 0L)) {
+        } else if ((jm_isDelete_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(this), l_input) != 0L)) {
             jm_deleteCurrentMapping_0(this);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
@@ -745,7 +745,7 @@ func GameInputMappingCanvas__m_gameActionCrud_2__pOO(this: long, p_gameKey: long
             };
             0
         } else {
-            jm_setSelectedAction_1__hO(this, l_gameKey);
+            jm_setSelectedAction_1__hO__xGameKey(this, l_gameKey);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -792,7 +792,7 @@ func GameInputMappingCanvas__m_addNewMapping_2__pOO(this: long, p_gameKey: long,
         0
     };
     if (jn_flow == 0) {
-        l_isInputAlreadyMapped = jm_isMapped_1__hO(jm_getInputMapping_0(GameInputMappingCanvas__uget_inputMapping(this)), l_input);
+        l_isInputAlreadyMapped = jm_isMapped_1__hO__xInput(jm_getInputMapping_0(GameInputMappingCanvas__uget_inputMapping(this)), l_input);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -801,7 +801,7 @@ func GameInputMappingCanvas__m_addNewMapping_2__pOO(this: long, p_gameKey: long,
         0
     };
     if (jn_flow == 0) {
-        if (((jnot(l_isInputAlreadyMapped) != 0L) && (jnot(jm_isSystemInput_1__hO(GameInputMappingCanvas__uget_inputMapping(this), l_input)) != 0L))) {
+        if (((jnot(l_isInputAlreadyMapped) != 0L) && (jnot(jm_isSystemInput_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping(this), l_input)) != 0L))) {
             l_stringBuffer = StringMaker__new_0();
             if ((jexc != 0L)) {
                 jn_ret = 0L;
@@ -881,7 +881,7 @@ func GameInputMappingCanvas__m_addNewMapping_2__pOO(this: long, p_gameKey: long,
                 0
             };
             if (jn_flow == 0) {
-                jm_setSelectedAction_1__hO(this, l_gameKey);
+                jm_setSelectedAction_1__hO__xGameKey(this, l_gameKey);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -1109,14 +1109,14 @@ func GameInputMappingCanvas__m_paint_1__pO(this: long, p_graphics: long) -> long
     var jn_ret = 0L;
     var l_graphics = 0L;
     l_graphics = p_graphics;
-    jm_paint_1__hO(GameInputMappingCanvas__uget_colorFillPaintable(this), l_graphics);
+    jm_paint_1__hO__xGraphics(GameInputMappingCanvas__uget_colorFillPaintable(this), l_graphics);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        jm_paint_1__hO(GameInputMappingCanvas__uget_helpPaintable(this), l_graphics);
+        jm_paint_1__hO__xGraphics(GameInputMappingCanvas__uget_helpPaintable(this), l_graphics);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1125,7 +1125,7 @@ func GameInputMappingCanvas__m_paint_1__pO(this: long, p_graphics: long) -> long
         0
     };
     if (jn_flow == 0) {
-        jm_paint_1__hO(GameInputMappingCanvas__uget_paintable(this), l_graphics);
+        jm_paint_1__hO__xGraphics(GameInputMappingCanvas__uget_paintable(this), l_graphics);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1134,7 +1134,7 @@ func GameInputMappingCanvas__m_paint_1__pO(this: long, p_graphics: long) -> long
         0
     };
     if (jn_flow == 0) {
-        GameCommandCanvas__m_paint_1__hO(this, l_graphics);
+        GameCommandCanvas__m_paint_1__hO__xGraphics(this, l_graphics);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;

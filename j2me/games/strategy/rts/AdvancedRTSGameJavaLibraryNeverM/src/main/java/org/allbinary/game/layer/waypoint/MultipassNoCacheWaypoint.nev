@@ -81,7 +81,7 @@ func MultipassNoCacheWaypoint__m_setAllBinaryGameLayerManager_1__pO(this: long, 
     var jn_ret = 0L;
     var l_allBinaryGameLayerManager = 0L;
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
-    WaypointBase__m_setAllBinaryGameLayerManager_1__hO(this, l_allBinaryGameLayerManager);
+    WaypointBase__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(this, l_allBinaryGameLayerManager);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -120,7 +120,7 @@ func MultipassNoCacheWaypoint__m_getPathFindingInfo_1__pO(this: long, p_geograph
     var l_pathFindingInfo = 0L;
     l_geographicMapCellPosition = p_geographicMapCellPosition;
     l_startGeographicMapCellPosition = l_geographicMapCellPosition;
-    l_endGeographicMapCellPosition = jm_getEndGeographicMapCellPosition_1__hO(this, l_startGeographicMapCellPosition);
+    l_endGeographicMapCellPosition = jm_getEndGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(this, l_startGeographicMapCellPosition);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -280,7 +280,7 @@ func MultipassNoCacheWaypoint__m_getPathsList_3__pOOO(this: long, p_geographicMa
             0
         };
         if (jn_flow == 0) {
-            l_list = jm_createN_4__hOOIO(PathGenerator__s_getInstance_0(), l_geographicMapInterface, l_pathFindingInfo, 2L, l_multipassState);
+            l_list = jm_createN_4__hOOIO__xBasicGeographicMap_PathFindingInfo_int_MultipassState(PathGenerator__s_getInstance_0(), l_geographicMapInterface, l_pathFindingInfo, 2L, l_multipassState);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -367,7 +367,7 @@ func MultipassNoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO(this: lon
     var l_endList = 0L;
     var l_endGeographicMapCellPosition = 0L;
     var l_index = 0L;
-    var jfirst_N82012 = false;
+    var jfirst_N82027 = false;
     l_startGeographicMapCellPosition = p_startGeographicMapCellPosition;
     l_endList = jm_getEndGeographicMapCellPositionList_0(MultipassNoCacheWaypoint__uget_ownerLayer(this));
     if ((jexc != 0L)) {
@@ -376,7 +376,7 @@ func MultipassNoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO(this: lon
         0
     };
     if (jn_flow == 0) {
-        l_endGeographicMapCellPosition = jm_getRandom_1__hO(BasicArrayListUtil__s_getInstance_0(), l_endList);
+        l_endGeographicMapCellPosition = jm_getRandom_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0(), l_endList);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -387,13 +387,13 @@ func MultipassNoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO(this: lon
     if (jn_flow == 0) {
         if ((l_startGeographicMapCellPosition == l_endGeographicMapCellPosition)) {
             l_index = ((((jm_size_0(l_endList) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-            jfirst_N82012 = true;
+            jfirst_N82027 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N82012)) {
+                if ((!jfirst_N82027)) {
                     l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N82012 = false;
+                jfirst_N82027 = false;
                 if ((!(l_index >= 0L))) {
                     jn_flow = 2;
                     0
@@ -513,7 +513,7 @@ func MultipassNoCacheWaypoint__m_visit_1__pO(this: long, p_unitLayer: long) -> l
                     };
                     if (jn_flow == 0) {
                         if ((jm_isDestroyed_0(l_rtsLayer) != 0L)) {
-                            jm_remove_1__hO(jm_getConnectedWaypointList_0(this), l_rtsLayer);
+                            jm_remove_1__hO__xCollidableDestroyableDamageableLayer(jm_getConnectedWaypointList_0(this), l_rtsLayer);
                             if ((jexc != 0L)) {
                                 jn_flow = 2;
                                 0
@@ -526,7 +526,7 @@ func MultipassNoCacheWaypoint__m_visit_1__pO(this: long, p_unitLayer: long) -> l
                                 0
                             };
                             if (jn_flow == 0) {
-                                jm_insertWaypoint_2__hIO(l_unitWaypointBehavior, 0L, l_rtsLayer);
+                                jm_insertWaypoint_2__hIO__xint_CollidableDestroyableDamageableLayer(l_unitWaypointBehavior, 0L, l_rtsLayer);
                                 if ((jexc != 0L)) {
                                     jn_flow = 2;
                                     0

@@ -530,7 +530,7 @@ func OpenGLConfiguration__m_write_0(this: long) -> long {
     var l_fileOutputStream = 0L;
     var l_dataOutputStream = 0L;
     var l_e = 0L;
-    var jsave_N75077 = 0L;
+    var jsave_N75197 = 0L;
     l_closeable = NullCloseable__sget_NULL_CLOSEABLE();
     while (jn_flow == 0) {
         { jn_t2 = { jn_t0 = jr_str((jls_31fcaa38a715df98 != 0L ? jls_31fcaa38a715df98 : (jls_31fcaa38a715df98 = jr_lit("Write Configuration: ")))); jn_t1 = jm_toString_0(this); jr_concat(jn_t0, jn_t1) }; jn_t3 = jr_str((jls_47eaea81a104956b != 0L ? jls_47eaea81a104956b : (jls_47eaea81a104956b = jr_lit("write")))); PreLogUtil__s_put_3__hSOS(jn_t2, this, jn_t3) };
@@ -643,9 +643,9 @@ func OpenGLConfiguration__m_write_0(this: long) -> long {
         0
     };
     if (jn_flow == 0) {
-        jsave_N75077 = jexc;
+        jsave_N75197 = jexc;
         jexc = 0L;
-        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_closeable);
+        jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0(), l_closeable);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -653,7 +653,7 @@ func OpenGLConfiguration__m_write_0(this: long) -> long {
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N75077;
+                jexc = jsave_N75197;
                 0
             };
             0
@@ -903,7 +903,7 @@ func OpenGLConfiguration__m_update_2__pOZ(this: long, p_gameFeature: long, p_col
     if (jn_flow == 0) {
         l_modified = 0L;
         if ((l_gameFeature == jgetf_OPENGL(l_openGLFeatureFactory))) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0L)) {
+            if ((jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0L)) {
                 if ((jnot(jm_isOpenGL_0(this)) != 0L)) {
                     jm_setOpenGL_1__hZ(this, 1L);
                     if ((jexc != 0L)) {
@@ -940,9 +940,9 @@ func OpenGLConfiguration__m_update_2__pOZ(this: long, p_gameFeature: long, p_col
     };
     if (jn_flow == 0) {
         if (((l_gameFeature == jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory)) || (l_gameFeature == jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory)))) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0L)) {
+            if ((jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0L)) {
                 if ((l_gameFeature != jm_getType_0(this))) {
-                    jm_setType_1__hO(this, l_gameFeature);
+                    jm_setType_1__hO__xOpenGLFeature(this, l_gameFeature);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -962,9 +962,9 @@ func OpenGLConfiguration__m_update_2__pOZ(this: long, p_gameFeature: long, p_col
     };
     if (jn_flow == 0) {
         if ((((l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) || (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory))) || (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)))) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0L)) {
+            if ((jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0L)) {
                 if ((jm_getImageColor_0(this) != l_gameFeature)) {
-                    jm_setImageColor_1__hO(this, l_gameFeature);
+                    jm_setImageColor_1__hO__xOpenGLFeature(this, l_gameFeature);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -1015,9 +1015,9 @@ func OpenGLConfiguration__m_update_2__pOZ(this: long, p_gameFeature: long, p_col
     };
     if (jn_flow == 0) {
         if ((((l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory)) || (l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory))) || (l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory)))) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0L)) {
+            if ((jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0L)) {
                 if ((jm_getColor_0(this) != l_gameFeature)) {
-                    jm_setColor_1__hO(this, l_gameFeature);
+                    jm_setColor_1__hO__xOpenGLFeature(this, l_gameFeature);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -1037,8 +1037,8 @@ func OpenGLConfiguration__m_update_2__pOZ(this: long, p_gameFeature: long, p_col
     };
     if (jn_flow == 0) {
         if (((l_gameFeature == jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) || (l_gameFeature == jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory)))) {
-            if ((jm_isFeature_1__hO(l_features, l_gameFeature) != 0L)) {
-                jm_setVersionSelector_1__hO(this, l_gameFeature);
+            if ((jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0L)) {
+                jm_setVersionSelector_1__hO__xOpenGLFeature(this, l_gameFeature);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;

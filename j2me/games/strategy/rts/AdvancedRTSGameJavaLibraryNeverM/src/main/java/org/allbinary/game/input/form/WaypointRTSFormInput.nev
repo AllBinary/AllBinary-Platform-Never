@@ -202,7 +202,7 @@ func WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(this: long, p_al
     var jn_t10 = 0L;
     var jn_t11 = 0L;
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
-    RTSFormInput__m_setAllBinaryGameLayerManager_1__hO(this, l_allBinaryGameLayerManager);
+    RTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(this, l_allBinaryGameLayerManager);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -300,7 +300,7 @@ func WaypointRTSFormInput__m_processAtPoint_4__pOOOO(this: long, p_associatedRts
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface;
     l_layerManager = p_layerManager;
     l_point = p_point;
-    RTSFormInput__m_process_1__hO(this, l_layerManager);
+    RTSFormInput__m_process_1__hO__xAllBinaryLayerManager(this, l_layerManager);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -353,7 +353,7 @@ func WaypointRTSFormInput__m_processAtPoint_4__pOOOO(this: long, p_associatedRts
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_processCellPosition_3__hOOO(this, l_rtsPlayerLayerInterface, l_layerManager, l_geographicMapCellPosition);
+                    jm_processCellPosition_3__hOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_GeographicMapCellPosition(this, l_rtsPlayerLayerInterface, l_layerManager, l_geographicMapCellPosition);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -466,7 +466,7 @@ func WaypointRTSFormInput__m_processCellPosition_3__pOOO(this: long, p_rtsPlayer
                 0
             };
             if (jn_flow == 0) {
-                jm_update_1__hO(jgetf_geographicMapCellPositionAreaBase(l_rtsLayer), l_geographicMapInterface);
+                jm_update_1__hO__xBasicGeographicMap(jgetf_geographicMapCellPositionAreaBase(l_rtsLayer), l_geographicMapInterface);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -479,7 +479,7 @@ func WaypointRTSFormInput__m_processCellPosition_3__pOOO(this: long, p_rtsPlayer
         0
     };
     if (jn_flow == 0) {
-        jm_attemptBuild_4__hOOOI(this, l_rtsPlayerLayerInterface, l_layerManager, jr_aget(WaypointRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this), l_itemIndex), l_itemIndex);
+        jm_attemptBuild_4__hOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int(this, l_rtsPlayerLayerInterface, l_layerManager, jr_aget(WaypointRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this), l_itemIndex), l_itemIndex);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -521,7 +521,7 @@ func WaypointRTSFormInput__m_processStickyGameSpecific_5__pOOOOI(this: long, p_a
         0
     };
     if (jn_flow == 0) {
-        jm_setSelectedStickyItem_1__hO(this, l_item);
+        jm_setSelectedStickyItem_1__hO__xABCustomItem(this, l_item);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -589,7 +589,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     var l_raceTrackGeographicMapCellTypeFactory = 0L;
     var l_geographicMapCellType = 0L;
     var l_index = 0L;
-    var jfirst_N92894 = false;
+    var jfirst_N93658 = false;
     var jn_t11 = 0L;
     var jn_t12 = 0L;
     var l_cost = 0L;
@@ -649,7 +649,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
         0
     };
     if (jn_flow == 0) {
-        if (((jm_anyCellPositionWithDrop_1__hO(DropCellPositionHistory__s_getInstance_0(), l_list) != 0L) || (jm_anyCellPositionWithDrop_1__hO(WaypointCellPositionHistory__s_getInstance_0(), l_list) != 0L))) {
+        if (((jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(DropCellPositionHistory__s_getInstance_0(), l_list) != 0L) || (jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(WaypointCellPositionHistory__s_getInstance_0(), l_list) != 0L))) {
             jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
             if ((jexc != 0L)) {
                 jn_ret = 0L;
@@ -699,15 +699,15 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     if (jn_flow == 0) {
         l_geographicMapCellType = 0L;
         l_index = jm_size_0(l_list);
-        jfirst_N92894 = true;
+        jfirst_N93658 = true;
         while (jn_flow == 0) {
-            jfirst_N92894 = false;
+            jfirst_N93658 = false;
             if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
                 jn_flow = 2;
                 0
             };
             if (jn_flow == 0) {
-                l_geographicMapCellType = jm_getCellTypeAt_1__hO(l_geographicMapInterface, jm_get_1__hI(l_list, l_index));
+                l_geographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(l_geographicMapInterface, jm_get_1__hI(l_list, l_index));
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -715,7 +715,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
                 0
             };
             if (jn_flow == 0) {
-                if ((jm_isPath_1__hO(l_raceTrackGeographicMapCellTypeFactory, l_geographicMapCellType) != 0L)) {
+                if ((jm_isPath_1__hO__xGeographicMapCellType(l_raceTrackGeographicMapCellTypeFactory, l_geographicMapCellType) != 0L)) {
                     jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
                     if ((jexc != 0L)) {
                         jn_flow = 2;
@@ -849,7 +849,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     };
     if (jn_flow == 0) {
         if ((l_cost <= jm_getTotalMoney_0(l_capital))) {
-            jm_construct_1__hO(l_layerInterface, l_rtsPlayerLayerInterface);
+            jm_construct_1__hO__xRTSPlayerLayerInterface(l_layerInterface, l_rtsPlayerLayerInterface);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -874,7 +874,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
                 0
             };
             if (jn_flow == 0) {
-                jm_addList_2__hOO(WaypointCellPositionHistory__s_getInstance_0(), l_list, l_layerInterface);
+                jm_addList_2__hOO__xBasicArrayList_RTSLayer(WaypointCellPositionHistory__s_getInstance_0(), l_list, l_layerInterface);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -893,7 +893,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
             };
             if (jn_flow == 0) {
                 l_waypointLayer = l_layerInterface;
-                jm_addWayPoint_1__hO(this, l_waypointLayer);
+                jm_addWayPoint_1__hO__xWaypointLayer(this, l_waypointLayer);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -911,7 +911,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
                 0
             };
             if (jn_flow == 0) {
-                jm_setSelectedRTSLayer_2__hOO(l_rtsPlayerGameInput, l_layerInterface, l_geographicMapCellPosition);
+                jm_setSelectedRTSLayer_2__hOO__xRTSLayer_GeographicMapCellPosition(l_rtsPlayerGameInput, l_layerInterface, l_geographicMapCellPosition);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -921,7 +921,7 @@ func WaypointRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
             };
             if (jn_flow == 0) {
                 l_advancedRTSPlayerLayerInterface = l_rtsPlayerLayerInterface;
-                jm_addWaypoint_1__hO(jm_getAdvancedPlayerOwnedRTSLayers_0(l_advancedRTSPlayerLayerInterface), l_layerInterface);
+                jm_addWaypoint_1__hO__xRTSLayer(jm_getAdvancedPlayerOwnedRTSLayers_0(l_advancedRTSPlayerLayerInterface), l_layerInterface);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -1013,7 +1013,7 @@ func WaypointRTSFormInput__m_addWayPoint_1__pO(this: long, p_layerInterface: lon
         0
     };
     if (jn_flow == 0) {
-        jm_destroyAndClear_1__hO(RTSLayerUtil__s_getInstance_0(), l_list);
+        jm_destroyAndClear_1__hO__xBasicArrayList(RTSLayerUtil__s_getInstance_0(), l_list);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1022,7 +1022,7 @@ func WaypointRTSFormInput__m_addWayPoint_1__pO(this: long, p_layerInterface: lon
         0
     };
     if (jn_flow == 0) {
-        jm_add_1__hO(l_list, l_layerInterface);
+        jm_add_1__hO__xWaypointLayer(l_list, l_layerInterface);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1032,7 +1032,7 @@ func WaypointRTSFormInput__m_addWayPoint_1__pO(this: long, p_layerInterface: lon
     };
     if (jn_flow == 0) {
         if ((WaypointRTSFormInput__uget_isPrimaryWaypointCreator(this) != 0L)) {
-            jm_setWaypointLayer_1__hO(PrimaryWaypointHelper__s_getInstance_0(), l_layerInterface);
+            jm_setWaypointLayer_1__hO__xWaypointLayer(PrimaryWaypointHelper__s_getInstance_0(), l_layerInterface);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -1043,7 +1043,7 @@ func WaypointRTSFormInput__m_addWayPoint_1__pO(this: long, p_layerInterface: lon
         0
     };
     if (jn_flow == 0) {
-        jm_setRtsLayer_1__hO(WaypointRTSFormInput__uget_WAYPOINT_EVENT(this), l_layerInterface);
+        jm_setRtsLayer_1__hO__xWaypointLayer(WaypointRTSFormInput__uget_WAYPOINT_EVENT(this), l_layerInterface);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;

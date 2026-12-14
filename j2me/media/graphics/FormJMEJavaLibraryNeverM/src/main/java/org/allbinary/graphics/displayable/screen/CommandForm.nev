@@ -250,14 +250,14 @@ func CommandForm__m_addCommand_1__pO(this: long, p_command: long) -> long {
     var jn_ret = 0L;
     var l_command = 0L;
     l_command = p_command;
-    jm_push_1__hO(CommandForm__uget_commandStack(this), l_command);
+    jm_push_1__hO__xCommand(CommandForm__uget_commandStack(this), l_command);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        Form__m_addCommand_1__hO(this, l_command);
+        Form__m_addCommand_1__hO__xCommand(this, l_command);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -277,7 +277,7 @@ func CommandForm__m_removeAllCommands_0(this: long) -> long {
     var jn_ret = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N77903 = false;
+    var jfirst_N78666 = false;
     l_size = jm_size_0(CommandForm__uget_commandStack(this));
     if ((jexc != 0L)) {
         jn_ret = 0L;
@@ -286,19 +286,19 @@ func CommandForm__m_removeAllCommands_0(this: long) -> long {
     };
     if (jn_flow == 0) {
         l_index = 0L;
-        jfirst_N77903 = true;
+        jfirst_N78666 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N77903)) {
+            if ((!jfirst_N78666)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N77903 = false;
+            jfirst_N78666 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
             };
             if (jn_flow == 0) {
-                Form__m_removeCommand_1__hO(this, jm_pop_0(CommandForm__uget_commandStack(this)));
+                Form__m_removeCommand_1__hO__xCommand(this, jm_pop_0(CommandForm__uget_commandStack(this)));
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0

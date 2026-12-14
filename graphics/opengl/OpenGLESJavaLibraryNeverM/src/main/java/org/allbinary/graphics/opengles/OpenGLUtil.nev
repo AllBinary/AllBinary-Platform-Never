@@ -255,13 +255,13 @@ func OpenGLUtil__m_onSurfaceCreated_2__pOO(this: long, p_gl: long, p_loadTexture
     l_gl = p_gl;
     l_loadTextures = p_loadTextures;
     while (jn_flow == 0) {
-        jm_load_1__hO(l_loadTextures, l_gl);
+        jm_load_1__hO__xGL10(l_loadTextures, l_gl);
         if ((jexc != 0L)) {
             jn_flow = 2;
             0
         };
         if (jn_flow == 0) {
-            jm_logError_1__hO(OpenGLLogUtil__s_getInstance_0(), l_gl);
+            jm_logError_1__hO__xGL10(OpenGLLogUtil__s_getInstance_0(), l_gl);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -344,7 +344,7 @@ func OpenGLUtil__m_onSurfaceChanged_2__pOO(this: long, p_gl: long, p_graphics: l
         0
     };
     if (jn_flow == 0) {
-        jm_update_1__hO(l_progressCanvas, l_graphics);
+        jm_update_1__hO__xOpenGLESGraphics(l_progressCanvas, l_graphics);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -353,7 +353,7 @@ func OpenGLUtil__m_onSurfaceChanged_2__pOO(this: long, p_gl: long, p_graphics: l
         0
     };
     if (jn_flow == 0) {
-        jm_update_1__hO(OpenGLImageCacheFactory__s_getInstance_0(), l_gl);
+        jm_update_1__hO__xGL10(OpenGLImageCacheFactory__s_getInstance_0(), l_gl);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -371,7 +371,7 @@ func OpenGLUtil__m_onSurfaceChanged_2__pOO(this: long, p_gl: long, p_graphics: l
         0
     };
     if (jn_flow == 0) {
-        jm_set_1__hO(this, l_gl);
+        jm_set_1__hO__xGL10(this, l_gl);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -392,7 +392,7 @@ func OpenGLUtil__m_addImage_1__pO(this: long, p_image: long) -> long {
     var l_image = 0L;
     var l_encapsulateImage = 0L;
     l_image = p_image;
-    l_encapsulateImage = jm_encapsulate_1__hO(OpenGLUtil__uget_preResourceImageUtil(this), l_image);
+    l_encapsulateImage = jm_encapsulate_1__hO__xImage(OpenGLUtil__uget_preResourceImageUtil(this), l_image);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -400,7 +400,7 @@ func OpenGLUtil__m_addImage_1__pO(this: long, p_image: long) -> long {
     };
     if (jn_flow == 0) {
         if ((l_encapsulateImage != l_image)) {
-            jm_add_1__hO(OpenGLUtil__uget_list(this), l_encapsulateImage);
+            jm_add_1__hO__xImage(OpenGLUtil__uget_list(this), l_encapsulateImage);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -445,8 +445,8 @@ func OpenGLUtil__m_addRunnable_1__pO(this: long, p_runnable: long) -> long {
     var jn_t0 = 0L;
     var jn_t1 = 0L;
     l_runnable = p_runnable;
-    if ((jnot(jm_contains_1__hO(OpenGLUtil__uget_runnableList(this), l_runnable)) != 0L)) {
-        jm_add_1__hO(OpenGLUtil__uget_runnableList(this), l_runnable);
+    if ((jnot(jm_contains_1__hO__xRunnable(OpenGLUtil__uget_runnableList(this), l_runnable)) != 0L)) {
+        jm_add_1__hO__xRunnable(OpenGLUtil__uget_runnableList(this), l_runnable);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -476,7 +476,7 @@ func OpenGLUtil__m_processRunnables_0(this: long) -> long {
     var l_runnable = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N88818 = false;
+    var jfirst_N88931 = false;
     l_runnable = 0L;
     l_size = jm_size_0(OpenGLUtil__uget_runnableList(this));
     if ((jexc != 0L)) {
@@ -486,13 +486,13 @@ func OpenGLUtil__m_processRunnables_0(this: long) -> long {
     };
     if (jn_flow == 0) {
         l_index = 0L;
-        jfirst_N88818 = true;
+        jfirst_N88931 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N88818)) {
+            if ((!jfirst_N88931)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N88818 = false;
+            jfirst_N88931 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
@@ -549,7 +549,7 @@ func OpenGLUtil__m_set_1__pO(this: long, p_gl: long) -> long {
     var l_size = 0L;
     var l_image = 0L;
     var l_index2 = 0L;
-    var jfirst_N89117 = false;
+    var jfirst_N89230 = false;
     l_gl = p_gl;
     l_size = jm_size_0(OpenGLUtil__uget_list(this));
     if ((jexc != 0L)) {
@@ -560,13 +560,13 @@ func OpenGLUtil__m_set_1__pO(this: long, p_gl: long) -> long {
     if (jn_flow == 0) {
         l_image = 0L;
         l_index2 = 0L;
-        jfirst_N89117 = true;
+        jfirst_N89230 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N89117)) {
+            if ((!jfirst_N89230)) {
                 l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N89117 = false;
+            jfirst_N89230 = false;
             if ((!(l_index2 < l_size))) {
                 jn_flow = 2;
                 0
@@ -580,7 +580,7 @@ func OpenGLUtil__m_set_1__pO(this: long, p_gl: long) -> long {
                 0
             };
             if (jn_flow == 0) {
-                jm_set_1__hO(l_image, l_gl);
+                jm_set_1__hO__xGL10(l_image, l_gl);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0

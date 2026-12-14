@@ -91,7 +91,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
     var jn_t5 = 0L;
     var jn_t6 = 0L;
     l_abeClientInformation = p_abeClientInformation;
-    l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1L);
+    l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1L);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -158,7 +158,7 @@ func InputPersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: long)
                 0
             };
             if (jn_flow == 0) {
-                jm_add_1__hO(InputPersistance__uget_valueList(this), l_hashtable);
+                jm_add_1__hO__xABHashtable(InputPersistance__uget_valueList(this), l_hashtable);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -220,19 +220,19 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
     var l_inputObjectArray = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N71295 = false;
+    var jfirst_N71338 = false;
     var l_index2 = 0L;
-    var jfirst_N71420 = false;
+    var jfirst_N71463 = false;
     l_abeClientInformation = p_abeClientInformation;
     l_hashtable = p_hashtable;
-    { jn_t4 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable); jm_append_1__hS(jn_t2, jn_t3) }); jn_t5 = jgetf_SAVE(InputPersistance__uget_commonStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t4, this, jn_t5) };
+    { jn_t4 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable); jm_append_1__hS(jn_t2, jn_t3) }); jn_t5 = jgetf_SAVE(InputPersistance__uget_commonStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t4, this, jn_t5) };
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1L);
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1L);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -244,7 +244,7 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
         l_gameActionInput = 0L;
         l_list = 0L;
         l_input = 0L;
-        l_inputObjectArray = jm_getKeysAsArray_1__hO(InputPersistance__uget_hashtableUtil(this), l_hashtable);
+        l_inputObjectArray = jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil(this), l_hashtable);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -255,13 +255,13 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
     if (jn_flow == 0) {
         l_size = jr_alen(l_inputObjectArray);
         l_index = 0L;
-        jfirst_N71295 = true;
+        jfirst_N71338 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N71295)) {
+            if ((!jfirst_N71338)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N71295 = false;
+            jfirst_N71338 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
@@ -284,13 +284,13 @@ func InputPersistance__m_save_2__pOO(this: long, p_abeClientInformation: long, p
             };
             if (jn_flow == 0) {
                 l_index2 = 0L;
-                jfirst_N71420 = true;
+                jfirst_N71463 = true;
                 while (jn_flow == 0) {
-                    if ((!jfirst_N71420)) {
+                    if ((!jfirst_N71463)) {
                         l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                         0
                     };
-                    jfirst_N71420 = false;
+                    jfirst_N71463 = false;
                     if ((!(l_index2 < jm_size_0(l_list)))) {
                         jn_flow = 2;
                         0

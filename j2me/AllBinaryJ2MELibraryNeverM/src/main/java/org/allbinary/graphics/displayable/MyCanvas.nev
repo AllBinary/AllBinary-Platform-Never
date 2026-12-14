@@ -226,22 +226,22 @@ func MyCanvas__m_getCommandStack_0(this: long) -> long {
 func MyCanvas__m_isCommand_1__pO(this: long, p_command: long) -> long {
     var l_command = 0L;
     l_command = p_command;
-    jm_contains_1__hO(MyCanvas__uget_commandStack(this), l_command)
+    jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command)
 };
 func MyCanvas__m_addCommand_1__pO(this: long, p_command: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_command = 0L;
     l_command = p_command;
-    if ((jnot(jm_contains_1__hO(MyCanvas__uget_commandStack(this), l_command)) != 0L)) {
-        jm_push_1__hO(MyCanvas__uget_commandStack(this), l_command);
+    if ((jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command)) != 0L)) {
+        jm_push_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
             0
         };
         if (jn_flow == 0) {
-            Canvas__m_addCommand_1__hO(this, l_command);
+            Canvas__m_addCommand_1__hO__xCommand(this, l_command);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -263,14 +263,14 @@ func MyCanvas__m_removeCommand_1__pO(this: long, p_command: long) -> long {
     var jn_ret = 0L;
     var l_command = 0L;
     l_command = p_command;
-    jm_removeElement_1__hO(MyCanvas__uget_commandStack(this), l_command);
+    jm_removeElement_1__hO__xCommand(MyCanvas__uget_commandStack(this), l_command);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        Canvas__m_removeCommand_1__hO(this, l_command);
+        Canvas__m_removeCommand_1__hO__xCommand(this, l_command);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -290,7 +290,7 @@ func MyCanvas__m_removeAllCommands_0(this: long) -> long {
     var jn_ret = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N80596 = false;
+    var jfirst_N80708 = false;
     l_size = jm_size_0(MyCanvas__uget_commandStack(this));
     if ((jexc != 0L)) {
         jn_ret = 0L;
@@ -299,19 +299,19 @@ func MyCanvas__m_removeAllCommands_0(this: long) -> long {
     };
     if (jn_flow == 0) {
         l_index = 0L;
-        jfirst_N80596 = true;
+        jfirst_N80708 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N80596)) {
+            if ((!jfirst_N80708)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N80596 = false;
+            jfirst_N80708 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
             };
             if (jn_flow == 0) {
-                Canvas__m_removeCommand_1__hO(this, jm_pop_0(MyCanvas__uget_commandStack(this)));
+                Canvas__m_removeCommand_1__hO__xCommand(this, jm_pop_0(MyCanvas__uget_commandStack(this)));
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -343,7 +343,7 @@ func MyCanvas__m_setCommandListener_1__pO(this: long, p_l: long) -> long {
     var jn_ret = 0L;
     var l_l = 0L;
     l_l = p_l;
-    Canvas__m_setCommandListener_1__hO(this, l_l);
+    Canvas__m_setCommandListener_1__hO__xCommandListener(this, l_l);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;

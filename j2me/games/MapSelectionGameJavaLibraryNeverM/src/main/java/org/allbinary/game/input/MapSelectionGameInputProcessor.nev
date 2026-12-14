@@ -169,7 +169,7 @@ func MapSelectionGameInputProcessor__m_onInput_1__pO(this: long, p_list: long) -
                 0
             };
             if (jn_flow == 0) {
-                l_key = GameKeyEventUtil__s_getKey_1__hO(l_anyType);
+                l_key = GameKeyEventUtil__s_getKey_1__hO__xAny(l_anyType);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -214,7 +214,7 @@ func MapSelectionGameInputProcessor__m_onInput_1__pO(this: long, p_list: long) -
                                     0
                                 };
                                 if (jn_flow == 0) {
-                                    { jn_t2 = ThreadObjectUtil__s_getInstance_0(); jn_t3 = MapSelectionGameInputProcessor__uget_abRunnable(this); jm_processThread_1__hO(jn_t2, jn_t3) };
+                                    { jn_t2 = ThreadObjectUtil__s_getInstance_0(); jn_t3 = MapSelectionGameInputProcessor__uget_abRunnable(this); jm_processThread_1__hO__xABRunnable(jn_t2, jn_t3) };
                                     if ((jexc != 0L)) {
                                         jn_flow = 2;
                                         0
@@ -284,7 +284,7 @@ func MapSelectionGameInputProcessor__m_getName_0(this: long) -> long {
 func MapSelectionGameInputProcessor__m_getPlayerGameInput_0(this: long) -> long {
     MapSelectionGameInputProcessor__uget_playerGameInput(this)
 };
-# jclass MapSelectionRunnable extends Processor
+# jclass MapSelectionRunnable extends ABRunnable
 # jfield MapSelectionRunnable jouter inputProcessor
 # jouter MapSelectionRunnable MapSelectionGameInputProcessor
 var MapSelectionRunnable__sinit = 0L;
@@ -298,7 +298,7 @@ func MapSelectionRunnable__clinit() -> long {
     };
     if (jn_flow == 0) {
         MapSelectionRunnable__sinit = 1L;
-        Processor__clinit();
+        ABRunnable__clinit();
         jn_ret = 0L;
         jn_flow = 1;
         0
@@ -308,33 +308,34 @@ func MapSelectionRunnable__clinit() -> long {
 func MapSelectionRunnable__initFields(this: long) -> long {
     0L
 };
-func MapSelectionGameInputProcessor__init_1(this: long, p_inputProcessor: long) -> long {
+func MapSelectionRunnable__init_2(this: long, p_jouter: long, p_inputProcessor: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_inputProcessor = 0L;
+    MapSelectionRunnable__uset_jouter(this, p_jouter);
     l_inputProcessor = p_inputProcessor;
-    Processor__init_0(this);
+    ABRunnable__init_0(this);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        MapSelectionGameInputProcessor__initFields(this);
-        MapSelectionGameInputProcessor__uset_inputProcessor(this, l_inputProcessor);
+        MapSelectionRunnable__initFields(this);
+        MapSelectionRunnable__uset_inputProcessor(this, l_inputProcessor);
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     jn_ret
 };
-func MapSelectionGameInputProcessor__new_1(p_inputProcessor: long) -> long {
+func MapSelectionRunnable__new_2(p_jouter: long, p_inputProcessor: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var this = 0L;
-    MapSelectionGameInputProcessor__clinit();
-    this = jnew(jcid_MapSelectionGameInputProcessor, jsize_MapSelectionGameInputProcessor);
-    MapSelectionGameInputProcessor__init_1(this, p_inputProcessor);
+    MapSelectionRunnable__clinit();
+    this = jnew(jcid_MapSelectionRunnable, jsize_MapSelectionRunnable);
+    MapSelectionRunnable__init_2(this, p_jouter, p_inputProcessor);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -347,7 +348,7 @@ func MapSelectionGameInputProcessor__new_1(p_inputProcessor: long) -> long {
     };
     jn_ret
 };
-func MapSelectionGameInputProcessor__m_run_0(this: long) -> long {
+func MapSelectionRunnable__m_run_0(this: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var jn_t0 = 0L;
@@ -376,7 +377,7 @@ func MapSelectionGameInputProcessor__m_run_0(this: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            l_track = ((((jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(jgetf_preGameSelectorPaintable(MapSelectionGameInputProcessor__uget_inputProcessor(this)))) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+            l_track = ((((jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(jgetf_preGameSelectorPaintable(MapSelectionRunnable__uget_inputProcessor(this)))) + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -384,7 +385,7 @@ func MapSelectionGameInputProcessor__m_run_0(this: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            l_wave = jm_getFirstWaveWithTrack_1__hI(jgetf_raceTrackGeographicMapInterfaceFactoryInterface(MapSelectionGameInputProcessor__uget_inputProcessor(this)), l_track);
+            l_wave = jm_getFirstWaveWithTrack_1__hI(jgetf_raceTrackGeographicMapInterfaceFactoryInterface(MapSelectionRunnable__uget_inputProcessor(this)), l_track);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -392,7 +393,7 @@ func MapSelectionGameInputProcessor__m_run_0(this: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            jm_setCurrentLevel_1__hI(jm_getGameInfo_0(jm_getLayerManager_0(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor(this)))), l_wave);
+            jm_setCurrentLevel_1__hI(jm_getGameInfo_0(jm_getLayerManager_0(jgetf_gameCanvas(MapSelectionRunnable__uget_inputProcessor(this)))), l_wave);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -400,7 +401,7 @@ func MapSelectionGameInputProcessor__m_run_0(this: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            jm_buildGameInit_1__hZ(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor(this)), 0L);
+            jm_buildGameInit_1__hZ(jgetf_gameCanvas(MapSelectionRunnable__uget_inputProcessor(this)), 0L);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -408,7 +409,7 @@ func MapSelectionGameInputProcessor__m_run_0(this: long) -> long {
             0
         };
         if (jn_flow == 0) {
-            { jn_t2 = GameKeyEventHandler__s_getInstance_0(); jn_t3 = jm_getPlayerGameInput_0(MapSelectionGameInputProcessor__uget_inputProcessor(this)); jm_removeListener_1__hU(jn_t2, jn_t3) };
+            { jn_t2 = GameKeyEventHandler__s_getInstance_0(); jn_t3 = jm_getPlayerGameInput_0(MapSelectionRunnable__uget_inputProcessor(this)); jm_removeListener_1__hU(jn_t2, jn_t3) };
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0

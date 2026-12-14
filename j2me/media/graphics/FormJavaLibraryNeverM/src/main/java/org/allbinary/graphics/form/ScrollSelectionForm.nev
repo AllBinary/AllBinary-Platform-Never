@@ -162,7 +162,7 @@ func ScrollSelectionForm__s_createForm_6__pSAOIOO(p_title: long, p_items: long, 
                 0
             };
             if (jn_flow == 0) {
-                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jm_putF_3__hSOS(l_logUtil, jn_t0, l_logUtil, jn_t1) };
+                { jn_t0 = jgetf_EXCEPTION(l_commonStrings); jn_t1 = jgetf_EXCEPTION(l_commonStrings); jm_putF_3__hSOS__xString_LogUtil_String(l_logUtil, jn_t0, l_logUtil, jn_t1) };
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -355,7 +355,7 @@ func ScrollSelectionForm__m_init_2__pOO(this: long, p_rectangle: long, p_formTyp
     var l_formTypeFactory = 0L;
     l_rectangle = p_rectangle;
     l_formType = p_formType;
-    PaintableForm__m_init_2__hOO(this, l_rectangle, l_formType);
+    PaintableForm__m_init_2__hOO__xRectangle_FormType(this, l_rectangle, l_formType);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -529,7 +529,7 @@ func ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII(this: lo
     l_item = p_item;
     l_dx = p_dx;
     l_dy = p_dy;
-    ((((l_dx + jm_getDiffX_1__hO(this, l_item)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+    ((((l_dx + jm_getDiffX_1__hO__xABCustomItem(this, l_item)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
 };
 func ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII(this: long, p_index: long, p_item: long, p_dx: long, p_dy: long) -> long {
     var l_index = 0L;
@@ -540,12 +540,12 @@ func ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII(th
     l_item = p_item;
     l_dx = p_dx;
     l_dy = p_dy;
-    ((((l_dx + jm_getDiffX_1__hO(this, l_item)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
+    ((((l_dx + jm_getDiffX_1__hO__xABCustomItem(this, l_item)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)
 };
 func ScrollSelectionForm__m_append_1__pO(this: long, p_item: long) -> long {
     var l_item = 0L;
     l_item = p_item;
-    PaintableForm__m_append_1__hO(this, l_item)
+    PaintableForm__m_append_1__hO__xABCustomItem(this, l_item)
 };
 func ScrollSelectionForm__m_getSelectedItem_1__pO(this: long, p_point: long) -> long {
     var jn_flow = 0;
@@ -553,7 +553,7 @@ func ScrollSelectionForm__m_getSelectedItem_1__pO(this: long, p_point: long) -> 
     var l_point = 0L;
     var l_index = 0L;
     l_point = p_point;
-    l_index = jm_getSelectedIndexForPoint_1__hO(this, l_point);
+    l_index = jm_getSelectedIndexForPoint_1__hO__xGPoint(this, l_point);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -580,7 +580,7 @@ func ScrollSelectionForm__m_getItemIndex_1__pO(this: long, p_item: long) -> long
     var l_nextItem = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N84409 = false;
+    var jfirst_N84507 = false;
     l_item = p_item;
     l_nextItem = 0L;
     l_size = jm_size_0(this);
@@ -591,13 +591,13 @@ func ScrollSelectionForm__m_getItemIndex_1__pO(this: long, p_item: long) -> long
     };
     if (jn_flow == 0) {
         l_index = 0L;
-        jfirst_N84409 = true;
+        jfirst_N84507 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N84409)) {
+            if ((!jfirst_N84507)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N84409 = false;
+            jfirst_N84507 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
@@ -663,7 +663,7 @@ func ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO(this: long, p_point: 
     var l_height = 0L;
     var l_diffX = 0L;
     var l_index = 0L;
-    var jfirst_N85371 = false;
+    var jfirst_N85469 = false;
     var jn_t3 = 0L;
     var jn_t4 = 0L;
     var jn_t5 = 0L;
@@ -794,13 +794,13 @@ func ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO(this: long, p_point: 
         l_height = 0L;
         l_diffX = 0L;
         l_index = l_start;
-        jfirst_N85371 = true;
+        jfirst_N85469 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N85371)) {
+            if ((!jfirst_N85469)) {
                 l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N85371 = false;
+            jfirst_N85469 = false;
             if ((!(l_index < l_size))) {
                 jn_flow = 2;
                 0
@@ -830,7 +830,7 @@ func ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO(this: long, p_point: 
                 0
             };
             if (jn_flow == 0) {
-                l_diffX = jm_getDx_4__hIOII(ScrollSelectionForm__uget_formTypeItemIndexDx(this), l_index, l_item, l_dx, l_dy);
+                l_diffX = jm_getDx_4__hIOII__xint_ABCustomItem_int_int(ScrollSelectionForm__uget_formTypeItemIndexDx(this), l_index, l_item, l_dx, l_dy);
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -1078,7 +1078,7 @@ func ScrollSelectionForm__m_isInForm_1__pO(this: long, p_point: long) -> long {
     var jn_t13 = 0L;
     l_point = p_point;
     if (({ jn_t0 = ScrollSelectionForm__uget_rectangleCollisionUtil(this); jn_t1 = ScrollSelectionForm__uget_x(this); jn_t2 = ((((ScrollSelectionForm__uget_y(this) - ScrollSelectionForm__uget_halfBorder(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t3 = ((((jm_getMaxX_0(ScrollSelectionForm__uget_rectangle(this)) + ScrollSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t4 = ((((jm_getMaxY_0(ScrollSelectionForm__uget_rectangle(this)) + ScrollSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L); jn_t5 = jm_getX_0(l_point); jn_t6 = jm_getY_0(l_point); jm_isInside_6__hUUIIII(jn_t0, jn_t1, jn_t2, jn_t3, jn_t4, jn_t5, jn_t6) } != 0L)) {
-        { jn_t11 = ScrollSelectionForm__uget_logUtil(this); jn_t12 = jm_toString_0({ jn_t9 = { jn_t7 = StringMaker__new_0(); jn_t8 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_point); jm_append_1__hS(jn_t7, jn_t8) }; jn_t10 = ScrollSelectionForm__sget_INSIDE_FORM(); jm_append_1__hS(jn_t9, jn_t10) }); jn_t13 = ScrollSelectionForm__sget_IS_IN_FORM(); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
+        { jn_t11 = ScrollSelectionForm__uget_logUtil(this); jn_t12 = jm_toString_0({ jn_t9 = { jn_t7 = StringMaker__new_0(); jn_t8 = jm_toString_1__hO__xGPoint(StringUtil__s_getInstance_0(), l_point); jm_append_1__hS(jn_t7, jn_t8) }; jn_t10 = ScrollSelectionForm__sget_INSIDE_FORM(); jm_append_1__hS(jn_t9, jn_t10) }); jn_t13 = ScrollSelectionForm__sget_IS_IN_FORM(); jm_putF_3__hSOS(jn_t11, jn_t12, this, jn_t13) };
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1118,7 +1118,7 @@ func ScrollSelectionForm__m_paintItem_5__pOIOII(this: long, p_graphics: long, p_
     l_item = p_item;
     l_x = p_x;
     l_y = p_y;
-    jm_paintXY_3__hOII(l_item, l_graphics, l_x, l_y);
+    jm_paintXY_3__hOII__xGraphics_int_int(l_item, l_graphics, l_x, l_y);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -1162,7 +1162,7 @@ func ScrollSelectionForm__m_paintItem_5__pOIOII(this: long, p_graphics: long, p_
         0
     };
     if (jn_flow == 0) {
-        jn_ret = jm_paint_5__hOIOII(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(this), l_graphics, l_index, l_item, l_x, l_y);
+        jn_ret = jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(this), l_graphics, l_index, l_item, l_x, l_y);
         jn_flow = 1;
         0
     };
@@ -1188,7 +1188,7 @@ func ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII(this: long, p_graphics
         0
     };
     if (jn_flow == 0) {
-        jm_paintUnselected_3__hOII(l_item, l_graphics, l_x, l_y);
+        jm_paintUnselected_3__hOII__xGraphics_int_int(l_item, l_graphics, l_x, l_y);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1197,7 +1197,7 @@ func ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII(this: long, p_graphics
         0
     };
     if (jn_flow == 0) {
-        jn_ret = jm_paint_5__hOIOII(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(this), l_graphics, l_index, l_item, l_x, l_y);
+        jn_ret = jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable(this), l_graphics, l_index, l_item, l_x, l_y);
         jn_flow = 1;
         0
     };

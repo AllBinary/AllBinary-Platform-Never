@@ -129,9 +129,9 @@ func ImageModifierUtil__m_setColor_4__pOOIO(this: long, p_unusedOriginalImage: l
     var l_bx = 0L;
     var l_index3 = 0L;
     var l_index = 0L;
-    var jfirst_N74799 = false;
+    var jfirst_N75051 = false;
     var l_index2 = 0L;
-    var jfirst_N74807 = false;
+    var jfirst_N75059 = false;
     l_unusedOriginalImage = p_unusedOriginalImage;
     l_image = p_image;
     l_imageIndex = p_imageIndex;
@@ -193,26 +193,26 @@ func ImageModifierUtil__m_setColor_4__pOOIO(this: long, p_unusedOriginalImage: l
             l_bx = 0L;
             l_index3 = 0L;
             l_index = 0L;
-            jfirst_N74799 = true;
+            jfirst_N75051 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N74799)) {
+                if ((!jfirst_N75051)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N74799 = false;
+                jfirst_N75051 = false;
                 if ((!(l_index < l_width))) {
                     jn_flow = 2;
                     0
                 };
                 if (jn_flow == 0) {
                     l_index2 = 0L;
-                    jfirst_N74807 = true;
+                    jfirst_N75059 = true;
                     while (jn_flow == 0) {
-                        if ((!jfirst_N74807)) {
+                        if ((!jfirst_N75059)) {
                             l_index2 = ((((l_index2 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                             0
                         };
-                        jfirst_N74807 = false;
+                        jfirst_N75059 = false;
                         if ((!(l_index2 < l_height))) {
                             jn_flow = 2;
                             0
@@ -332,14 +332,14 @@ func ImageModifierUtil__m_changeColor_4__pOOIO(this: long, p_unusedOriginalImage
     var l_imageData = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N76794 = false;
+    var jfirst_N77046 = false;
     l_unusedOriginalImage = p_unusedOriginalImage;
     l_image = p_image;
     l_imageIndex = p_imageIndex;
     l_basicColor = p_basicColor;
     if (({ jn_t0 = ImageModifierUtil__uget_features(this); jn_t1 = jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
         if ((jm_getType_0(l_image) >= OpenGLESImage__sget_TYPE())) {
-            l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO(l_image);
+            l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -433,13 +433,13 @@ func ImageModifierUtil__m_changeColor_4__pOOIO(this: long, p_unusedOriginalImage
         if ((jgetf_depth(l_imageData) == 24L)) {
             l_size = jr_alen(jgetf_data(l_imageData));
             l_index = 0L;
-            jfirst_N76794 = true;
+            jfirst_N77046 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N76794)) {
+                if ((!jfirst_N77046)) {
                     l_index = ((((l_index + 4L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N76794 = false;
+                jfirst_N77046 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
@@ -533,7 +533,7 @@ func ImageModifierUtil__m_setAlpha_4__pOOII(this: long, p_unusedOriginalImage: l
     l_alphaInt = p_alphaInt;
     if (({ jn_t0 = ImageModifierUtil__uget_features(this); jn_t1 = jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()); jm_isFeature_1__hU(jn_t0, jn_t1) } != 0L)) {
         if ((jm_getType_0(l_image) >= OpenGLESImage__sget_TYPE())) {
-            l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO(l_image);
+            l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -559,7 +559,7 @@ func ImageModifierUtil__m_setAlpha_4__pOOII(this: long, p_unusedOriginalImage: l
         0
     };
     if (jn_flow == 0) {
-        jm_setAlphaSWT_2__hOI(this, l_image, l_alphaInt);
+        jm_setAlphaSWT_2__hOI__xImage_int(this, l_image, l_alphaInt);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -630,7 +630,7 @@ func ImageModifierUtil__m_getImageArray_1__pA(this: long, p_originalImageArray: 
     var l_size = 0L;
     var l_originalImage = 0L;
     var l_index = 0L;
-    var jfirst_N78557 = false;
+    var jfirst_N78809 = false;
     var l_image = 0L;
     var l_e = 0L;
     var l_commonStrings = 0L;
@@ -647,13 +647,13 @@ func ImageModifierUtil__m_getImageArray_1__pA(this: long, p_originalImageArray: 
             l_size = jr_alen(l_newImageArray);
             l_originalImage = 0L;
             l_index = 0L;
-            jfirst_N78557 = true;
+            jfirst_N78809 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N78557)) {
+                if ((!jfirst_N78809)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N78557 = false;
+                jfirst_N78809 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
@@ -667,7 +667,7 @@ func ImageModifierUtil__m_getImageArray_1__pA(this: long, p_originalImageArray: 
                     0
                 };
                 if (jn_flow == 0) {
-                    l_image = jm_createImage_1__hO(ImageModifierUtil__uget_imageCopyUtil(this), l_originalImage);
+                    l_image = jm_createImage_1__hO__xImage(ImageModifierUtil__uget_imageCopyUtil(this), l_originalImage);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0

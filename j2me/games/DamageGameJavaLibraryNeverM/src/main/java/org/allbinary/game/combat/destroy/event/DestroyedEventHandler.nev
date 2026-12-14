@@ -91,8 +91,8 @@ func DestroyedEventHandler__m_addListener_1__pO(this: long, p_collidableDestroya
     var jn_ret = 0L;
     var l_collidableDestroyableDamageableLayer = 0L;
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer;
-    if ((jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list(this), l_collidableDestroyableDamageableLayer)) != 0L)) {
-        jm_add_1__hO(DestroyedEventHandler__uget_list(this), l_collidableDestroyableDamageableLayer);
+    if ((jnot(jm_contains_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list(this), l_collidableDestroyableDamageableLayer)) != 0L)) {
+        jm_add_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list(this), l_collidableDestroyableDamageableLayer);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -137,14 +137,14 @@ func DestroyedEventHandler__m_removeListener_1__pO(this: long, p_eventListenerIn
     var jn_ret = 0L;
     var l_eventListenerInterface = 0L;
     l_eventListenerInterface = p_eventListenerInterface;
-    jm_remove_1__hO(DestroyedEventHandler__uget_list(this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(DestroyedEventHandler__uget_list(this), l_eventListenerInterface);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        BasicEventHandler__m_removeListener_1__hO(this, l_eventListenerInterface);
+        BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -164,7 +164,7 @@ func DestroyedEventHandler__m_fireEvent_1__pO(this: long, p_eventObject: long) -
     var jn_ret = 0L;
     var l_eventObject = 0L;
     var l_index = 0L;
-    var jfirst_N74330 = false;
+    var jfirst_N74345 = false;
     var l_collidableDestroyableDamageableLayer = 0L;
     var l_e = 0L;
     var jn_t0 = 0L;
@@ -172,9 +172,9 @@ func DestroyedEventHandler__m_fireEvent_1__pO(this: long, p_eventObject: long) -
     var jn_t2 = 0L;
     l_eventObject = p_eventObject;
     l_index = jm_size_0(DestroyedEventHandler__uget_list(this));
-    jfirst_N74330 = true;
+    jfirst_N74345 = true;
     while (jn_flow == 0) {
-        jfirst_N74330 = false;
+        jfirst_N74345 = false;
         if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
             jn_flow = 2;
             0
@@ -187,7 +187,7 @@ func DestroyedEventHandler__m_fireEvent_1__pO(this: long, p_eventObject: long) -
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_onDestroyed_1__hO(l_collidableDestroyableDamageableLayer, l_eventObject);
+                    jm_onDestroyed_1__hO__xDestroyedEvent(l_collidableDestroyableDamageableLayer, l_eventObject);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -235,7 +235,7 @@ func DestroyedEventHandler__m_fireEvent_1__pO(this: long, p_eventObject: long) -
         0
     };
     if (jn_flow == 0) {
-        BasicEventHandler__m_fireEvent_1__hO(this, l_eventObject);
+        BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -259,7 +259,7 @@ func DestroyedEventHandler__m_process_2__pOO(this: long, p_eventObject: long, p_
     l_eventObject = p_eventObject;
     l_eventListenerInterface = p_eventListenerInterface;
     l_destroyedEventListenerInterface = l_eventListenerInterface;
-    jm_onDestroyed_1__hO(l_destroyedEventListenerInterface, l_eventObject);
+    jm_onDestroyed_1__hO__xDestroyedEvent(l_destroyedEventListenerInterface, l_eventObject);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;

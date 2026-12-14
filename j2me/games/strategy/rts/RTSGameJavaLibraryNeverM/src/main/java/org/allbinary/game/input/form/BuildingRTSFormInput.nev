@@ -238,7 +238,7 @@ func BuildingRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(this: long, p_al
     var jn_t16 = 0L;
     var jn_t17 = 0L;
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager;
-    RTSFormInput__m_setAllBinaryGameLayerManager_1__hO(this, l_allBinaryGameLayerManager);
+    RTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(this, l_allBinaryGameLayerManager);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -355,14 +355,14 @@ func BuildingRTSFormInput__m_processGameSpecific_5__pOOOOI(this: long, p_associa
     l_layerManager = p_layerManager;
     l_item = p_item;
     l_itemIndex = p_itemIndex;
-    RTSFormInput__m_process_1__hO(this, l_layerManager);
+    RTSFormInput__m_process_1__hO__xAllBinaryLayerManager(this, l_layerManager);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        jm_buildFromMotionInput_4__hOOOI(this, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_itemIndex);
+        jm_buildFromMotionInput_4__hOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(this, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_itemIndex);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -484,7 +484,7 @@ func BuildingRTSFormInput__m_buildFromMotionInput_4__pOOOI(this: long, p_rtsPlay
         0
     };
     if (jn_flow == 0) {
-        if ((jm_isDemoLocked_1__hO(this, l_item) != 0L)) {
+        if ((jm_isDemoLocked_1__hO__xABCustomItem(this, l_item) != 0L)) {
             jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
             if ((jexc != 0L)) {
                 jn_ret = 0L;
@@ -521,7 +521,7 @@ func BuildingRTSFormInput__m_buildFromMotionInput_4__pOOOI(this: long, p_rtsPlay
     if (jn_flow == 0) {
         if ((l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())) {
             if ((jnot(jm_isPositionBlocked_0(this)) != 0L)) {
-                l_geographicMapCellType = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_geographicMapCellPosition);
+                l_geographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(l_geographicMapInterface, l_geographicMapCellPosition);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -537,9 +537,9 @@ func BuildingRTSFormInput__m_buildFromMotionInput_4__pOOOI(this: long, p_rtsPlay
                     0
                 };
                 if (jn_flow == 0) {
-                    if ((jnot(jm_isPath_1__hO(l_raceTrackGeographicMapCellTypeFactory, l_geographicMapCellType)) != 0L)) {
+                    if ((jnot(jm_isPath_1__hO__xGeographicMapCellType(l_raceTrackGeographicMapCellTypeFactory, l_geographicMapCellType)) != 0L)) {
                         if ((jr_aget(BuildingRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this), l_itemIndex) == CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
-                            { jn_t5 = BuildingRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this); jn_t6 = jm_getInstance_3__hOOO(this, l_layerManager, l_item, l_geographicMapCellPosition); jr_aset(jn_t5, l_itemIndex, jn_t6) };
+                            { jn_t5 = BuildingRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this); jn_t6 = jm_getInstance_3__hOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition(this, l_layerManager, l_item, l_geographicMapCellPosition); jr_aset(jn_t5, l_itemIndex, jn_t6) };
                             if ((jexc != 0L)) {
                                 jn_ret = 0L;
                                 jn_flow = 1;
@@ -572,7 +572,7 @@ func BuildingRTSFormInput__m_buildFromMotionInput_4__pOOOI(this: long, p_rtsPlay
                                 0
                             };
                             if (jn_flow == 0) {
-                                jm_update_1__hO(jgetf_geographicMapCellPositionAreaBase(l_positionedLayer), l_geographicMapInterface);
+                                jm_update_1__hO__xBasicGeographicMap(jgetf_geographicMapCellPositionAreaBase(l_positionedLayer), l_geographicMapInterface);
                                 if ((jexc != 0L)) {
                                     jn_ret = 0L;
                                     jn_flow = 1;
@@ -592,7 +592,7 @@ func BuildingRTSFormInput__m_buildFromMotionInput_4__pOOOI(this: long, p_rtsPlay
                             0
                         };
                         if (jn_flow == 0) {
-                            jm_attemptBuild_4__hOOOI(this, l_rtsPlayerLayerInterface, l_layerManager, l_rtsLayer, l_itemIndex);
+                            jm_attemptBuild_4__hOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int(this, l_rtsPlayerLayerInterface, l_layerManager, l_rtsLayer, l_itemIndex);
                             if ((jexc != 0L)) {
                                 jn_ret = 0L;
                                 jn_flow = 1;
@@ -695,7 +695,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     var l_occupyList = 0L;
     var l_geographicMapCellType = 0L;
     var l_index = 0L;
-    var jfirst_N92558 = false;
+    var jfirst_N93322 = false;
     var l_geographicMapCompositeInterface = 0L;
     var l_geographicMapInterface = 0L;
     var l_raceTrackGeographicMapCellTypeFactory = 0L;
@@ -715,7 +715,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     l_layerManager = p_layerManager;
     l_layerInterface = p_layerInterface;
     l_itemIndex = p_itemIndex;
-    { jn_t4 = BuildingRTSFormInput__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_b3039df3089f2850 != 0L ? jls_b3039df3089f2850 : (jls_b3039df3089f2850 = jr_lit("Layer: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_layerInterface); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_f31e8b3293eab30b != 0L ? jls_f31e8b3293eab30b : (jls_f31e8b3293eab30b = jr_lit("attemptBuild")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+    { jn_t4 = BuildingRTSFormInput__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_b3039df3089f2850 != 0L ? jls_b3039df3089f2850 : (jls_b3039df3089f2850 = jr_lit("Layer: ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO__xRTSLayer(StringUtil__s_getInstance_0(), l_layerInterface); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jr_str((jls_f31e8b3293eab30b != 0L ? jls_f31e8b3293eab30b : (jls_f31e8b3293eab30b = jr_lit("attemptBuild")))); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -732,7 +732,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
         0
     };
     if (jn_flow == 0) {
-        if ((jnot(jm_isBuildAttemptValid_2__hOO(this, l_rtsPlayerLayerInterface, l_layerInterface)) != 0L)) {
+        if ((jnot(jm_isBuildAttemptValid_2__hOO__xRTSPlayerLayerInterface_RTSLayer(this, l_rtsPlayerLayerInterface, l_layerInterface)) != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
             0
@@ -742,13 +742,13 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     if (jn_flow == 0) {
         l_geographicMapCellType = 0L;
         l_index = ((((jm_size_0(l_occupyList) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-        jfirst_N92558 = true;
+        jfirst_N93322 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N92558)) {
+            if ((!jfirst_N93322)) {
                 l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N92558 = false;
+            jfirst_N93322 = false;
             if ((!(l_index >= 0L))) {
                 jn_flow = 2;
                 0
@@ -763,7 +763,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
                 0
             };
             if (jn_flow == 0) {
-                l_geographicMapCellType = jm_getCellTypeAt_1__hO(l_geographicMapInterface, jm_get_1__hI(l_occupyList, l_index));
+                l_geographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(l_geographicMapInterface, jm_get_1__hI(l_occupyList, l_index));
                 if ((jexc != 0L)) {
                     jn_flow = 2;
                     0
@@ -779,7 +779,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
                 0
             };
             if (jn_flow == 0) {
-                if ((jm_isPath_1__hO(l_raceTrackGeographicMapCellTypeFactory, l_geographicMapCellType) != 0L)) {
+                if ((jm_isPath_1__hO__xGeographicMapCellType(l_raceTrackGeographicMapCellTypeFactory, l_geographicMapCellType) != 0L)) {
                     jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
                     if ((jexc != 0L)) {
                         jn_flow = 2;
@@ -913,7 +913,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
     };
     if (jn_flow == 0) {
         if ((l_cost <= jm_getTotalMoney_0(l_capital))) {
-            jm_construct_1__hO(l_layerInterface, l_rtsPlayerLayerInterface);
+            jm_construct_1__hO__xRTSPlayerLayerInterface(l_layerInterface, l_rtsPlayerLayerInterface);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -938,7 +938,7 @@ func BuildingRTSFormInput__m_attemptBuild_4__pOOOI(this: long, p_rtsPlayerLayerI
                 0
             };
             if (jn_flow == 0) {
-                jm_add_3__hOOO(this, l_rtsPlayerLayerInterface, l_layerManager, l_layerInterface);
+                jm_add_3__hOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer(this, l_rtsPlayerLayerInterface, l_layerManager, l_layerInterface);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -1007,7 +1007,7 @@ func BuildingRTSFormInput__m_isBuildAttemptValid_2__pOO(this: long, p_rtsPlayerL
         0
     };
     if (jn_flow == 0) {
-        if ((jm_anyCellPositionWithDrop_1__hO(BuildingRTSFormInput__uget_dropCellPositionHistory(this), l_occupyList) != 0L)) {
+        if ((jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(BuildingRTSFormInput__uget_dropCellPositionHistory(this), l_occupyList) != 0L)) {
             jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
             if ((jexc != 0L)) {
                 jn_ret = 0L;
@@ -1062,7 +1062,7 @@ func BuildingRTSFormInput__m_isBuildAttemptValid_2__pOO(this: long, p_rtsPlayerL
             };
             0
         } else {
-            if ((jm_isSurroundingCellsOffMap_1__hO(this, l_layerInterface) != 0L)) {
+            if ((jm_isSurroundingCellsOffMap_1__hO__xRTSLayer(this, l_layerInterface) != 0L)) {
                 jm_add_1__hU(l_rtsPlayerLayerInterface, ErrorSound__s_getInstance_0());
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
@@ -1121,7 +1121,7 @@ func BuildingRTSFormInput__m_add_3__pOOO(this: long, p_rtsPlayerLayerInterface: 
         0
     };
     if (jn_flow == 0) {
-        jm_addAll_2__hOO(BuildingRTSFormInput__uget_dropCellPositionHistory(this), l_occupyList, l_layerInterface);
+        jm_addAll_2__hOO__xBasicArrayList_RTSLayer(BuildingRTSFormInput__uget_dropCellPositionHistory(this), l_occupyList, l_layerInterface);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -1288,7 +1288,7 @@ func BuildingRTSFormInput__m_isSurroundingCellsOffMap_1__pO(this: long, p_layerI
         0
     };
     if (jn_flow == 0) {
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_surroundList));
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xBasicArrayList(StringUtil__s_getInstance_0(), l_surroundList));
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;

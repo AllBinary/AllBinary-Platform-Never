@@ -78,7 +78,7 @@ func KeyValuePersistance__m_loadAll_1__pO(this: long, p_abeClientInformation: lo
     var jn_ret = 0L;
     var l_abeClientInformation = 0L;
     l_abeClientInformation = p_abeClientInformation;
-    jm_loadAllSize_2__hOI(this, l_abeClientInformation, 1L);
+    jm_loadAllSize_2__hOI__xAbeClientInformationInterface_int(this, l_abeClientInformation, 1L);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -113,18 +113,18 @@ func KeyValuePersistance__m_loadAllSize_2__pOI(this: long, p_abeClientInformatio
     var jn_t3 = 0L;
     var jn_t4 = 0L;
     var l_index = 0L;
-    var jfirst_N72829 = false;
+    var jfirst_N72872 = false;
     var jn_t5 = 0L;
     var jn_t6 = 0L;
     var l_e = 0L;
-    var jsave_N71857 = 0L;
+    var jsave_N71900 = 0L;
     var jn_t7 = 0L;
     var jn_t8 = 0L;
     l_abeClientInformation = p_abeClientInformation;
     l_size = p_size;
     l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
     while (jn_flow == 0) {
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1L);
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1L);
         if ((jexc != 0L)) {
             jn_flow = 2;
             0
@@ -183,7 +183,7 @@ func KeyValuePersistance__m_loadAllSize_2__pOI(this: long, p_abeClientInformatio
                     0
                 };
                 if (jn_flow == 0) {
-                    l_recordAsBytes = jm_getRecord_2__hOI(KeyValuePersistance__uget_tsUtil(this), l_recordStore, l_id);
+                    l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(KeyValuePersistance__uget_tsUtil(this), l_recordStore, l_id);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -215,13 +215,13 @@ func KeyValuePersistance__m_loadAllSize_2__pOI(this: long, p_abeClientInformatio
                         };
                         if (jn_flow == 0) {
                             l_index = 0L;
-                            jfirst_N72829 = true;
+                            jfirst_N72872 = true;
                             while (jn_flow == 0) {
-                                if ((!jfirst_N72829)) {
+                                if ((!jfirst_N72872)) {
                                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                                     0
                                 };
-                                jfirst_N72829 = false;
+                                jfirst_N72872 = false;
                                 if ((!(l_index < l_size))) {
                                     jn_flow = 2;
                                     0
@@ -271,7 +271,7 @@ func KeyValuePersistance__m_loadAllSize_2__pOI(this: long, p_abeClientInformatio
                             0
                         };
                         if (jn_flow == 0) {
-                            jm_add_1__hO(KeyValuePersistance__uget_valueList(this), l_hashtable);
+                            jm_add_1__hO__xABHashtable(KeyValuePersistance__uget_valueList(this), l_hashtable);
                             if ((jexc != 0L)) {
                                 jn_flow = 2;
                                 0
@@ -324,7 +324,7 @@ func KeyValuePersistance__m_loadAllSize_2__pOI(this: long, p_abeClientInformatio
         0
     };
     if (jn_flow == 0) {
-        jsave_N71857 = jexc;
+        jsave_N71900 = jexc;
         jexc = 0L;
         if ((l_recordStore != 0L)) {
             { jn_t7 = jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(this)); jn_t8 = jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t7, this, jn_t8) };
@@ -346,7 +346,7 @@ func KeyValuePersistance__m_loadAllSize_2__pOI(this: long, p_abeClientInformatio
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N71857;
+                jexc = jsave_N71900;
                 0
             };
             0
@@ -389,24 +389,24 @@ func KeyValuePersistance__m_save_2__pOO(this: long, p_abeClientInformation: long
     var l_anyType = 0L;
     var l_size = 0L;
     var l_index = 0L;
-    var jfirst_N73961 = false;
+    var jfirst_N74004 = false;
     var l_tsUtil = 0L;
     var l_savedGameBytes = 0L;
     var l_e = 0L;
-    var jsave_N73302 = 0L;
+    var jsave_N73345 = 0L;
     var jn_t7 = 0L;
     var jn_t8 = 0L;
     l_abeClientInformation = p_abeClientInformation;
     l_hashtable = p_hashtable;
     l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE();
     while (jn_flow == 0) {
-        { jn_t4 = KeyValuePersistance__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
+        { jn_t4 = KeyValuePersistance__uget_logUtil(this); jn_t5 = jm_toString_0({ jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(this)); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0(), l_hashtable); jm_append_1__hS(jn_t2, jn_t3) }); jn_t6 = jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)); jm_putF_3__hSOS(jn_t4, jn_t5, this, jn_t6) };
         if ((jexc != 0L)) {
             jn_flow = 2;
             0
         };
         if (jn_flow == 0) {
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1L);
+            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface(this, l_abeClientInformation), 1L);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -439,7 +439,7 @@ func KeyValuePersistance__m_save_2__pOO(this: long, p_abeClientInformation: long
             0
         };
         if (jn_flow == 0) {
-            l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable);
+            l_objectArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable);
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -450,19 +450,19 @@ func KeyValuePersistance__m_save_2__pOO(this: long, p_abeClientInformation: long
             l_anyType = 0L;
             l_size = jr_alen(l_objectArray);
             l_index = 0L;
-            jfirst_N73961 = true;
+            jfirst_N74004 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N73961)) {
+                if ((!jfirst_N74004)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N73961 = false;
+                jfirst_N74004 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_writeUTF_1__hO(l_outputStream, jr_aget(l_objectArray, l_index));
+                    jm_writeUTF_1__hO__xString(l_outputStream, jr_aget(l_objectArray, l_index));
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -486,7 +486,7 @@ func KeyValuePersistance__m_save_2__pOO(this: long, p_abeClientInformation: long
                     0
                 };
                 if (jn_flow == 0) {
-                    l_value = jm_get_1__hO(l_hashtable, l_anyType);
+                    l_value = jm_get_1__hO__xAny(l_hashtable, l_anyType);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -559,7 +559,7 @@ func KeyValuePersistance__m_save_2__pOO(this: long, p_abeClientInformation: long
         0
     };
     if (jn_flow == 0) {
-        jsave_N73302 = jexc;
+        jsave_N73345 = jexc;
         jexc = 0L;
         if ((l_recordStore != 0L)) {
             { jn_t7 = jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(this)); jn_t8 = jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)); PreLogUtil__s_put_3__hSOS(jn_t7, this, jn_t8) };
@@ -581,7 +581,7 @@ func KeyValuePersistance__m_save_2__pOO(this: long, p_abeClientInformation: long
         };
         if (jn_flow == 0) {
             if ((jexc == 0L)) {
-                jexc = jsave_N73302;
+                jexc = jsave_N73345;
                 0
             };
             0

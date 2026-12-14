@@ -90,7 +90,7 @@ func CollidableUnitBehavior__m_collideNone_2__pOO(this: long, p_ownerLayer: long
     var l_rtsLayer = 0L;
     l_ownerLayer = p_ownerLayer;
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
-    jm_chase_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface);
+    jm_chase_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this, l_ownerLayer, l_collidableInterfaceCompositeInterface);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -99,7 +99,7 @@ func CollidableUnitBehavior__m_collideNone_2__pOO(this: long, p_ownerLayer: long
     if (jn_flow == 0) {
         l_rtsLayer = l_collidableInterfaceCompositeInterface;
         if ((jm_getType_0(l_rtsLayer) == UnitLayer__s_getStaticType_0())) {
-            jm_collideUnit_2__hOO(this, l_ownerLayer, l_rtsLayer);
+            jm_collideUnit_2__hOO__xCollidableCompositeLayer_UnitLayer(this, l_ownerLayer, l_rtsLayer);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -207,8 +207,8 @@ func CollidableUnitBehavior__m_chase_2__pOO(this: long, p_ownerLayer: long, p_co
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface;
     l_rtsLayer = l_collidableInterfaceCompositeInterface;
     if ((jm_getType_0(l_rtsLayer) == UnitLayer__s_getStaticType_0())) {
-        if ((jnot(jm_contains_1__hO(jm_getList_0(CollidableUnitBehavior__uget_simpleSteeringVisitor(this)), l_collidableInterfaceCompositeInterface)) != 0L)) {
-            jm_add_1__hO(jm_getList_0(CollidableUnitBehavior__uget_simpleSteeringVisitor(this)), l_collidableInterfaceCompositeInterface);
+        if ((jnot(jm_contains_1__hO__xCollidableCompositeLayer(jm_getList_0(CollidableUnitBehavior__uget_simpleSteeringVisitor(this)), l_collidableInterfaceCompositeInterface)) != 0L)) {
+            jm_add_1__hO__xCollidableCompositeLayer(jm_getList_0(CollidableUnitBehavior__uget_simpleSteeringVisitor(this)), l_collidableInterfaceCompositeInterface);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -326,7 +326,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                jm_getAllDXY_5__hOOIIO(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_ownerLayer, ((((0L - l_diff) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 0L, l_partialPositionList);
+                jm_getAllDXY_5__hOOIIO__xBasicGeographicMap_CollidableCompositeLayer_int_int_BasicArrayList(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_ownerLayer, ((((0L - l_diff) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 0L, l_partialPositionList);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -335,7 +335,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                if ((jnot(jm_anyCellPositionWithDrop_1__hO(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
+                if ((jnot(jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
                     l_x = ((((jm_getXP_0(l_unitLayer) - l_diff) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
@@ -352,7 +352,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_x = jm_keepOnMapX_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_x, jm_getWidth_0(l_ownerLayer));
+                        l_x = jm_keepOnMapX_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_x, jm_getWidth_0(l_ownerLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -361,7 +361,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_y = jm_keepOnMapY_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_y, jm_getHeight_0(l_ownerLayer));
+                        l_y = jm_keepOnMapY_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_y, jm_getHeight_0(l_ownerLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -383,7 +383,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                jm_getAllDXY_5__hOOIIO(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_unitLayer, l_diff, 0L, l_partialPositionList);
+                jm_getAllDXY_5__hOOIIO__xBasicGeographicMap_UnitLayer_int_int_BasicArrayList(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_unitLayer, l_diff, 0L, l_partialPositionList);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -392,7 +392,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                if ((jnot(jm_anyCellPositionWithDrop_1__hO(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
+                if ((jnot(jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
                     l_x_d1 = ((((jm_getXP_0(l_unitLayer) + l_diff) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
@@ -409,7 +409,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_x_d1 = jm_keepOnMapX_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_x_d1, jm_getWidth_0(l_unitLayer));
+                        l_x_d1 = jm_keepOnMapX_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_x_d1, jm_getWidth_0(l_unitLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -418,7 +418,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_y_d1 = jm_keepOnMapY_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_y_d1, jm_getHeight_0(l_unitLayer));
+                        l_y_d1 = jm_keepOnMapY_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_y_d1, jm_getHeight_0(l_unitLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -452,7 +452,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                jm_getAllDXY_5__hOOIIO(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_ownerLayer, 0L, ((((0L - l_diff_d1) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_partialPositionList);
+                jm_getAllDXY_5__hOOIIO__xBasicGeographicMap_CollidableCompositeLayer_int_int_BasicArrayList(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_ownerLayer, 0L, ((((0L - l_diff_d1) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), l_partialPositionList);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -461,7 +461,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                if ((jnot(jm_anyCellPositionWithDrop_1__hO(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
+                if ((jnot(jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
                     l_x_d2 = jm_getXP_0(l_ownerLayer);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
@@ -478,7 +478,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_x_d2 = jm_keepOnMapX_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_x_d2, jm_getWidth_0(l_ownerLayer));
+                        l_x_d2 = jm_keepOnMapX_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_x_d2, jm_getWidth_0(l_ownerLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -487,7 +487,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_y_d2 = jm_keepOnMapY_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_y_d2, jm_getHeight_0(l_ownerLayer));
+                        l_y_d2 = jm_keepOnMapY_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_y_d2, jm_getHeight_0(l_ownerLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -509,7 +509,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                jm_getAllDXY_5__hOOIIO(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_unitLayer, 0L, l_diff_d1, l_partialPositionList);
+                jm_getAllDXY_5__hOOIIO__xBasicGeographicMap_UnitLayer_int_int_BasicArrayList(CollidableUnitBehavior__uget_layerPartialCellPositionsUtil(this), l_basicGeographicMap, l_unitLayer, 0L, l_diff_d1, l_partialPositionList);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -518,7 +518,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                 0
             };
             if (jn_flow == 0) {
-                if ((jnot(jm_anyCellPositionWithDrop_1__hO(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
+                if ((jnot(jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(l_dropCellPositionHistory, l_partialPositionList)) != 0L)) {
                     l_x_d3 = jm_getXP_0(l_unitLayer);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
@@ -535,7 +535,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_x_d3 = jm_keepOnMapX_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_x_d3, jm_getWidth_0(l_unitLayer));
+                        l_x_d3 = jm_keepOnMapX_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_x_d3, jm_getWidth_0(l_unitLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -544,7 +544,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
                         0
                     };
                     if (jn_flow == 0) {
-                        l_y_d3 = jm_keepOnMapY_3__hOII(l_tiledLayerUtil, l_tiledLayer, l_y_d3, jm_getHeight_0(l_unitLayer));
+                        l_y_d3 = jm_keepOnMapY_3__hOII__xAllBinaryTiledLayer_int_int(l_tiledLayerUtil, l_tiledLayer, l_y_d3, jm_getHeight_0(l_unitLayer));
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -576,7 +576,7 @@ func CollidableUnitBehavior__m_collideUnit_2__pOO(this: long, p_ownerLayer: long
     };
     jn_ret
 };
-# jclass SimpleSteeringVisitor extends CollidableRTSBehavior
+# jclass SimpleSteeringVisitor extends SteeringVisitor
 # jfield SimpleSteeringVisitor jouter
 # jouter SimpleSteeringVisitor CollidableUnitBehavior
 var SimpleSteeringVisitor__sinit = 0L;
@@ -590,7 +590,7 @@ func SimpleSteeringVisitor__clinit() -> long {
     };
     if (jn_flow == 0) {
         SimpleSteeringVisitor__sinit = 1L;
-        CollidableRTSBehavior__clinit();
+        SteeringVisitor__clinit();
         jn_ret = 0L;
         jn_flow = 1;
         0
@@ -604,7 +604,7 @@ func SimpleSteeringVisitor__init_1(this: long, p_jouter: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     SimpleSteeringVisitor__uset_jouter(this, p_jouter);
-    CollidableRTSBehavior__init_0(this);
+    SteeringVisitor__init_0(this);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -636,7 +636,7 @@ func SimpleSteeringVisitor__new_1(p_jouter: long) -> long {
     };
     jn_ret
 };
-func CollidableUnitBehavior__m_visit_1__pO(this: long, p_anyType: long) -> long {
+func SimpleSteeringVisitor__m_visit_1__pO(this: long, p_anyType: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_anyType = 0L;
@@ -665,7 +665,7 @@ func CollidableUnitBehavior__m_visit_1__pO(this: long, p_anyType: long) -> long 
                     0
                 };
                 if (jn_flow == 0) {
-                    l_clear = jm_steer_2__hOO(this, l_ownerLayer, l_allbinaryLayer);
+                    l_clear = jm_steer_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(SimpleSteeringVisitor__uget_jouter(this), l_ownerLayer, l_allbinaryLayer);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0

@@ -259,7 +259,7 @@ func SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO(this: long, p_rtsLayer
     var jn_ret = 0L;
     var l_rtsLayer = 0L;
     l_rtsLayer = p_rtsLayer;
-    if ((jm_contains_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_rtsLayer) != 0L)) {
+    if ((jm_contains_1__hO__xRTSLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_rtsLayer) != 0L)) {
         jn_ret = 1L;
         jn_flow = 1;
         0
@@ -275,7 +275,7 @@ func SelectedRTSLayersPlayerGameInput__m_upgrade_0(this: long) -> long {
     var jn_ret = 0L;
     var l_anyChanged = 0L;
     var l_index = 0L;
-    var jfirst_N90781 = false;
+    var jfirst_N90874 = false;
     var l_rtsLayer = 0L;
     var l_capital = 0L;
     var l_upgradeCost = 0L;
@@ -290,13 +290,13 @@ func SelectedRTSLayersPlayerGameInput__m_upgrade_0(this: long) -> long {
     var l_rtsPlayerGameInput = 0L;
     l_anyChanged = 0L;
     l_index = ((((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-    jfirst_N90781 = true;
+    jfirst_N90874 = true;
     while (jn_flow == 0) {
-        if ((!jfirst_N90781)) {
+        if ((!jfirst_N90874)) {
             l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
             0
         };
-        jfirst_N90781 = false;
+        jfirst_N90874 = false;
         if ((!(l_index >= 0L))) {
             jn_flow = 2;
             0
@@ -429,7 +429,7 @@ func SelectedRTSLayersPlayerGameInput__m_downgrade_0(this: long) -> long {
     var jn_ret = 0L;
     var l_anyChanged = 0L;
     var l_index = 0L;
-    var jfirst_N91596 = false;
+    var jfirst_N91689 = false;
     var l_rtsLayer = 0L;
     var jn_t0 = 0L;
     var jn_t1 = 0L;
@@ -440,9 +440,9 @@ func SelectedRTSLayersPlayerGameInput__m_downgrade_0(this: long) -> long {
     var l_rtsPlayerGameInput = 0L;
     l_anyChanged = 0L;
     l_index = jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this));
-    jfirst_N91596 = true;
+    jfirst_N91689 = true;
     while (jn_flow == 0) {
-        jfirst_N91596 = false;
+        jfirst_N91689 = false;
         if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
             jn_flow = 2;
             0
@@ -620,7 +620,7 @@ func SelectedRTSLayersPlayerGameInput__m_processInput_1__pO(this: long, p_layerM
     var l_size = 0L;
     var l_key = 0L;
     var l_index = 0L;
-    var jfirst_N92598 = false;
+    var jfirst_N92691 = false;
     var l_gameKeyEvent = 0L;
     var l_e = 0L;
     var jn_t0 = 0L;
@@ -636,13 +636,13 @@ func SelectedRTSLayersPlayerGameInput__m_processInput_1__pO(this: long, p_layerM
         if (jn_flow == 0) {
             l_key = 0L;
             l_index = 0L;
-            jfirst_N92598 = true;
+            jfirst_N92691 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N92598)) {
+                if ((!jfirst_N92691)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N92598 = false;
+                jfirst_N92691 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
@@ -770,8 +770,8 @@ func SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO(this: long, p
             };
             0
         } else {
-            if ((jnot(jm_contains_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_selectedLayer)) != 0L)) {
-                jm_add_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_selectedLayer);
+            if ((jnot(jm_contains_1__hO__xRTSLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_selectedLayer)) != 0L)) {
+                jm_add_1__hO__xRTSLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_selectedLayer);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -854,7 +854,7 @@ func SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO(this: long, p
         0
     };
     if (jn_flow == 0) {
-        jm_visit_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectRTSLayerVisitorInterface(this), l_selectedLayer);
+        jm_visit_1__hO__xCollidableDestroyableDamageableLayer(SelectedRTSLayersPlayerGameInput__uget_selectRTSLayerVisitorInterface(this), l_selectedLayer);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -905,7 +905,7 @@ func SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO(this: long, p
     };
     if (jn_flow == 0) {
         if ((l_selectedLayer != CollidableDestroyableDamageableLayer__s_getNullInstance_0())) {
-            jm_add_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_selectedLayer);
+            jm_add_1__hO__xCollidableDestroyableDamageableLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this), l_selectedLayer);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -947,7 +947,7 @@ func SelectedRTSLayersPlayerGameInput__m_selectAllPreselected_0(this: long) -> l
     var jn_t1 = 0L;
     var jn_t2 = 0L;
     var l_index = 0L;
-    var jfirst_N94374 = false;
+    var jfirst_N94467 = false;
     var l_rtsLayer = 0L;
     l_stringBuffer = StringMaker__new_0();
     if ((jexc != 0L)) {
@@ -984,13 +984,13 @@ func SelectedRTSLayersPlayerGameInput__m_selectAllPreselected_0(this: long) -> l
     };
     if (jn_flow == 0) {
         l_index = ((((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_preSelectedRTSLayersList(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-        jfirst_N94374 = true;
+        jfirst_N94467 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N94374)) {
+            if ((!jfirst_N94467)) {
                 l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N94374 = false;
+            jfirst_N94467 = false;
             if ((!(l_index >= 0L))) {
                 jn_flow = 2;
                 0
@@ -1039,7 +1039,7 @@ func SelectedRTSLayersPlayerGameInput__m_deselectAllPreselected_0(this: long) ->
     var jn_t1 = 0L;
     var jn_t2 = 0L;
     var l_index = 0L;
-    var jfirst_N94746 = false;
+    var jfirst_N94839 = false;
     var l_rtsLayer = 0L;
     l_stringBuffer = StringMaker__new_0();
     if ((jexc != 0L)) {
@@ -1076,13 +1076,13 @@ func SelectedRTSLayersPlayerGameInput__m_deselectAllPreselected_0(this: long) ->
     };
     if (jn_flow == 0) {
         l_index = ((((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_preSelectedRTSLayersList(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-        jfirst_N94746 = true;
+        jfirst_N94839 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N94746)) {
+            if ((!jfirst_N94839)) {
                 l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N94746 = false;
+            jfirst_N94839 = false;
             if ((!(l_index >= 0L))) {
                 jn_flow = 2;
                 0
@@ -1136,16 +1136,16 @@ func SelectedRTSLayersPlayerGameInput__m_deselectAll_0(this: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
     var l_index = 0L;
-    var jfirst_N94977 = false;
+    var jfirst_N95070 = false;
     var l_rtsLayer = 0L;
     l_index = ((((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList(this)) - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
-    jfirst_N94977 = true;
+    jfirst_N95070 = true;
     while (jn_flow == 0) {
-        if ((!jfirst_N94977)) {
+        if ((!jfirst_N95070)) {
             l_index = ((((l_index - 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
             0
         };
-        jfirst_N94977 = false;
+        jfirst_N95070 = false;
         if ((!(l_index >= 0L))) {
             jn_flow = 2;
             0

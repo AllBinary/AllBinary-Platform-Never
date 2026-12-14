@@ -260,7 +260,7 @@ func CommandFormInputProcessor__m_processCommand_0(this: long) -> long {
             };
             0
         } else {
-            { jn_t3 = PrimaryThreadPool__s_getInstance_0(); jn_t4 = CommandRunnable__new_2(this, l_command); jm_runTask_1__hO(jn_t3, jn_t4) };
+            { jn_t3 = PrimaryThreadPool__s_getInstance_0(); jn_t4 = CommandRunnable__new_2(this, l_command); jm_runTask_1__hO__xCommandRunnable(jn_t3, jn_t4) };
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
@@ -293,7 +293,7 @@ func CommandFormInputProcessor__m_processInputList_0(this: long) -> long {
     var l_key = 0L;
     var l_gameKeyEvent = 0L;
     var l_index = 0L;
-    var jfirst_N83522 = false;
+    var jfirst_N83635 = false;
     var l_e = 0L;
     var jn_t0 = 0L;
     var jn_t1 = 0L;
@@ -324,13 +324,13 @@ func CommandFormInputProcessor__m_processInputList_0(this: long) -> long {
             l_key = 0L;
             l_gameKeyEvent = 0L;
             l_index = 0L;
-            jfirst_N83522 = true;
+            jfirst_N83635 = true;
             while (jn_flow == 0) {
-                if ((!jfirst_N83522)) {
+                if ((!jfirst_N83635)) {
                     l_index = ((((l_index + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                     0
                 };
-                jfirst_N83522 = false;
+                jfirst_N83635 = false;
                 if ((!(l_index < l_size))) {
                     jn_flow = 2;
                     0
@@ -453,7 +453,7 @@ func CommandFormInputProcessor__m_processMotionInputs_0(this: long) -> long {
                 0
             };
             if (jn_flow == 0) {
-                jm_processMotionInput_1__hO(this, l_motionGestureEvent);
+                jm_processMotionInput_1__hO__xMotionGestureEvent(this, l_motionGestureEvent);
                 if ((jexc != 0L)) {
                     jn_ret = 0L;
                     jn_flow = 1;
@@ -521,8 +521,8 @@ func CommandFormInputProcessor__m_processMotionInput_1__pO(this: long, p_motionG
                 0
             };
             if (jn_flow == 0) {
-                if ((jm_isInForm_1__hO(CommandFormInputProcessor__uget_form(this), l_point) != 0L)) {
-                    l_index = jm_getSelectedIndexForPoint_1__hO(CommandFormInputProcessor__uget_form(this), l_point);
+                if ((jm_isInForm_1__hO__xGPoint(CommandFormInputProcessor__uget_form(this), l_point) != 0L)) {
+                    l_index = jm_getSelectedIndexForPoint_1__hO__xGPoint(CommandFormInputProcessor__uget_form(this), l_point);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;

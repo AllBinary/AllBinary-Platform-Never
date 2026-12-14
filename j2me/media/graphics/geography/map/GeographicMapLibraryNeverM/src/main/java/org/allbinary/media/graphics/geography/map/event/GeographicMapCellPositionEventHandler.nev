@@ -91,8 +91,8 @@ func GeographicMapCellPositionEventHandler__m_addListener_1__pO(this: long, p_mi
     var jn_ret = 0L;
     var l_miniMapLayer = 0L;
     l_miniMapLayer = p_miniMapLayer;
-    if ((jnot(jm_contains_1__hO(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer)) != 0L)) {
-        jm_add_1__hO(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer);
+    if ((jnot(jm_contains_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer)) != 0L)) {
+        jm_add_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list(this), l_miniMapLayer);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -137,14 +137,14 @@ func GeographicMapCellPositionEventHandler__m_removeListener_1__pO(this: long, p
     var jn_ret = 0L;
     var l_eventListenerInterface = 0L;
     l_eventListenerInterface = p_eventListenerInterface;
-    jm_remove_1__hO(GeographicMapCellPositionEventHandler__uget_list(this), l_eventListenerInterface);
+    jm_remove_1__hO__xEventListenerInterface(GeographicMapCellPositionEventHandler__uget_list(this), l_eventListenerInterface);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
         0
     };
     if (jn_flow == 0) {
-        BasicEventHandler__m_removeListener_1__hO(this, l_eventListenerInterface);
+        BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -164,7 +164,7 @@ func GeographicMapCellPositionEventHandler__m_fireEvent_1__pO(this: long, p_even
     var jn_ret = 0L;
     var l_eventObject = 0L;
     var l_index = 0L;
-    var jfirst_N70512 = false;
+    var jfirst_N70527 = false;
     var l_miniMapLayer = 0L;
     var l_e = 0L;
     var jn_t0 = 0L;
@@ -172,9 +172,9 @@ func GeographicMapCellPositionEventHandler__m_fireEvent_1__pO(this: long, p_even
     var jn_t2 = 0L;
     l_eventObject = p_eventObject;
     l_index = jm_size_0(GeographicMapCellPositionEventHandler__uget_list(this));
-    jfirst_N70512 = true;
+    jfirst_N70527 = true;
     while (jn_flow == 0) {
-        jfirst_N70512 = false;
+        jfirst_N70527 = false;
         if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
             jn_flow = 2;
             0
@@ -187,7 +187,7 @@ func GeographicMapCellPositionEventHandler__m_fireEvent_1__pO(this: long, p_even
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_onGeographicMapCellPositionEvent_1__hO(l_miniMapLayer, l_eventObject);
+                    jm_onGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent(l_miniMapLayer, l_eventObject);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -235,7 +235,7 @@ func GeographicMapCellPositionEventHandler__m_fireEvent_1__pO(this: long, p_even
         0
     };
     if (jn_flow == 0) {
-        BasicEventHandler__m_fireEvent_1__hO(this, l_eventObject);
+        BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject(this, l_eventObject);
         if ((jexc != 0L)) {
             jn_ret = 0L;
             jn_flow = 1;
@@ -256,7 +256,7 @@ func GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO(this: long, 
     var l_eventObject = 0L;
     var l_list = 0L;
     var l_index = 0L;
-    var jfirst_N70951 = false;
+    var jfirst_N70966 = false;
     var l_miniMapLayer = 0L;
     var l_e = 0L;
     var jn_t0 = 0L;
@@ -266,7 +266,7 @@ func GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO(this: long, 
     var l_geographicMapCellPositionEventListenerInterface = 0L;
     var l_size = 0L;
     var l_index_d1 = 0L;
-    var jfirst_N71359 = false;
+    var jfirst_N71374 = false;
     var l_e_d1 = 0L;
     var jn_t3 = 0L;
     var jn_t4 = 0L;
@@ -274,9 +274,9 @@ func GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO(this: long, 
     l_eventObject = p_eventObject;
     l_list = GeographicMapCellPositionEventHandler__uget_eventListenerInterfaceList(this);
     l_index = jm_size_0(GeographicMapCellPositionEventHandler__uget_list(this));
-    jfirst_N70951 = true;
+    jfirst_N70966 = true;
     while (jn_flow == 0) {
-        jfirst_N70951 = false;
+        jfirst_N70966 = false;
         if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
             jn_flow = 2;
             0
@@ -289,7 +289,7 @@ func GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO(this: long, 
                     0
                 };
                 if (jn_flow == 0) {
-                    jm_onRemoveGeographicMapCellPositionEvent_1__hO(l_miniMapLayer, l_eventObject);
+                    jm_onRemoveGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent(l_miniMapLayer, l_eventObject);
                     if ((jexc != 0L)) {
                         jn_flow = 2;
                         0
@@ -349,13 +349,13 @@ func GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO(this: long, 
     };
     if (jn_flow == 0) {
         l_index_d1 = 0L;
-        jfirst_N71359 = true;
+        jfirst_N71374 = true;
         while (jn_flow == 0) {
-            if ((!jfirst_N71359)) {
+            if ((!jfirst_N71374)) {
                 l_index_d1 = ((((l_index_d1 + 1L) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
                 0
             };
-            jfirst_N71359 = false;
+            jfirst_N71374 = false;
             if ((!(l_index_d1 < l_size))) {
                 jn_flow = 2;
                 0
@@ -369,7 +369,7 @@ func GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO(this: long, 
                     };
                     if (jn_flow == 0) {
                         l_geographicMapCellPositionEventListenerInterface = l_eventListenerInterface;
-                        jm_onRemoveGeographicMapCellPositionEvent_1__hO(l_geographicMapCellPositionEventListenerInterface, l_eventObject);
+                        jm_onRemoveGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent(l_geographicMapCellPositionEventListenerInterface, l_eventObject);
                         if ((jexc != 0L)) {
                             jn_flow = 2;
                             0
@@ -434,7 +434,7 @@ func GeographicMapCellPositionEventHandler__m_process_2__pOO(this: long, p_event
     l_eventObject = p_eventObject;
     l_eventListenerInterface = p_eventListenerInterface;
     l_geographicMapCellPositionEventListenerInterface = l_eventListenerInterface;
-    jm_onGeographicMapCellPositionEvent_1__hO(l_geographicMapCellPositionEventListenerInterface, l_eventObject);
+    jm_onGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent(l_geographicMapCellPositionEventListenerInterface, l_eventObject);
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;

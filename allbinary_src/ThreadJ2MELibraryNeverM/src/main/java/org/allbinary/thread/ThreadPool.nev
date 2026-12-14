@@ -320,7 +320,7 @@ func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
             };
             if (jn_flow == 0) {
                 if ((l_lowerPriorityRunnable == jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil(this)))) {
-                    jm_add_1__hO(ThreadPool__uget_taskQueue(this), l_task);
+                    jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_task);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
@@ -328,14 +328,14 @@ func ThreadPool__m_runTaskWithPriority_1__pO(this: long, p_task: long) -> long {
                     };
                     0
                 } else {
-                    l_index_d1 = jm_indexOf_1__hO(ThreadPool__uget_taskQueue(this), l_lowerPriorityRunnable);
+                    l_index_d1 = jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue(this), l_lowerPriorityRunnable);
                     if ((jexc != 0L)) {
                         jn_ret = 0L;
                         jn_flow = 1;
                         0
                     };
                     if (jn_flow == 0) {
-                        jm_addAt_2__hIO(ThreadPool__uget_taskQueue(this), l_index_d1, l_task);
+                        jm_addAt_2__hIO__xint_PriorityRunnable(ThreadPool__uget_taskQueue(this), l_index_d1, l_task);
                         if ((jexc != 0L)) {
                             jn_ret = 0L;
                             jn_flow = 1;
@@ -383,7 +383,7 @@ func ThreadPool__m_runTask_1__pO(this: long, p_task: long) -> long {
     };
     if (jn_flow == 0) {
         if ((l_task != 0L)) {
-            jm_add_1__hO(ThreadPool__uget_taskQueue(this), l_task);
+            jm_add_1__hO__xRunnable(ThreadPool__uget_taskQueue(this), l_task);
             if ((jexc != 0L)) {
                 jn_ret = 0L;
                 jn_flow = 1;
