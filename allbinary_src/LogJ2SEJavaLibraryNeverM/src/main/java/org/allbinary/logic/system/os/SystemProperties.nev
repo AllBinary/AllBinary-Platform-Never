@@ -1,6 +1,6 @@
 # jpackage org.allbinary.logic.system.os
 # jclass SystemProperties extends Object
-# jfield SystemProperties OS_NAME OS_ARCH OS_VERSION USER_HOME
+# jfield SystemProperties commonStrings OS_NAME OS_ARCH OS_VERSION USER_HOME
 var SystemProperties__sinit = 0L;
 var SystemProperties__sv_instance = 0L;
 func SystemProperties__sget_instance() -> long {
@@ -33,10 +33,19 @@ func SystemProperties__clinit() -> long {
 func SystemProperties__initFields(this: long) -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
-    SystemProperties__uset_OS_NAME(this, jr_str((jls_dd974c4cf8f27956 != 0L ? jls_dd974c4cf8f27956 : (jls_dd974c4cf8f27956 = jr_lit("os.name")))));
+    SystemProperties__uset_commonStrings(this, CommonStrings__s_getInstance_0());
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        SystemProperties__uset_OS_NAME(this, jr_str((jls_dd974c4cf8f27956 != 0L ? jls_dd974c4cf8f27956 : (jls_dd974c4cf8f27956 = jr_lit("os.name")))));
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
         0
     };
     if (jn_flow == 0) {
@@ -124,5 +133,325 @@ func SystemProperties__m_getVersion_0(this: long) -> long {
 };
 func SystemProperties__m_getUserHomePath_0(this: long) -> long {
     System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(this))
+};
+func SystemProperties__m_getJavaHome_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = System__s_getProperty_1__hS(jr_str((jls_a7c11ae0c7de1deb != 0L ? jls_a7c11ae0c7de1deb : (jls_a7c11ae0c7de1deb = jr_lit("java.java.home")))));
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)); jn_t1 = jr_str((jls_1f07121490fc5cb1 != 0L ? jls_1f07121490fc5cb1 : (jls_1f07121490fc5cb1 = jr_lit("getJavaHome()")))); PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SystemProperties__m_getTempDir_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = System__s_getProperty_1__hS(jr_str((jls_15706c24d274ce0f != 0L ? jls_15706c24d274ce0f : (jls_15706c24d274ce0f = jr_lit("java.io.tmpdir")))));
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)); jn_t1 = jr_str((jls_bef6652c5cd87246 != 0L ? jls_bef6652c5cd87246 : (jls_bef6652c5cd87246 = jr_lit("getTempDir()")))); PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SystemProperties__m_getLibraryPath_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = System__s_getProperty_1__hS(jr_str((jls_f4785e57290a2ddb != 0L ? jls_f4785e57290a2ddb : (jls_f4785e57290a2ddb = jr_lit("java.library.path")))));
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)); jn_t1 = jr_str((jls_41812346b78e75ea != 0L ? jls_41812346b78e75ea : (jls_41812346b78e75ea = jr_lit("getLibraryPath()")))); PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SystemProperties__m_getClassPath_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = System__s_getProperty_1__hS(jr_str((jls_0485c1a2197b302f != 0L ? jls_0485c1a2197b302f : (jls_0485c1a2197b302f = jr_lit("java.class.path")))));
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)); jn_t1 = jr_str((jls_9a6ec2aa15e037de != 0L ? jls_9a6ec2aa15e037de : (jls_9a6ec2aa15e037de = jr_lit("getClassPath()")))); PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SystemProperties__m_getUserHome_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = System__s_getProperty_1__hS(jr_str((jls_38cafac0105feb1a != 0L ? jls_38cafac0105feb1a : (jls_38cafac0105feb1a = jr_lit("user.home")))));
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)); jn_t1 = jr_str((jls_d6fea6e47faf8e66 != 0L ? jls_d6fea6e47faf8e66 : (jls_d6fea6e47faf8e66 = jr_lit("getUserHome()")))); PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SystemProperties__m_getUserDir_0(this: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_e = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    while (jn_flow == 0) {
+        jn_ret = System__s_getProperty_1__hS(jr_str((jls_163ba87e57bd4643 != 0L ? jls_163ba87e57bd4643 : (jls_163ba87e57bd4643 = jr_lit("user.dir")))));
+        jn_flow = (jexc != 0L ? 2 : 1);
+        0
+    };
+    if (jn_flow == 2) {
+        jn_flow = 0;
+        0
+    };
+    if (jn_flow == 0) {
+        if (((jexc != 0L) && jr_catch(jcid_Exception))) {
+            l_e = jexc;
+            jexc = 0L;
+            { jn_t0 = jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)); jn_t1 = jr_str((jls_95013fa7f9bef93f != 0L ? jls_95013fa7f9bef93f : (jls_95013fa7f9bef93f = jr_lit("getUserDir()")))); PreLogUtil__s_putOE_4__hSOSU__xString_0_String_0(jn_t0, this, jn_t1, l_e) };
+            if ((jexc != 0L)) {
+                jn_ret = 0L;
+                jn_flow = 1;
+                0
+            };
+            if (jn_flow == 0) {
+                jn_ret = jgetf_NULL_STRING(StringUtil__s_getInstance_0());
+                jn_flow = 1;
+                0
+            };
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        if ((jexc != 0L)) {
+            jn_ret = 0L;
+            jn_flow = 1;
+            0
+        };
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func SystemProperties__m_printUsage_1__pO__xAny(this: long, p_anyType: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_anyType = 0L;
+    var jn_t0 = 0L;
+    var jn_t1 = 0L;
+    var jn_t2 = 0L;
+    var jn_t3 = 0L;
+    var jn_t4 = 0L;
+    var jn_t5 = 0L;
+    var jn_t6 = 0L;
+    var jn_t7 = 0L;
+    l_anyType = p_anyType;
+    jr_println(jm_toString_0({ jn_t6 = { jn_t4 = { jn_t2 = { jn_t0 = StringMaker__new_0(); jn_t1 = jr_str((jls_d62fec1c47ec11ac != 0L ? jls_d62fec1c47ec11ac : (jls_d62fec1c47ec11ac = jr_lit("Usage: java -cp ")))); jm_append_1__hS(jn_t0, jn_t1) }; jn_t3 = jm_getClassPath_0(this); jm_append_1__hO(jn_t2, jn_t3) }; jn_t5 = jgetf_SPACE(CommonSeps__s_getInstance_0()); jm_append_1__hS(jn_t4, jn_t5) }; jn_t7 = jm_getName_0(jr_classOfObject(l_anyType)); jm_append_1__hS(jn_t6, jn_t7) }));
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    jn_ret
 };
 

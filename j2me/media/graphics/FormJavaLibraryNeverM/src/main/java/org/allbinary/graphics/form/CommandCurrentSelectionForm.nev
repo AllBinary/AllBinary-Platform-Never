@@ -2,6 +2,16 @@
 # jclass CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface
 # jfield CommandCurrentSelectionForm selectedAnimationArray unSelectedAnimationArray
 var CommandCurrentSelectionForm__sinit = 0L;
+var CommandCurrentSelectionForm__sv_BUTTON_GAP = 0L;
+func CommandCurrentSelectionForm__sget_BUTTON_GAP() -> long {
+    CommandCurrentSelectionForm__clinit();
+    CommandCurrentSelectionForm__sv_BUTTON_GAP
+};
+func CommandCurrentSelectionForm__sset_BUTTON_GAP(v: long) -> long {
+    CommandCurrentSelectionForm__clinit();
+    CommandCurrentSelectionForm__sv_BUTTON_GAP = v;
+    v
+};
 func CommandCurrentSelectionForm__clinit() -> long {
     var jn_flow = 0;
     var jn_ret = 0L;
@@ -13,6 +23,7 @@ func CommandCurrentSelectionForm__clinit() -> long {
     if (jn_flow == 0) {
         CommandCurrentSelectionForm__sinit = 1L;
         ScrollCurrentSelectionForm__clinit();
+        CommandCurrentSelectionForm__sv_BUTTON_GAP = 3L;
         jn_ret = 0L;
         jn_flow = 1;
         0
@@ -43,6 +54,47 @@ func CommandCurrentSelectionForm__initFields(this: long) -> long {
         0
     };
     jn_ret
+};
+func CommandCurrentSelectionForm__m_centeredLeft_1__pI(this: long, p_width: long) -> long {
+    var l_width = 0L;
+    l_width = p_width;
+    jidiv(((((jm_getMaxX_0(CommandCurrentSelectionForm__uget_rectangle(this)) - l_width) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L), 2L)
+};
+func CommandCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int(this: long, p_index: long, p_item: long, p_dx: long, p_dy: long) -> long {
+    var jn_flow = 0;
+    var jn_ret = 0L;
+    var l_index = 0L;
+    var l_item = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    var l_buttonWidth = 0L;
+    l_index = p_index;
+    l_item = p_item;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    l_buttonWidth = ((((((((jm_getMinimumWidth_0(l_item) + CommandCurrentSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - CommandCurrentSelectionForm__sget_BUTTON_GAP()) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+    if ((jexc != 0L)) {
+        jn_ret = 0L;
+        jn_flow = 1;
+        0
+    };
+    if (jn_flow == 0) {
+        jn_ret = ((((((((((((jm_centeredLeft_1__hI(this, l_buttonWidth) - l_dx) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + CommandCurrentSelectionForm__uget_halfBorder(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) + CommandCurrentSelectionForm__sget_BUTTON_GAP()) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
+        jn_flow = 1;
+        0
+    };
+    jn_ret
+};
+func CommandCurrentSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int(this: long, p_index: long, p_item: long, p_dx: long, p_dy: long) -> long {
+    var l_index = 0L;
+    var l_item = 0L;
+    var l_dx = 0L;
+    var l_dy = 0L;
+    l_index = p_index;
+    l_item = p_item;
+    l_dx = p_dx;
+    l_dy = p_dy;
+    jm_centeredLeft_1__hU(this, ((((jm_getMinimumWidth_0(l_item) + CommandCurrentSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L))
 };
 func CommandCurrentSelectionForm__init_6(this: long, p_title: long, p_items: long, p_border: long, p_moveForSmallScreen: long, p_backgroundBasicColor: long, p_foregroundBasicColor: long) -> long {
     var jn_flow = 0;
@@ -115,7 +167,7 @@ func CommandCurrentSelectionForm__m_updateMeasurement_1__pO__xGraphics(this: lon
     var jn_ret = 0L;
     var l_graphics = 0L;
     l_graphics = p_graphics;
-    jm_updateAll_2__hOU(this, l_graphics, jm_getAllitems_0(this));
+    jm_updateAll_2__hOU__xGraphics_0(this, l_graphics, jm_getAllitems_0(this));
     if ((jexc != 0L)) {
         jn_ret = 0L;
         jn_flow = 1;
@@ -142,9 +194,9 @@ func CommandCurrentSelectionForm__m_initAnimations_0(this: long) -> long {
     var jn_ret = 0L;
     var l_nullAnimation = 0L;
     var l_index = 0L;
-    var jfirst_N79020 = false;
+    var jfirst_N79678 = false;
     var l_index_d1 = 0L;
-    var jfirst_N79134 = false;
+    var jfirst_N79792 = false;
     l_nullAnimation = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0L);
     if ((jexc != 0L)) {
         jn_ret = 0L;
@@ -153,9 +205,9 @@ func CommandCurrentSelectionForm__m_initAnimations_0(this: long) -> long {
     };
     if (jn_flow == 0) {
         l_index = jr_alen(CommandCurrentSelectionForm__uget_selectedAnimationArray(this));
-        jfirst_N79020 = true;
+        jfirst_N79678 = true;
         while (jn_flow == 0) {
-            jfirst_N79020 = false;
+            jfirst_N79678 = false;
             if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
                 jn_flow = 2;
                 0
@@ -183,9 +235,9 @@ func CommandCurrentSelectionForm__m_initAnimations_0(this: long) -> long {
     };
     if (jn_flow == 0) {
         l_index_d1 = jr_alen(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this));
-        jfirst_N79134 = true;
+        jfirst_N79792 = true;
         while (jn_flow == 0) {
-            jfirst_N79134 = false;
+            jfirst_N79792 = false;
             if ((!((l_index_d1 = (((l_index_d1 - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
                 jn_flow = 2;
                 0
@@ -223,18 +275,18 @@ func CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA(this: long, p_i
     var jn_ret = 0L;
     var l_items = 0L;
     var l_index = 0L;
-    var jfirst_N79273 = false;
+    var jfirst_N79931 = false;
     l_items = p_items;
     l_index = jr_alen(l_items);
-    jfirst_N79273 = true;
+    jfirst_N79931 = true;
     while (jn_flow == 0) {
-        jfirst_N79273 = false;
+        jfirst_N79931 = false;
         if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
             jn_flow = 2;
             0
         };
         if (jn_flow == 0) {
-            jm_addAt_2__hIO(this, l_index, jr_aget(l_items, l_index));
+            jm_addAt_2__hIO__xint_0(this, l_index, jr_aget(l_items, l_index));
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -310,7 +362,7 @@ func CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem(this: long, 
         0
     };
     if (jn_flow == 0) {
-        l_adjustedBorder = 3L;
+        l_adjustedBorder = CommandCurrentSelectionForm__sget_BUTTON_GAP();
         l_offset = ((((0L - ((((CommandCurrentSelectionForm__uget_halfBorder(this) + l_adjustedBorder) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
         l_rectWidth = ((((((((l_width + CommandCurrentSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - l_adjustedBorder) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
         l_rectHeight = ((((((((l_height + CommandCurrentSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - l_adjustedBorder) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
@@ -367,13 +419,13 @@ func CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA(th
     var l_graphics = 0L;
     var l_items = 0L;
     var l_index = 0L;
-    var jfirst_N80458 = false;
+    var jfirst_N81128 = false;
     l_graphics = p_graphics;
     l_items = p_items;
     l_index = jr_alen(l_items);
-    jfirst_N80458 = true;
+    jfirst_N81128 = true;
     while (jn_flow == 0) {
-        jfirst_N80458 = false;
+        jfirst_N81128 = false;
         if ((!((l_index = (((l_index - 1L &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) >= 0L))) {
             jn_flow = 2;
             0
@@ -387,7 +439,7 @@ func CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA(th
             0
         };
         if (jn_flow == 0) {
-            jm_updateAt_2__hIO(this, l_index, jr_aget(l_items, l_index));
+            jm_updateAt_2__hIO__xint_0(this, l_index, jr_aget(l_items, l_index));
             if ((jexc != 0L)) {
                 jn_flow = 2;
                 0
@@ -459,7 +511,7 @@ func CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this: lon
         0
     };
     if (jn_flow == 0) {
-        l_adjustedBorder = 3L;
+        l_adjustedBorder = CommandCurrentSelectionForm__sget_BUTTON_GAP();
         l_offset = ((((0L - ((((CommandCurrentSelectionForm__uget_halfBorder(this) + l_adjustedBorder) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
         l_rectWidth = ((((((((l_width + CommandCurrentSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - l_adjustedBorder) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
         l_rectHeight = ((((((((l_height + CommandCurrentSelectionForm__uget_border(this)) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L) - l_adjustedBorder) &&& 4294967295L) ^^^ 2147483648L) - 2147483648L);
